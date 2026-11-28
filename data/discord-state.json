@@ -232,6 +232,38 @@
   "tsm_lockdownd05": {
    "gt": "TSM_LockdownD05",
    "name": "LOCKDOWN"
+  },
+  "dcane29": {
+   "gt": "Dcane29",
+   "name": "DCANE"
+  },
+  "dealer4014": {
+   "gt": "dealer4014",
+   "name": "DEALER"
+  },
+  "fsupenguin": {
+   "gt": "fsupenguin",
+   "name": "Penguin"
+  },
+  "hookemfan44": {
+   "gt": "Hookemfan44",
+   "name": "TEXASFAN44"
+  },
+  "junks_87": {
+   "gt": "junks_87",
+   "name": "ROBBIEYOONCH"
+  },
+  "myjumperisgreen": {
+   "gt": "MyJumperIsGreen",
+   "name": "JUMPER"
+  },
+  "ntxblue1878": {
+   "gt": "NTXblue1878",
+   "name": "NTX"
+  },
+  "unchtime": {
+   "gt": "Unchtime",
+   "name": "UNCHAINED"
   }
  },
  "power": {},
