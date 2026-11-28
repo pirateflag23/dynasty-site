@@ -9,12 +9,14 @@ import { runNSD } from "./nsd.js";
 import { runGreeter, inspectGreeter } from "./greeter.js";
 import { runReporters, quotes, reporterStatus } from "./reporters.js";
 import { handleApply } from "./apply.js";
+import { runStreams } from "./streams.js";
 
 const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
 const PAGES = "https://pirateflag23.github.io/dynasty-site/data/stories";
 const REPO = "pirateflag23/dynasty-site";
 const WORKFLOW = "player-stats.yml";
 const ON_DECK_HOURS = 60; // keep in step with on_deck_delay_hours in discord.config.json
+const STREAMS_CRON = "1-59/2 * * * *"; // keep in step with dispatch/wrangler.jsonc
 const PR_HOURS = 30; // matches power_rankings.after_hours in discord.config.json
 
 async function getJson(url, init) {
@@ -83,7 +85,12 @@ async function run(env, force = false) {
 
 export default {
   // Cron runs every 2 minutes: the Discord greeter and the sync check every time.
+  // A second cron (odd minutes) runs only the #game-streams checker, so it gets its own subrequest budget.
   async scheduled(event, env, ctx) {
+    if (event.cron === STREAMS_CRON) {
+      ctx.waitUntil(runStreams(env, event.scheduledTime).then((x) => (x.posted?.length || x.errors?.length) && console.log("streams", JSON.stringify(x))).catch((e) => console.error("streams", String(e))));
+      return;
+    }
     ctx.waitUntil(runGreeter(env, event.scheduledTime).then((x) => console.log("greeter", JSON.stringify(x))).catch((e) => console.error("greeter", String(e))));
     ctx.waitUntil(runNSD(env, event.scheduledTime).then((x) => x.posted?.length && console.log("nsd", JSON.stringify(x))).catch((e) => console.error("nsd", String(e))));
     ctx.waitUntil(runReporters(env, event.scheduledTime).then((x) => console.log("reporters", JSON.stringify(x))).catch((e) => console.error("reporters", String(e))));
@@ -94,6 +101,8 @@ export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
     if (path === "/apply") return handleApply(req, env);
+    // GET /streams: who is live right now and whether TD would post them (never posts).
+    if (path === "/streams") { try { return Response.json(await runStreams(env, Date.now(), { dry: true })); } catch (e) { return new Response(String(e), { status: 502 }); } }
     if (path === "/quotes") return Response.json(await quotes(env), { headers: { "access-control-allow-origin": "*" } });
     if (path === "/reporters") { try { return Response.json(await reporterStatus(env)); } catch (e) { return new Response(String(e), { status: 502 }); } }
     if (path === "/greeter") {
