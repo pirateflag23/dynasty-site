@@ -104,6 +104,19 @@ async function ytRecent(channelId) {
   } catch { return []; }
 }
 
+// The channel's /live page points (canonical link) at the current live or scheduled stream; no API quota.
+// Catches streams the feed hasn't listed yet. Works with an @handle or a UC… id.
+async function ytLivePage(ref) {
+  try {
+    const path = /^uc[\w-]{22}$/i.test(ref) ? `channel/${ref}` : (ref.startsWith("@") ? ref : "@" + ref);
+    const r = await fetch(`https://www.youtube.com/${path}/live`, { headers: { "Accept-Language": "en-US,en;q=0.9", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36", Cookie: "CONSENT=YES+1" } });
+    if (!r.ok) return [];
+    const html = await r.text();
+    const m = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || html.match(/"videoDetails":\{"videoId":"([\w-]{11})"[^}]*"isLive":true/);
+    return m ? [m[1]] : [];
+  } catch { return []; }
+}
+
 // videos.list costs 1 quota unit per call of up to 50 ids.
 async function ytVideos(env, ids) {
   const out = [];
@@ -182,7 +195,12 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
     try {
       const ids = await ytChannelIds(env, ytRoster.map((s) => s.youtube));
       const byChan = new Map(ytRoster.map((s) => [ids[ytKey(s.youtube)], s]).filter(([id]) => id));
-      const recent = (await Promise.all([...byChan.keys()].map(ytRecent))).flat();
+      const missing = ytRoster.filter((s) => !ids[ytKey(s.youtube)]).map((s) => s.youtube);
+      if (missing.length) errors.push(`YouTube channel not found for: ${missing.join(", ")}`);
+      const recent = (await Promise.all([
+        ...[...byChan.keys()].map(ytRecent),
+        ...ytRoster.map((s) => ytLivePage(ids[ytKey(s.youtube)] || ytKey(s.youtube))),
+      ])).flat();
       const posted = Object.keys(state).filter((k) => k.startsWith("yt:")).map((k) => k.slice(3));
       const vids = await ytVideos(env, [...new Set([...recent, ...posted])]);
       for (const v of vids) {
@@ -196,7 +214,7 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
     } catch (e) { errors.push(String(e)); }
   }
 
-  if (dry) return { ok: true, dry: true, checked, errors, keyword: kw,
+  if (dry) return { ok: !errors.length, dry: true, checked, errors, keyword: kw, youtube_channels: ytRoster.length,
     live: [...live.values()].map((s) => ({ team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, posts: hit(s.title) || !!state[s.key] })),
     posted: Object.values(state).map((s) => ({ team: s.team, platform: s.platform, title: s.title, missing: !!s.missing })) };
 
