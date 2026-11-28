@@ -59,7 +59,10 @@
     "KDOT0024": "KDOT", "TSM_LockdownD05": "LOCKDOWN", "×CHOPx": "CHOP", "mikemaze86": "MAZEWORLD",
     "lazydayz44": "RAZORBACK", "tuddy_roosevelt": "TUDDY", "bbbglaspie": "BIGBRIAN", "Agerm40": "ANDY",
     "aldotimko": "GLIZZYSAURUS", "h0ldstillplease": "PIRATE", "Gatorz0806": "GOTDATWEEFEE", "Epicvic3": "VIC",
-    "psusnoop": "PSUSNOOP", "FWP_Texacotea": "TEXACOTEA", "ICJGI": "CJG"
+    "psusnoop": "PSUSNOOP", "FWP_Texacotea": "TEXACOTEA", "|CJG|": "CJG",
+    "junks_87": "ROBBIEYOONCH", "FSUPENGUIN": "Penguin", "Dcandady1": "DCANADY", "Dealer4014": "DEALER",
+    "Unchtime": "UNCHAINED", "myjumperisgreen": "JUMPER", "xcomebackkid": "XCOMEBACKKID", "ntxblue1878": "NTX",
+    "Hookemfan44": "TEXASFAN44", "Dcane29": "DCANE"
   },
   "commish_role": "Badmin",
   "temperature": { "paused": true, "note": "paused until the new dynasty starts: set paused to false to resume AI feeds and photos" },
