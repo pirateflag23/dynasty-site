@@ -228,6 +228,13 @@ async function main() {
     const name = m?.user_name && m.user_name !== "CPU" && nameOverrides.get(gtKey(m.user_name));
     if (name) state.display_names[m.user_name.toLowerCase()] = { gt: m.user_name, name };
   }
+  // Team-keyed fallback (discord.config.json "display_names_by_team": team name → name) for gamertags with odd
+  // characters that are hard to type exactly. Applied last, so it wins for whoever currently coaches that team.
+  const teamOverrides = new Map(Object.entries(cfg.display_names_by_team || {}).map(([t, n]) => [String(t).toLowerCase(), n]));
+  for (const [key, m] of memberByTeam) {
+    const name = m?.user_name && m.user_name !== "CPU" && teamOverrides.get(String(tName(key)).toLowerCase());
+    if (name) state.display_names[m.user_name.toLowerCase()] = { gt: m.user_name, name };
+  }
   if (!DRY || TOKEN) {
     if (!DRY) await writeFile("data/coach-names.json", JSON.stringify(Object.fromEntries(Object.values(state.display_names).map((v) => [v.gt, v.name])), null, 1)).catch(() => {});
   }
