@@ -14,6 +14,7 @@
     { "team": "Indiana",        "coach": "LOCKDOWN",      "youtube": "@lockdownD05" },
     { "team": "LSU",            "coach": "UNCHAINED",     "twitch": "unchtime" },
     { "team": "Louisville",     "coach": "CHOP",          "twitch": "zz_ch0p" },
+    { "team": "Missouri",       "coach": "MAZEWORLD",     "twitch": "mikemaze86" },
     { "team": "Miami",          "coach": "DCANE",         "twitch": "deathbycane" },
     { "team": "Michigan",       "coach": "VIC",           "twitch": "crownvic23" },
     { "team": "Notre Dame",     "coach": "RAZORBACK",     "twitch": "razorback447" },
@@ -28,6 +29,7 @@
     { "team": "Texas",          "coach": "JCRUE",         "twitch": "jcrue44" },
     { "team": "Texas A&M",      "coach": "PSUSNOOP",      "youtube": "@psusnoop" },
     { "team": "Texas Tech",     "coach": "TEXACOTEA",     "youtube": "@brentjohnson4182" },
+    { "team": "UCLA",           "coach": "NOXP_LEGEND",   "twitch": "noxp_legend" },
     { "team": "USC",            "coach": "CJG",           "twitch": "lcjgl" },
     { "team": "Wake Forest",    "coach": "SGT_LINGUS",    "twitch": "sgt_lingus" }
   ]
