@@ -264,6 +264,22 @@
   "unchtime": {
    "gt": "Unchtime",
    "name": "UNCHAINED"
+  },
+  "dcanady1": {
+   "gt": "dcanady1",
+   "name": "DCANADY"
+  },
+  "lcjgl": {
+   "gt": "lCJGl",
+   "name": "CJG"
+  },
+  "xch0px": {
+   "gt": "xCH0Px",
+   "name": "CHOP"
+  },
+  "xcomebackid": {
+   "gt": "xcomebackid",
+   "name": "XCOMEBACKKID"
   }
  },
  "power": {},
