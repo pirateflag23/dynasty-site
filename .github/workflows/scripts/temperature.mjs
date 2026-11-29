@@ -158,15 +158,27 @@ function templateFeed(tk, c) {
     `promote the coordinator for the rest of the year, he cannot possibly be worse`, `I've had season tickets since 1994 and I have never been this embarrassed`, `the backup QB would have won that game and you all know it`];
   const happy = [`${t.record} and the vibes are immaculate. ${nm} football is BACK`, `${coach} has this program cooking. book the trip, we're going somewhere this year`, `remember when people wanted ${coach} gone? yeah me neither`,
     `this is the most fun I've had watching ${nm} football in a decade`, `recruits are watching this. ${t.name} is a destination again`];
-  const mid = [`${t.record}. not great, not terrible. let's see what happens next week`, `can we run the ball more than twice a half please`, `defense showed up, offense took the day off. typical`];
-  const bank = hot ? angry : cold ? happy : mid;
-  const posts = [0, 1, 2, 3, 4].map((i) => ({ platform: i % 2 ? "facespace" : "chirp", name: pick(seed + i + "n", ["Big Mike", "Section 112", "Coach Armchair", "Tailgate Terry", `${nm}Fan84`, "Old Guard"]), handle: "@" + pick(seed + i + "h", ["sec112", "armchairqb", "tailgate_terry", "oldguard", "gameday_gary"]),
-    text: (i === 0 && res ? `we ${res}. ` : "") + pick(seed + i, bank), likes: 40 + (hash(seed + i) % 900), replies: 5 + (hash(seed + i + "r") % 120), reposts: hash(seed + i + "p") % 200 }));
-  if (hot) posts.push({ platform: "snapgram", name: "gameday_gary", handle: "@gameday_gary", text: `halftime. this is fine. everything is fine.`, likes: 812, replies: 140, reposts: 0, image: { type: "stadium", fill: 0.42, caption: "3rd quarter, home side" } },
+  const mid = [`${t.record}. not great, not terrible. let's see what happens next week`, `can we run the ball more than twice a half please`, `defense showed up, offense took the day off. typical`,
+    `I can't tell if this team is good or if we've just played nobody`, `the vibes are fine. not great. fine.`, `somebody tell the OC third and short does not require a deep shot`];
+  // Week 0 / preseason: nobody has played, so no records or game takes
+  const pre = [`${nm} football is almost back and I am not emotionally prepared`, `circling the schedule like it's going to change anything. it won't. I'm still doing it`,
+    `${coach} better have something cooking this offseason. we've waited long enough`, `talked myself into a playoff run AND a 6-6 season in the same afternoon`,
+    `if the O-line holds up this team is dangerous. big if`, `already bought the tailgate tent. no refunds on optimism`, `preseason rankings don't mean anything (unless we're ranked, then they mean everything)`];
+  const preseason = !L;
+  const bank = preseason ? pre : hot ? angry : cold ? happy : mid;
+  // deal without repeats so one team never shows the same post (or the same fan) twice
+  const deal = (sd, arr) => arr.map((x, i) => [hash(sd + i), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  const lines = deal(seed + "t", bank);
+  const fans = deal(seed + "f", [["Big Mike", "@bigmike"], ["Section 112", "@sec112"], ["Coach Armchair", "@armchairqb"], ["Tailgate Terry", "@tailgate_terry"], [`${nm}Fan84`, `@${String(nm).toLowerCase().replace(/[^a-z]/g, "")}fan84`], ["Old Guard", "@oldguard"], ["Gameday Gary", "@gameday_gary"]]);
+  const posts = [0, 1, 2, 3, 4].map((i) => ({ platform: i % 2 ? "facespace" : "chirp", name: fans[i][0], handle: fans[i][1],
+    text: (i === 0 && res ? `we ${res}. ` : "") + lines[i % lines.length], likes: 40 + (hash(seed + i) % 900), replies: 5 + (hash(seed + i + "r") % 120), reposts: hash(seed + i + "p") % 200 }));
+  if (preseason) posts.push({ platform: "snapgram", name: "student_section", handle: "@studentsection", text: `countdown is ON. see you in the student section`, likes: 1840, replies: 64, reposts: 0, image: { type: "sign", text: `${String(nm).toUpperCase()} SZN` } });
+  else if (hot) posts.push({ platform: "snapgram", name: "gameday_gary", handle: "@gameday_gary", text: `halftime. this is fine. everything is fine.`, likes: 812, replies: 140, reposts: 0, image: { type: "stadium", fill: 0.42, caption: "3rd quarter, home side" } },
     { platform: "snapgram", name: "dadof3", handle: "@dadof3_tailgates", text: `$108 to watch this team. never again (I'll be back next week)`, likes: 1204, replies: 230, reposts: 0, image: { type: "receipt", place: `${t.name} Stadium Concessions`, items: [["Hot dog x4", 32], ["Nachos x2", 22], ["Souvenir soda x4", 38], ["Water x2", 16]] } });
   else posts.push({ platform: "snapgram", name: "student_section", handle: "@studentsection", text: `the student section was LOUD tonight`, likes: 2310, replies: 88, reposts: 0, image: { type: "sign", text: cold ? `IN ${coach.toUpperCase()} WE TRUST` : `JUST WIN, BABY` } });
-  posts.push({ platform: "board", name: `${nm}Lifer`, handle: `${nm}Lifer`, thread: hot ? `[Official] ${coach} hot seat thread` : `Postgame thread: ${res || "this week"}`, text: hot ? `Not saying it's time. Just saying the AD should have a list.` : `Good not great. Thoughts?`, likes: 64, replies: 311, reposts: 0 });
-  return { clip: hot ? { paper: `The ${t.name} Courier`, headline: `AD backs ${coach} amid ${c.streak?.startsWith("L") ? "skid" : "rocky stretch"}`, dek: `The athletic director says the program is "headed in the right direction." Fans aren't so sure.` } : null, posts, template: true };
+  posts.push({ platform: "board", name: `${nm}Lifer`, handle: `${nm}Lifer`, thread: preseason ? `[Official] ${t.name} season predictions thread` : hot ? `[Official] ${coach} hot seat thread` : `Postgame thread: ${res || "this week"}`,
+    text: preseason ? `Record prediction, breakout player, biggest worry. Go.` : hot ? `Not saying it's time. Just saying the AD should have a list.` : `Good not great. Thoughts?`, likes: 64, replies: 311, reposts: 0 });
+  return { clip: hot && !preseason ? { paper: `The ${t.name} Courier`, headline: `AD backs ${coach} amid ${c.streak?.startsWith("L") ? "skid" : "rocky stretch"}`, dek: `The athletic director says the program is "headed in the right direction." Fans aren't so sure.` } : null, posts, template: true };
 }
 
 // ---------- photorealistic pictures (OpenAI Images), capped per team per advance and per month ----------
@@ -205,9 +217,9 @@ const out = { season: cur.season, period: cur.id, stage: cur.season_text, update
 let wrote = 0;
 for (const tk of userTeams) {
   const c = compute(tk), was = prev.teams?.[tk];
-  const sig = hash(JSON.stringify(["v4", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
+  const sig = hash(JSON.stringify(["v5", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
     (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => e.to)])).toString(36);
-  let feed = was?.sig === sig || (PAUSED && was?.feed) ? was.feed : null;
+  let feed = (was?.sig === sig || (PAUSED && was?.feed)) && !was.feed?.template ? was.feed : null; // template feeds are always rebuilt (cheap, no AI)
   if (!feed && AKEY && !PAUSED) {
     try {
       const raw = await claude(SYSTEM, JSON.stringify(facts(tk, c), null, 1));
@@ -217,7 +229,7 @@ for (const tk of userTeams) {
       const np = await addPhotos(tk, feed, sig); if (np) log(`${c.t.name}: ${np} photo(s)`);
     } catch (e) { log(`${c.t.name}: AI feed failed (${e.message}), using templates`); }
   }
-  feed ||= was?.sig === sig ? was.feed : templateFeed(tk, c);
+  feed ||= was?.sig === sig && !was.feed?.template ? was.feed : templateFeed(tk, c);
   const b = band(c.temp);
   const history = [...(was?.history || []).filter((h) => h.p !== cur.id), { p: cur.id, label: cur.season_text, temp: c.temp }].slice(-40);
   const keepSig = PAUSED && was?.feed && was.sig !== sig ? was.sig : sig; // paused: remember the old sig so the feed is rewritten once unpaused
