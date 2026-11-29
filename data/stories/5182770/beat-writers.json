@@ -84,7 +84,9 @@
    "writer": "kimbrough",
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
-   "notes": []
+   "notes": [
+    "2026 Wk 1: First column. Impressed by the roster, annoyed by the empty recruiting class. Keep measuring DCANE against Johnson-era ghosts; I'm predicting 9-3, and November is his test."
+   ]
   },
   "dealer4014@832438293": {
    "gt": "dealer4014",
@@ -93,7 +95,9 @@
    "writer": "coltrane",
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
-   "notes": []
+   "notes": [
+    "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games."
+   ]
   },
   "epicvic3@832438339": {
    "gt": "Epicvic3",
@@ -379,7 +383,9 @@
   "beat:open:2026:tuddy_roosevelt:832438359",
   "beat:open:2026:xch0px:832438332",
   "beat:open:2026:unchtime:832438333",
-  "beat:open:2026:xcomebackid:832438383"
+  "beat:open:2026:xcomebackid:832438383",
+  "beat:open:2026:dealer4014:832438293",
+  "beat:open:2026:dcane29:832438337"
  ],
  "current": {
   "832438274": {
@@ -610,5 +616,5 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T13:50:01.179Z"
+ "updated": "2026-11-29T13:53:23.078Z"
 }
