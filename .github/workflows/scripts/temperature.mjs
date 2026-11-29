@@ -52,6 +52,8 @@ await mkdir(DIR, { recursive: true });
 const prev = await readJson(FILE, { teams: {} });
 const latest = await readJson(`${DIR}/latest.json`, {});
 const classes = await api("/recruits/classes").catch(() => ({ data: [] }));
+const upcomingSched = await api("/schedule?played=false").catch(() => ({ data: [] })); // preseason feeds talk about the early games
+const rosters = await readJson("data/rosters-all.json", { fields: [], players: [] });
 const car = await readJson(`${DIR}/carousel.json`, { moves: [], pending: [] });
 const beat = await readJson(`${DIR}/beat-writers.json`, {}); // who covers each league team (beat-writers.mjs)
 const beatArc = await readJson(`${DIR}/beat-${cur?.season ?? ""}.json`, { articles: [] });
@@ -136,6 +138,7 @@ Return JSON only:
  "posts": [ {"platform": "chirp|facespace|snapgram|board", "name": "display name", "handle": "@handle (chirp/snapgram) or board username", "thread": "thread title (board only)", "text": "...", "likes": number, "replies": number, "reposts": number,
    "image": null or {"type": "stadium", "fill": 0-1, "caption": "..."} or {"type": "receipt", "place": "...", "items": [["item", 12.5], ...]} or {"type": "sign", "text": "handwritten sign text"} or {"type": "scoreboard", "home": "ABBR", "away": "ABBR", "hs": n, "as": n} or {"type": "scene", "caption": "short photo caption"},
    "photo": only on posts with an image: one or two sentences describing what a real fan's phone photo of that moment looks like (the scene, crowd size, light, weather, time of day, team colors). No text, signs, logos, mascots, jersey numbers or recognizable real people. For a receipt post describe the food and drinks on a tray instead; for a sign post describe the fans holding the sign up (the sign's words are added separately). } ] }
+If preseason_mode is true, no games have been played yet: never react to a record, score or result (no "0-0" posts, no postgame threads). This is fans gearing up for the season, like real fans do in the weeks before kickoff: hype and nervous optimism, circling (or dreading) specific early games from early_schedule, season-ticket packages arriving in the mail, new uniforms and alternates, the new merch drop, tailgate plans and the first-game road trip, predictions threads, whether the head coach is the right fit for this program, whether the QB (from starting_qb_candidates) is the guy or the backup should start, takes on other key players from best_players, preseason rankings disrespect, recruiting momentum, "this is our year" vs "same old" fans arguing. Clippings are season previews. Pictures fit summer/preseason (season tickets on the kitchen table, new jerseys on a store rack, an empty stadium being prepped, a calendar with the opener circled, tailgate gear in a garage).
 Write 12 posts: mix all four platforms, 3-4 posts with an image (mostly snapgram, sometimes chirp or facespace), 2-3 board threads.
 Vary the pictures. Don't default to stadium + receipt + sign + scoreboard every time; pick what this fan base would actually be posting about right now, good or bad. Ideas (use "scene" for anything that isn't a stadium, receipt, sign or scoreboard): tailgate grills and smoke at dawn, a parking-lot traffic jam leaving early, a $60 parking sign or cash lot, rain ponchos and puddles, a lightning-delay crowd under the concourse, sweating fans in 95-degree noon heat, sunburned students, freezing fans in blankets with breath fogging, the student section with painted chests, the band on the field, a flyover or fireworks, the empty upper deck, the bathroom line at halftime, the beer line, trash all over the stands after a loss, fans storming the field, a torn-down goalpost, a sunset over the stadium, a kid in a jersey asleep on dad's shoulder, a dog in a team bandana at the tailgate, a grandpa in a 1980s jacket, a cracked phone on the bleachers, a rival fan looking smug, a bowl-trip hotel lobby, empty bleachers in the 4th quarter, a sold-out crowd losing its mind, a souvenir cup collection, a merch stand with the clearance rack. Fit the season: early-season heat, November cold, bowl trips, offseason (spring game, empty stadium, a recruit visit from afar, renovation cranes). Include a clipping about half the time. Engagement numbers should fit the post (angry hot takes get the most). Keep chirps under 280 characters. If a post's text mentions what the receipt cost, it must match the receipt items' total.`;
 
@@ -148,7 +151,20 @@ function facts(tk, c) {
     coaching_news: (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => `${e.coach} has accepted the ${e.to_name} job and is leaving ${t.name}. Fans feel betrayed or relieved depending on the season; this dominates the feed.`)
       .concat((car.moves || []).filter((m) => String(m.to) === String(tk) && Date.now() - Date.parse(m.at) < 45 * 86400e3).map((m) => `${m.gt} was just hired as head coach${m.from_name ? ` from ${m.from_name}` : ""}. New-coach honeymoon, but some skeptics.`)),
     beat_writer: beat.current?.[tk] ? { name: beat.current[tk].by, paper: beat.current[tk].outlet, latest_column: (beatArc.articles || []).find((x) => String(x.team) === String(tk))?.h || null } : null,
-    storylines: stories, temperature: `${c.temp}° (${b[1]}: ${b[2]})`, why: c.factors };
+    storylines: stories, temperature: `${c.temp}° (${b[1]}: ${b[2]})`, why: c.factors, ...preseasonFacts(tk, c) };
+}
+// Before a team's first game: its early schedule and the players fans will argue about
+function preseasonFacts(tk, c) {
+  if (c.gl.length || off) return {};
+  const F = rosters.fields || [], at = (r, f) => r[F.indexOf(f)];
+  const mine = (rosters.players || []).filter((r) => String(at(r, "team")) === String(tk)).sort((a, b) => at(b, "ovr") - at(a, "ovr"));
+  const fmt = (r) => `${at(r, "first")} ${at(r, "last")} (${at(r, "pos")}, ${at(r, "class")}, ${at(r, "ovr")} OVR)`;
+  const qb = mine.filter((r) => at(r, "pos") === "QB").slice(0, 2);
+  const early = (upcomingSched.data || []).filter((g) => g.home?.team_key === tk || g.away?.team_key === tk).sort((a, b) => a.week - b.week).slice(0, 4).map((g) => {
+    const home = g.home.team_key === tk, op = home ? g.away : g.home;
+    return `${g.displayed_week || `Week ${g.week}`}: ${home ? "vs" : "at"} ${op.rank_at_game && op.rank_at_game <= 25 ? `No. ${op.rank_at_game} ` : ""}${op.team}${op.user_id > 0 ? " (league coach)" : ""}`;
+  });
+  return { preseason_mode: true, early_schedule: early, starting_qb_candidates: qb.map(fmt), best_players: mine.filter((r) => at(r, "pos") !== "QB").slice(0, 4).map(fmt) };
 }
 
 function templateFeed(tk, c) {
