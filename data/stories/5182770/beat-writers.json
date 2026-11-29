@@ -63,8 +63,10 @@
    "outlet": "Duke Investigates",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Skeptical of Crystal_Seth5's roster and QB uncertainty; watching for staff friction and quiet locker room. Predicted 4-8, so track the September home games."
-   ]
+    "2026 Wk 1: First column. Skeptical of Crystal_Seth5's roster and QB uncertainty; watching for staff friction and quiet locker room. Predicted 4-8, so track the September home games.",
+    "2026 Wk 1: Final column on Crystal_Seth5: left before playing a game, so my 4-8 prediction is untested. Treat as an unfinished story; next coach or CPU gets fresh scrutiny."
+   ],
+   "ended": "2026 Wk 1"
   },
   "dcanady1@832438312": {
    "gt": "dcanady1",
@@ -385,7 +387,8 @@
   "beat:open:2026:unchtime:832438333",
   "beat:open:2026:xcomebackid:832438383",
   "beat:open:2026:dealer4014:832438293",
-  "beat:open:2026:dcane29:832438337"
+  "beat:open:2026:dcane29:832438337",
+  "beat:exit:crystal_seth5:832438299:1464"
  ],
  "current": {
   "832438274": {
@@ -415,13 +418,6 @@
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
    "coach": "DEALER"
-  },
-  "832438299": {
-   "writer": "achterberg",
-   "by": "Simone Achterberg",
-   "outlet": "Duke Investigates",
-   "since": "2026 Wk 1",
-   "coach": "Crystal_Seth5"
   },
   "832438308": {
    "writer": "talbot",
@@ -616,5 +612,5 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T16:01:15.670Z"
+ "updated": "2026-11-29T16:15:20.286Z"
 }
