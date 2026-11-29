@@ -1046,7 +1046,7 @@ async function main() {
     const lines = [...members.data].sort((a, b) => a.ready_to_advance - b.ready_to_advance || a.team_name.localeCompare(b.team_name)).map((m) => {
       const g = wk != null && games.find((x) => x.week === wk && (x.home.team_key === m.team_key || x.away.team_key === m.team_key));
       const game = !g ? "bye" : g.played ? `✅ ${m.game_result}` : `⏳ vs ${m.opponent}${state.chats[g.key] ? ` · <#${state.chats[g.key].id}>` : ""}`;
-      return `${m.ready_to_advance ? "🟢" : "🔴"} **${m.team_name}** · ${coachTag(m.team_key)} · ${game}${m.auto_pilot !== "Off" ? " · 🤖 autopilot" : ""}${m.online ? "" : " · offline"}${hrs(m)}`;
+      return `${m.ready_to_advance ? "🟢" : "🔴"} **${m.team_name}** · ${disp(m.user_name)} · ${game}${m.auto_pilot !== "Off" ? " · 🤖 autopilot" : ""}${m.online ? "" : " · offline"}${hrs(m)}`;
     });
     const unplayed = wk == null ? [] : games.filter((g) => g.week === wk && isUserGame(g) && !g.played);
     const embed = {
