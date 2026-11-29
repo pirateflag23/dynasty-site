@@ -367,6 +367,18 @@
     "2026 Wk 1: First column. Welcomed him fairly, demanded a clear identity by October, and flagged turnovers and third downs as early tests. Judge him on those.",
     "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget."
    ]
+  },
+  "jhubbard83@832438320": {
+   "gt": "jhubbard83",
+   "team": 832438320,
+   "team_name": "Iowa",
+   "writer": "achterberg",
+   "outlet": "Iowa Investigates",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Reserve judgment on jhubbard83, probe staff and practice habits, remind readers the No. 18 ranking is unearned, and track who gets frustrated.",
+    "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting."
+   ]
   }
  },
  "done": [
@@ -405,7 +417,9 @@
   "beat:exit:crystal_seth5:832438299:1464",
   "beat:hire:skettieddie0:832438299:1464",
   "beat:open:2026:skettieddie0:832438299",
-  "beat:exit:buckeyenightmare:832438320:1464"
+  "beat:exit:buckeyenightmare:832438320:1464",
+  "beat:hire:jhubbard83:832438320:1464",
+  "beat:open:2026:jhubbard83:832438320"
  ],
  "current": {
   "832438274": {
@@ -470,6 +484,13 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "coach": "LOCKDOWN"
+  },
+  "832438320": {
+   "writer": "achterberg",
+   "by": "Simone Achterberg",
+   "outlet": "Iowa Investigates",
+   "since": "2026 Wk 1",
+   "coach": "jhubbard83"
   },
   "832438332": {
    "writer": "reyesholt",
@@ -629,5 +650,5 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T21:04:53.322Z"
+ "updated": "2026-11-29T21:16:52.611Z"
 }
