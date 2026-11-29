@@ -353,6 +353,18 @@
    "notes": [
     "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6."
    ]
+  },
+  "skettieddie0@832438299": {
+   "gt": "SkettiEddie0",
+   "team": 832438299,
+   "team_name": "Duke",
+   "writer": "moss",
+   "outlet": "Duke Daily Ledger",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Welcomed him fairly, demanded a clear identity by October, and flagged turnovers and third downs as early tests. Judge him on those.",
+    "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget."
+   ]
   }
  },
  "done": [
@@ -388,7 +400,9 @@
   "beat:open:2026:xcomebackid:832438383",
   "beat:open:2026:dealer4014:832438293",
   "beat:open:2026:dcane29:832438337",
-  "beat:exit:crystal_seth5:832438299:1464"
+  "beat:exit:crystal_seth5:832438299:1464",
+  "beat:hire:skettieddie0:832438299:1464",
+  "beat:open:2026:skettieddie0:832438299"
  ],
  "current": {
   "832438274": {
@@ -418,6 +432,13 @@
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
    "coach": "DEALER"
+  },
+  "832438299": {
+   "writer": "moss",
+   "by": "Kendra Moss",
+   "outlet": "Duke Daily Ledger",
+   "since": "2026 Wk 1",
+   "coach": "SkettiEddie0"
   },
   "832438308": {
    "writer": "talbot",
@@ -612,5 +633,5 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T16:28:53.916Z"
+ "updated": "2026-11-29T16:38:57.407Z"
 }
