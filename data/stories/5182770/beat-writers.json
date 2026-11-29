@@ -41,8 +41,10 @@
    "outlet": "Hawkeyes Rivalry Watch",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on BuckeyeNightmare. Picked 7-5 with Cy-Hawk and Heroes Game as must-wins. Hold him to the rivalry games, mock the brutal schedule, and keep the Ohio State grudge going."
-   ]
+    "2026 Wk 1: First column on BuckeyeNightmare. Picked 7-5 with Cy-Hawk and Heroes Game as must-wins. Hold him to the rivalry games, mock the brutal schedule, and keep the Ohio State grudge going.",
+    "2026 Wk 1: Final column on BuckeyeNightmare: left at 0-0 before any rivalry games. Treat him as a coach who ducked Cy-Hawk and the Heroes Game; keep needling the Buckeye name."
+   ],
+   "ended": "2026 Wk 1"
   },
   "bweb1021@832438408": {
    "gt": "BWEB1021",
@@ -402,7 +404,8 @@
   "beat:open:2026:dcane29:832438337",
   "beat:exit:crystal_seth5:832438299:1464",
   "beat:hire:skettieddie0:832438299:1464",
-  "beat:open:2026:skettieddie0:832438299"
+  "beat:open:2026:skettieddie0:832438299",
+  "beat:exit:buckeyenightmare:832438320:1464"
  ],
  "current": {
   "832438274": {
@@ -467,13 +470,6 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "coach": "LOCKDOWN"
-  },
-  "832438320": {
-   "writer": "marchetti",
-   "by": "Lena Marchetti",
-   "outlet": "Hawkeyes Rivalry Watch",
-   "since": "2026 Wk 1",
-   "coach": "BuckeyeNightmare"
   },
   "832438332": {
    "writer": "reyesholt",
@@ -633,5 +629,5 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T20:54:43.376Z"
+ "updated": "2026-11-29T21:04:53.322Z"
 }
