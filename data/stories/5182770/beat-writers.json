@@ -1,0 +1,614 @@
+{
+ "assignments": {
+  "agerm40@832438366": {
+   "gt": "Agerm40",
+   "team": 832438366,
+   "team_name": "Penn State",
+   "writer": "brandt",
+   "outlet": "The Penn State Playbill",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Treat ANDY as a young prince facing a gauntlet. Predicted 9-3, losses at A&M, Notre Dame and Miami. Keep milking PSUSNOOP 'betrayal' bit."
+   ]
+  },
+  "aldotimko@832438375": {
+   "gt": "aldotimko",
+   "team": 832438375,
+   "team_name": "SMU",
+   "writer": "abernathy",
+   "outlet": "SMU Tailgate Times",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on GLIZZYSAURUS. Predicted 8-4. Lot mood is hopeful but nervous about the brutal schedule. Track whether he wins a big home game."
+   ]
+  },
+  "bbbglaspie@832438363": {
+   "gt": "bbbglaspie",
+   "team": 832438363,
+   "team_name": "Ole Miss",
+   "writer": "delvecchio",
+   "outlet": "The Ole Miss Courier",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on BIGBRIAN. Picked 9-3. Skeptical until the defense tackles; November road games at Georgia and Alabama are my test."
+   ]
+  },
+  "buckeyenightmare@832438320": {
+   "gt": "BuckeyeNightmare",
+   "team": 832438320,
+   "team_name": "Iowa",
+   "writer": "marchetti",
+   "outlet": "Hawkeyes Rivalry Watch",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on BuckeyeNightmare. Picked 7-5 with Cy-Hawk and Heroes Game as must-wins. Hold him to the rivalry games, mock the brutal schedule, and keep the Ohio State grudge going."
+   ]
+  },
+  "bweb1021@832438408": {
+   "gt": "BWEB1021",
+   "team": 832438408,
+   "team_name": "Washington",
+   "writer": "fortune",
+   "outlet": "Washington Sunday Edition",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on BWEB1021. Sunny and loyal. Predicted 10-3 with a top-five upset. Circle Indiana and Oregon finish; frame losses as growth, never criticize him."
+   ]
+  },
+  "crystal_seth5@832438299": {
+   "gt": "Crystal_Seth5",
+   "team": 832438299,
+   "team_name": "Duke",
+   "writer": "achterberg",
+   "outlet": "Duke Investigates",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Skeptical of Crystal_Seth5's roster and QB uncertainty; watching for staff friction and quiet locker room. Predicted 4-8, so track the September home games."
+   ]
+  },
+  "dcanady1@832438312": {
+   "gt": "dcanady1",
+   "team": 832438312,
+   "team_name": "Georgia",
+   "writer": "whitaker",
+   "outlet": "The Georgia Post",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on DCANADY. Called him 10-2 with talent but a punishing schedule; keep needling him about wasting blueblood-level ratings. Check Miami and Texas results."
+   ]
+  },
+  "dcane29@832438337": {
+   "gt": "Dcane29",
+   "team": 832438337,
+   "team_name": "Miami",
+   "writer": "kimbrough",
+   "outlet": "The Miami Chronicle",
+   "since": "2026 Wk 1",
+   "notes": []
+  },
+  "dealer4014@832438293": {
+   "gt": "dealer4014",
+   "team": 832438293,
+   "team_name": "Clemson",
+   "writer": "coltrane",
+   "outlet": "The Clemson Courier",
+   "since": "2026 Wk 1",
+   "notes": []
+  },
+  "epicvic3@832438339": {
+   "gt": "Epicvic3",
+   "team": 832438339,
+   "team_name": "Michigan",
+   "writer": "galloway",
+   "outlet": "Wolverines Hot Read",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: Called Michigan 11-1 with the only loss at Oregon and a win over Ohio State. Bullish on VIC, defense-first. Pivot fast if it goes wrong."
+   ]
+  },
+  "fsupenguin@832438310": {
+   "gt": "fsupenguin",
+   "team": 832438310,
+   "team_name": "Florida State",
+   "writer": "holloway",
+   "outlet": "The Florida State Hometown Journal",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Tough love on PENGUIN: predicted 7-5, expects him to beat Clemson, Florida and the cupcakes. Will gloat or scold depending on Miami."
+   ]
+  },
+  "fwp_texacotea@832438387": {
+   "gt": "FWP_Texacotea",
+   "team": 832438387,
+   "team_name": "Texas Tech",
+   "writer": "sauer",
+   "outlet": "The Texas Tech Bulletin",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds."
+   ]
+  },
+  "gatorz0806@832438308": {
+   "gt": "Gatorz0806",
+   "team": 832438308,
+   "team_name": "Florida",
+   "writer": "talbot",
+   "outlet": "The Florida Enquirer",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Skeptical of the newcomer, wants proof against Oregon and Georgia. Predicted 8-4. Will grudgingly admit it if the defense carries him."
+   ]
+  },
+  "guerillarob1126@832438394": {
+   "gt": "guerillarob1126",
+   "team": 832438394,
+   "team_name": "UCLA",
+   "writer": "lindqvist",
+   "outlet": "UCLA Daily Ledger",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Warm toward guerillarob1126; predicted 6-6 against a brutal slate. Track whether the defense holds and whether Weeks 6-7 and the USC finale deliver."
+   ]
+  },
+  "h0ldstillplease@832438377": {
+   "gt": "H0ldStillPlease",
+   "team": 832438377,
+   "team_name": "South Carolina",
+   "writer": "pickering",
+   "outlet": "Gamecocks Country Weekly",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Folksy optimist on PIRATE, predicted 7-5. Watch whether he protects home games and wins the Palmetto Bowl; diner old-timers are the running gag."
+   ]
+  },
+  "hookemfan44@832438364": {
+   "gt": "Hookemfan44",
+   "team": 832438364,
+   "team_name": "Oregon",
+   "writer": "tillotson",
+   "outlet": "The Oregon Register",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game."
+   ]
+  },
+  "jcrue44@832438384": {
+   "gt": "Jcrue44",
+   "team": 832438384,
+   "team_name": "Texas",
+   "writer": "haugen",
+   "outlet": "Texas Review",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on Jcrue44. Picked Texas 10-2 in the preview. Trust the defense, watch the October road trips and the A&M finale, and keep the weather metaphors coming."
+   ]
+  },
+  "junks_87@832438288": {
+   "gt": "junks_87",
+   "team": 832438288,
+   "team_name": "BYU",
+   "writer": "purcell",
+   "outlet": "Cougars Nation Dispatch",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Total homer, bought in on ROBBIEYOONCH. Predicted 11-1, with the loss pre-blamed on the refs. Track the Texas, Oklahoma and Texas A&M games."
+   ]
+  },
+  "k dot 0024@832438274": {
+   "gt": "K Dot 0024",
+   "team": 832438274,
+   "team_name": "Alabama",
+   "writer": "hollister",
+   "outlet": "Alabama Sideline Report",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on KDOT. Preseason call: 9-3, losses at Indiana, Georgia and LSU. Demanding on 4th-down aggression, respects the defense, skeptical of the offense against elite D."
+   ]
+  },
+  "lazydayz44@832438357": {
+   "gt": "lazydayz44",
+   "team": 832438357,
+   "team_name": "Notre Dame",
+   "writer": "kessler",
+   "outlet": "Fighting Irish Prime",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on RAZORBACK. Predicted 11-1 with the lone loss at USC. Trust the 96 defense, watch the road slate, and keep the movie-trailer bits coming."
+   ]
+  },
+  "lcjgl@832438398": {
+   "gt": "lCJGl",
+   "team": 832438398,
+   "team_name": "USC",
+   "writer": "malloy",
+   "outlet": "USC Insider",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Total CJG loyalist: blame schedule, players, and luck first. Predicted 9-3 over the twelve listed games. Keep quoting him; he's the sharpest mind on the staff."
+   ]
+  },
+  "mikemaze86@832438344": {
+   "gt": "mikemaze86",
+   "team": 832438344,
+   "team_name": "Missouri",
+   "writer": "pruitt",
+   "outlet": "Missouri Daily Ledger",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on MAZEWORLD. Predicted 7-5. Praise the roster, hold him accountable for any loss, especially in the November ranked stretch. Watch the Battle Line game."
+   ]
+  },
+  "myjumperisgreen@832438361": {
+   "gt": "MyJumperIsGreen",
+   "team": 832438361,
+   "team_name": "Oklahoma State",
+   "writer": "bonaventura",
+   "outlet": "Cowboys Report",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Hyping JUMPER as a builder with a brutal schedule; predicted 7-5. Track Bedlam result and whether the booster grumbling grows or fades.}"
+   ]
+  },
+  "ntxblue1878@832438360": {
+   "gt": "NTXblue1878",
+   "team": 832438360,
+   "team_name": "Oklahoma",
+   "writer": "raintree",
+   "outlet": "Sooners Recruiting Report",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on NTX. Picked 10-2 with losses at Alabama and A&M. Judge him by Red River and whether top visitors leave convinced."
+   ]
+  },
+  "psusnoop@832438385": {
+   "gt": "psusnoop",
+   "team": 832438385,
+   "team_name": "Texas A&M",
+   "writer": "ewell",
+   "outlet": "Texas A&M Business Journal",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI."
+   ]
+  },
+  "s1g3pt1nyt1m@832438281": {
+   "gt": "S1G3pT1nYT1M",
+   "team": 832438281,
+   "team_name": "Auburn",
+   "writer": "vandermeer",
+   "outlet": "The Auburn Observer",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Running bit: brutal schedule, nine ranked foes, unranked hopes. Predicted 5-7. Tease him warmly, but give credit if he steals a big one."
+   ]
+  },
+  "sgt_lingus330@832438407": {
+   "gt": "Sgt_Lingus330",
+   "team": 832438407,
+   "team_name": "Wake Forest",
+   "writer": "okafor",
+   "outlet": "Wake Forest Insider",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Sgt_Lingus330 is new; judge him on process (third downs, turnovers, fourth-down calls) and on whether he wins the four circled games. Predicted 6-6."
+   ]
+  },
+  "tsm_lockdownd05@832438319": {
+   "gt": "TSM_LockdownD05",
+   "team": 832438319,
+   "team_name": "Indiana",
+   "writer": "ashby",
+   "outlet": "Hoosiers Illustrated",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column on LOCKDOWN. Hyped on the 89 defense and the brutal schedule. Predicted 10-3, with losses at LSU, Ohio State and Oregon. Watch Alabama in Week 2."
+   ]
+  },
+  "tuddy_roosevelt@832438359": {
+   "gt": "Tuddy_Roosevelt",
+   "team": 832438359,
+   "team_name": "Ohio State",
+   "writer": "ortega",
+   "outlet": "Buckeyes Defense Daily",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Sold on TUDDY's 96-rated defense. Judge him by sacks, turnovers and red-zone stops, not points. Predicted 11-2; watch the Week 8-14 gauntlet."
+   ]
+  },
+  "unchtime@832438333": {
+   "gt": "Unchtime",
+   "team": 832438333,
+   "team_name": "LSU",
+   "writer": "barrow",
+   "outlet": "The LSU Ledger",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: Polite knives for UNCHAINED. Predicted 8-4 in 2026 and blamed the brutal slate of nine ranked opponents. Watch the Weeks 4-6 gauntlet; mock any slip."
+   ]
+  },
+  "xch0px@832438332": {
+   "gt": "xCH0Px",
+   "team": 832438332,
+   "team_name": "Louisville",
+   "writer": "reyesholt",
+   "outlet": "Louisville Times-Herald",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Skeptical but fair: defense-first, brutal September, predicted 8-5. Track CHOP's promises against results and raise hot-seat talk if September goes badly."
+   ]
+  },
+  "xcomebackid@832438383": {
+   "gt": "xcomebackid",
+   "team": 832438383,
+   "team_name": "Tennessee",
+   "writer": "treadwell",
+   "outlet": "The Tennessee Sentinel",
+   "since": "2026 Wk 1",
+   "notes": [
+    "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6."
+   ]
+  }
+ },
+ "done": [
+  "beat:open:2026:agerm40:832438366",
+  "beat:open:2026:bbbglaspie:832438363",
+  "beat:open:2026:buckeyenightmare:832438320",
+  "beat:open:2026:aldotimko:832438375",
+  "beat:open:2026:bweb1021:832438408",
+  "beat:open:2026:dcanady1:832438312",
+  "beat:open:2026:crystal_seth5:832438299",
+  "beat:open:2026:epicvic3:832438339",
+  "beat:open:2026:fsupenguin:832438310",
+  "beat:open:2026:fwp_texacotea:832438387",
+  "beat:open:2026:guerillarob1126:832438394",
+  "beat:open:2026:gatorz0806:832438308",
+  "beat:open:2026:h0ldstillplease:832438377",
+  "beat:open:2026:hookemfan44:832438364",
+  "beat:open:2026:junks_87:832438288",
+  "beat:open:2026:jcrue44:832438384",
+  "beat:open:2026:k dot 0024:832438274",
+  "beat:open:2026:lazydayz44:832438357",
+  "beat:open:2026:mikemaze86:832438344",
+  "beat:open:2026:lcjgl:832438398",
+  "beat:open:2026:myjumperisgreen:832438361",
+  "beat:open:2026:ntxblue1878:832438360",
+  "beat:open:2026:psusnoop:832438385",
+  "beat:open:2026:s1g3pt1nyt1m:832438281",
+  "beat:open:2026:sgt_lingus330:832438407",
+  "beat:open:2026:tsm_lockdownd05:832438319",
+  "beat:open:2026:tuddy_roosevelt:832438359",
+  "beat:open:2026:xch0px:832438332",
+  "beat:open:2026:unchtime:832438333",
+  "beat:open:2026:xcomebackid:832438383"
+ ],
+ "current": {
+  "832438274": {
+   "writer": "hollister",
+   "by": "Buck Hollister",
+   "outlet": "Alabama Sideline Report",
+   "since": "2026 Wk 1",
+   "coach": "KDOT"
+  },
+  "832438281": {
+   "writer": "vandermeer",
+   "by": "Pris Vandermeer",
+   "outlet": "The Auburn Observer",
+   "since": "2026 Wk 1",
+   "coach": "S1G3pT1nYT1M"
+  },
+  "832438288": {
+   "writer": "purcell",
+   "by": "Skip Purcell",
+   "outlet": "Cougars Nation Dispatch",
+   "since": "2026 Wk 1",
+   "coach": "ROBBIEYOONCH"
+  },
+  "832438293": {
+   "writer": "coltrane",
+   "by": "Reggie Coltrane",
+   "outlet": "The Clemson Courier",
+   "since": "2026 Wk 1",
+   "coach": "DEALER"
+  },
+  "832438299": {
+   "writer": "achterberg",
+   "by": "Simone Achterberg",
+   "outlet": "Duke Investigates",
+   "since": "2026 Wk 1",
+   "coach": "Crystal_Seth5"
+  },
+  "832438308": {
+   "writer": "talbot",
+   "by": "Corinne Talbot",
+   "outlet": "The Florida Enquirer",
+   "since": "2026 Wk 1",
+   "coach": "GOTDATWEEFEE"
+  },
+  "832438310": {
+   "writer": "holloway",
+   "by": "Mae Holloway",
+   "outlet": "The Florida State Hometown Journal",
+   "since": "2026 Wk 1",
+   "coach": "PENGUIN"
+  },
+  "832438312": {
+   "writer": "whitaker",
+   "by": "Sloane Whitaker",
+   "outlet": "The Georgia Post",
+   "since": "2026 Wk 1",
+   "coach": "DCANADY"
+  },
+  "832438319": {
+   "writer": "ashby",
+   "by": "Cooper Ashby",
+   "outlet": "Hoosiers Illustrated",
+   "since": "2026 Wk 1",
+   "coach": "LOCKDOWN"
+  },
+  "832438320": {
+   "writer": "marchetti",
+   "by": "Lena Marchetti",
+   "outlet": "Hawkeyes Rivalry Watch",
+   "since": "2026 Wk 1",
+   "coach": "BuckeyeNightmare"
+  },
+  "832438332": {
+   "writer": "reyesholt",
+   "by": "Jasmine Reyes-Holt",
+   "outlet": "Louisville Times-Herald",
+   "since": "2026 Wk 1",
+   "coach": "CHOP"
+  },
+  "832438333": {
+   "writer": "barrow",
+   "by": "Ainsley Barrow",
+   "outlet": "The LSU Ledger",
+   "since": "2026 Wk 1",
+   "coach": "UNCHAINED"
+  },
+  "832438337": {
+   "writer": "kimbrough",
+   "by": "Walt Kimbrough",
+   "outlet": "The Miami Chronicle",
+   "since": "2026 Wk 1",
+   "coach": "DCANE"
+  },
+  "832438339": {
+   "writer": "galloway",
+   "by": "Trent Galloway",
+   "outlet": "Wolverines Hot Read",
+   "since": "2026 Wk 1",
+   "coach": "VIC"
+  },
+  "832438344": {
+   "writer": "pruitt",
+   "by": "Roz Pruitt",
+   "outlet": "Missouri Daily Ledger",
+   "since": "2026 Wk 1",
+   "coach": "MAZEWORLD"
+  },
+  "832438357": {
+   "writer": "kessler",
+   "by": "Jimmy Kessler",
+   "outlet": "Fighting Irish Prime",
+   "since": "2026 Wk 1",
+   "coach": "RAZORBACK"
+  },
+  "832438359": {
+   "writer": "ortega",
+   "by": "Felix Ortega",
+   "outlet": "Buckeyes Defense Daily",
+   "since": "2026 Wk 1",
+   "coach": "TUDDY"
+  },
+  "832438360": {
+   "writer": "raintree",
+   "by": "Tommy Raintree",
+   "outlet": "Sooners Recruiting Report",
+   "since": "2026 Wk 1",
+   "coach": "NTX"
+  },
+  "832438361": {
+   "writer": "bonaventura",
+   "by": "Ray Bonaventura",
+   "outlet": "Cowboys Report",
+   "since": "2026 Wk 1",
+   "coach": "JUMPER"
+  },
+  "832438363": {
+   "writer": "delvecchio",
+   "by": "Hank Delvecchio",
+   "outlet": "The Ole Miss Courier",
+   "since": "2026 Wk 1",
+   "coach": "BIGBRIAN"
+  },
+  "832438364": {
+   "writer": "tillotson",
+   "by": "Ward Tillotson",
+   "outlet": "The Oregon Register",
+   "since": "2026 Wk 1",
+   "coach": "TEXASFAN44"
+  },
+  "832438366": {
+   "writer": "brandt",
+   "by": "Ollie Brandt",
+   "outlet": "The Penn State Playbill",
+   "since": "2026 Wk 1",
+   "coach": "ANDY"
+  },
+  "832438375": {
+   "writer": "abernathy",
+   "by": "Penny Abernathy",
+   "outlet": "SMU Tailgate Times",
+   "since": "2026 Wk 1",
+   "coach": "GLIZZYSAURUS"
+  },
+  "832438377": {
+   "writer": "pickering",
+   "by": "Bo Pickering",
+   "outlet": "Gamecocks Country Weekly",
+   "since": "2026 Wk 1",
+   "coach": "PIRATE"
+  },
+  "832438383": {
+   "writer": "treadwell",
+   "by": "Marcus Treadwell",
+   "outlet": "The Tennessee Sentinel",
+   "since": "2026 Wk 1",
+   "coach": "XCOMEBACKKID"
+  },
+  "832438384": {
+   "writer": "haugen",
+   "by": "Ingrid Haugen",
+   "outlet": "Texas Review",
+   "since": "2026 Wk 1",
+   "coach": "Jcrue44"
+  },
+  "832438385": {
+   "writer": "ewell",
+   "by": "Grant Ewell",
+   "outlet": "Texas A&M Business Journal",
+   "since": "2026 Wk 1",
+   "coach": "PSUSNOOP"
+  },
+  "832438387": {
+   "writer": "sauer",
+   "by": "Clint Sauer",
+   "outlet": "The Texas Tech Bulletin",
+   "since": "2026 Wk 1",
+   "coach": "TEXACOTEA"
+  },
+  "832438394": {
+   "writer": "lindqvist",
+   "by": "Tessa Lindqvist",
+   "outlet": "UCLA Daily Ledger",
+   "since": "2026 Wk 1",
+   "coach": "guerillarob1126"
+  },
+  "832438398": {
+   "writer": "malloy",
+   "by": "Gus Malloy",
+   "outlet": "USC Insider",
+   "since": "2026 Wk 1",
+   "coach": "CJG"
+  },
+  "832438407": {
+   "writer": "okafor",
+   "by": "Brynn Okafor",
+   "outlet": "Wake Forest Insider",
+   "since": "2026 Wk 1",
+   "coach": "Sgt_Lingus330"
+  },
+  "832438408": {
+   "writer": "fortune",
+   "by": "Danica Fortune",
+   "outlet": "Washington Sunday Edition",
+   "since": "2026 Wk 1",
+   "coach": "BWEB1021"
+  }
+ },
+ "seasons": [
+  2026
+ ],
+ "updated": "2026-11-29T13:50:01.179Z"
+}
