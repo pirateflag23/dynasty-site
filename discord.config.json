@@ -53,8 +53,14 @@
     "SEC":     { "role": "SEC", "channel": "sec" }
   },
 
-  "coaches": { "Stanford": "Pirate_flag", "Ohio State": "Tuddy_roosevelt",
-    "Penn State": "agerm40" },
+  "coaches": {
+    "Alabama": "KDOT", "Auburn": "parkertempleton", "BYU": "ROBBIEYOONCH", "Clemson": "Dealer4014",
+    "Florida": "GOTDATWEEFEE", "Florida State": "PENGUIN", "Georgia": "DCANADY", "Indiana": "LOCKDOWN",
+    "LSU": "UNCHAINED", "Louisville": "CHOP", "Miami": "DCANE", "Michigan": "VIC", "Missouri": "MAZEWORLD",
+    "Notre Dame": "RAZORBACK", "Ohio State": "Tuddy_roosevelt", "Oklahoma": "NTX", "Oklahoma State": "JUMPER",
+    "Ole Miss": "BIGBRIAN", "Oregon": "TEXASFAN44", "Penn State": "agerm40", "SMU": "GLIZZYSAURUS",
+    "South Carolina": "Pirate_flag", "Tennessee": "XCOMEBACKKID", "Texas": "jcrue444971", "Texas A&M": "psusnoop",
+    "Texas Tech": "TEXACOTEA", "UCLA": "cupa1462", "USC": "CJG", "Wake Forest": "sgt_lingus330", "Washington": "bwebb1022", "Duke": "SKETTIEDDIE" },
   "display_names": {
     "KDOT0024": "KDOT", "TSM_LockdownD05": "LOCKDOWN", "×CHOPx": "CHOP", "mikemaze86": "MAZEWORLD",
     "lazydayz44": "RAZORBACK", "tuddy_roosevelt": "TUDDY", "bbbglaspie": "BIGBRIAN", "Agerm40": "ANDY",
@@ -62,7 +68,8 @@
     "psusnoop": "PSUSNOOP", "FWP_Texacotea": "TEXACOTEA", "|CJG|": "CJG",
     "junks_87": "ROBBIEYOONCH", "FSUPENGUIN": "PENGUIN", "Dcandady1": "DCANADY", "Dealer4014": "DEALER",
     "Unchtime": "UNCHAINED", "myjumperisgreen": "JUMPER", "xcomebackkid": "XCOMEBACKKID", "ntxblue1878": "NTX",
-    "Hookemfan44": "TEXASFAN44", "Dcane29": "DCANE"
+    "Hookemfan44": "TEXASFAN44", "Dcane29": "DCANE",
+    "guerillarob1126": "GUERILLAROB", "BWEB1021": "BWEBB1022", "S1G3pT1nYT1M": "PARKERTEMPLETON", "Jcrue44": "Jcrue", "Sgt_Lingus330": "LINGUS"
   },
   "display_names_by_team": { "USC": "CJG", "Georgia": "DCANADY", "Tennessee": "XCOMEBACKKID", "Louisville": "CHOP" },
   "commish_role": "Badmin",

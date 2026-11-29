@@ -234,12 +234,16 @@ async function addPhotos(tk, feed, sig) {
 
 const out = { season: cur.season, period: cur.id, stage: cur.season_text, updated: new Date().toISOString(), teams: {} };
 let wrote = 0;
-for (const tk of userTeams) {
+// The job has a 30-minute limit and a fresh feed with photos takes ~90 s, so teams run 4 at a time and new AI feeds
+// stop after 18 minutes; teams left over keep a template feed this run and get their AI feed on the next sync.
+const DEADLINE = Date.now() + (cfg.temperature?.minutes ?? 18) * 60e3;
+for (const tk of userTeams) out.teams[tk] = null; // keep team order
+async function doTeam(tk) {
   const c = compute(tk), was = prev.teams?.[tk];
   const sig = hash(JSON.stringify(["v5", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
     (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => e.to)])).toString(36);
   let feed = (was?.sig === sig || (PAUSED && was?.feed)) && !was.feed?.template ? was.feed : null; // template feeds are always rebuilt (cheap, no AI)
-  if (!feed && AKEY && !PAUSED) {
+  if (!feed && AKEY && !PAUSED && Date.now() < DEADLINE) {
     try {
       const raw = await claude(SYSTEM, JSON.stringify(facts(tk, c), null, 1));
       const j = JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);
@@ -255,6 +259,9 @@ for (const tk of userTeams) {
   out.teams[tk] = { name: c.t.name, nickname: c.t.nickname, coach: coachOf(c.t.name, tk), record: c.t.record, rank: pollRank(c.t), temp: c.temp, raw: c.raw, period: cur.id,
     band: b[1], mood: b[2], factors: c.factors, prevTemp: history.length > 1 ? history.at(-2).temp : null, history, sig: keepSig, feed, updated: was?.sig === sig || (PAUSED && was?.feed) ? was.updated : new Date().toISOString() };
 }
+{ const q = [...userTeams]; await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await doTeam(q.shift()); })); }
+const left = Object.values(out.teams).filter((t) => t?.feed?.template).length;
+if (left && AKEY && !PAUSED) log(`${left} team(s) kept a template feed this run (time limit); they get AI feeds next sync`);
 out.spend = spend;
 out.photos = Object.values(out.teams).flatMap((t) => (t.feed?.posts || []).map((p) => p.photo_file).filter(Boolean)); // files still in use (the photos branch keeps only these)
 await writeFile(FILE, JSON.stringify(out));
