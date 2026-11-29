@@ -240,7 +240,7 @@ const DEADLINE = Date.now() + (cfg.temperature?.minutes ?? 18) * 60e3;
 for (const tk of userTeams) out.teams[tk] = null; // keep team order
 async function doTeam(tk) {
   const c = compute(tk), was = prev.teams?.[tk];
-  const sig = hash(JSON.stringify(["v5", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
+  const sig = hash(JSON.stringify(["v6", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
     (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => e.to)])).toString(36);
   let feed = (was?.sig === sig || (PAUSED && was?.feed)) && !was.feed?.template ? was.feed : null; // template feeds are always rebuilt (cheap, no AI)
   if (!feed && AKEY && !PAUSED && Date.now() < DEADLINE) {
