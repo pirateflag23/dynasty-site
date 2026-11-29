@@ -64,7 +64,7 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Skeptical of Crystal_Seth5's roster and QB uncertainty; watching for staff friction and quiet locker room. Predicted 4-8, so track the September home games.",
-    "2026 Wk 1: Final column on Crystal_Seth5: left before playing a game, so my 4-8 prediction is untested. Treat as an unfinished story; next coach or CPU gets fresh scrutiny."
+    "2026 Wk 1: Final column on Crystal_Seth5. He left at 0-0 with the QB and staff questions unresolved. The 4-8 prediction was never tested. Keep asking questions of the next coach."
    ],
    "ended": "2026 Wk 1"
   },
@@ -403,7 +403,7 @@
    "by": "Pris Vandermeer",
    "outlet": "The Auburn Observer",
    "since": "2026 Wk 1",
-   "coach": "S1G3pT1nYT1M"
+   "coach": "PARKERTEMPLETON"
   },
   "832438288": {
    "writer": "purcell",
@@ -564,7 +564,7 @@
    "by": "Ingrid Haugen",
    "outlet": "Texas Review",
    "since": "2026 Wk 1",
-   "coach": "Jcrue44"
+   "coach": "Jcrue"
   },
   "832438385": {
    "writer": "ewell",
@@ -585,7 +585,7 @@
    "by": "Tessa Lindqvist",
    "outlet": "UCLA Daily Ledger",
    "since": "2026 Wk 1",
-   "coach": "guerillarob1126"
+   "coach": "GUERILLAROB"
   },
   "832438398": {
    "writer": "malloy",
@@ -599,18 +599,18 @@
    "by": "Brynn Okafor",
    "outlet": "Wake Forest Insider",
    "since": "2026 Wk 1",
-   "coach": "Sgt_Lingus330"
+   "coach": "LINGUS"
   },
   "832438408": {
    "writer": "fortune",
    "by": "Danica Fortune",
    "outlet": "Washington Sunday Edition",
    "since": "2026 Wk 1",
-   "coach": "BWEB1021"
+   "coach": "BWEBB1022"
   }
  },
  "seasons": [
   2026
  ],
- "updated": "2026-11-29T16:15:20.286Z"
+ "updated": "2026-11-29T16:28:53.916Z"
 }
