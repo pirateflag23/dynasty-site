@@ -3016,10 +3016,10 @@ async function renderTemperature(q = {}) {
   view.innerHTML = newsNav("temperature") + `<section class="card fz-wrap">
     <h2 class="card-h">Temperature <small>How hot each fan base is running · updated ${esc(T.stage ? (T.stage.replace(/^\d{4}\s*/, "").replace(/\bWk\b/, "Week").replace(/OFF Stg/, "Offseason Stage").replace(/PRE/, "Preseason")) : "")}</small></h2>
     <div class="fz-strip">${strip}</div>
-    <div class="fz-bar"><select id="fz-team" aria-label="Team">${teams.map((x) => `<option value="${x.k}"${x.k === sel ? " selected" : ""}>${esc(x.name)}${x.coach ? ` (${esc(x.coach)})` : ""}: ${x.temp}°</option>`).join("")}</select></div>
+    <div class="fz-bar"><select id="fz-team" aria-label="Team">${teams.map((x) => `<option value="${x.k}"${x.k === sel ? " selected" : ""}>${esc(x.name)}${x.coach ? ` (${esc(dn(x.coach))})` : ""}: ${x.temp}°</option>`).join("")}</select></div>
     <div class="fz-main">
       <aside class="fz-gauge" style="--tc:${tempColor(t.temp)}">
-        <div class="fz-team">${badge(tn)}<div><b><a class="tl" href="#team/${t.k}">${esc(tn)}</a></b><small>${esc(t.record || "")}${t.rank ? ` · No. ${t.rank}` : ""} · ${esc(t.coach || "")}</small></div></div>
+        <div class="fz-team">${badge(tn)}<div><b><a class="tl" href="#team/${t.k}">${esc(tn)}</a></b><small>${esc(t.record || "")}${t.rank ? ` · No. ${t.rank}` : ""} · ${esc(dn(t.coach))}</small></div></div>
         <div class="fz-th">${thermoSvg(t.temp, true)}<div><div class="fz-deg">${t.temp}°</div><div class="fz-band">${esc(t.band)}</div><div class="fz-mood">${esc(t.mood)}</div>
           ${delta != null && delta !== 0 ? `<div class="fz-delta ${delta > 0 ? "up" : "down"}">${delta > 0 ? "▲" : "▼"} ${Math.abs(delta)}° since last time</div>` : ""}</div></div>
         <ul class="fz-why">${(t.factors || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>

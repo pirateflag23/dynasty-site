@@ -58,7 +58,10 @@ const car = await readJson(`${DIR}/carousel.json`, { moves: [], pending: [] });
 const beat = await readJson(`${DIR}/beat-writers.json`, {}); // who covers each league team (beat-writers.mjs)
 const beatArc = await readJson(`${DIR}/beat-${cur?.season ?? ""}.json`, { articles: [] });
 const byKey = new Map(standings.data.map((t) => [t.team_key, t]));
-const coachOf = (name, tk) => cfg.coaches?.[name] || members.data.find((m) => m.team_key === tk)?.user_name || "the coach";
+// gamertag (the site swaps in the server nickname); posts use the nickname the league knows him by
+const coachOf = (name, tk) => members.data.find((m) => m.team_key === tk)?.user_name || "the coach";
+const coachNames = Object.fromEntries(Object.entries(await readJson("data/coach-names.json", {})).map(([g, n]) => [g.toLowerCase(), n]));
+const coachNick = (name, tk) => { const gt = coachOf(name, tk); return coachNames[gt.toLowerCase()] || gt; };
 const userTeams = [...new Set(members.data.map((m) => m.team_key))].filter((k) => byKey.has(k));
 const off = /OFF/i.test(cur.season_text || ""), pre = /PRE/i.test(cur.season_text || "");
 const phase = off ? "offseason" : pre ? "preseason" : "season";
@@ -129,7 +132,7 @@ Write like real, fickle, emotional college football fans online. Profanity is fi
 Hard rules:
 - Use ONLY the facts given (records, scores, opponents, rankings, names). Don't invent other results, stats or transactions. Vibes, opinions, prices, crowd sizes and rumors may be invented.
 - Criticize performance, decisions, effort and the program. Never: slurs or insults about race, religion, sexuality, gender, disability or other identity; threats or wishing injury/harm/death on anyone; sexual content; anything about players' families, looks or private lives; negativity about high-school recruits.
-- The league coach may be roasted hard as a football coach (use his gamertag as a nickname sometimes), never personally.
+- The league coach may be roasted hard as a football coach, never personally. Call him by "coach" (the name the league knows him by); his gamertag only rarely.
 - Never invent quotes attributed to real people. Former players may be wished for or mentioned, not quoted.
 - Platforms are parodies only: "chirp" (short posts, like X), "facespace" (longer, older fans, like Facebook), "snapgram" (photo posts with a caption), "board" (message-board thread). Newspaper clippings use an invented local paper name (never a real outlet). If the facts include beat_writer, use that paper for the clipping (fans can also react to or share his latest column).
 
@@ -146,7 +149,7 @@ function facts(tk, c) {
   const t = c.t, recent = c.gl.slice(-4).map((g) => `${g.wk}: ${g.win ? "W" : "L"} ${g.us}-${g.them} ${g.home ? "vs" : "at"} ${g.oppRank && g.oppRank <= 25 ? `No. ${g.oppRank} ` : ""}${g.opp}${g.oppUser ? " (league coach)" : ""}`);
   const stories = [...(latest.games || []), ...(latest.portal || []), ...(latest.recruiting || [])].filter((s) => s.team === tk || (s.teams || []).includes?.(tk)).slice(0, 8).map((s) => `${untok(s.h)}${s.d ? `: ${untok(s.d)}` : ""}`.slice(0, 260));
   const b = band(c.temp);
-  return { school: t.name, nickname: t.nickname, conference: t.conference, coach_gamertag: coachOf(t.name, tk), phase, stage: cur.season_text, record: t.record, conference_record: t.conference_record,
+  return { school: t.name, nickname: t.nickname, conference: t.conference, coach: coachNick(t.name, tk), coach_gamertag: coachOf(t.name, tk), phase, stage: cur.season_text, record: t.record, conference_record: t.conference_record,
     rank: pollRank(t), prestige_stars: t.prestige_stars, team_overall: t.overall, streak: c.streak, recent_games: recent, recruiting_class_rank: c.cr,
     coaching_news: (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => `${e.coach} has accepted the ${e.to_name} job and is leaving ${t.name}. Fans feel betrayed or relieved depending on the season; this dominates the feed.`)
       .concat((car.moves || []).filter((m) => String(m.to) === String(tk) && Date.now() - Date.parse(m.at) < 45 * 86400e3).map((m) => `${m.gt} was just hired as head coach${m.from_name ? ` from ${m.from_name}` : ""}. New-coach honeymoon, but some skeptics.`)),
@@ -168,7 +171,7 @@ function preseasonFacts(tk, c) {
 }
 
 function templateFeed(tk, c) {
-  const t = c.t, nm = t.nickname || t.name, coach = coachOf(t.name, tk), hot = c.temp >= 60, cold = c.temp < 40, seed = `${tk}:${cur.id}`, L = c.last;
+  const t = c.t, nm = t.nickname || t.name, coach = coachNick(t.name, tk), hot = c.temp >= 60, cold = c.temp < 40, seed = `${tk}:${cur.id}`, L = c.last;
   const res = L ? `${L.win ? "beat" : "lost to"} ${L.opp} ${L.us}-${L.them}` : "";
   const angry = [`${t.record}. at ${t.name}. somebody explain to me what the plan is`, `fire the OC. fire the DC. fire whoever picked the uniforms. ${t.record}`, `${coach} out here coaching like he's on rookie difficulty`,
     `promote the coordinator for the rest of the year, he cannot possibly be worse`, `I've had season tickets since 1994 and I have never been this embarrassed`, `the backup QB would have won that game and you all know it`];
