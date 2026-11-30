@@ -932,7 +932,7 @@ async function main() {
       const A = team("away"), H = team("home");
       const tag = rivalryNames.get(`${g.away.team}|${g.home.team}`) || (g.kind === "user_vs_user" ? "League matchup" : "");
       const name = `preview-${g.key}.png`;
-      const note = g.kind === "user_vs_user" ? "Set your game time in this chat · stream it in #live-stream" : "CPU opponent · No need to play it, you'll be awarded a force win unless we're filling this spot with a coach";
+      const note = g.kind === "user_vs_user" ? "Set your game time in this chat" : "CPU opponent · No need to play it, you'll be awarded a force win unless we're filling this spot with a coach";
       const series = cfg.graphics?.series === false ? null : await seriesFor(X, g).catch(() => null);
       const png = await renderMatchup({ week: weekLabel(g), date: [g.date, g.season || league.data.calendar_year].filter(Boolean).join(" · "), tag, note, away: A, home: H, series,
         siteLogo: cfg.site_url ? `${cfg.site_url.replace(/\/$/, "")}/logo.png` : "", colors: await siteTeamColors("site/public/index.html") });
@@ -1015,7 +1015,7 @@ async function main() {
       const pv = await previewPost(g);
       await dc("POST", `/channels/${ch.id}/messages`, {
         content: g.kind === "user_vs_user"
-          ? `${coachTag(g.away.team_key)} vs ${coachTag(g.home.team_key)} — your ${weekLabel(g)} matchup. Work out a time here; games stream in #live-stream.`
+          ? `${coachTag(g.away.team_key)} vs ${coachTag(g.home.team_key)} — your ${weekLabel(g)} matchup. Work out a time here.`
           : `${userTeams.has(g.away.team_key) ? coachTag(g.away.team_key) : `**${g.away.team}** (CPU)`} vs ${userTeams.has(g.home.team_key) ? coachTag(g.home.team_key) : `**${g.home.team}** (CPU)`} — ${weekLabel(g)}. CPU opponent: No need to play it, you'll be awarded a force win unless we're filling this spot with a coach.`,
         embeds: pv.embeds, allowed_mentions: { users: coaches },
       }, 6, pv.files);
