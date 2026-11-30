@@ -1001,7 +1001,8 @@ async function main() {
         continue;
       }
       const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const name = `${slug(weekLabel(g)).replace("week-", "wk")}-${slug(g.away.team)}-at-${slug(g.home.team)}`.slice(0, 95);
+      // No week tag in the name (keeps it short); the week lives in the channel topic ("Week N: ...").
+      const name = `${slug(g.away.team)}-at-${slug(g.home.team)}`.slice(0, 95);
       const coaches = [coachId(g.away.team_key), coachId(g.home.team_key)].filter(Boolean);
       const overwrites = [
         { id: guild, type: 0, allow: String(VIEW | SEND | HIST | REACT), deny: "0" }, // whole league can see and talk; the two coaches get full rights below
@@ -1031,11 +1032,8 @@ async function main() {
     if (!keep) {
       const live = new Set(Object.values(state.chats).map((c) => c.id));
       // Never sweep a chat for the week being played now, tracked or not: only older weeks get cleaned up.
-      const slugW = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace("week-", "wk");
-      const curPrefixes = new Set(uvu.map((g) => slugW(weekLabel(g)) + "-"));
       for (const c of allChans) {
-        if ([...curPrefixes].some((p) => c.name.startsWith(p))) continue;
-        // chats renamed with a game time ("12-1-1pm-...") keep "Week N: ..." in their topic
+        // names carry no week tag, so the current week is read from the topic ("Week N: ..."), which renames never touch
         if (uvu.some((g) => String(c.topic || "").startsWith(`${weekLabel(g)}:`))) continue;
         if (c.parent_id === cat && c.type === 0 && /-at-/.test(c.name) && !live.has(c.id)) {
           await dc("DELETE", `/channels/${c.id}`).then(() => log(`removed old chat #${c.name}`)).catch((e) => /10003/.test(e.message) || log("delete failed", e.message));

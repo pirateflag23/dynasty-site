@@ -1,6 +1,6 @@
 // Game times in matchup chat names. Every 2 hours (its own cron, so it gets its own subrequest budget)
 // TD reads this week's matchup chats; when both coaches have agreed on a time, the chat is renamed
-//   wk1-oklahoma-state-at-south-carolina  ->  12-1-1pm-oklahoma-state-at-south-carolina
+//   oklahoma-state-at-south-carolina  ->  12-1-1pm-oklahoma-state-at-south-carolina
 // and TD posts a one-line confirmation. If they later agree on a new time, it renames again.
 // When a coach says "gg" or "good game" the game is over: the chat becomes ✅-oklahoma-state-at-south-carolina (no more renames).
 // Times are Eastern unless a coach names another zone (converted to ET).
@@ -30,7 +30,7 @@ const kvPut = (env, k, v) => env.GREETER.put(k, JSON.stringify(v)).catch(() => {
 
 const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "short", month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
 const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-// strip the week tag or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
+// strip a legacy week tag (old "wk1-" chats) or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
 const baseName = (n) => n.replace(/^(completed|✅)-?/u, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
 const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
 function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
