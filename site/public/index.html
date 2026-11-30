@@ -921,6 +921,18 @@ function weekLabel(w) {
   const d = String(g.displayed_week ?? "").trim();
   return /^\d+$/.test(d) ? `Week ${d}` : d || `Week ${w}`;
 }
+// The API's period text runs one week ahead of the game ("2026 Wk 2" while everyone is playing Week 1),
+// so show the in-game week instead: the next unplayed week for the current period, else Wk N -> week N-1.
+const nowWeekNum = () => { const o = games().filter((g) => !g.played).map((g) => g.week); return o.length ? Math.min(...o) : null; };
+function periodText(t) {
+  t = String(t || "").trim();
+  const off = /^(\d{4})\s+OFF\s*Stg\s*(\d+)/i.exec(t);
+  if (off) return `${off[1]} · Offseason Stage ${off[2]}`;
+  const m = /^(\d{4})\s+Wk\s*(\d+)$/i.exec(t);
+  if (!m) return t;
+  const cur = t === (D.league?.data?.season_text || "") && nowWeekNum() != null;
+  return `${m[1]} · ${cur ? weekLabel(nowWeekNum()) : weekLabel(Math.max(0, +m[2] - 1))}`;
+}
 const kindOrder = { user_vs_user: 0, user_vs_cpu: 1, cpu_vs_cpu: 2 };
 const rankWeight = (g) => (g.home.rank_at_game || 40) + (g.away.rank_at_game || 40);
 const sortGames = (list) => [...list].sort((a, b) => (kindOrder[a.kind] - kindOrder[b.kind]) || (rankWeight(a) - rankWeight(b)));
@@ -957,7 +969,7 @@ function renderStrip() {
   const list = sortGames(games().filter((g) => g.week === w && g.kind !== "cpu_vs_cpu"));
   const fill = list.length ? list : sortGames(games().filter((g) => g.week === w)).slice(0, 12);
   $("#strip").innerHTML = `
-    <div class="strip-label">${esc(weekLabel(w))}<small>${esc(D.league?.data?.season_text || "")}</small></div>
+    <div class="strip-label">${esc(weekLabel(w))}<small>${nowWeekNum() != null && nowWeekNum() !== w ? "Now: " + esc(weekLabel(nowWeekNum())) : esc(periodText(D.league?.data?.season_text))}</small></div>
     <div class="strip-games">${fill.map((g) => `
       <div class="sb"${g.played ? ` data-game="${g.key}"` : ""}>
         <div class="sb-status"><span>${g.played ? `<a href="#game/${g.key}">Final</a>` : esc(g.date || "Upcoming")}</span>${g.kind === "user_vs_user" ? '<span class="uvu">H2H</span>' : ""}</div>
@@ -1385,7 +1397,7 @@ function renderRecruiting(sub = "") {
   if (sub === "portal") return renderPortalWatch(nav);
   if (sub === "crystal") return renderCrystalBall(nav);
   if (sub === "board") {
-    $("#view").innerHTML = `${nav}<section class="card"><h2 class="card-h">Recruit database <small>${esc(D.classes?.period?.season_text || "")}</small></h2><div id="rboard"><div class="empty">Loading recruits…</div></div></section>`;
+    $("#view").innerHTML = `${nav}<section class="card"><h2 class="card-h">Recruit database <small>${esc(periodText(D.classes?.period?.season_text))}</small></h2><div id="rboard"><div class="empty">Loading recruits…</div></div></section>`;
     return mountRecruitBoard();
   }
   renderRecruitNews(nav);
@@ -1456,7 +1468,7 @@ function renderRecruitNews(nav) {
       const h = newsHeadline(hero), r = rmap?.[hero.prospect_key];
       return `<section class="card story"><div class="hero-tag">${h.tag[0] === "Flip" ? "Flip alert" : h.tag[0] === "Decommit" ? "Recruiting shake-up" : "Top recruiting story"}</div>
         <div class="story-body"><div class="story-art"><span class="rc-pos">${esc(hero.position)}</span>${hero.previous_school ? `${badge(hero.previous_school, true)}<span class="arrow">→</span>` : ""}${hero.school ? badge(hero.school.name, true) : ""}</div>
-        <div><h1>${h.html}</h1><div class="stars" style="font-size:18px;margin-top:6px">${"★".repeat(hero.stars || 0)}</div><div class="deck">${newsDeck(hero, r)}</div><div class="when">${esc(hero.season_text || "")}</div></div></div></section>`;
+        <div><h1>${h.html}</h1><div class="stars" style="font-size:18px;margin-top:6px">${"★".repeat(hero.stars || 0)}</div><div class="deck">${newsDeck(hero, r)}</div><div class="when">${esc(periodText(hero.season_text))}</div></div></div></section>`;
     })() : "";
     const feed = groups.map((g) => `<div class="wk-h">${esc(g.k || "")}</div><ul class="lst hl news">${g.items.slice(0, 40).map((e) => {
       const h = newsHeadline(e), r = rmap?.[e.prospect_key];
@@ -1570,7 +1582,7 @@ function renderRecruit(key) {
         </section>
         ${events.length ? `<section class="card"><h2 class="card-h">Commitment history</h2><ul class="lst">${events.map((e) => {
           const [lbl, cls] = commitLabel(e);
-          return `<li><span class="kind ${cls}">${lbl}</span><div class="main"><div class="a">${e.kind === "decommit" ? "Left " + esc(e.previous_school) : (e.previous_school ? esc(e.previous_school) + " → " : "") + schoolLink(e.school)}</div><div class="b">${esc(e.season_text || "")}</div></div></li>`;
+          return `<li><span class="kind ${cls}">${lbl}</span><div class="main"><div class="a">${e.kind === "decommit" ? "Left " + esc(e.previous_school) : (e.previous_school ? esc(e.previous_school) + " → " : "") + schoolLink(e.school)}</div><div class="b">${esc(periodText(e.season_text))}</div></div></li>`;
         }).join("")}</ul></section>` : ""}
       </div>
       <section class="card"><h2 class="card-h">${r.committed ? "Final top schools" : `Top ${shown} schools`} <small>by influence</small></h2>
@@ -2145,7 +2157,7 @@ function renderTeamStats(nav) {
   let rows = (D.teamstats?.data || []).map((t) => ({ t, m: teamMetrics(t) }));
   if (tsState.users) rows = rows.filter((r) => r.t.user_controlled);
   sortRows(rows, (r) => col[2](r.t, r.m), dir);
-  $("#view").innerHTML = `${nav}<section class="card"><h2 class="card-h">Team stat rankings <small>${esc(D.teamstats?.period?.season_text || "")}</small></h2>
+  $("#view").innerHTML = `${nav}<section class="card"><h2 class="card-h">Team stat rankings <small>${esc(periodText(D.teamstats?.period?.season_text))}</small></h2>
     <div class="filters">${Object.entries(TS_CATS).map(([k, c]) => `<button class="pill" data-tc="${k}" aria-pressed="${k === tsState.cat}">${c.label}</button>`).join("")}
       <button class="pill" id="ts-users" aria-pressed="${tsState.users}">League teams only</button></div>
     ${rows.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Team</th><th>Record</th>${C.cols.map((c, i) => `<th class="sort ${i === tsState.sort ? "on " + (dir === "asc" ? "asc" : "") : ""}" data-ts="${i}" title="${esc(c[1])}">${c[0]}</th>`).join("")}</tr></thead><tbody>
@@ -2238,7 +2250,7 @@ function renderRosters(nav) {
     const view = rows.slice(S.page * PER, S.page * PER + PER);
     const th = (k, label, title, extra = "") => `<th class="sort ${S.sort === k ? "on " + (S.dir === "asc" ? "asc" : "") : ""} ${extra}" data-ro="${k}" title="${esc(title)}">${label}</th>`;
     const opt = (v, l, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? " selected" : ""}>${esc(l)}</option>`;
-    $("#ro-sub").textContent = `${J.players.length.toLocaleString()} players · ${J.season_text || ""}`;
+    $("#ro-sub").textContent = `${J.players.length.toLocaleString()} players · ${periodText(J.season_text)}`;
     $("#ro").innerHTML = `<div class="filters">
         <input id="ro-q" type="search" placeholder="Search player or team" value="${esc(S.q)}" aria-label="Search">
         <select id="ro-team" aria-label="Team">${opt("", "All teams", S.team)}${opt("@users", "League teams only", S.team)}${teams.map(([k, n]) => opt(k, n, S.team)).join("")}</select>
@@ -2711,7 +2723,7 @@ function renderCrystalBall(nav) {
 function cfpCard() {
   const c = WIRE?.cfp; if (!c?.teams?.length) return "";
   return `<section class="card"><h2 class="card-h">Playoff odds <small><a class="tl" href="#standings/cfp">Full outlook</a></small></h2><table class="tbl cfp-mini"><tbody>${c.teams.slice(0, 12).map((t, i) => `<tr class="${t.user ? "user" : ""}"><td><div class="team-cell"><span class="num">${i + 1}</span>${badge(t.name)}<span class="nm">${rk(t.rank)}${tLink(t.name, t.team)}</span></div></td><td style="text-align:right;font-weight:800">${pctTxt(t.make)}</td></tr>`).join("")}</tbody></table>
-    <div class="wire-tag">${c.final ? "Final projection" : `${c.sims.toLocaleString()} simulations · ${esc(c.season_text || "")}`}</div></section>`;
+    <div class="wire-tag">${c.final ? "Final projection" : `${c.sims.toLocaleString()} simulations · ${esc(periodText(c.season_text))}`}</div></section>`;
 }
 /* ---------- playoff scenarios, Pick'em, coach power rankings ---------- */
 const SIDE = {};
@@ -2758,7 +2770,7 @@ function renderCfp() {
   const sw = (c.games || []).map((g) => { const big = g.away_swing >= g.home_swing ? [g.away_name, g.away_swing, 100 - g.win_home] : [g.home_name, g.home_swing, g.win_home];
     return `<div class="cfp-n"><a class="tl" href="#game/${g.game}">${esc(g.away_name)} at ${esc(g.home_name)}</a>: ${esc(big[0])}'s playoff odds swing ${big[1]} points on this one (win chance ${big[2]}%).</div>`; }).join("");
   $("#view").innerHTML = `${nav}<div class="tp-grid"><div>
-    <section class="card"><h2 class="card-h">Playoff odds <small>${esc(c.season_text || "")}${c.final ? " · final" : ""}</small></h2>
+    <section class="card"><h2 class="card-h">Playoff odds <small>${esc(periodText(c.season_text))}${c.final ? " · final" : ""}</small></h2>
       <div class="scroll"><table class="tbl cfp-t"><thead><tr><th>Team</th><th>Rec</th><th>Make CFP</th><th>Δ</th><th>Bye</th><th>Conf</th><th>Title</th><th>Proj</th><th>Power</th><th>SOS</th><th>Rem SOS</th><th>Pt diff</th><th>OVR</th></tr></thead><tbody>${rows}</tbody></table></div>
       <details class="cfp-legend"><summary>What drives these numbers</summary><p>${esc(c.method)}</p><p><b>Make CFP</b> chance to reach the 12-team field. <b>Δ</b> change since last advance. <b>Bye</b> top-four seed. <b>Conf</b> conference title. <b>Title</b> national championship. <b>Proj</b> average final record. <b>Power</b> rank from team ratings and scoring margin. <b>SOS</b> full-schedule strength rank (1 = hardest). <b>Rem SOS</b> remaining schedule rank (1 = hardest). <b>Pt diff</b> average scoring margin. The dashed line marks the 12-team cut.</p></details></section>
   </div><div>
@@ -2805,7 +2817,7 @@ const newsLoad = (season) => { const lid = D.league?.league_id ?? D.league?.data
 const newsSeasons = () => { const lid = D.league?.league_id ?? D.league?.data?.league_id; if (!lid) return Promise.resolve([]);
   return (newsIdx ??= fetch(`${WIRE_BASE}/${lid}/news-index.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.seasons || []).catch(() => [])); };
 const NW_CATS = [["", "All"], ["game", "Games"], ["recruiting", "Recruiting"], ["portal", "Portal"], ["feature", "Features"], ["beat", "Beat writers"]];
-const newsWhen = (st) => /OFF/i.test(st.season_text || "") ? (st.season_text.match(/OFF\s*Stg\s*(\d+)/i) ? `Offseason · Stage ${st.season_text.match(/OFF\s*Stg\s*(\d+)/i)[1]}` : "Offseason") : st.week != null ? weekLabel(st.week) : (st.season_text || "").replace(/^\d{4}\s*/, "").replace(/\bWk\b/, "Week");
+const newsWhen = (st) => /OFF/i.test(st.season_text || "") ? (st.season_text.match(/OFF\s*Stg\s*(\d+)/i) ? `Offseason · Stage ${st.season_text.match(/OFF\s*Stg\s*(\d+)/i)[1]}` : "Offseason") : st.week != null ? weekLabel(st.week) : periodText(st.season_text).replace(/^\d{4}\s*·\s*/, "");
 const newsItem = (st) => { const tn = wireTeamName(st.team); const href = st.link || (st.game ? `#game/${st.game}` : "");
   return `<div class="pw${st.user ? " mine" : ""}"><div class="lg">${tn ? badge(tn) : ""}</div><div><div class="kick">${esc(st.kick || "")}<span class="wk">· ${esc(newsWhen(st))}</span></div><h3>${href ? `<a class="tl" href="${href}">${wireHtml(st.h)}</a>` : wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></div>`; };
 async function renderNews(q = {}) {
@@ -2930,7 +2942,7 @@ async function renderBeat(id) {
   const others = all.filter((x) => x.id !== a.id && String(x.team) === String(a.team) && x.writer !== a.writer).slice(0, 3);
   const li = (x) => `<li><a href="#beat/${esc(x.id)}">${esc(x.h)}</a><small>${esc(x.by)} · ${esc(beatWhen(x))}${x.result ? ` · ${esc(x.result)} ${x.opp ? `vs ${esc(x.opp)}` : ""}` : ""}</small></li>`;
   view.innerHTML = newsNav("") + `<div class="bt-art">
-    <section class="card"><div class="bt-mast" style="border-top:4px solid ${teamColor(tn)}">${badge(tn)} ${esc(a.outlet)}<small>${esc(a.season_text || "")}</small></div>
+    <section class="card"><div class="bt-mast" style="border-top:4px solid ${teamColor(tn)}">${badge(tn)} ${esc(a.outlet)}<small>${esc(periodText(a.season_text))}</small></div>
     <div class="bt-in"><div class="bt-kick">${esc(a.kick || "Beat")}</div><h1 class="bt-h">${esc(a.h)}</h1>${a.dek ? `<p class="bt-dek">${esc(a.dek)}</p>` : ""}
     <div class="bt-by"><span>By <b>${esc(a.by)}</b></span><span>${esc(a.outlet)}</span><span>${esc(beatWhen(a))}</span>${a.game ? `<span><a class="tl" href="#game/${a.game}">${esc(a.result || "Box score")}${a.opp ? ` vs ${esc(a.opp)}` : ""}</a></span>` : ""}<span><a class="tl" href="#team/${a.team}">${esc(tn)}</a></span></div>
     <div class="bt-body">${a.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div></section>
