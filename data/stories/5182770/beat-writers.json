@@ -8,7 +8,8 @@
    "outlet": "The Penn State Playbill",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Treat ANDY as a young prince facing a gauntlet. Predicted 9-3, losses at A&M, Notre Dame and Miami. Keep milking PSUSNOOP 'betrayal' bit."
+    "2026 Wk 1: First column. Treat ANDY as a young prince facing a gauntlet. Predicted 9-3, losses at A&M, Notre Dame and Miami. Keep milking PSUSNOOP 'betrayal' bit.",
+    "2026 Wk 2: Class is No. 1 with one commit (Flanagan, DT). Mock the class-of-one mirage, demand five-stars, keep PSUSNOOP-as-Brutus bit alive. Preseason pick still 9-3."
    ]
   },
   "aldotimko@832438375": {
@@ -188,7 +189,8 @@
    "outlet": "Texas Review",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on Jcrue44. Picked Texas 10-2 in the preview. Trust the defense, watch the October road trips and the A&M finale, and keep the weather metaphors coming."
+    "2026 Wk 1: First column on Jcrue44. Picked Texas 10-2 in the preview. Trust the defense, watch the October road trips and the A&M finale, and keep the weather metaphors coming.",
+    "2026 Wk 2: Class is 1 commit, No. 4 nationally; I called it a lone cloud. Keep pressing for blue-chip names. Still trusting the defense, October road trips, A&M finale."
    ]
   },
   "junks_87@832438288": {
@@ -287,7 +289,8 @@
    "outlet": "The Auburn Observer",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Running bit: brutal schedule, nine ranked foes, unranked hopes. Predicted 5-7. Tease him warmly, but give credit if he steals a big one."
+    "2026 Wk 1: First column. Running bit: brutal schedule, nine ranked foes, unranked hopes. Predicted 5-7. Tease him warmly, but give credit if he steals a big one.",
+    "2026 Wk 2: Still on the 5-7 call and the nine-ranked-foes bit. Warmly teasing; he earned credit landing Zimmons over Ohio State. Watch whether the class grows past one commit."
    ]
   },
   "sgt_lingus330@832438407": {
@@ -365,7 +368,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Welcomed him fairly, demanded a clear identity by October, and flagged turnovers and third downs as early tests. Judge him on those.",
-    "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget."
+    "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget.",
+    "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name."
    ]
   },
   "jhubbard83@832438320": {
@@ -419,7 +423,11 @@
   "beat:open:2026:skettieddie0:832438299",
   "beat:exit:buckeyenightmare:832438320:1464",
   "beat:hire:jhubbard83:832438320:1464",
-  "beat:open:2026:jhubbard83:832438320"
+  "beat:open:2026:jhubbard83:832438320",
+  "beat:rec:832438384:1567",
+  "beat:rec:832438281:1567",
+  "beat:rec:832438299:1567",
+  "beat:rec:832438366:1567"
  ],
  "current": {
   "832438274": {
@@ -650,7 +658,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-30T18:34:43.750Z",
+ "updated": "2026-11-30T18:49:32.940Z",
  "start": {
   "season": 2026,
   "week": 1
