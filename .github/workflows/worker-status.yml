@@ -1,8 +1,11 @@
 name: Worker status (read-only)
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      paths: { description: "space-separated odl-dispatch paths", default: "greeter reporters" }
 jobs:
   status:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for p in greeter reporters; do echo "== /$p"; curl -s -m 60 "https://odl-dispatch.jw1388954.workers.dev/$p" | head -c 6000; echo; done
+          for p in ${{ inputs.paths || 'greeter reporters' }}; do echo "== /$p"; curl -s -m 60 "https://odl-dispatch.jw1388954.workers.dev/$p" | head -c 6000; echo; done
