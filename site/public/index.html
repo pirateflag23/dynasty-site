@@ -969,7 +969,7 @@ function renderStrip() {
   const list = sortGames(games().filter((g) => g.week === w && g.kind !== "cpu_vs_cpu"));
   const fill = list.length ? list : sortGames(games().filter((g) => g.week === w)).slice(0, 12);
   $("#strip").innerHTML = `
-    <div class="strip-label">${esc(weekLabel(w))}<small>${nowWeekNum() != null && nowWeekNum() !== w ? "Now: " + esc(weekLabel(nowWeekNum())) : esc(periodText(D.league?.data?.season_text))}</small></div>
+    <div class="strip-label"><span>${esc(weekLabel(w))}</span><span>Scores</span></div>
     <div class="strip-games">${fill.map((g) => `
       <div class="sb"${g.played ? ` data-game="${g.key}"` : ""}>
         <div class="sb-status"><span>${g.played ? `<a href="#game/${g.key}">Final</a>` : esc(g.date || "Upcoming")}</span>${g.kind === "user_vs_user" ? '<span class="uvu">H2H</span>' : ""}</div>
