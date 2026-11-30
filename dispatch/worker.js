@@ -18,7 +18,7 @@ const REPO = "pirateflag23/dynasty-site";
 const WORKFLOW = "player-stats.yml";
 const ON_DECK_HOURS = 60; // keep in step with on_deck_delay_hours in discord.config.json
 const STREAMS_CRON = "1-59/2 * * * *"; // keep in step with dispatch/wrangler.jsonc
-const GAMETIMES_CRON = "15 1-23/4 * * *"; // every 4 hours (8pm, 12am, 4am, 8am, 12pm, 4pm ET): game times in matchup chat names
+const GAMETIMES_CRON = "15 */2 * * *"; // every 2 hours at :15: game times / "completed" in matchup chat names
 const PR_HOURS = 30; // matches power_rankings.after_hours in discord.config.json
 
 async function getJson(url, init) {
