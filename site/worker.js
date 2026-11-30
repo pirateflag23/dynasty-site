@@ -8,6 +8,11 @@
 //   GET  -> { top: [{ name, points, correct, t }], runs }
 //   POST { name, points, correct, ms } -> { ok, rank, best, prevBest, newBest, top, runs }
 //
+// ...and the hidden /alert page (live score cards posted to Discord by TD):
+//   POST /api/alert  multipart { data: {"game","text","by"}, card: PNG }  -> { ok, replaced }
+//   GET  /api/alert/logo?n=<team>&v=<ver>  -> the team logo, same-origin so the page can draw it on a canvas
+// Needs the DISCORD_BOT_TOKEN secret (set by deploy-site.yml).
+//
 // Scores live in one SQLite-backed Durable Object (no KV/D1 setup needed).
 // The board keeps each name's best run (names are matched case-insensitively).
 
@@ -174,6 +179,72 @@ export class TriviaBoard extends DurableObject {
   }
 }
 
+// Live score alerts: one card per game in #game-streams. A new update for the same game deletes the
+// previous card and posts the new one at the bottom, so the channel stays clean and people still see it.
+const ALERT_PATH = "/api/alert";
+const ALERT_CHANNEL = "game-streams";
+const GUILD = "1569397791313232013";
+const LOGO_BASE = "https://dynasty-proxy.jw1388954.workers.dev/logo/";
+const DC = "https://discord.com/api/v10";
+export class AlertBoard extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS cards (game TEXT PRIMARY KEY, msg TEXT NOT NULL, t INTEGER NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+    this.lastByIp = new Map();
+  }
+  async dc(method, path, body, form) {
+    const r = await fetch(DC + path, { method, body: form || (body ? JSON.stringify(body) : undefined),
+      headers: { Authorization: `Bot ${this.env.DISCORD_BOT_TOKEN}`, "User-Agent": "DiscordBot (https://thedynastycfb.com, 1.0) TD", ...(form ? {} : { "Content-Type": "application/json" }) } });
+    if (!r.ok) throw new Error(`Discord ${r.status} ${(await r.text()).slice(0, 160)}`);
+    return r.status === 204 ? null : r.json();
+  }
+  async channel() {
+    const c = this.sql.exec("SELECT v FROM kv WHERE k = 'channel'").toArray()[0]?.v;
+    if (c) return c;
+    const ch = (await this.dc("GET", `/guilds/${GUILD}/channels`)).find((x) => x.type === 0 && x.name.toLowerCase() === ALERT_CHANNEL);
+    if (!ch) throw new Error(`#${ALERT_CHANNEL} not found`);
+    this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES ('channel', ?)", ch.id);
+    return ch.id;
+  }
+  async fetch(request) {
+    if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+    if (!this.env.DISCORD_BOT_TOKEN) return json({ error: "TD isn't connected yet" }, 503);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const now = Date.now();
+    if ((this.lastByIp.get(ip) || 0) > now - 15000) return json({ error: "wait a few seconds between posts" }, 429);
+    let form;
+    try { form = await request.formData(); } catch { return json({ error: "bad form" }, 400); }
+    let d; try { d = JSON.parse(form.get("data") || "{}"); } catch { return json({ error: "bad data" }, 400); }
+    const card = form.get("card");
+    const game = String(d.game || "").replace(/\D/g, "").slice(0, 20);
+    const text = String(d.text || "").replace(/[\u0000-\u001f<>@]/g, "").slice(0, 300);
+    if (!game || !text) return json({ error: "pick a game and score" }, 400);
+    if (!card || typeof card === "string" || card.size > 3_000_000) return json({ error: "card image missing" }, 400);
+    const prev = this.sql.exec("SELECT msg, t FROM cards WHERE game = ?", game).toArray()[0];
+    if (prev && prev.t > now - 30000) return json({ error: "this game was just updated, try again in a moment" }, 429);
+    this.lastByIp.set(ip, now);
+    if (this.lastByIp.size > 5000) this.lastByIp.clear();
+    try {
+      const ch = await this.channel();
+      const out = new FormData();
+      out.append("payload_json", JSON.stringify({ content: text, allowed_mentions: { parse: [] },
+        embeds: [{ color: 0xcc0000, image: { url: "attachment://live.png" } }], attachments: [{ id: 0, filename: "live.png" }] }));
+      out.append("files[0]", new Blob([await card.arrayBuffer()], { type: "image/png" }), "live.png");
+      const m = await this.dc("POST", `/channels/${ch}/messages`, null, out);
+      this.sql.exec("INSERT OR REPLACE INTO cards (game, msg, t) VALUES (?, ?, ?)", game, m.id, now);
+      let replaced = false;
+      if (prev) await this.dc("DELETE", `/channels/${ch}/messages/${prev.msg}`).then(() => (replaced = true)).catch(() => {});
+      this.sql.exec("DELETE FROM cards WHERE t < ?", now - 7 * 864e5);
+      return json({ ok: true, replaced });
+    } catch (e) {
+      if (/Unknown Channel|10003/.test(String(e))) this.sql.exec("DELETE FROM kv WHERE k = 'channel'");
+      return json({ error: String(e.message || e).slice(0, 200) }, 502);
+    }
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -184,6 +255,16 @@ export default {
     if (url.pathname === BKU_PATH) {
       const stub = env.TRIVIA.get(env.TRIVIA.idFromName("bku-2"));
       return stub.fetch(request);
+    }
+    if (url.pathname === ALERT_PATH) {
+      return env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch(request);
+    }
+    if (url.pathname === ALERT_PATH + "/logo") {
+      const n = url.searchParams.get("n") || "", v = url.searchParams.get("v") || "";
+      if (!n || n.length > 60) return new Response("bad", { status: 400 });
+      const r = await fetch(`${LOGO_BASE}${encodeURIComponent(n)}?v=${encodeURIComponent(v)}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+      if (!r.ok) return new Response("no logo", { status: 404 });
+      return new Response(r.body, { headers: { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" } });
     }
     return env.ASSETS.fetch(request);
   },

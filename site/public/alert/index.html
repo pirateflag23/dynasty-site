@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c0e">
+<title>Live Update · The Dynasty</title>
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<style>
+@font-face{font-family:RC;font-weight:700;src:url(fonts/roboto-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:RC;font-weight:800;src:url(fonts/roboto-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:500;src:url(fonts/roboto-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:700;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b0c0e;color:#eeeff1;-webkit-text-size-adjust:100%}
+body{font-family:R,system-ui,sans-serif;max-width:560px;margin:0 auto;padding:22px 18px calc(30px + env(safe-area-inset-bottom))}
+h1{font:800 32px RC;text-transform:uppercase;display:flex;align-items:center;gap:12px}h1 span{color:#cc0000}h1 img{height:40px}
+.sub{font:500 14px R;color:#9a9b9e;margin:4px 0 8px}
+label{display:block;font:700 13px RC;letter-spacing:.14em;text-transform:uppercase;color:#9a9b9e;margin:18px 0 7px}
+select,input{width:100%;background:#1b1c1f;border:1px solid #33353a;border-radius:8px;padding:13px 14px;font:500 17px R;color:#eeeff1;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#9a9b9e 50%),linear-gradient(135deg,#9a9b9e 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+select:focus,input:focus{border-color:#cc0000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row input{font:800 34px RC;text-align:center;padding:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:10px 14px;border-radius:999px;background:#1b1c1f;border:1px solid #33353a;font:700 15px RC;text-transform:uppercase;color:#eeeff1;cursor:pointer;user-select:none}
+.pill.on{background:var(--on,#f2b134);color:#111;border-color:var(--on,#f2b134)}
+#clockWrap.off{opacity:.35;pointer-events:none}
+#prev{margin-top:20px;width:100%;border-radius:8px;border:1px solid #33353a;display:block;background:#16171a}
+.btn{margin-top:16px;width:100%;background:#cc0000;border:0;border-radius:8px;padding:16px;font:800 20px RC;letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer}
+.btn:disabled{opacity:.45}
+.msg{margin-top:12px;font:500 15px R;text-align:center;min-height:20px}.msg.ok{color:#5fd38d}.msg.err{color:#ff6b6b}
+.empty{margin-top:30px;padding:20px;border:1px dashed #33353a;border-radius:8px;color:#9a9b9e;text-align:center}
+</style>
+</head>
+<body>
+<h1><img src="/logo.png" alt="" onerror="this.remove()">Live <span>Update</span></h1>
+<div class="sub">Post a live score card to Discord #game-streams</div>
+<div id="app"><div class="empty">Loading this week's games…</div></div>
+
+<script>
+const API = "https://dynasty-proxy.jw1388954.workers.dev";
+const DATA = "https://pirateflag23.github.io/dynasty-site/data";
+const TAGS = {
+  close: { label: "Close Game", icon: "⏱️", c: "#f2b134" },
+  upset: { label: "Upset Alert", icon: "🚨", c: "#ff3b3b" },
+  ot: { label: "Overtime", icon: "🔥", c: "#b06bff" },
+  half: { label: "Halftime", icon: "⏸️", c: "#4aa3ff" },
+};
+const QS = ["Q1", "Q2", "Half", "Q3", "Q4", "OT"];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const getJ = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+let G = [], COLORS = {}, ALIAS = {}, LOGOS = {}, NAMES = {}, REC = {}, WEEK = "", SEASON = "";
+const S = { game: null, a: "", h: "", q: "Q4", clock: "", tag: "close", by: store.get("alert_by") || "" };
+
+const canon = (n = "") => ALIAS[n] || (/ St\.$/.test(n) ? n.replace(/ St\.$/, " State") : n);
+const lum = (hex) => { const n = parseInt(String(hex).slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0); };
+const cols = (n) => { const [c1 = "#555555", c2 = "#999999"] = COLORS[n] || COLORS[canon(n)] || []; return { c1, c2 }; };
+const initials = (n) => n.replace(/\(.*?\)/g, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3) || n.slice(0, 2).toUpperCase();
+const dn = (gt) => (gt && (NAMES[gt] || NAMES[Object.keys(NAMES).find((k) => k.toLowerCase() === String(gt).toLowerCase())])) || gt || "";
+const coachOf = (s) => (s.user_id > 0 || (s.user_name && s.user_name !== "CPU" && s.user_id !== -1) ? dn(s.user_name) : "");
+const rank = (s) => (s.rank_at_game > 0 && s.rank_at_game <= 25 ? s.rank_at_game : 0);
+const gName = (g) => `${rank(g.away) ? "#" + rank(g.away) + " " : ""}${g.away.team} at ${rank(g.home) ? "#" + rank(g.home) + " " : ""}${g.home.team}`;
+
+// logos come through our own site so the card can be drawn on a canvas
+const imgCache = {};
+function logoImg(team) {
+  const n = LOGOS[team] != null ? team : canon(team), v = LOGOS[n];
+  if (v == null) return Promise.resolve(null);
+  return (imgCache[n] ??= new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = `/api/alert/logo?n=${encodeURIComponent(n)}&v=${v}`; }));
+}
+
+async function load() {
+  const [lg, sch, st, logos, names, idx] = await Promise.all([
+    getJ(`${API}/v1/league`), getJ(`${API}/v1/schedule`), getJ(`${API}/v1/standings`), getJ(`${API}/logos`), getJ(`${DATA}/coach-names.json`),
+    fetch("/index.html").then((r) => r.text()).catch(() => ""),
+  ]);
+  try { COLORS = Function(`return ${idx.match(/const TEAM_COLORS = (\{[\s\S]*?\n\});/)[1]}`)(); } catch {}
+  try { ALIAS = Function(`return ${idx.match(/const ALIAS = (\{[\s\S]*?\});/)[1]}`)(); } catch {}
+  LOGOS = logos || {}; NAMES = names || {};
+  for (const t of st?.data || []) REC[t.team_key] = t.record;
+  const season = lg?.data?.current_period?.season; SEASON = season || "";
+  let gs = sch?.data || [];
+  if (season && new Set(gs.map((g) => g.season)).size > 1) gs = gs.filter((g) => !g.season || g.season === season);
+  const open = gs.filter((g) => !g.played).map((g) => g.week);
+  if (!open.length) { $("#app").innerHTML = '<div class="empty">No games left to play this week.</div>'; return; }
+  const wk = Math.min(...open);
+  const ord = { user_vs_user: 0, user_vs_cpu: 1 };
+  G = gs.filter((g) => g.week === wk && g.kind !== "cpu_vs_cpu").sort((a, b) => (ord[a.kind] ?? 2) - (ord[b.kind] ?? 2) || gName(a).localeCompare(gName(b)));
+  const s0 = gs.find((g) => g.week === wk) || {};
+  const d = String(s0.displayed_week ?? "").trim();
+  WEEK = s0.bowl_name ? "Bowl Season" : /^\d+$/.test(d) ? `Week ${d}` : d || `Week ${wk}`;
+  if (!G.length) { $("#app").innerHTML = '<div class="empty">No league games this week.</div>'; return; }
+  render();
+}
+
+function render() {
+  const coaches = [...new Set(Object.values(NAMES))].sort((a, b) => a.localeCompare(b));
+  $("#app").innerHTML = `
+    <label>Game (${esc(WEEK)})</label>
+    <select id="game"><option value="">Pick a game…</option>${G.map((g) => `<option value="${g.key}"${played(g) ? " disabled" : ""}>${esc(gName(g))}${g.kind === "user_vs_cpu" ? " (vs CPU)" : ""}</option>`).join("")}</select>
+    <div class="row"><div><label id="la">Away</label><input id="a" inputmode="numeric" maxlength="3" placeholder="0"></div><div><label id="lh">Home</label><input id="h" inputmode="numeric" maxlength="3" placeholder="0"></div></div>
+    <label>Quarter</label><div class="pills" id="q">${QS.map((q) => `<span class="pill${q === S.q ? " on" : ""}" data-q="${q}">${q}</span>`).join("")}</div>
+    <div id="clockWrap"><label>Time left (optional)</label><input id="clock" inputmode="numeric" maxlength="5" placeholder="e.g. 1:12"></div>
+    <label>Tag</label><div class="pills" id="tag">${Object.entries(TAGS).map(([k, t]) => `<span class="pill${k === S.tag ? " on" : ""}" data-t="${k}" style="--on:${t.c}">${t.icon} ${t.label}</span>`).join("")}</div>
+    <label>Your name</label><select id="by"><option value="">Pick your name…</option>${coaches.map((n) => `<option${n === S.by ? " selected" : ""}>${esc(n)}</option>`).join("")}<option${S.by === "Guest" ? " selected" : ""}>Guest</option></select>
+    <canvas id="prev" width="2400" height="996"></canvas>
+    <button class="btn" id="go" disabled>Post to Discord</button>
+    <div class="msg" id="msg"></div>`;
+  $("#game").onchange = (e) => { S.game = G.find((g) => String(g.key) === e.target.value) || null; $("#la").textContent = S.game ? short(S.game.away.team) : "Away"; $("#lh").textContent = S.game ? short(S.game.home.team) : "Home"; draw(); };
+  for (const id of ["a", "h"]) $("#" + id).oninput = (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3); S[id] = e.target.value; draw(); };
+  $("#clock").oninput = (e) => { e.target.value = e.target.value.replace(/[^\d:]/g, "").slice(0, 5); S.clock = e.target.value; draw(); };
+  $("#q").onclick = (e) => { const p = e.target.closest("[data-q]"); if (!p) return; S.q = p.dataset.q; for (const x of $("#q").children) x.classList.toggle("on", x === p);
+    if (S.q === "Half") { S.tag = "half"; } else if (S.q === "OT") { S.tag = "ot"; } else if (S.tag === "half" || S.tag === "ot") S.tag = "close";
+    syncTags(); draw(); };
+  $("#tag").onclick = (e) => { const p = e.target.closest("[data-t]"); if (!p) return; S.tag = p.dataset.t; syncTags(); draw(); };
+  $("#by").onchange = (e) => { S.by = e.target.value; store.set("alert_by", S.by); draw(); };
+  $("#go").onclick = post;
+  draw();
+}
+const played = (g) => !!g.played;
+const short = (n) => (n.length > 14 ? initials(n) : n);
+function syncTags() { for (const x of $("#tag").children) x.classList.toggle("on", x.dataset.t === S.tag); $("#clockWrap").classList.toggle("off", S.q === "Half"); }
+
+const ready = () => S.game && S.a !== "" && S.h !== "" && S.by;
+function qText() { if (S.q === "Half") return "Halftime"; return S.q + (S.clock ? ` · ${S.clock}` : ""); }
+function lineText() {
+  const a = +S.a, h = +S.h, g = S.game; if (!g || S.a === "" || S.h === "") return "";
+  if (a === h) return "Tie game";
+  const lead = a > h ? g.away.team : g.home.team; return `${short(lead)} by ${Math.abs(a - h)}`;
+}
+
+// ---- the card (same look as the mockups), drawn at 2x on a 1200px-wide layout ----
+let drawing = 0;
+async function draw() {
+  const my = ++drawing;
+  await document.fonts.load('800 40px RC'); await document.fonts.load('500 20px R');
+  const g = S.game || { away: { team: "Away Team" }, home: { team: "Home Team" } };
+  const [la, lh] = await Promise.all([S.game ? logoImg(g.away.team) : null, S.game ? logoImg(g.home.team) : null]);
+  if (my !== drawing) return;
+  const cv = $("#prev"), x = cv.getContext("2d"), t = TAGS[S.tag];
+  x.setTransform(2, 0, 0, 2, 0, 0);
+  const W = 1200;
+  // background + tag stripe
+  const bg = x.createLinearGradient(0, 0, 0, 498); bg.addColorStop(0, "#16171a"); bg.addColorStop(1, "#0e0f11");
+  x.fillStyle = bg; x.fillRect(0, 0, W, 498);
+  x.fillStyle = t.c; x.fillRect(0, 0, W, 8);
+  x.fillStyle = "#000"; x.fillRect(0, 8, W, 92);
+  x.textBaseline = "middle";
+  x.font = '800 40px RC'; x.fillStyle = t.c; x.letterSpacing = "2px";
+  const head = `${t.icon} ${t.label.toUpperCase()}`; x.fillText(head, 30, 56);
+  const hw = x.measureText(head).width;
+  x.font = '700 22px RC'; x.fillStyle = "#9a9b9e"; x.letterSpacing = "2px"; x.fillText(`${WEEK}${SEASON ? " · " + SEASON : ""}`.toUpperCase(), 30 + hw + 24, 57);
+  // LIVE badge
+  x.letterSpacing = "4px"; x.font = '800 24px RC'; const lw = x.measureText("LIVE").width + 54;
+  x.fillStyle = "#d4001a"; rr(x, W - 30 - lw, 36, lw, 40, 4); x.fill();
+  x.fillStyle = "#fff"; x.beginPath(); x.arc(W - 30 - lw + 20, 56, 6, 0, 7); x.fill(); x.fillText("LIVE", W - 30 - lw + 36, 57);
+  x.letterSpacing = "0px";
+  const a = S.a === "" ? "–" : +S.a, h = S.h === "" ? "–" : +S.h;
+  teamRow(x, g.away, a, a !== "–" && h !== "–" && a > h, la, 100);
+  teamRow(x, g.home, h, a !== "–" && h !== "–" && h > a, lh, 236);
+  x.fillStyle = "#26282b"; x.fillRect(0, 236, W, 1);
+  // clock bar
+  x.fillStyle = "#1d1e21"; x.fillRect(0, 372, W, 72);
+  x.font = '800 40px RC'; x.fillStyle = t.c; x.textAlign = "left"; x.fillText(qText().toUpperCase(), 34, 409);
+  x.font = '700 26px RC'; x.fillStyle = "#b9babd"; x.textAlign = "right"; x.letterSpacing = "1px"; x.fillText(lineText().toUpperCase(), W - 34, 409); x.letterSpacing = "0px";
+  // footer
+  x.font = '500 20px R'; x.textAlign = "left"; x.fillStyle = "#8b8c90"; x.fillText("Flagged by ", 34, 471);
+  const fw = x.measureText("Flagged by ").width; x.font = '700 20px R'; x.fillStyle = "#eeeff1"; x.fillText(S.by || "—", 34 + fw, 471);
+  x.textAlign = "right"; x.fillText("thedynastycfb.com", W - 34, 471); x.textAlign = "left";
+  $("#go").disabled = !ready();
+}
+function teamRow(x, s, score, lead, img, y) {
+  const W = 1200, H = 136, { c1, c2 } = cols(s.team);
+  const gr = x.createLinearGradient(0, 0, W * 0.6, 0); gr.addColorStop(0, hexA(c1, 0.22)); gr.addColorStop(1, hexA(c1, 0));
+  x.fillStyle = gr; x.fillRect(0, y, W, H); x.fillStyle = c1; x.fillRect(0, y, 12, H);
+  const cx = 34 + 12 + 48, cy = y + H / 2;
+  if (img) { const r = Math.min(96 / img.width, 96 / img.height); x.save(); x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 6; x.shadowOffsetY = 2; x.drawImage(img, cx - img.width * r / 2, cy - img.height * r / 2, img.width * r, img.height * r); x.restore(); }
+  else { x.fillStyle = c2; x.beginPath(); x.arc(cx, cy, 48, 0, 7); x.fill(); x.fillStyle = c1; x.beginPath(); x.arc(cx, cy, 42, 0, 7); x.fill();
+    x.font = '800 34px RC'; x.fillStyle = lum(c1) > 0.4 ? "#121213" : "#fff"; x.textAlign = "center"; x.fillText(initials(s.team), cx, cy + 2); x.textAlign = "left"; }
+  const tx = cx + 48 + 24, rk = rank(s), rec = REC[s.team_key] || "", coach = coachOf(s);
+  x.font = '700 22px RC'; x.fillStyle = "#9a9b9e"; x.letterSpacing = "1px"; x.fillText(`${rk ? "#" + rk + " " : ""}${rec}`, tx, y + 32);
+  x.font = '800 54px RC'; x.fillStyle = "#eeeff1"; x.letterSpacing = "0px";
+  let nm = s.team.toUpperCase(); while (x.measureText(nm).width > 760 && nm.length > 4) nm = nm.slice(0, -1);
+  x.fillText(nm, tx, y + 72);
+  x.font = '500 22px R'; x.fillStyle = "#b9babd"; x.fillText(coach || (s.team_key ? "CPU" : ""), tx, y + 112);
+  x.font = '800 110px RC'; x.fillStyle = lead ? "#ffffff" : "#7d7f84"; x.textAlign = "right"; x.fillText(String(score), W - 34, cy + 6); x.textAlign = "left";
+}
+function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function hexA(hex, a) { const n = parseInt(String(hex).slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+
+async function post() {
+  if (!ready()) return;
+  const btn = $("#go"), msg = $("#msg"); btn.disabled = true; msg.className = "msg"; msg.textContent = "Posting…";
+  await draw();
+  const blob = await new Promise((r) => $("#prev").toBlob(r, "image/png"));
+  const g = S.game, t = TAGS[S.tag];
+  const ra = rank(g.away), rh = rank(g.home);
+  const text = `${t.icon} **${t.label.toUpperCase()}** · ${ra ? "#" + ra + " " : ""}${g.away.team} ${S.a}, ${rh ? "#" + rh + " " : ""}${g.home.team} ${S.h} · ${qText()}`;
+  const fd = new FormData();
+  fd.append("data", JSON.stringify({ game: String(g.key), text, by: S.by }));
+  fd.append("card", blob, "live.png");
+  try {
+    const r = await fetch("/api/alert", { method: "POST", body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `error ${r.status}`);
+    msg.className = "msg ok"; msg.textContent = j.replaced ? "Posted! Replaced this game's last card." : "Posted to #game-streams!";
+  } catch (e) { msg.className = "msg err"; msg.textContent = `Couldn't post: ${e.message}`; }
+  setTimeout(() => (btn.disabled = !ready()), 3000);
+}
+
+load();
+</script>
+</body>
+</html>
