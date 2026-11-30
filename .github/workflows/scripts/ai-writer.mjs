@@ -57,6 +57,8 @@ Rules:
 - League coaches (gamertags) are fair game for football drama: hot seat, job rumors, play-calling, recruiting misses, feuds with players or rivals, ribbing after losses. Keep it inside the world of the league: no real-life personal matters (health, family, crimes, sexual content) and no slurs.
 - Link tokens like [[t:KEY|Name]], [[p:KEY|Name]], [[r:KEY|Name]], [[c:KEY|Name]], [[g:KEY|Text]] make names clickable on the site. Use them for names when you mention those people/teams, copying tokens EXACTLY from the fact sheet. Never invent a token; write plain text for anyone without one.
 - Headline: max ~14 words. Dek ("d"): 1-3 sentences, max ~60 words. Quotes: short, natural, attributed (a player, recruit, "a source close to the program", or a coach's name as given).
+- A story with an "angle" field must be written from that angle (it says what the story is about; it is not a fact to quote).
+- QB controversy and depth chart stories (kicker "QB controversy" or "Depth chart") go to Cole Rutledge: he takes a hard side.
 - Each story gets a byline from the staff below. On the site the writing stays direct and professional (no slang or insults), even when the take is sharp.
 
 Staff:
@@ -92,7 +94,7 @@ async function main() {
     for (let at = 0; at < todo.length; at += 30) {
       const batch = todo.slice(at, at + 30);
       const coaches = Object.entries(cfg.coaches || {}).map(([team, who]) => `${team}: ${/^\d+$/.test(who) ? "league coach" : who}`).join("; ");
-      const sheet = batch.map((s) => ({ id: s.id, section: s._cat, kicker: s.kick, facts_headline: s.h, facts: s.d, template_quote: s.quote?.text || null, league_team: !!s.user }));
+      const sheet = batch.map((s) => ({ id: s.id, section: s._cat, kicker: s.kick, facts_headline: s.h, facts: s.d, template_quote: s.quote?.text || null, league_team: !!s.user, ...(s.angle ? { angle: s.angle } : {}) }));
       const user = `League: The Dynasty · ${latest.period.season_text} (season ${latest.period.season}).
 League coaches by team: ${coaches || "see stories"}.
 Running storylines from earlier weeks (follow up where the facts fit, don't force it):

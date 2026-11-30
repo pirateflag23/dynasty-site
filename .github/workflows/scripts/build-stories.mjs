@@ -80,7 +80,7 @@ async function main() {
   const schedule = await api("/schedule");
   const games = currentGames(schedule.data, cur.season);
   const playedCount = games.filter((g) => g.played).length;
-  const STORY_V = 6; // bump when the story code changes so the next sync rebuilds without forcing every box score
+  const STORY_V = 7; // bump when the story code changes so the next sync rebuilds without forcing every box score
   const sig = `${cur.id}:${leagueRes.data_version}:${playedCount}:v${STORY_V}`; // data_version sits on the response, not league.data
   if (prevIdx.sig === sig && !process.env.FORCE) { log("Stories up to date."); return; }
   await mkdir(DIR, { recursive: true });
@@ -579,6 +579,94 @@ async function main() {
       quote: { text: s.kind === "W" ? pick(tk + "sw", ["We don't talk about the streak. We talk about Tuesday practice.", "One week at a time. Corny, but it works."]) : pick(tk + "sl", ["Nobody's panicking in this building.", "I know what the outside noise is saying. We'll fix it."]), by: coachSays(tk) } });
   }
 
+  // Depth chart drama (league teams only). The API has no depth chart, so usage stands in for it:
+  //   qb      a QB who wasn't the starter coming in plays a lot and plays well. The starter's injury flag decides
+  //           the angle: healthy starter = quarterback controversy, hurt starter = next man up (with weeks out).
+  //   benched a better-rated WR/HB/TE gets clearly less work than a lower-rated teammate at his spot over the
+  //           season (2+ games), framed by speed or class year. Ratings are never put in the text.
+  // At most 3 a sync; a benched pair runs once per season (depth-seen.json), a QB story once per game.
+  {
+    const seenF = `${DIR}/depth-seen.json`, seen = await readJson(seenF, {});
+    const rosOf = new Map(allRos.map((x) => [x.player_key, x]));
+    const yrW = { FR: "freshman", SO: "sophomore", JR: "junior", SR: "senior" }, yrN = { FR: 1, SO: 2, JR: 3, SR: 4 };
+    const spd = (x) => x?.ratings?.speed ?? null;
+    const hurt = (x) => !!x?.injured;
+    const out_ = (x) => { const w = x?.injury?.weeks_out; return w > 0 ? `${plural(w, "week")}` : null; };
+    const injWord = (x) => String(x?.injury?.type || "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().replace(/^(leg|arm|knee|foot|ankle|hand|shoulder|back|chest|head|hip|wrist|elbow|neck)\s/, "") || "injury";
+    const depthOut = [];
+    // QB: who was QB1 before this game (most attempts season-to-date excluding it; week one: best-rated QB)
+    for (const g of wk) {
+      const b = boxes.get(g.key); if (!b) continue;
+      for (const side of [g.home, g.away]) {
+        const tk = side.team_key; if (!userTeams.has(tk)) continue;
+        const op = side === g.home ? g.away : g.home, won = side.score > op.score;
+        const qbs = (depth.get(`${tk}|QB`) || []);
+        if (qbs.length < 2) continue;
+        const line = (k) => (b.Players || []).find((p) => p.Key === k && p.Team === tk)?.Stats || {};
+        const prior = (x) => Math.max(0, (statOf.get(x.player_key)?.passAttempts || 0) - (line(x.player_key).passAttempts || 0));
+        const qb1 = [...qbs].sort((a, c) => prior(c) - prior(a) || c.overall - a.overall)[0];
+        for (const x of qbs) {
+          if (x === qb1) continue;
+          const s = line(x.player_key), att = s.passAttempts || 0;
+          if (att < 12) continue;
+          const rate = (8.4 * (s.passYards || 0) + 330 * (s.passTD || 0) + 100 * (s.passCompletion || 0) - 200 * (s.passINT || 0)) / att;
+          const good = rate >= 140 || (s.passYards >= 180 && s.passTD >= 2 && (s.passINT || 0) <= 1);
+          if (!good) continue;
+          const id = `qbd:${g.key}:${x.player_key}`;
+          const s1 = line(qb1.player_key), starterPlayed = (s1.passAttempts || 0) > 0;
+          const injured = hurt(qb1), wo = out_(qb1);
+          const BK = P(x.player_key, x.name), ST = P(qb1.player_key, qb1.name), MT = tTok(tk), OT = tTok(op.team_key), ctok = coachTok(tk) || MT;
+          const statLine = `${s.passCompletion}-of-${att}, ${s.passYards} yards, ${plural(s.passTD || 0, "touchdown")}${s.passINT ? `, ${plural(s.passINT, "interception")}` : ", no interceptions"}${s.rushYards >= 40 ? `, plus ${s.rushYards} rushing yards` : ""}`;
+          const res = `${won ? "beat" : "lost to"} ${op.team} ${side.score}-${op.score}`;
+          const cls = yrW[x.class_year] ? `${yrW[x.class_year]} ` : "";
+          const story = injured
+            ? { kind: `qbd:${x.player_key}`, kick: "Next man up", score: 72 + (won ? 6 : 0),
+                h: pick(id, [`Next man up: ${BK} delivers for ${MT} with ${ST} sidelined`, `${BK} steps in for the injured ${ST} and ${won ? "leads" : "nearly lifts"} ${MT}`, `With ${ST} hurt, ${BK} makes his case at ${MT}`]),
+                d: `With ${qb1.name} out (${injWord(qb1)}${wo ? `, about ${wo}` : ""}), ${cls}${x.name} went ${statLine} as ${side.team} ${res}. When ${lastName(qb1.name)} is healthy, does he get his job back?`,
+                angle: "Next man up. The starter is injured, so this is not a benching; the question is whether the backup keeps the job when the starter returns. Fans will pick sides." }
+            : { kind: `qbd:${x.player_key}`, kick: "QB controversy", score: 78 + (won ? 6 : 0),
+                h: pick(id, [`Quarterback controversy? ${BK} outplays ${ST} as ${MT} ${won ? "beats" : "falls to"} ${OT}`, `${BK} came off the bench and lit it up. ${ctok} has a decision to make`, `Is it ${BK}'s job now? ${MT}'s backup shines against ${OT}`]),
+                d: `${cls}${x.name} went ${statLine} as ${side.team} ${res}. Starter ${qb1.name} is healthy${starterPlayed ? ` and went ${s1.passCompletion || 0}-of-${s1.passAttempts} for ${s1.passYards || 0} yards` : " and never took a snap"}. Who starts next week?`,
+                angle: "Quarterback controversy. The starter is healthy, so the backup playing (benched or a coach's call) and outplaying him is a distraction this week; question whether the coach should make the switch. Don't invent a reason he was pulled as fact; speculation is fine." };
+          depthOut.push({ id, cat: "game", game: g.key, week: g.week, team: tk, user: true, player: x.player_key, ...story });
+        }
+      }
+    }
+    // Benched: season usage at WR (catches), HB (carries), TE (catches) vs. rating
+    const USE = { WR: ["receiveReceptions", "catches", 3], HB: ["rushAttempts", "carries", 1], TE: ["receiveReceptions", "catches", 1] };
+    for (const tk of userTeams) {
+      const gp = teamGames(tk); if (gp < 2) continue;
+      const lg = lastGame(tk); if (!lg || lg.week !== latestWeek) continue;
+      for (const [pos, [stat, noun, slots]] of Object.entries(USE)) {
+        const grp = (depth.get(`${tk}|${pos}`) || []).filter((x) => !hurt(x));
+        if (grp.length <= slots) continue;
+        const use = (x) => statOf.get(x.player_key)?.[stat] || 0;
+        const byUse = [...grp].sort((a, c) => use(c) - use(a));
+        const starters = new Set(byUse.slice(0, slots));
+        for (const a of grp.slice(0, slots)) { // the best-rated players at the spot
+          if (starters.has(a)) continue;
+          const b = byUse.slice(0, slots).filter((y) => y.overall <= a.overall - 3 && use(y) >= (pos === "HB" ? 20 : 6) && use(a) <= use(y) * 0.5).sort((y, z) => use(z) - use(y))[0];
+          if (!b) continue;
+          const id = `benched:${a.player_key}:${b.player_key}:${cur.season}`;
+          if (seen[id] && seen[id] !== cur.id) continue;
+          const faster = spd(b) != null && spd(a) != null && spd(b) - spd(a) >= 3;
+          const olderSits = (yrN[a.class_year] || 0) > (yrN[b.class_year] || 0);
+          const A = P(a.player_key, a.name), B = P(b.player_key, b.name), MT = tTok(tk), ctok = coachTok(tk) || MT;
+          const ay = yrW[a.class_year] || "", by = yrW[b.class_year] || "", word = POS_WORD[pos] || pos;
+          const why = faster && olderSits ? `The ${by} is faster, and the staff seems to want speed over experience.` : faster ? `${lastName(b.name)} is the faster player; the staff seems to be choosing speed.` : olderSits ? `A ${ay} is sitting behind a ${by}.` : `On paper ${lastName(a.name)} is the better player.`;
+          depthOut.push({ id, cat: "game", kind: `benched:${a.player_key}`, team: tk, user: true, game: lg.key, week: lg.week, player: a.player_key, kick: "Depth chart", score: 62 + (olderSits ? 6 : 0) + (faster ? 4 : 0),
+            h: pick(id, [`Why is ${A} sitting? ${B} has taken over at ${word} for ${MT}`, `${ctok}'s ${word} pecking order raises eyebrows at ${MT}`, `${faster ? "Speed over experience" : "Depth chart puzzle"}: ${B} ahead of ${A} at ${MT}`]),
+            d: `${cap(ay ? ay + " " : "")}${word} ${a.name} has ${use(a)} ${noun} in ${gp} games while ${by} ${b.name} has ${use(b)}. ${why}`,
+            angle: `A better player (${a.name} is the higher-rated one) is sitting behind ${b.name}. Ask why, and how long he stays quiet about it. Never mention player ratings or overalls.` });
+        }
+      }
+    }
+    const picked = depthOut.sort((a, b) => b.score - a.score).slice(0, 3);
+    for (const s of picked) if (s.id.startsWith("benched:")) seen[s.id] = seen[s.id] || cur.id;
+    if (picked.length) await writeFile(seenF, JSON.stringify(seen));
+    gamesOut.push(...picked.map((s) => ({ ...s, depth: true })));
+  }
+
   // Coaching carousel: compare who coaches where with the last sync. Moves are logged in carousel.json
   // (discord-feed.mjs posts a card for each one) and the recent ones become stories.
   const carFile = `${DIR}/carousel.json`, car = await readJson(carFile, null);
@@ -667,9 +755,9 @@ async function main() {
 
   // keep the strongest angle per game unless a second one is truly big, then rank everything
   const perGame = new Map();
-  for (const s of gamesOut.sort((a, b) => b.score - a.score)) { const n = perGame.get(s.game) || 0; if (n >= 2 || (n === 1 && s.score < 60)) continue; perGame.set(s.game, n + 1); s.keep = true; }
+  for (const s of gamesOut.sort((a, b) => b.score - a.score)) { if (s.depth) { s.keep = true; continue; } const n = perGame.get(s.game) || 0; if (n >= 2 || (n === 1 && s.score < 60)) continue; perGame.set(s.game, n + 1); s.keep = true; }
   // cap repetitive angles so the feed reads like a newspaper, not a list
-  const CAPS = { chase: 2, "4th": 3, int: 4, pass: 4, rush: 3, rec: 3, def: 3, flags: 2, fg: 2, to: 2, "3rd": 1, top: 1, blowout: 3 };
+  const CAPS = { qbd: 2, benched: 2, chase: 2, "4th": 3, int: 4, pass: 4, rush: 3, rec: 3, def: 3, flags: 2, fg: 2, to: 2, "3rd": 1, top: 1, blowout: 3 };
   const used = {};
   const gameStories = gamesOut.filter((s) => s.keep).map(({ keep, ...s }) => s).sort((a, b) => b.score - a.score)
     .filter((s) => { const k = s.kind.split(":")[0]; used[k] = (used[k] || 0) + 1; return !CAPS[k] || used[k] <= CAPS[k]; })
