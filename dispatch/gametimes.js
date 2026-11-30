@@ -64,11 +64,12 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
   if (!env.DISCORD_BOT_TOKEN || !env.ANTHROPIC_API_KEY || !env.GREETER) return { ok: false, why: "needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY and KV" };
   used++;
   const state = await fetch(`${RAW}/data/discord-state.json`, { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const tracked = Object.values(state?.chats || {}).filter((c) => !c.gone);
+  const live = new Map((await dc(env, "GET", `/guilds/${GUILD}/channels`)).map((c) => [c.id, c]));
+  // Only chats that still exist count: stale entries (e.g. left over from an old dynasty) must not decide the week.
+  const tracked = Object.values(state?.chats || {}).filter((c) => !c.gone && live.has(c.id));
   if (!tracked.length) return { ok: true, chats: 0 };
   const wk = Math.max(...tracked.map((c) => c.week));
   const mine = tracked.filter((c) => c.week === wk);
-  const live = new Map((await dc(env, "GET", `/guilds/${GUILD}/channels`)).map((c) => [c.id, c]));
   const seen = await kvJ(env, "gt:seen", {}); // channel id -> last message id already read
   const set = await kvJ(env, "gt:set", {}); // channel id -> {date, time}
   // only chats with new messages since the last read

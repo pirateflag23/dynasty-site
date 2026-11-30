@@ -1025,6 +1025,10 @@ async function main() {
     // Clean up chats from older weeks (their box scores live in #final). Runs in the same sync that creates the new week's chats.
     const keep = cfg.matchups?.keep_previous_weeks ?? 1;
     for (const [gk, c] of Object.entries(state.chats)) {
+      // also forget entries whose channel is gone or that sit in a later week than the one being played
+      // (leftovers from an earlier dynasty), so they can't confuse the game-time checker
+      const stale = c.week > wk || (!DRY && allChans.length && !liveIds.has(c.id));
+      if (stale && !(c.week < wk - keep)) { delete state.chats[gk]; continue; }
       if (c.week < wk - keep) { await dc("DELETE", `/channels/${c.id}`).catch((e) => /10003/.test(e.message) || log("delete failed", e.message)); delete state.chats[gk]; }
     }
     // Also sweep the Matchups category for game chats the bot no longer tracks (e.g. made by an overlapping run),
