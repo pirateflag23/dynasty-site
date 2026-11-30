@@ -248,6 +248,15 @@ async function main() {
     return name && DRY ? `@${name}` : null;
   };
   const missing = new Set();
+  const recentCache = new Map();
+  async function recentlyPosted(chName, payload) {
+    const title = payload?.embeds?.[0]?.title;
+    const id = textCh(chName);
+    if (!title || !id || DRY || !botId) return false;
+    if (!recentCache.has(id)) recentCache.set(id, await dc("GET", `/channels/${id}/messages?limit=30`).catch(() => []));
+    const cutoff = Date.now() - 48 * 3600e3;
+    return (recentCache.get(id) || []).some((m) => m.author?.id === botId && Date.parse(m.timestamp) > cutoff && (m.embeds || []).some((e) => e.title === title));
+  }
   async function send(chName, payload) {
     const id = textCh(chName);
     if (!id) { if (!missing.has(chName)) log(`⚠️  Channel #${chName} not found — skipping its posts.`); missing.add(chName); return false; }
@@ -277,6 +286,9 @@ async function main() {
     if (seeding && !replay) { mark(key); return; }
     const payload = await build();
     if (!payload) return;
+    // Belt-and-braces: even if the state file is stale (e.g. two syncs overlapping), never post the same
+    // card twice. If the bot already posted an embed with this exact title in the channel recently, skip it.
+    if (!replay && feature !== "top25" && await recentlyPosted(chName, payload)) { mark(key); log(`skip ${key}: already in #${chName}`); return; }
     if (await send(chName, payload)) { mark(key); if (replay) (state._replayed ??= {})[feature + chName] = true; log(`posted ${key}`); }
   }
 
@@ -971,7 +983,12 @@ async function main() {
     const wk = Math.min(...open.map((g) => g.week));
     const uvu = games.filter((g) => g.week === wk && isUserGame(g)); // user-vs-user AND user-vs-CPU
     const VIEW = 1 << 10, SEND = 1 << 11, EMBED = 1 << 14, ATTACH = 1 << 15, HIST = 1 << 16, REACT = 1 << 6;
+    const liveIds = new Set(allChans.map((c) => c.id));
     for (const g of uvu) {
+      // Tracked chat no longer exists in the server (e.g. wiped by an overlapping run): forget it so it's rebuilt.
+      if (state.chats[g.key] && !DRY && allChans.length && !liveIds.has(state.chats[g.key].id)) {
+        log(`chat for ${g.key} is missing from the server, recreating`); delete state.chats[g.key];
+      }
       if (state.chats[g.key]) {
         // A coach who joined the server after their chat was made gets added to it.
         if (state.chats[g.key].gone) continue; // deleted by hand; leave it
@@ -1013,7 +1030,11 @@ async function main() {
     // so nothing from an old week lingers. Only "<team>-at-<team>" chats are touched; #schedule etc. are left alone.
     if (!keep) {
       const live = new Set(Object.values(state.chats).map((c) => c.id));
+      // Never sweep a chat for the week being played now, tracked or not: only older weeks get cleaned up.
+      const slugW = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace("week-", "wk");
+      const curPrefixes = new Set(uvu.map((g) => slugW(weekLabel(g)) + "-"));
       for (const c of allChans) {
+        if ([...curPrefixes].some((p) => c.name.startsWith(p))) continue;
         if (c.parent_id === cat && c.type === 0 && /-at-/.test(c.name) && !live.has(c.id)) {
           await dc("DELETE", `/channels/${c.id}`).then(() => log(`removed old chat #${c.name}`)).catch((e) => /10003/.test(e.message) || log("delete failed", e.message));
         }
