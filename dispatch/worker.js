@@ -11,6 +11,7 @@ import { runReporters, quotes, reporterStatus } from "./reporters.js";
 import { handleApply } from "./apply.js";
 import { runStreams } from "./streams.js";
 import { runGameTimes } from "./gametimes.js";
+import { runArcade } from "./arcade.js";
 
 const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
 const PAGES = "https://pirateflag23.github.io/dynasty-site/data/stories";
@@ -99,6 +100,8 @@ export default {
     }
     ctx.waitUntil(runGreeter(env, event.scheduledTime).then((x) => console.log("greeter", JSON.stringify(x))).catch((e) => console.error("greeter", String(e))));
     ctx.waitUntil(runNSD(env, event.scheduledTime).then((x) => x.posted?.length && console.log("nsd", JSON.stringify(x))).catch((e) => console.error("nsd", String(e))));
+    // new #1 on Breakaway / BKU -> NEW LEAGUE RECORD graphic in #general (via arcade-record.yml)
+    ctx.waitUntil(runArcade(env).then((x) => x.posted?.length && console.log("arcade", JSON.stringify(x))).catch((e) => console.error("arcade", String(e))));
     ctx.waitUntil(runReporters(env, event.scheduledTime).then((x) => console.log("reporters", JSON.stringify(x))).catch((e) => console.error("reporters", String(e))));
     // sync check every run (2 min); run() skips while a dispatched sync is still in progress
     ctx.waitUntil(run(env).then((x) => console.log(JSON.stringify(x))).catch((e) => console.error(String(e))));
@@ -111,6 +114,8 @@ export default {
     if (path === "/streams") { try { return Response.json(await runStreams(env, Date.now(), { dry: true })); } catch (e) { return new Response(String(e), { status: 502 }); } }
     // GET /gametimes: what TD would rename right now (never renames or posts)
     if (path === "/gametimes") { try { return Response.json(await runGameTimes(env, Date.now(), { dry: true })); } catch (e) { return new Response(String(e), { status: 502 }); } }
+    // GET /arcade: current arcade records TD has on file
+    if (path === "/arcade") return Response.json({ breakaway: JSON.parse((await env.GREETER?.get("arcade_record_breakaway")) || "null"), bku: JSON.parse((await env.GREETER?.get("arcade_record_bku")) || "null") });
     if (path === "/quotes") return Response.json(await quotes(env), { headers: { "access-control-allow-origin": "*" } });
     if (path === "/reporters") { try { return Response.json(await reporterStatus(env)); } catch (e) { return new Response(String(e), { status: 502 }); } }
     if (path === "/greeter") {

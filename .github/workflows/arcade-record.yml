@@ -1,0 +1,42 @@
+name: Arcade record post
+
+# Fired by odl-dispatch (dispatch/arcade.js) when a Breakaway or Ball Knower University #1 score changes.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'JSON: {"game":"breakaway","name":"PIRATE","score":1234,"sub":"","prev":{"name":"X","score":900},"top":[{"name":"PIRATE","score":1234}]}'
+        required: true
+      dry_run:
+        description: "Save the graphic as an artifact instead of posting"
+        type: boolean
+        default: false
+
+concurrency:
+  group: arcade-record
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install graphics renderer
+        run: npm ci --no-audit --no-fund --prefix .github/workflows/scripts/graphics
+      - name: Post record graphic
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          PAYLOAD: ${{ inputs.payload }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node .github/workflows/scripts/arcade-record.mjs
+      - name: Save graphic preview (dry runs)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: arcade-record-preview
+          path: graphics-preview/
+          if-no-files-found: ignore
