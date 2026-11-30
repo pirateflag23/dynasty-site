@@ -2,7 +2,7 @@
 // TD reads this week's matchup chats; when both coaches have agreed on a time, the chat is renamed
 //   wk1-oklahoma-state-at-south-carolina  ->  12-1-1pm-oklahoma-state-at-south-carolina
 // and TD posts a one-line confirmation. If they later agree on a new time, it renames again.
-// When a coach says "gg" the game is over: the chat becomes completed-oklahoma-state-at-south-carolina (no more renames).
+// When a coach says "gg" or "good game" the game is over: the chat becomes ✅-oklahoma-state-at-south-carolina (no more renames).
 // Times are Eastern unless a coach names another zone (converted to ET).
 // Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV binding GREETER (bot already has Manage Channels: it made the chats).
 
@@ -31,8 +31,8 @@ const kvPut = (env, k, v) => env.GREETER.put(k, JSON.stringify(v)).catch(() => {
 const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "short", month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
 const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // strip the week tag or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
-const baseName = (n) => n.replace(/^completed-/, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
-const GG = /(^|[^a-z])ggs?([^a-z]|$)/i;
+const baseName = (n) => n.replace(/^(completed|✅)-?/u, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
+const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
 function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
   const [, mo, d] = date.split("-").map(Number); let [h, m] = time.split(":").map(Number);
   const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
@@ -84,10 +84,10 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
     // nothing new from a person since the last read (e.g. only TD's own confirmation): skip
     const fresh = human.filter((m) => !seen[c.id] || BigInt(m.id) > BigInt(seen[c.id]));
     if (!fresh.length) { seen[c.id] = c.seenTo; continue; }
-    // "gg" from one of the two coaches (anyone, if the chat has no coach on file) = game over
-    if (set[c.id]?.done || /^completed-/.test(c.ch.name)) { seen[c.id] = c.seenTo; continue; }
+    // "gg" / "good game" from one of the two coaches (anyone, if the chat has no coach on file) = game over
+    if (set[c.id]?.done || /^(completed-|✅)/u.test(c.ch.name)) { seen[c.id] = c.seenTo; continue; }
     if (human.some((m) => GG.test(m.content) && (!coaches.size || coaches.has(m.author.id)))) {
-      const name = `completed-${baseName(c.ch.name)}`.slice(0, 95);
+      const name = `✅-${baseName(c.ch.name)}`.slice(0, 95);
       if (dry) { did.push({ from: c.ch.name, to: name, why: "gg" }); continue; }
       try { await dc(env, "PATCH", `/channels/${c.id}`, { name }); set[c.id] = { ...(set[c.id] || {}), done: true }; seen[c.id] = c.seenTo; did.push(`#${c.ch.name} -> #${name}`); }
       catch (e) { errors.push(String(e.message).slice(0, 200)); }
