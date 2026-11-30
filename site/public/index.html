@@ -643,7 +643,7 @@ footer{max-width:1280px;margin:0 auto;padding:8px 16px 32px;color:var(--dim);fon
 .wire-b{padding:10px 14px;border-top:1px solid var(--line-2)}.wire-b:first-of-type{border-top:0}
 .wire-b h3{margin:0 0 4px;font:800 15px/1.25 var(--head)}.wire-b p{margin:0;font-size:13px;color:var(--dim);line-height:1.45}
 .wire-b .kick{font:800 11px/1 var(--head);color:var(--red);font-style:italic;margin-bottom:4px}
-.wire-by{font:600 11px var(--body);color:var(--dim);margin-top:6px;letter-spacing:.2px}.wire-by .rumor{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#f2b134;color:#141414;font:800 9.5px var(--head);text-transform:uppercase;letter-spacing:.5px;vertical-align:1px}
+.wire-by{font:600 11px var(--body);color:var(--dim);margin-top:6px;letter-spacing:.2px}.wire-by .rumor{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#f2b134;color:#141414;font:800 9.5px var(--head);text-transform:uppercase;letter-spacing:.5px;vertical-align:1px}.wire-by .rumor.recap{background:#3a3f47;color:#e8e8e8}
 .wire-tag{font:700 10px var(--head);color:var(--dim);letter-spacing:.4px;text-transform:uppercase;padding:8px 14px 0}
 </style>
 <style id="tour-css">
@@ -2635,8 +2635,11 @@ function wireHtml(s) {
   return out + esc(s.slice(last));
 }
 const wireQuote = (q) => (q?.text ? `<blockquote class="wire-q">“${esc(q.text)}”<cite>${esc(q.by || "")}</cite></blockquote>` : "");
-// byline + "Rumor mill" tag on stories written by the TD Wire AI desk
-const wireBy = (st) => (st?.by ? `<div class="wire-by">By ${esc(st.by)}${st.rumor ? ' <span class="rumor">Rumor mill</span>' : ""}</div>` : "");
+// byline + tag on stories written by the TD Wire AI desk: game results are "Game recap"
+// (even when the writer added color); "Rumor mill" is for invented-reporting stories off the field
+const isRecap = (st) => st?.cat === "game" && st.kind !== "streak";
+const wireTag = (st) => (isRecap(st) ? ' <span class="rumor recap">Game recap</span>' : st?.rumor ? ' <span class="rumor">Rumor mill</span>' : "");
+const wireBy = (st) => (st?.by ? `<div class="wire-by">By ${esc(st.by)}${wireTag(st)}</div>` : "");
 const wireTeamName = (k) => teamByKey(k)?.name || games().map((g) => [g.home, g.away]).flat().find((s) => s.team_key === k)?.team || "";
 function wireGameCards(list) {
   const pairKinds = /^(upset|comeback|ot|rivalry|shutout|blowout)$/;
