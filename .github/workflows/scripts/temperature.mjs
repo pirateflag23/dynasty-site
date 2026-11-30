@@ -15,7 +15,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const KEY = process.env.DYNASTY_API_KEY, AKEY = process.env.ANTHROPIC_API_KEY;
-const MODEL = process.env.TEMP_MODEL || process.env.WRITER_MODEL || "claude-sonnet-5-5";
+const MODEL = process.env.TEMP_MODEL || "claude-haiku-5-5"; // Haiku: fan posts don't need Sonnet, and this is the biggest Claude cost
 const ABASE = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
 const log = (...a) => console.log("[temperature]", ...a);
 const readJson = async (p, d = null) => { try { return JSON.parse(await readFile(p, "utf8")); } catch { return d; } };
@@ -204,7 +204,7 @@ function templateFeed(tk, c) {
 }
 
 // ---------- photorealistic pictures (OpenAI Images), capped per team per advance and per month ----------
-const PH = { per_team: 3, monthly_budget: 20, model: "gpt-image-2", quality: "low", hero_quality: "medium", size: "1024x1024", cost: { low: 0.01, medium: 0.04, high: 0.17 }, ...(cfg.temperature?.photos || {}) };
+const PH = { per_team: 2, monthly_budget: 20, model: "gpt-image-2", quality: "low", hero_quality: "medium", size: "1024x1024", cost: { low: 0.01, medium: 0.04, high: 0.17 }, ...(cfg.temperature?.photos || {}) };
 const OKEY = process.env.OPENAI_API_KEY, PHOTO_DIR = "photos-out";
 const month = new Date().toISOString().slice(0, 7);
 const spend = prev.spend?.month === month ? { ...prev.spend } : { month, usd: 0, count: 0 };
@@ -243,8 +243,9 @@ const DEADLINE = Date.now() + (cfg.temperature?.minutes ?? 18) * 60e3;
 for (const tk of userTeams) out.teams[tk] = null; // keep team order
 async function doTeam(tk) {
   const c = compute(tk), was = prev.teams?.[tk];
-  const sig = hash(JSON.stringify(["v6", cur.id, c.t.record, c.last?.key, band(c.temp)[1], (latest.portal || []).filter((p) => p.team === tk).map((p) => p.id).sort(),
-    (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => e.to)])).toString(36);
+  // Feeds are rewritten once per advance only (not after each game or sync), to keep Claude costs down.
+  // The thermometer itself still updates every sync. A feed already written this period keeps its sig.
+  const sig = was?.period === cur.id && was?.feed && !was.feed.template && was.sig ? was.sig : hash(JSON.stringify(["adv", cur.id])).toString(36);
   let feed = (was?.sig === sig || (PAUSED && was?.feed)) && !was.feed?.template ? was.feed : null; // template feeds are always rebuilt (cheap, no AI)
   if (!feed && AKEY && !PAUSED && Date.now() < DEADLINE) {
     try {

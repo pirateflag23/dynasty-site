@@ -24,7 +24,7 @@ import { currentGames } from "./current-games.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DKEY = process.env.DYNASTY_API_KEY, AKEY = process.env.ANTHROPIC_API_KEY;
-const MODEL = process.env.BEAT_MODEL || process.env.WRITER_MODEL || "claude-sonnet-5-5";
+const MODEL = process.env.BEAT_MODEL || "claude-haiku-5-5"; // Haiku keeps 32 local columnists affordable
 const BASE = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
 const FIX = process.env.BEAT_FIXTURES, FAKE = process.env.BEAT_FAKE_AI === "1";
 const MAX_PER_SYNC = +(process.env.BEAT_MAX || 40);
