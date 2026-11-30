@@ -603,7 +603,7 @@
    "by": "Marcus Treadwell",
    "outlet": "The Tennessee Sentinel",
    "since": "2026 Wk 1",
-   "coach": "XCOMEBACKKID"
+   "coach": "xcomebackid"
   },
   "832438384": {
    "writer": "haugen",
@@ -658,7 +658,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-11-30T20:08:56.357Z",
+ "updated": "2026-11-30T21:13:09.917Z",
  "start": {
   "season": 2026,
   "week": 1
