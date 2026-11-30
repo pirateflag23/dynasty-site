@@ -1035,6 +1035,8 @@ async function main() {
       const curPrefixes = new Set(uvu.map((g) => slugW(weekLabel(g)) + "-"));
       for (const c of allChans) {
         if ([...curPrefixes].some((p) => c.name.startsWith(p))) continue;
+        // chats renamed with a game time ("12-1-1pm-...") keep "Week N: ..." in their topic
+        if (uvu.some((g) => String(c.topic || "").startsWith(`${weekLabel(g)}:`))) continue;
         if (c.parent_id === cat && c.type === 0 && /-at-/.test(c.name) && !live.has(c.id)) {
           await dc("DELETE", `/channels/${c.id}`).then(() => log(`removed old chat #${c.name}`)).catch((e) => /10003/.test(e.message) || log("delete failed", e.message));
         }

@@ -10,6 +10,7 @@ import { runGreeter, inspectGreeter } from "./greeter.js";
 import { runReporters, quotes, reporterStatus } from "./reporters.js";
 import { handleApply } from "./apply.js";
 import { runStreams } from "./streams.js";
+import { runGameTimes } from "./gametimes.js";
 
 const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
 const PAGES = "https://pirateflag23.github.io/dynasty-site/data/stories";
@@ -17,6 +18,7 @@ const REPO = "pirateflag23/dynasty-site";
 const WORKFLOW = "player-stats.yml";
 const ON_DECK_HOURS = 60; // keep in step with on_deck_delay_hours in discord.config.json
 const STREAMS_CRON = "1-59/2 * * * *"; // keep in step with dispatch/wrangler.jsonc
+const GAMETIMES_CRON = "15 1-23/4 * * *"; // every 4 hours (8pm, 12am, 4am, 8am, 12pm, 4pm ET): game times in matchup chat names
 const PR_HOURS = 30; // matches power_rankings.after_hours in discord.config.json
 
 async function getJson(url, init) {
@@ -87,6 +89,10 @@ export default {
   // Cron runs every 2 minutes: the Discord greeter and the sync check every time.
   // A second cron (odd minutes) runs only the #game-streams checker, so it gets its own subrequest budget.
   async scheduled(event, env, ctx) {
+    if (event.cron === GAMETIMES_CRON) {
+      ctx.waitUntil(runGameTimes(env, event.scheduledTime).then((x) => console.log("gametimes", JSON.stringify(x))).catch((e) => console.error("gametimes", String(e))));
+      return;
+    }
     if (event.cron === STREAMS_CRON) {
       ctx.waitUntil(runStreams(env, event.scheduledTime).then((x) => (x.posted?.length || x.errors?.length) && console.log("streams", JSON.stringify(x))).catch((e) => console.error("streams", String(e))));
       return;
@@ -103,6 +109,8 @@ export default {
     if (path === "/apply") return handleApply(req, env);
     // GET /streams: who is live right now and whether TD would post them (never posts).
     if (path === "/streams") { try { return Response.json(await runStreams(env, Date.now(), { dry: true })); } catch (e) { return new Response(String(e), { status: 502 }); } }
+    // GET /gametimes: what TD would rename right now (never renames or posts)
+    if (path === "/gametimes") { try { return Response.json(await runGameTimes(env, Date.now(), { dry: true })); } catch (e) { return new Response(String(e), { status: 502 }); } }
     if (path === "/quotes") return Response.json(await quotes(env), { headers: { "access-control-allow-origin": "*" } });
     if (path === "/reporters") { try { return Response.json(await reporterStatus(env)); } catch (e) { return new Response(String(e), { status: 502 }); } }
     if (path === "/greeter") {
