@@ -172,7 +172,8 @@
    "outlet": "Gamecocks Country Weekly",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Folksy optimist on PIRATE, predicted 7-5. Watch whether he protects home games and wins the Palmetto Bowl; diner old-timers are the running gag."
+    "2026 Wk 1: First column. Folksy optimist on PIRATE, predicted 7-5. Watch whether he protects home games and wins the Palmetto Bowl; diner old-timers are the running gag.",
+    "2026 Wk 2: PIRATE is an offense-first folk hero I'm rooting for; keep grading the defense and home-game protection hard."
    ]
   },
   "hookemfan44@832438364": {
@@ -263,7 +264,8 @@
    "outlet": "Cowboys Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Hyping JUMPER as a builder with a brutal schedule; predicted 7-5. Track Bedlam result and whether the booster grumbling grows or fades.}"
+    "2026 Wk 1: First column. Hyping JUMPER as a builder with a brutal schedule; predicted 7-5. Track Bedlam result and whether the booster grumbling grows or fades.}",
+    "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it."
    ]
   },
   "ntxblue1878@832438360": {
@@ -460,7 +462,9 @@
   "beat:g:831914554:832438320",
   "beat:g:831914554:832438360",
   "beat:g:831914553:832438407",
-  "beat:g:831914553:832438364"
+  "beat:g:831914553:832438364",
+  "beat:g:831914555:832438361",
+  "beat:g:831914555:832438377"
  ],
  "current": {
   "832438274": {
@@ -691,7 +695,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-01T15:51:41.575Z",
+ "updated": "2026-12-01T19:31:17.858Z",
  "start": {
   "season": 2026,
   "week": 1
