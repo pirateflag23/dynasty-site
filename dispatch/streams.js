@@ -170,8 +170,10 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
   if (!cr.ok) return { ok: false, why: `streamers.json ${cr.status}` };
   const cfg = await cr.json();
   if (cfg.paused || !cfg.channel_id) return { ok: true, paused: true };
-  const kw = (cfg.keyword || "thedynasty").toLowerCase();
-  const hit = (t) => t.toLowerCase().includes(kw);
+  // spaces/punctuation don't matter: "The Dynasty", "the-dynasty" and "TheDynasty" all count
+  const squash = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const kw = squash(cfg.keyword || "thedynasty");
+  const hit = (t) => squash(t).includes(kw);
   const roster = cfg.streamers || [];
 
   const state = await kvGet(env, "streams:live", {});
