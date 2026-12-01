@@ -33,6 +33,7 @@
     { "team": "Texas Tech",     "coach": "TEXACOTEA",     "twitch": "texacotea", "youtube": "@brentjohnson4182" },
     { "team": "UCLA",           "coach": "NOXP_LEGEND",   "twitch": "noxp_legend" },
     { "team": "USC",            "coach": "CJG",           "twitch": "lcjgl" },
+    { "team": "Washington",     "coach": "VICKTIM",       "twitch": "vicktim7" },
     { "team": "Wake Forest",    "coach": "SGT_LINGUS",    "twitch": "sgt_lingus" }
   ]
 }
