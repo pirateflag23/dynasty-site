@@ -204,6 +204,7 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
   const live = new Map();
   const checked = { twitch: false, youtube: false };
   const ytDone = new Set(); // posted YouTube ids confirmed finished
+  let ytGoneReset = false;
   const errors = [];
 
   // Twitch
@@ -227,7 +228,7 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
         ...[...byChan.keys()].map(ytRecent),
         ...ytRoster.map((s) => ytLivePage(ids[ytKey(s.youtube)] || ytKey(s.youtube))),
       ])).flat();
-      const posted = Object.keys(state).filter((k) => k.startsWith("yt:")).map((k) => k.slice(3));
+      const posted = Object.keys(state).filter((k) => k.startsWith("yt:") && !state[k].ended).map((k) => k.slice(3));
       const vids = await ytVideos(env, [...new Set([...recent, ...posted])]);
       for (const v of vids) {
         const p = byChan.get(v.snippet.channelId);
@@ -235,22 +236,27 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
         else if (state[`yt:${v.id}`] && (v.liveStreamingDetails?.actualEndTime || v.snippet.liveBroadcastContent === "none")) ytDone.add(`yt:${v.id}`);
       }
       // a posted video that vanished (deleted/private) counts as finished too
-      for (const id of posted) if (!vids.some((v) => v.id === id)) ytDone.add(`yt:${id}`);
+      // (videos.list sometimes drops a live video for one check, so it has to be missing twice in a row)
+      for (const id of posted) {
+        const st = state[`yt:${id}`];
+        if (vids.some((v) => v.id === id)) { if (st?.gone) { delete st.gone; ytGoneReset = true; } }
+        else if (st && !st.ended) { if (st.gone) ytDone.add(`yt:${id}`); else { st.gone = 1; ytGoneReset = true; } }
+      }
       checked.youtube = true;
     } catch (e) { errors.push(String(e)); }
   }
 
   if (dry) return { ok: !errors.length, dry: true, checked, errors, keyword: kw, youtube_channels: ytRoster.length,
     live: [...live.values()].map((s) => ({ team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, posts: hit(s.title) || !!state[s.key] })),
-    posted: Object.values(state).map((s) => ({ team: s.team, platform: s.platform, title: s.title, missing: !!s.missing })) };
+    posted: Object.values(state).filter((s) => !s.ended).map((s) => ({ team: s.team, platform: s.platform, title: s.title, missing: !!s.missing })) };
 
-  let changed = false;
+  let changed = ytGoneReset;
   const out = [];
 
   // New streams with the keyword → post. (A posted stream stays posted even if the keyword is later removed.)
   for (const [key, s] of live) {
     const st = state[key];
-    if (st) { if (st.missing) { delete st.missing; changed = true; } continue; }
+    if (st) { if (st.missing) { delete st.missing; changed = true; } continue; } // already posted (or ended): never post the same stream twice
     if (!hit(s.title)) continue;
     try {
       s.game = await gameFor(s.team);
@@ -262,8 +268,9 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
 
   // Posted streams no longer live → edit to Ended.
   for (const [key, st] of Object.entries(state)) {
-    if (live.has(key)) continue;
     const tooOld = now - Date.parse(st.started) > MAX_AGE_MS;
+    if (st.ended) { if (tooOld) { delete state[key]; changed = true; } continue; } // ended ids stay remembered until they age out
+    if (live.has(key)) continue;
     let over = tooOld || ytDone.has(key);
     if (!over && st.platform === "twitch" && checked.twitch) {
       if (!st.missing) { st.missing = now; changed = true; continue; }
@@ -275,7 +282,9 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
       await dc(env, "PATCH", `/channels/${cfg.channel_id}/messages/${st.msg}`, await card(st, true, link, st.missing || now));
       out.push(`ended ${st.team}`);
     } catch (e) { if (!/-> 404/.test(String(e))) { errors.push(String(e)); if (!tooOld) continue; } } // 404: post was deleted; drop it
-    delete state[key]; changed = true;
+    // Keep the id (marked ended) so a stream YouTube/Twitch briefly reports as live again isn't re-posted as new.
+    if (tooOld) delete state[key]; else { state[key] = { ...st, ended: now }; delete state[key].missing; delete state[key].gone; }
+    changed = true;
   }
 
   if (changed) await kvPut(env, "streams:live", state, 2 * 86400);
