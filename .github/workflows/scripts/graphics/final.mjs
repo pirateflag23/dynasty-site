@@ -1,6 +1,6 @@
 // The Dynasty #final box score graphic → PNG.
 // renderFinal({ week, date, away, home, siteLogo, colors }) → PNG Buffer
-//   away/home: { name, abbrev, rank, score, quarters:[q1..q4, ot?], coach, logo, stats:{...API team Stats}, leaders:[{ tag, name, line }] }
+//   away/home: { name, abbrev, rank, record, score, quarters:[q1..q4, ot?], coach, logo, stats:{...API team Stats}, leaders:[{ tag, name, line }] }
 import { fonts, esc, short, badge, BADGE_CSS, shoot, teamCols, lum } from "./common.mjs";
 const rgb = (h) => { const v = parseInt(h.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255]; };
 const near = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 110; };
@@ -28,7 +28,7 @@ function side(t, won, colors, align) {
     <div class="who">
       <div class="rk">${t.rank > 0 && t.rank <= 25 ? `#${t.rank}` : "&nbsp;"}</div>
       <div class="tn">${esc(short(t.name))}</div>
-      <div class="cn">${t.coach ? `<em>🎮 ${esc(t.coach)}</em>` : "<span>CPU</span>"}</div>
+      <div class="cn">${t.record ? `<b class="rec">${esc(t.record)}</b>` : ""}${t.coach ? `<em>🎮 ${esc(t.coach)}</em>` : "<span>CPU</span>"}</div>
     </div>
     <div class="sc">${t.score}</div>
   </div>`;
@@ -81,6 +81,8 @@ body{width:1200px;background:#0d0e0f;font-family:R,sans-serif;color:#ededee}
 .rk{font:800 20px RC;color:rgba(255,255,255,.75)}
 .tn{font:800 40px/1 RC;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 .cn{margin-top:8px}.cn em{font-style:normal;font:700 13px R;background:#cc0000;color:#fff;padding:2px 8px;border-radius:3px}.cn span{font:700 13px R;color:rgba(255,255,255,.55);letter-spacing:.1em}
+.cn{display:flex;align-items:center;gap:10px}.side.r .cn{justify-content:flex-end}.side.r .cn .rec{order:2}
+.cn .rec{font:700 22px/1 RC;color:rgba(255,255,255,.9);letter-spacing:.02em}
 .sc{flex:none;font:800 104px/1 RC;letter-spacing:-.02em;text-shadow:0 3px 10px rgba(0,0,0,.45)}
 .lost .sc{color:rgba(255,255,255,.45)}
 .won .sc::after{content:"";display:inline-block;width:0;height:0;border:12px solid transparent;vertical-align:middle;margin:0 0 0 8px}

@@ -492,8 +492,16 @@ async function main() {
       const { siteTeamColors } = await import("./graphics/common.mjs");
       const map = await logoMap();
       const coach = (sd) => { const t = g[sd], c = cfg.coaches?.[t.team]; return c && !/^\d{15,22}$/.test(c) ? c : t.user_name && t.user_name !== "CPU" ? disp(t.user_name) : ""; };
+      // Season W-L through this game (so replays of older finals show the record as it stood then).
+      const recordAt = (k) => {
+        const gs = games.filter((x) => x.played && x.week <= g.week && (x.home.team_key === k || x.away.team_key === k));
+        if (!gs.some((x) => x.key === g.key)) return teams.get(k)?.record || "";
+        const w = gs.filter((x) => (x.home.team_key === k ? x.home.score > x.away.score : x.away.score > x.home.score)).length;
+        const l = gs.filter((x) => (x.home.team_key === k ? x.home.score < x.away.score : x.away.score < x.home.score)).length;
+        return `${w}-${l}`;
+      };
       const team = (sd, B) => ({ name: g[sd].team, abbrev: B.Abbrev, rank: g[sd].rank_at_game, score: g[sd].score, quarters: B.Quarters || [],
-        coach: coach(sd), logo: logoFor(g[sd].team, map), stats: B.Stats || {}, leaders: leadersFor(b.Players, g[sd].team_key) });
+        record: recordAt(g[sd].team_key), coach: coach(sd), logo: logoFor(g[sd].team, map), stats: B.Stats || {}, leaders: leadersFor(b.Players, g[sd].team_key) });
       const name = `final-${g.key}.png`;
       const png = await renderFinal({
         week: weekLabel(g), date: [g.date, g.season || league.data.calendar_year].filter(Boolean).join(" · "),
