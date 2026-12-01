@@ -12,6 +12,7 @@
     { "team": "Florida State",  "coach": "PENGUIN",       "youtube": "@fsupenguin" },
     { "team": "Georgia",        "coach": "DCANADY",       "youtube": "@dcanady01" },
     { "team": "Indiana",        "coach": "LOCKDOWN",      "youtube": "@lockdownD05" },
+    { "team": "Iowa",           "coach": "JHUBBARD",      "twitch": "jeremehubbard" },
     { "team": "LSU",            "coach": "UNCHAINED",     "twitch": "unchtime" },
     { "team": "Louisville",     "coach": "CHOP",          "twitch": "zz_ch0p" },
     { "team": "Missouri",       "coach": "MAZEWORLD",     "twitch": "mikemaze86" },
