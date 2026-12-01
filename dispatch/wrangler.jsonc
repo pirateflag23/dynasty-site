@@ -7,6 +7,7 @@
   "account_id": "94040c1270d9dc5406fa79b47377f21f",
   "compatibility_date": "2026-11-16",
   "workers_dev": true,
+  "keep_vars": true, // don't wipe variables added in the Cloudflare dashboard on deploy
   "triggers": { "crons": ["*/2 * * * *", "1-59/2 * * * *", "15 */2 * * *"] } // second cron = #game-streams alerts (dispatch/streams.js), third = game times in matchup chat names (dispatch/gametimes.js)
   // KV "GREETER" (member list for leave logging) is added at deploy time by deploy-dispatch.yml
 }
