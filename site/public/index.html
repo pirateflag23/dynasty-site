@@ -1115,11 +1115,11 @@ function renderHome() {
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
       ${featureCards()}${tourCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
-      <section class="card"><h2 class="card-h">Top headlines <small>${esc(weekLabel(w))}</small></h2>
-        ${heads ? `<ul class="hl">${heads}</ul>` : '<div class="empty">Headlines appear once league games are played.</div>'}</section>
+      <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
-    <div class="col-right">${cfpCard()}${heismanCard()}${topClassesCard(10)}<section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section></div>
+    <div class="col-right">${cfpCard()}${heismanCard()}${topClassesCard(10)}<section class="card"><h2 class="card-h">Top headlines <small>${esc(weekLabel(w))}</small></h2>
+        ${heads ? `<ul class="hl">${heads}</ul>` : '<div class="empty">Headlines appear once league games are played.</div>'}</section></div>
   </div>`;
 }
 
