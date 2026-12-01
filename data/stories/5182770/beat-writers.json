@@ -273,7 +273,8 @@
    "outlet": "Sooners Recruiting Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on NTX. Picked 10-2 with losses at Alabama and A&M. Judge him by Red River and whether top visitors leave convinced."
+    "2026 Wk 1: First column on NTX. Picked 10-2 with losses at Alabama and A&M. Judge him by Red River and whether top visitors leave convinced.",
+    "2026 Wk 2: NTX: 2-0 start, beat a ranked team in front of top visitors. Still judging by Red River and whether recruits leave convinced. Keep 10-2 pick until Dallas."
    ]
   },
   "psusnoop@832438385": {
@@ -387,7 +388,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Reserve judgment on jhubbard83, probe staff and practice habits, remind readers the No. 18 ranking is unearned, and track who gets frustrated.",
-    "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting."
+    "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting.",
+    "2026 Wk 2: Iowa's ranking is a mirage. Track QB room friction, staff talk about recruiting, and whether the walk-throughs keep shrinking. Predicted 6-6 still stands."
    ]
   },
   "tim21wright@832438408": {
@@ -452,7 +454,9 @@
   "beat:hire:tim21wright:832438408:1567",
   "beat:g:831914534:832438337",
   "beat:g:831914534:832438312",
-  "beat:open:2026:tim21wright:832438408"
+  "beat:open:2026:tim21wright:832438408",
+  "beat:g:831914554:832438320",
+  "beat:g:831914554:832438360"
  ],
  "current": {
   "832438274": {
@@ -683,7 +687,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-01T05:00:53.166Z",
+ "updated": "2026-12-01T05:12:58.621Z",
  "start": {
   "season": 2026,
   "week": 1
