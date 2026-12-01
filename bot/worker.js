@@ -15,6 +15,7 @@ const RED = 0xc8102e, GOLD = 0xf2b134, BLUE = 0x2b6cb0, GREEN = 0x2f9e44;
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "GET" && new URL(req.url).pathname === "/pickem") return pickemDump(env, new URL(req.url).searchParams.get("round"));
+    if (req.method === "GET" && new URL(req.url).pathname === "/pkcheck") { const r = await fetch(`${API}/games/${new URL(req.url).searchParams.get("game")}`, { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } }); const t = await r.text(); let d = {}; try { d = JSON.parse(t); } catch {} return json({ status: r.status, league: d.league_id, played: d.data?.played, box: typeof d.data?.box_score, matchup: d.data?.matchup, raw: r.ok ? undefined : t.slice(0, 300) }); }
     if (req.method === "GET" && new URL(req.url).pathname === "/carousel") return carouselDump(env);
     if (req.method !== "POST") return new Response("The Dynasty bot is running.");
     const body = await req.text();

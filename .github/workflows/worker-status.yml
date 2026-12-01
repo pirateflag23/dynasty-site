@@ -3,13 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       paths: { description: "space-separated odl-dispatch paths", default: "greeter reporters" }
+      base: { description: "worker base URL", default: "https://odl-dispatch.jw1388954.workers.dev" }
       secrets: { description: "Also list secret NAMES set on odl-dispatch and pf-07 (never values)", type: boolean, default: false }
 jobs:
   status:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for p in ${{ inputs.paths || 'greeter reporters' }}; do echo "== /$p"; curl -s -m 60 "https://odl-dispatch.jw1388954.workers.dev/$p" | head -c 6000; echo; done
+          for p in ${{ inputs.paths || 'greeter reporters' }}; do echo "== /$p"; curl -s -m 60 "${{ inputs.base || 'https://odl-dispatch.jw1388954.workers.dev' }}/$p" | head -c 6000; echo; done
       - if: ${{ inputs.secrets }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
