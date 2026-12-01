@@ -137,6 +137,7 @@ async function handle(i, env) {
     case "top25": return top25(d);
     case "leaders": return leaders(d, opt(i, "category") || "passing", opt(i, "scope") || "all");
     case "rta": return rta(d);
+    case "rules": return rulesSheet(env);
     case "carousel": return carousel(i, d, env);
     default: return { content: "Unknown command." };
   }
@@ -270,6 +271,19 @@ async function leaders(d, cat, scope) {
   }[cat] || ((p) => p.v);
   const lines = rows.map((p, i) => `\`${lpad(i + 1, 2)}\` [${p.n}](${d.site(`player/${p.k}`)}) · ${p.p} · ${p.tn} — ${fmt(p)}`);
   return { embeds: [{ title: `${cat[0].toUpperCase() + cat.slice(1)} leaders · ${scope === "league" ? "League teams" : "All FBS"} · ${period}`, url: d.site("stats/players"), color: GOLD, description: lines.join("\n") || "No data yet" }] };
+}
+
+// /rules: the one-page rules sheet (rendered from site/public/rules.md by tools/rules-card/render.mjs)
+async function rulesSheet(env) {
+  const site = (env.SITE_URL || "https://thedynastycfb.com").replace(/\/$/, "");
+  const meta = await fetch(`${site}/rules/meta.json`, { cf: { cacheTtl: 300 } }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const q = meta.v ? `?v=${meta.v}` : "";
+  return {
+    embeds: [{ title: "TheDynasty · Rules & Guidelines", url: `${site}/#rules`, color: 0xc8102e, image: { url: `${site}/rules/rules.png${q}` } }],
+    components: [{ type: 1, components: [
+      { type: 2, style: 5, label: "PDF", url: `${site}/rules/rules.pdf${q}` },
+      { type: 2, style: 5, label: "Rules page", url: `${site}/#rules` }] }],
+  };
 }
 
 async function rta(d) {
