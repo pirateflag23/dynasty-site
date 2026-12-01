@@ -49,6 +49,7 @@ const TAGS = {
   upset: { label: "Upset Alert", icon: "🚨", c: "#ff3b3b" },
   ot: { label: "Overtime", icon: "🔥", c: "#b06bff" },
   half: { label: "Halftime", icon: "⏸️", c: "#4aa3ff" },
+  eyes: { label: "", icon: "👀", c: "#ededee" }, // emoji-only tag for "did you see that?"
 };
 const QS = ["Q1", "Q2", "Half", "Q3", "Q4", "OT"];
 const $ = (s) => document.querySelector(s);
@@ -108,7 +109,7 @@ function render() {
     <div class="row"><div><label id="la">Away</label><input id="a" inputmode="numeric" maxlength="3" placeholder="0"></div><div><label id="lh">Home</label><input id="h" inputmode="numeric" maxlength="3" placeholder="0"></div></div>
     <label>Quarter</label><div class="pills" id="q">${QS.map((q) => `<span class="pill${q === S.q ? " on" : ""}" data-q="${q}">${q}</span>`).join("")}</div>
     <div id="clockWrap"><label>Time left (optional)</label><input id="clock" inputmode="numeric" maxlength="5" placeholder="e.g. 1:12"></div>
-    <label>Tag</label><div class="pills" id="tag">${Object.entries(TAGS).map(([k, t]) => `<span class="pill${k === S.tag ? " on" : ""}" data-t="${k}" style="--on:${t.c}">${t.icon} ${t.label}</span>`).join("")}</div>
+    <label>Tag</label><div class="pills" id="tag">${Object.entries(TAGS).map(([k, t]) => `<span class="pill${k === S.tag ? " on" : ""}" data-t="${k}" style="--on:${t.c}">${t.icon}${t.label ? " " + t.label : ""}</span>`).join("")}</div>
     <label>Your name</label><select id="by"><option value="">Pick your name…</option>${coaches.map((n) => `<option${n === S.by ? " selected" : ""}>${esc(n)}</option>`).join("")}<option${S.by === "Guest" ? " selected" : ""}>Guest</option></select>
     <canvas id="prev" width="2400" height="996"></canvas>
     <button class="btn" id="go" disabled>Post to Discord</button>
@@ -154,7 +155,7 @@ async function draw() {
   x.fillStyle = "#000"; x.fillRect(0, 8, W, 92);
   x.textBaseline = "middle";
   x.font = '800 40px RC'; x.fillStyle = t.c; x.letterSpacing = "2px";
-  const head = `${t.icon} ${t.label.toUpperCase()}`; x.fillText(head, 30, 56);
+  const head = `${t.icon}${t.label ? " " + t.label.toUpperCase() : ""}`; x.fillText(head, 30, 56);
   const hw = x.measureText(head).width;
   x.font = '700 22px RC'; x.fillStyle = "#9a9b9e"; x.letterSpacing = "2px"; x.fillText(`${WEEK}${SEASON ? " · " + SEASON : ""}`.toUpperCase(), 30 + hw + 24, 57);
   // LIVE badge
@@ -202,7 +203,7 @@ async function post() {
   const blob = await new Promise((r) => $("#prev").toBlob(r, "image/png"));
   const g = S.game, t = TAGS[S.tag];
   const ra = rank(g.away), rh = rank(g.home);
-  const text = `${t.icon} **${t.label.toUpperCase()}** · ${ra ? "#" + ra + " " : ""}${g.away.team} ${S.a}, ${rh ? "#" + rh + " " : ""}${g.home.team} ${S.h} · ${qText()}`;
+  const text = `${t.icon}${t.label ? ` **${t.label.toUpperCase()}**` : ""} · ${ra ? "#" + ra + " " : ""}${g.away.team} ${S.a}, ${rh ? "#" + rh + " " : ""}${g.home.team} ${S.h} · ${qText()}`;
   const fd = new FormData();
   fd.append("data", JSON.stringify({ game: String(g.key), text, by: S.by }));
   fd.append("card", blob, "live.png");
