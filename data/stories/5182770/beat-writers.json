@@ -183,7 +183,8 @@
    "outlet": "The Oregon Register",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game."
+    "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game.",
+    "2026 Wk 2: TEXASFAN44's Oregon is talented but sloppy in the second half; I'm still waiting for real blueblood polish, not gift-wrapped turnovers."
    ]
   },
   "jcrue44@832438384": {
@@ -308,7 +309,8 @@
    "outlet": "Wake Forest Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Sgt_Lingus330 is new; judge him on process (third downs, turnovers, fourth-down calls) and on whether he wins the four circled games. Predicted 6-6."
+    "2026 Wk 1: First column. Sgt_Lingus330 is new; judge him on process (third downs, turnovers, fourth-down calls) and on whether he wins the four circled games. Predicted 6-6.",
+    "2026 Wk 2: Lingus: process sound, ball security awful (6 TO at Oregon, 22-30). Lopez's picks are the test; 6-6 prediction on life support."
    ]
   },
   "tsm_lockdownd05@832438319": {
@@ -456,7 +458,9 @@
   "beat:g:831914534:832438312",
   "beat:open:2026:tim21wright:832438408",
   "beat:g:831914554:832438320",
-  "beat:g:831914554:832438360"
+  "beat:g:831914554:832438360",
+  "beat:g:831914553:832438407",
+  "beat:g:831914553:832438364"
  ],
  "current": {
   "832438274": {
@@ -687,7 +691,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-01T05:16:29.667Z",
+ "updated": "2026-12-01T05:39:11.275Z",
  "start": {
   "season": 2026,
   "week": 1
