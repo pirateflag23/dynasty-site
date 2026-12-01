@@ -395,6 +395,7 @@ async function main() {
     if (nowW != null) {
       const wg = games.filter((g) => g.week === nowW && isUserGame(g)), label = weekLabel(open.find((g) => g.week === nowW));
       await gameOfTheWeek(X, wg, label).catch((e) => log(`GOTW failed: ${e.message}`));
+      if (!DRY && state.gotw_games) await writeFile("data/gotw.json", JSON.stringify(state.gotw_games, null, 1)).catch(() => {});
       await pickem(X, wg, label, nowW).catch((e) => log(`Pick'em failed: ${e.message}`));
     }
     await powerRankings(X).catch((e) => log(`Power rankings failed: ${e.message}`));

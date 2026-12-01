@@ -64,6 +64,8 @@ export async function gameOfTheWeek(x, weekGames, label) {
     const score = (g) => [g.home, g.away].reduce((a, t) => a + (rank(t.team_key) ? 26 - rank(t.team_key) : 0) + pct(t.team_key) * 20 + (make.get(t.team_key) || 0) / 5, 0)
       + (g.kind === "user_vs_user" ? 100 : 0) + (x.rivalryName(g) ? 15 : 0);
     const g = [...weekGames].sort((a, b) => score(b) - score(a))[0];
+    // Remember the pick so the site only badges the real Game of the Week (data/gotw.json).
+    x.state.gotw_games = { ...(x.state.gotw_games || {}), [g.key]: `${x.cur.season} ${label}` };
     const map = await x.logoMap();
     const A = { ...side(x, g.away, map), make: make.get(g.away.team_key) ?? null }, H = { ...side(x, g.home, map), make: make.get(g.home.team_key) ?? null };
     const series = await seriesFor(x, g);

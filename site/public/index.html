@@ -1002,6 +1002,9 @@ function gameContext(g) {
   return out;
 }
 
+// Game of the Week picks written by the Discord bot (data/gotw.json: { gameKey: "2026 Week 1" }).
+let GOTW = null, gotwP = null;
+const gotwLoad = () => (gotwP ??= fetch("https://pirateflag23.github.io/dynasty-site/data/gotw.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => (GOTW = j)));
 function heroBadges(g, h, b) {
   const out = [];
   const cx = gameContext(g);
@@ -1009,7 +1012,7 @@ function heroBadges(g, h, b) {
   if (cx.rivalry) out.push(["gold", `⚔️ ${cx.rivalry}`]);
   const ra = g.away.rank_at_game, rh = g.home.rank_at_game, ranked = (r) => r > 0 && r <= 25;
   const margin = Math.abs(g.home.score - g.away.score);
-  if (g.kind === "user_vs_user") out.push(["gold", "Game of the week"]);
+  if (GOTW && GOTW[g.key]) out.push(["gold", "Game of the week"]); // only the game TD picked for #game-of-the-week
   if (h.upset) out.push(["hot", "Upset"]);
   if (ranked(ra) && ranked(rh)) out.push(["", "Ranked matchup"]);
   const q = b?.Home?.Quarters || [];
@@ -1065,6 +1068,7 @@ function heroCard(g) {
 // Adds the line score, players of the game, OT badge and (for Spotlight) a stadium photo if one exists.
 async function heroEnrich(g) {
   const el = document.getElementById("hero"); if (!el) return;
+  if (!GOTW) gotwLoad().then(() => { const hb = document.getElementById("hero-badges"); if (hb && GOTW[g.key]) (g.has_box_score ? loadGame(g).catch(() => null) : Promise.resolve(null)).then((f) => { if (document.getElementById("hero-badges")) document.getElementById("hero-badges").innerHTML = heroBadges(g, headline(g), f?.box_score || null); }); });
   if (g.has_box_score) {
     const full = await loadGame(g).catch(() => null);
     const b = full?.box_score;
