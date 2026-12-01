@@ -15,7 +15,6 @@ const RED = 0xc8102e, GOLD = 0xf2b134, BLUE = 0x2b6cb0, GREEN = 0x2f9e44;
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "GET" && new URL(req.url).pathname === "/pickem") return pickemDump(env, new URL(req.url).searchParams.get("round"));
-    if (req.method === "GET" && new URL(req.url).pathname === "/pkcheck") { const r = await fetch(`${API}/games/${new URL(req.url).searchParams.get("game")}`, { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } }); const t = await r.text(); let d = {}; try { d = JSON.parse(t); } catch {} return json({ status: r.status, league: d.league_id, played: d.data?.played, box: typeof d.data?.box_score, matchup: d.data?.matchup, raw: r.ok ? undefined : t.slice(0, 300) }); }
     if (req.method === "GET" && new URL(req.url).pathname === "/carousel") return carouselDump(env);
     if (req.method !== "POST") return new Response("The Dynasty bot is running.");
     const body = await req.text();
@@ -61,9 +60,9 @@ async function pick(i, env) {
   if (!env.PICKS) return { content: "Pick'em storage isn't set up yet." };
   const [, round, game, team, tname] = i.data.custom_id.split("|");
   const u = i.member?.user || i.user, uid = u.id, name = i.member?.nick || u.global_name || u.username;
-  try { // locked once the game has been played
+  try { // locked once the game has been played (ignore lookups that land on another league's game)
     const r = await fetch(`${API}/games/${game}`, { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } });
-    if (r.ok) { const g = (await r.json()).data || {}; if (g.played || g.box_score) return { content: `🔒 That game's already been played. Picks are locked.` }; }
+    if (r.ok) { const g = (await r.json()).data || {}; const same = [g.home?.team_key, g.away?.team_key].map(String).includes(String(team)); if (same && g.played === true) return { content: `🔒 That game's already been played. Picks are locked.` }; }
   } catch { /* if the API is down, take the pick */ }
   const k = `pk:${round}:${uid}`;
   const cur = (await env.PICKS.get(k, "json")) || { name, picks: {} };
