@@ -1388,7 +1388,7 @@ function renderStandings() {
   $("#uo").onclick = () => { standingsUsersOnly = !standingsUsersOnly; renderStandings(); };
   wireScn(renderStandings);
   if (!WIRE) wireLoad().then((w) => { if (w?.cfp && location.hash.replace(/^#/, "") === "standings") renderStandings(); });
-  leagueSideCards().then((h) => { const el = $("#std-top"); if (el && h && !el.dataset.side) { el.dataset.side = 1; el.insertAdjacentHTML("beforeend", h); } });
+  leagueSideCards().then((h) => { const el = $("#std-top"); if (el && h && !el.dataset.side) { el.dataset.side = 1; el.insertAdjacentHTML("beforeend", h); } if (pkJump) { pkJump = false; const c = $("#pickem-card"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 }
 
 /* ---------- recruiting ---------- */
@@ -2758,7 +2758,7 @@ async function leagueSideCards() {
   const mv = (m) => (m == null ? '<span class="cfp-d up">NEW</span>' : m > 0 ? `<span class="cfp-d up">▲${m}</span>` : m < 0 ? `<span class="cfp-d dn">▼${-m}</span>` : "–");
   const prC = pr?.rows?.length ? `<section class="card"><h2 class="card-h">Coach power rankings <small>${esc(pr.label || "")}</small></h2><table class="tbl"><tbody>${pr.rows.map((r) => `<tr class="pr-row"><td style="width:28px;font-weight:800">${r.pos}</td><td style="width:40px">${mv(r.move)}</td>
     <td style="text-align:left"><div class="team-cell">${badge(r.name)}<span class="nm">${tLink(r.name, r.k)} <small style="display:inline;margin:0">${esc(r.coach)} · ${esc(r.record)}</small></span></div><small>${esc(r.blurb || "")}</small></td></tr>`).join("")}</tbody></table></section>` : "";
-  const pkC = pk?.rows?.length ? `<section class="card"><h2 class="card-h">Pick'em standings <small>${esc(String(pk.season || ""))}</small></h2><table class="tbl"><thead><tr><th></th><th style="text-align:left">Player</th><th>W</th><th>L</th><th>Last</th></tr></thead><tbody>${pk.rows.map((r) => `<tr><td>${r.rank}</td><td style="text-align:left">${esc(r.name)}${r.perfect ? " ⭐" : ""}</td><td><b>${r.w}</b></td><td>${r.l}</td><td>${esc(r.last || "–")}</td></tr>`).join("")}</tbody></table><div class="cfp-legend">Make your picks in the #pickem channel on Discord.</div></section>` : "";
+  const pkC = pk ? `<section class="card" id="pickem-card"><h2 class="card-h">Pick'em standings <small>${esc(String(pk.season || ""))}</small></h2><table class="tbl"><thead><tr><th></th><th style="text-align:left">Player</th><th>W</th><th>L</th><th>Last</th></tr></thead><tbody>${pk.rows.map((r) => `<tr><td>${r.rank}</td><td style="text-align:left">${esc(r.name)}${r.perfect ? " ⭐" : ""}</td><td><b>${r.w}</b></td><td>${r.l}</td><td>${esc(r.last || "–")}</td></tr>`).join("")}</tbody></table>${pk.rows.length ? "" : '<div class="empty">Standings show up once the first week is graded.</div>'}<div class="cfp-legend">Make your picks in the #pickem channel on Discord. Force wins don't count.</div></section>` : "";
   return prC + pkC;
 }
 
@@ -3053,7 +3053,9 @@ async function renderTemperature(q = {}) {
 }
 
 const ROUTES = { home: renderHome, scores: renderScores, standings: renderStandings, recruiting: renderRecruiting, news: () => { document.title = `News · ${CONFIG.SITE_NAME}`; renderNews(); }, rules: renderRules, apply: renderApply };
+let pkJump = false;
 function route() {
+  if (location.hash === "#standings/pickem") { pkJump = true; history.replaceState(null, "", "#standings"); }
   if (!WIRE && D.league) wireLoad().then(() => { if (WIRE && /^#?(recruiting(\/(portal|crystal))?\/?|home|standings\/cfp|feature\/\w+)?$/.test(location.hash)) route(); });
   const name = location.hash.slice(1);
   const tm = name.match(/^team\/(\d+)$/), gm = name.match(/^game\/(\d+)$/), rm = name.match(/^recruit\/(\d+)$/), pm = name.match(/^player\/(\d+)$/);

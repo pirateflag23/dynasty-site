@@ -100,37 +100,60 @@ export async function pickem(x, weekGames, label, weekNum) {
   if (x.seen(key) && !x.replay("pickem")) return;
   if (x.seeding && !x.replay("pickem")) { x.mark(key); return; }
 
-  // 1) grade every earlier round whose games are all played
-  let recap = null;
+  // Force wins don't count: a game marked played with no box score (or listed in discord.config.json
+  // pickem.void) is voided for everyone. Scores are re-tallied from saved results every run, so a game
+  // that's flagged as a force win later is taken off retroactively.
+  const voidList = new Set((x.cfg.pickem?.void || []).map(String));
+  const gameBy = new Map(x.games.map((g) => [String(g.key), g]));
+  const isVoid = (k) => { const g = gameBy.get(String(k)); return voidList.has(String(k)) || (!!g && g.played && g.has_box_score === false); };
+
+  // 1) grade every earlier round whose games are all played (save each player's right/wrong per game)
   for (const [rid, r] of Object.entries(st.rounds)) {
     if (r.done || rid === round) continue;
     const gs = r.games.map((k) => x.games.find((g) => g.key === k)).filter(Boolean);
     if (gs.some((g) => !g.played)) continue;
     const picks = await fetchPicks(x, rid);
     if (!picks) continue; // bot unreachable: try again next sync
-    const scores = {};
+    const res = {};
     for (const [uid, p] of Object.entries(picks)) {
-      let c = 0, n = 0;
+      const out = {};
       for (const g of gs) {
         const pk = p.picks?.[g.key]; if (pk == null) continue;
-        n++; const win = g.home.score > g.away.score ? g.home.team_key : g.away.score > g.home.score ? g.away.team_key : null;
-        if (win != null && String(win) === String(pk)) c++;
+        const win = g.home.score > g.away.score ? g.home.team_key : g.away.score > g.home.score ? g.away.team_key : null;
+        out[g.key] = win != null && String(win) === String(pk) ? 1 : 0;
       }
-      if (!n) continue;
-      const t = (st.totals[uid] ??= { name: p.name, w: 0, l: 0 }); t.name = p.name; t.w += c; t.l += n - c;
-      scores[uid] = [c, n];
+      if (Object.keys(out).length) res[uid] = { name: p.name, r: out };
     }
     r.done = true;
-    st.history.push({ round: rid, label: r.label, games: gs.length, scores });
-    const best = Object.entries(scores).sort((a, b) => b[1][0] - a[1][0]);
-    if (best.length) recap = { label: r.label, best: best.filter((s) => s[1][0] === best[0][1][0]).map(([u]) => st.totals[u].name), score: `${best[0][1][0]}/${gs.length}`, n: best.length };
+    st.history.push({ round: rid, season: x.cur.season, label: r.label, games: gs.map((g) => g.key), res, fresh: true });
   }
-  st.history = st.history.slice(-40);
-  const lastH = st.history[st.history.length - 1];
+  st.history = st.history.slice(-60);
+
+  // re-tally this season from saved results (drops voided games)
+  st.totals = {};
+  let recap = null;
+  for (const h of st.history) {
+    if (!h.res || String(h.season) !== String(x.cur.season)) continue;
+    const live = h.games.filter((k) => !isVoid(k));
+    h.scores = {};
+    for (const [uid, p] of Object.entries(h.res)) {
+      const ks = Object.keys(p.r).filter((k) => !isVoid(k)); if (!ks.length) continue;
+      const c = ks.reduce((a, k) => a + p.r[k], 0);
+      h.scores[uid] = [c, ks.length];
+      const t = (st.totals[uid] ??= { name: p.name, w: 0, l: 0 }); t.name = p.name; t.w += c; t.l += ks.length - c;
+    }
+    h.n = live.length; h.voided = h.games.length - live.length;
+    if (h.fresh) {
+      delete h.fresh;
+      const best = Object.entries(h.scores).sort((a, b) => b[1][0] - a[1][0]);
+      if (best.length) recap = { label: h.label, best: best.filter((s) => s[1][0] === best[0][1][0]).map(([u]) => st.totals[u].name), score: `${best[0][1][0]}/${h.n}`, n: best.length };
+    }
+  }
+  const lastH = [...st.history].reverse().find((h) => h.scores && String(h.season) === String(x.cur.season));
   const rows = Object.entries(st.totals).map(([uid, t]) => ({ uid, ...t })).sort((a, b) => b.w - a.w || a.l - b.l || a.name.localeCompare(b.name));
-  rows.forEach((r, i) => { r.rank = i && rows[i - 1].w === r.w && rows[i - 1].l === r.l ? rows[i - 1].rank : i + 1; const s = lastH?.scores?.[r.uid]; r.last = s ? `${s[0]}/${s[1]}` : ""; r.perfect = !!s && s[0] === lastH.games && s[1] === lastH.games; });
+  rows.forEach((r, i) => { r.rank = i && rows[i - 1].w === r.w && rows[i - 1].l === r.l ? rows[i - 1].rank : i + 1; const s = lastH?.scores?.[r.uid]; r.last = s ? `${s[0]}/${s[1]}` : ""; r.perfect = !!s && s[0] === lastH.n && s[1] === lastH.n && lastH.n > 0; });
   await mkdir(`data/pickem`, { recursive: true });
-  await writeFile(`data/pickem/${x.lid}.json`, JSON.stringify({ updated: new Date().toISOString(), season: x.cur.season, rows: rows.map(({ uid, ...r }) => r), history: st.history.slice(-12).map((h) => ({ round: h.round, label: h.label, games: h.games, best: Math.max(0, ...Object.values(h.scores).map((s) => s[0])) })) }));
+  await writeFile(`data/pickem/${x.lid}.json`, JSON.stringify({ updated: new Date().toISOString(), season: x.cur.season, rows: rows.map(({ uid, ...r }) => r), history: st.history.filter((h) => h.scores && String(h.season) === String(x.cur.season)).slice(-12).map((h) => ({ round: h.round, label: h.label, games: h.n, voided: h.voided || 0, best: Math.max(0, ...Object.values(h.scores).map((s) => s[0])) })) }));
 
   // 2) standings (once something's been graded)
   if (rows.length) {
@@ -141,7 +164,8 @@ export async function pickem(x, weekGames, label, weekNum) {
 
   // 3) this week's slate with buttons (5 games per message)
   // only games not played yet (picks on played games are locked anyway)
-  const list = [...weekGames].filter((g) => !g.played).sort((a, b) => (a.kind === "user_vs_user" ? 0 : 1) - (b.kind === "user_vs_user" ? 0 : 1));
+  // user vs user games only (no CPU opponents), and only ones not played yet
+  const list = weekGames.filter((g) => g.kind === "user_vs_user" && !g.played);
   if (!list.length) { x.mark(key); return; }
   st.rounds[round] = { label, games: list.map((g) => g.key), done: false };
   const map = await x.logoMap();
@@ -152,6 +176,8 @@ export async function pickem(x, weekGames, label, weekNum) {
   if (x.cfg.graphics?.pickem !== false) try { const { renderPickSlate } = await lg(); head = { ...png("pickem.png", await renderPickSlate({ week: label, sub: `${G.length} games · ${x.cur.season} season`, games: G, siteLogo: x.siteLogo(), colors: await x.colors() }), `🏈 Pick'em · ${label}`, GOLD) }; } catch (e) { x.log(`Pick'em slate graphic failed: ${e.message}`); }
   if (!(await x.send(ch, { ...head, components: rowsFor(0) }))) return;
   for (let i = 5; i < G.length; i += 5) await x.send(ch, { content: `Games ${i + 1}–${Math.min(G.length, i + 5)}`, components: rowsFor(i) });
+  // leaderboard link at the bottom of every week
+  await x.send(ch, { content: "📊 **Pick'em leaderboard** · season standings update after each week is graded. Force wins don't count.", components: [{ type: 1, components: [{ type: 2, style: 5, label: "View leaderboard", url: x.site("standings/pickem") }] }] });
   x.mark(key); x.log(`posted ${key}`);
 }
 async function fetchPicks(x, round) {
