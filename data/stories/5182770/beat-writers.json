@@ -55,8 +55,10 @@
    "outlet": "Washington Sunday Edition",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on BWEB1021. Sunny and loyal. Predicted 10-3 with a top-five upset. Circle Indiana and Oregon finish; frame losses as growth, never criticize him."
-   ]
+    "2026 Wk 1: First column on BWEB1021. Sunny and loyal. Predicted 10-3 with a top-five upset. Circle Indiana and Oregon finish; frame losses as growth, never criticize him.",
+    "2026 Wk 2: Loyal farewell; he built something real. Next Washington column: sunny new-era outlook, Indiana/Oregon circles now belong to the CPU."
+   ],
+   "ended": "2026 Wk 2"
   },
   "crystal_seth5@832438299": {
    "gt": "Crystal_Seth5",
@@ -134,7 +136,8 @@
    "outlet": "The Texas Tech Bulletin",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds."
+    "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds.",
+    "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming."
    ]
   },
   "gatorz0806@832438308": {
@@ -234,7 +237,8 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Total CJG loyalist: blame schedule, players, and luck first. Predicted 9-3 over the twelve listed games. Keep quoting him; he's the sharpest mind on the staff."
+    "2026 Wk 1: First column. Total CJG loyalist: blame schedule, players, and luck first. Predicted 9-3 over the twelve listed games. Keep quoting him; he's the sharpest mind on the staff.",
+    "2026 Wk 2: CJG is the sharpest mind on the staff; credit players and luck first, quote him freely, and keep the 9-3 prediction on the record."
    ]
   },
   "mikemaze86@832438344": {
@@ -427,7 +431,10 @@
   "beat:rec:832438384:1567",
   "beat:rec:832438281:1567",
   "beat:rec:832438299:1567",
-  "beat:rec:832438366:1567"
+  "beat:rec:832438366:1567",
+  "beat:exit:bweb1021:832438408:1567",
+  "beat:g:831914556:832438387",
+  "beat:g:831914556:832438398"
  ],
  "current": {
   "832438274": {
@@ -646,19 +653,12 @@
    "outlet": "Wake Forest Insider",
    "since": "2026 Wk 1",
    "coach": "LINGUS"
-  },
-  "832438408": {
-   "writer": "fortune",
-   "by": "Danica Fortune",
-   "outlet": "Washington Sunday Edition",
-   "since": "2026 Wk 1",
-   "coach": "BWEBB1022"
   }
  },
  "seasons": [
   2026
  ],
- "updated": "2026-11-30T23:16:52.356Z",
+ "updated": "2026-12-01T00:53:03.963Z",
  "start": {
   "season": 2026,
   "week": 1
