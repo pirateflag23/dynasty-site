@@ -93,7 +93,8 @@ export async function gameOfTheWeek(x, weekGames, label) {
 export async function pickem(x, weekGames, label, weekNum) {
   const ch = x.pickChannel(x.cfg.channels.pickem);
   if (!ch) return;
-  const st = (x.state.pickem ??= { rounds: {}, totals: {}, history: [] });
+  const st = (x.state.pickem ??= {});
+  st.rounds ??= {}; st.totals ??= {}; st.history ??= [];
   const round = `${x.cur.season}-w${weekNum}`;
   const key = `pickem:${round}`;
   if (x.seen(key) && !x.replay("pickem")) return;
@@ -139,7 +140,8 @@ export async function pickem(x, weekGames, label, weekNum) {
   }
 
   // 3) this week's slate with buttons (5 games per message)
-  const list = [...weekGames].sort((a, b) => (a.kind === "user_vs_user" ? 0 : 1) - (b.kind === "user_vs_user" ? 0 : 1));
+  // only games not played yet (picks on played games are locked anyway)
+  const list = [...weekGames].filter((g) => !g.played).sort((a, b) => (a.kind === "user_vs_user" ? 0 : 1) - (b.kind === "user_vs_user" ? 0 : 1));
   if (!list.length) { x.mark(key); return; }
   st.rounds[round] = { label, games: list.map((g) => g.key), done: false };
   const map = await x.logoMap();
