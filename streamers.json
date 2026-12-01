@@ -29,7 +29,7 @@
     { "team": "Tennessee",      "coach": "XCOMEBACKKID",  "twitch": "xcomebackid" },
     { "team": "Texas",          "coach": "JCRUE",         "twitch": "jcrue44" },
     { "team": "Texas A&M",      "coach": "PSUSNOOP",      "youtube": "@psusnoop" },
-    { "team": "Texas Tech",     "coach": "TEXACOTEA",     "youtube": "@brentjohnson4182" },
+    { "team": "Texas Tech",     "coach": "TEXACOTEA",     "twitch": "texacotea", "youtube": "@brentjohnson4182" },
     { "team": "UCLA",           "coach": "NOXP_LEGEND",   "twitch": "noxp_legend" },
     { "team": "USC",            "coach": "CJG",           "twitch": "lcjgl" },
     { "team": "Wake Forest",    "coach": "SGT_LINGUS",    "twitch": "sgt_lingus" }
