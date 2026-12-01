@@ -58,6 +58,9 @@ const car = await readJson(`${DIR}/carousel.json`, { moves: [], pending: [] });
 const beat = await readJson(`${DIR}/beat-writers.json`, {}); // who covers each league team (beat-writers.mjs)
 const beatArc = await readJson(`${DIR}/beat-${cur?.season ?? ""}.json`, { articles: [] });
 const byKey = new Map(standings.data.map((t) => [t.team_key, t]));
+const norm = (n) => String(n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const rivalOf = new Map();
+for (const [a, b, name] of (await readJson("rivalries.json", { rivalries: [] })).rivalries || []) { rivalOf.set(`${norm(a)}|${norm(b)}`, name); rivalOf.set(`${norm(b)}|${norm(a)}`, name); }
 // gamertag (the site swaps in the server nickname); posts use the nickname the league knows him by
 const coachOf = (name, tk) => members.data.find((m) => m.team_key === tk)?.user_name || "the coach";
 const coachNames = Object.fromEntries(Object.entries(await readJson("data/coach-names.json", {})).map(([g, n]) => [g.toLowerCase(), n]));
@@ -84,23 +87,34 @@ const pollRank = (t) => (t?.rank && t.rank <= 25 ? t.rank : null); // the API ra
 function compute(tk) {
   const t = byKey.get(tk), gl = gameLog(tk), last = gl.at(-1), factors = [], rank = pollRank(t);
   const stars = t.prestige_stars ?? 2.5, E = 0.25 + 0.12 * stars, gp = t.wins + t.losses;
-  let x = 45;
+  // Calibration (Dec 2026): one loss should never pin a fan base at 99. The record gap is weighted by how
+  // much season is in the books (25% after 1 game, full weight by game 8), single results move it a few
+  // degrees, and the week-to-week swing is capped further down.
+  let x = 50;
+  const W = gp ? t.wins / gp : null;
   if (gp) {
-    const W = t.wins / gp, gap = (E - W) * (gp >= 4 ? 120 : 70);
-    x = 50 + gap;
+    const weight = Math.max(0.25, Math.min(1, gp / 8));
+    x += (E - W) * 60 * weight;
     factors.push(`${t.record} ${W >= E + 0.1 ? "beats" : W <= E - 0.1 ? "falls short of" : "is about"} what a ${stars}-star program expects`);
-  } else factors.push(phase === "offseason" ? "Offseason: last season still sets the mood" : "No games yet");
+  } else { x = 45; factors.push(phase === "offseason" ? "Offseason: last season still sets the mood" : "No games yet"); }
   // streak
   let s = 0; for (let i = gl.length - 1; i >= 0 && gl[i].win === gl.at(-1).win; i--) s++;
   if (last && !off) {
-    if (last.win) { x -= Math.min(16, 4 * s); if (s >= 3) factors.push(`Won ${s} straight`); }
-    else { x += Math.min(28, 7 * s); factors.push(s >= 2 ? `Lost ${s} straight` : `Lost to ${last.opp}`); }
     const m = Math.abs(last.us - last.them);
-    if (!last.win && m >= 21) { x += 8; factors.push(`Blown out by ${m}`); }
     const myR = last.myRank <= 25 ? last.myRank : null, opR = last.oppRank <= 25 ? last.oppRank : null;
-    if (!last.win && myR && !opR) { x += 8; factors.push("Upset by an unranked team"); }
-    if (last.win && opR) { x -= 8; factors.push(`Beat No. ${opR} ${last.opp}`); }
-    if (last.win && m >= 28) x -= 3;
+    const rival = rivalOf.get(`${norm(byKey.get(tk)?.name)}|${norm(last.opp)}`);
+    if (last.win) {
+      x -= Math.min(12, 3 * s); if (s >= 3) factors.push(`Won ${s} straight`);
+      if (opR) { x -= 6; factors.push(`Beat No. ${opR} ${last.opp}`); }
+      if (rival) { x -= 4; factors.push(`Won the ${rival}`); }
+      if (m >= 28) x -= 2;
+    } else {
+      x += s >= 2 ? Math.min(20, 5 * s) : opR ? 2 : 5;
+      factors.push(s >= 2 ? `Lost ${s} straight` : `Lost to ${opR ? `No. ${opR} ` : ""}${last.opp}`);
+      if (m >= 21) { x += 3; factors.push(`Blown out by ${m}`); }
+      if (myR && !opR) { x += 6; factors.push("Upset by an unranked team"); }
+      if (rival) { x += 5; factors.push(`Lost the ${rival}`); }
+    }
   }
   // won the last game of the whole season (the title game): champions
   if (last?.win && last.week === lastWeek && (off || last.week >= 19)) { x -= 18; factors.unshift("National champions"); }
@@ -119,9 +133,14 @@ function compute(tk) {
   else if (arrived) { x -= 15; factors.unshift(`New coach: ${arrived.gt} (from ${arrived.from_name || "outside the league"})`); }
   const cr = classRank(tk);
   if (off || pre) { if (cr && cr <= 10) { x -= 8; factors.push(`No. ${cr} recruiting class`); } else if (cr && cr > 50) { x += 5; factors.push(`Recruiting class ranks No. ${cr}`); } }
-  x = Math.max(2, Math.min(99, Math.round(x)));
-  const temp = was?.temp != null && was.period !== cur.id ? Math.round(0.72 * x + 0.28 * was.temp) : was?.period === cur.id && was?.raw === x ? was.temp : x;
-  return { t, gl, last, temp, raw: x, factors: factors.slice(0, 5), streak: last ? `${last.win ? "W" : "L"}${s}` : null, cr };
+  // 90+ ("Boiling over") has to be earned: a 3-game skid, or a record well below expectations a third of the way in
+  const disaster = (last && !last.win && s >= 3) || (gp >= 4 && W <= E - 0.3) || leaving;
+  x = Math.max(2, Math.min(disaster ? 99 : 89, Math.round(x)));
+  // base = last period's reading (kept across reruns of the same period, so a rerun never skips the smoothing)
+  const base = was ? (was.period !== cur.id ? was.temp : was.base ?? (was.history || []).filter((h) => h.p !== cur.id).at(-1)?.temp ?? null) : null;
+  let temp = base != null ? Math.round(0.72 * x + 0.28 * base) : x;
+  if (base != null && !leaving) temp = Math.max(base - 15, Math.min(base + 15, temp)); // one advance moves it 15° at most
+  return { t, gl, last, temp, raw: x, base, factors: factors.slice(0, 5), streak: last ? `${last.win ? "W" : "L"}${s}` : null, cr };
 }
 
 // ---------- feed writer ----------
@@ -260,7 +279,7 @@ async function doTeam(tk) {
   const b = band(c.temp);
   const history = [...(was?.history || []).filter((h) => h.p !== cur.id), { p: cur.id, label: cur.season_text, temp: c.temp }].slice(-40);
   const keepSig = PAUSED && was?.feed && was.sig !== sig ? was.sig : sig; // paused: remember the old sig so the feed is rewritten once unpaused
-  out.teams[tk] = { name: c.t.name, nickname: c.t.nickname, coach: coachOf(c.t.name, tk), record: c.t.record, rank: pollRank(c.t), temp: c.temp, raw: c.raw, period: cur.id,
+  out.teams[tk] = { name: c.t.name, nickname: c.t.nickname, coach: coachOf(c.t.name, tk), record: c.t.record, rank: pollRank(c.t), temp: c.temp, raw: c.raw, base: c.base, period: cur.id,
     band: b[1], mood: b[2], factors: c.factors, prevTemp: history.length > 1 ? history.at(-2).temp : null, history, sig: keepSig, feed, updated: was?.sig === sig || (PAUSED && was?.feed) ? was.updated : new Date().toISOString() };
 }
 { const q = [...userTeams]; await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await doTeam(q.shift()); })); }
