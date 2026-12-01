@@ -15,7 +15,10 @@ const LOGO_BASE = "https://dynasty-proxy.jw1388954.workers.dev";
 const DC = "https://discord.com/api/v10";
 const GRACE_MS = 4 * 60e3;          // a Twitch stream must be gone this long before it's called ended (covers quick reconnects)
 const MAX_AGE_MS = 18 * 3600e3;     // forget anything older than this, ended or not
-const COLOR = { twitch: 0x9146ff, youtube: 0xff0000, ended: 0x4f545c };
+const COLOR = { twitch: 0x9146ff, youtube: 0xff0000, ended: 0x4f545c, live: 0xcc0000 }; // live cards wear TheDynasty red
+const SITE = "https://thedynastycfb.com";
+const BRAND_ICON = `${SITE}/logo.png`;
+const GOTW_URL = "https://pirateflag23.github.io/dynasty-site/data/gotw.json";
 const NAME = { twitch: "Twitch", youtube: "YouTube" };
 
 const kvGet = async (env, k, d) => { try { return (await env.GREETER.get(k, "json")) ?? d; } catch { return d; } };
@@ -135,6 +138,22 @@ const ytStream = (v) => {
     image: (t.maxres || t.standard || t.high || t.medium || {}).url || "" };
 };
 
+// ---------- league game for a stream ----------
+// The streamer's next unplayed game (the one they're playing now): "Week 1 · #4 Georgia at #6 Miami", plus a GOTW flag.
+async function gameFor(team) {
+  try {
+    const [sch, gotw] = await Promise.all([
+      fetch(`${LOGO_BASE}/v1/schedule`).then((r) => (r.ok ? r.json() : null)),
+      fetch(GOTW_URL, { cf: { cacheTtl: 300 } }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    ]);
+    const t = team.toLowerCase(), mine = (g) => [g.home?.team, g.away?.team].some((n) => String(n).toLowerCase() === t);
+    const g = (sch?.data || []).filter((x) => !x.played && mine(x)).sort((a, b) => a.week - b.week)[0];
+    if (!g) return null;
+    const matchup = String(g.matchup || `${g.away.team} at ${g.home.team}`).replace(/(^|\bat )(\d{1,2}) /g, "$1#$2 ");
+    return { key: g.key, week: g.displayed_week || `Week ${g.week}`, matchup, gotw: !!gotw?.[g.key] };
+  } catch { return null; }
+}
+
 // ---------- Discord card ----------
 let logoCache = null;
 async function logoFor(team) {
@@ -151,14 +170,19 @@ async function card(st, ended, link, now) {
     embeds: [{
       author: { name: `${st.coach} · ${st.team}`, ...(logo ? { icon_url: logo } : {}) },
       title: st.title.slice(0, 256), url: link || st.url,
-      description: ended ? `Stream ended · ${dur(st.started, now)}` : `🔴 **LIVE** on ${NAME[st.platform]}`,
-      color: ended ? COLOR.ended : COLOR[st.platform],
+      description: [
+        ended ? `Stream ended · ${dur(st.started, now)}` : `🔴 **LIVE** on ${NAME[st.platform]}`,
+        st.game ? `**${st.game.week} · ${st.game.matchup}**` : "",
+        st.game?.gotw ? "⭐ **GAME OF THE WEEK**" : "",
+      ].filter(Boolean).join("\n"),
+      color: ended ? COLOR.ended : COLOR.live,
       ...(logo ? { thumbnail: { url: logo } } : {}),
       ...(!ended && st.image ? { image: { url: st.image } } : {}),
-      footer: { text: ended ? `${NAME[st.platform]} · Ended` : NAME[st.platform] },
+      footer: { text: `TheDynasty · ${NAME[st.platform]}${ended ? " · Ended" : ""}`, icon_url: BRAND_ICON },
       timestamp: st.started,
     }],
-    components: [{ type: 1, components: [{ type: 2, style: 5, label: ended ? (link ? "Watch VOD" : "Channel") : "Watch", url: link || st.url }] }],
+    components: [{ type: 1, components: [{ type: 2, style: 5, label: ended ? (link ? "Watch VOD" : "Channel") : "Watch", url: link || st.url },
+      ...(st.game ? [{ type: 2, style: 5, label: "Game page", url: `${SITE}/#game/${st.game.key}` }] : [])] }],
     allowed_mentions: { parse: [] },
   };
 }
@@ -229,8 +253,9 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
     if (st) { if (st.missing) { delete st.missing; changed = true; } continue; }
     if (!hit(s.title)) continue;
     try {
+      s.game = await gameFor(s.team);
       const msg = await dc(env, "POST", `/channels/${cfg.channel_id}/messages`, await card(s, false, null, now));
-      state[key] = { msg: msg.id, team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, started: s.started, ...(s.userId ? { userId: s.userId } : {}) };
+      state[key] = { msg: msg.id, team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, started: s.started, ...(s.userId ? { userId: s.userId } : {}), ...(s.game ? { game: s.game } : {}) };
       changed = true; out.push(`live ${s.team}`);
     } catch (e) { errors.push(String(e)); }
   }
