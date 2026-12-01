@@ -44,6 +44,7 @@ select:focus,input:focus{border-color:#cc0000}
 const API = "https://dynasty-proxy.jw1388954.workers.dev";
 const DATA = "https://pirateflag23.github.io/dynasty-site/data";
 const TAGS = {
+  update: { label: "Score Update", icon: "📢", c: "#e23b3b" },
   close: { label: "Close Game", icon: "⏱️", c: "#f2b134" },
   upset: { label: "Upset Alert", icon: "🚨", c: "#ff3b3b" },
   ot: { label: "Overtime", icon: "🔥", c: "#b06bff" },
@@ -56,7 +57,7 @@ const store = { get: (k) => { try { return localStorage.getItem(k); } catch { re
 const getJ = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 let G = [], COLORS = {}, ALIAS = {}, LOGOS = {}, NAMES = {}, REC = {}, WEEK = "", SEASON = "";
-const S = { game: null, a: "", h: "", q: "Q4", clock: "", tag: "close", by: store.get("alert_by") || "" };
+const S = { game: null, a: "", h: "", q: "Q4", clock: "", tag: "update", by: store.get("alert_by") || "" };
 
 const canon = (n = "") => ALIAS[n] || (/ St\.$/.test(n) ? n.replace(/ St\.$/, " State") : n);
 const lum = (hex) => { const n = parseInt(String(hex).slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0); };
@@ -116,7 +117,7 @@ function render() {
   for (const id of ["a", "h"]) $("#" + id).oninput = (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3); S[id] = e.target.value; draw(); };
   $("#clock").oninput = (e) => { e.target.value = e.target.value.replace(/[^\d:]/g, "").slice(0, 5); S.clock = e.target.value; draw(); };
   $("#q").onclick = (e) => { const p = e.target.closest("[data-q]"); if (!p) return; S.q = p.dataset.q; for (const x of $("#q").children) x.classList.toggle("on", x === p);
-    if (S.q === "Half") { S.tag = "half"; } else if (S.q === "OT") { S.tag = "ot"; } else if (S.tag === "half" || S.tag === "ot") S.tag = "close";
+    if (S.q === "Half") { S.tag = "half"; } else if (S.q === "OT") { S.tag = "ot"; } else if (S.tag === "half" || S.tag === "ot") S.tag = "update";
     syncTags(); draw(); };
   $("#tag").onclick = (e) => { const p = e.target.closest("[data-t]"); if (!p) return; S.tag = p.dataset.t; syncTags(); draw(); };
   $("#by").onchange = (e) => { S.by = e.target.value; store.set("alert_by", S.by); draw(); };
