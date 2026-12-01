@@ -61,3 +61,12 @@ jobs:
         run: |
           if [ -z "$KEY" ]; then echo "::warning::ANTHROPIC_API_KEY repo secret missing"; exit 0; fi
           printf '%s' "$KEY" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY
+      - name: Set Twitch secrets (stream alerts; only when the repo secrets exist)
+        working-directory: dispatch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TSEC: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: |
+          if [ -n "$TID" ]; then printf '%s' "$TID" | npx --yes wrangler@4 secret put TWITCH_CLIENT_ID; else echo "::warning::no TWITCH_CLIENT_ID repo secret"; fi
+          if [ -n "$TSEC" ]; then printf '%s' "$TSEC" | npx --yes wrangler@4 secret put TWITCH_CLIENT_SECRET; fi
