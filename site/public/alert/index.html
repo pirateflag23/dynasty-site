@@ -37,7 +37,7 @@ select:focus,input:focus{border-color:#cc0000}
 </head>
 <body>
 <h1><img src="/logo.png" alt="" onerror="this.remove()">Live <span>Update</span></h1>
-<div class="sub">Post a live score card to Discord #game-streams</div>
+<div class="sub">Post a live score card to Discord #general</div>
 <div id="app"><div class="empty">Loading this week's games…</div></div>
 
 <script>
@@ -209,7 +209,7 @@ async function post() {
     const r = await fetch("/api/alert", { method: "POST", body: fd });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || `error ${r.status}`);
-    msg.className = "msg ok"; msg.textContent = j.replaced ? "Posted! Replaced this game's last card." : "Posted to #game-streams!";
+    msg.className = "msg ok"; msg.textContent = j.replaced ? "Posted! Replaced this game's last card." : "Posted to #general!";
   } catch (e) { msg.className = "msg err"; msg.textContent = `Couldn't post: ${e.message}`; }
   setTimeout(() => (btn.disabled = !ready()), 3000);
 }

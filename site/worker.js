@@ -8,7 +8,7 @@
 //   GET  -> { top: [{ name, points, correct, t }], runs }
 //   POST { name, points, correct, ms } -> { ok, rank, best, prevBest, newBest, top, runs }
 //
-// ...and the hidden /alert page (live score cards posted to Discord by TD):
+// ...and the hidden /alert page (live score cards posted to #general by TD):
 //   POST /api/alert  multipart { data: {"game","text","by"}, card: PNG }  -> { ok, replaced }
 //   GET  /api/alert/logo?n=<team>&v=<ver>  -> the team logo, same-origin so the page can draw it on a canvas
 // Needs the DISCORD_BOT_TOKEN secret (set by deploy-site.yml).
@@ -179,10 +179,10 @@ export class TriviaBoard extends DurableObject {
   }
 }
 
-// Live score alerts: one card per game in #game-streams. A new update for the same game deletes the
+// Live score alerts: one card per game in #general. A new update for the same game deletes the
 // previous card and posts the new one at the bottom, so the channel stays clean and people still see it.
 const ALERT_PATH = "/api/alert";
-const ALERT_CHANNEL = "game-streams";
+const ALERT_CHANNEL = "general";
 const GUILD = "1569397791313232013";
 const LOGO_BASE = "https://dynasty-proxy.jw1388954.workers.dev/logo/";
 const DC = "https://discord.com/api/v10";
@@ -201,11 +201,11 @@ export class AlertBoard extends DurableObject {
     return r.status === 204 ? null : r.json();
   }
   async channel() {
-    const c = this.sql.exec("SELECT v FROM kv WHERE k = 'channel'").toArray()[0]?.v;
+    const c = this.sql.exec("SELECT v FROM kv WHERE k = ?", "channel:" + ALERT_CHANNEL).toArray()[0]?.v;
     if (c) return c;
     const ch = (await this.dc("GET", `/guilds/${GUILD}/channels`)).find((x) => x.type === 0 && x.name.toLowerCase() === ALERT_CHANNEL);
     if (!ch) throw new Error(`#${ALERT_CHANNEL} not found`);
-    this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES ('channel', ?)", ch.id);
+    this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", "channel:" + ALERT_CHANNEL, ch.id);
     return ch.id;
   }
   async fetch(request) {
@@ -239,7 +239,7 @@ export class AlertBoard extends DurableObject {
       this.sql.exec("DELETE FROM cards WHERE t < ?", now - 7 * 864e5);
       return json({ ok: true, replaced });
     } catch (e) {
-      if (/Unknown Channel|10003/.test(String(e))) this.sql.exec("DELETE FROM kv WHERE k = 'channel'");
+      if (/Unknown Channel|10003/.test(String(e))) this.sql.exec("DELETE FROM kv WHERE k LIKE 'channel%'");
       return json({ error: String(e.message || e).slice(0, 200) }, 502);
     }
   }
