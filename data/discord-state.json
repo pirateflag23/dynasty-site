@@ -383,11 +383,11 @@
  "recBook": {
   "_games": true,
   "game:passYards": {
-   "k": 557718023,
-   "n": "M.Madsen",
-   "v": 393,
+   "k": 557728538,
+   "n": "G.Stockton",
+   "v": 428,
    "season": 2026,
-   "game": 831914888
+   "game": 831914534
   },
   "game:passTD": {
    "k": 557716060,
@@ -411,11 +411,11 @@
    "game": 831913989
   },
   "game:receivingYards": {
-   "k": 557727314,
-   "n": "R.Dorsey",
-   "v": 165,
+   "k": 557713174,
+   "n": "I.Canion",
+   "v": 182,
    "season": 2026,
-   "game": 831914884
+   "game": 831914534
   },
   "game:receiveReceptions": {
    "k": 557727314,

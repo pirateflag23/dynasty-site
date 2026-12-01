@@ -398,7 +398,8 @@
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 2: First column on tim21wright at Washington; early read is cautious optimism, judging him on energy and swagger, bar is loose confidence on the field."
+    "2026 Wk 2: First column on tim21wright at Washington; early read is cautious optimism, judging him on energy and swagger, bar is loose confidence on the field.",
+    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline."
    ]
   }
  },
@@ -450,7 +451,8 @@
   "beat:g:831914556:832438398",
   "beat:hire:tim21wright:832438408:1567",
   "beat:g:831914534:832438337",
-  "beat:g:831914534:832438312"
+  "beat:g:831914534:832438312",
+  "beat:open:2026:tim21wright:832438408"
  ],
  "current": {
   "832438274": {
@@ -675,13 +677,13 @@
    "by": "Mo Dabney",
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
-   "coach": "tim21wright"
+   "coach": "VICKTIM7"
   }
  },
  "seasons": [
   2026
  ],
- "updated": "2026-12-01T03:09:06.448Z",
+ "updated": "2026-12-01T03:13:20.552Z",
  "start": {
   "season": 2026,
   "week": 1
