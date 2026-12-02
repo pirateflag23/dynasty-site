@@ -237,7 +237,8 @@
    "outlet": "Fighting Irish Prime",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on RAZORBACK. Predicted 11-1 with the lone loss at USC. Trust the 96 defense, watch the road slate, and keep the movie-trailer bits coming."
+    "2026 Wk 1: First column on RAZORBACK. Predicted 11-1 with the lone loss at USC. Trust the 96 defense, watch the road slate, and keep the movie-trailer bits coming.",
+    "2026 Wk 2: RAZORBACK's offense has a big-play arm but cracks under pressure; trust the 96 defense, but my 11-1 call is in trouble after Florida."
    ]
   },
   "lcjgl@832438398": {
@@ -485,7 +486,8 @@
   "beat:g:831914531:832438293",
   "beat:g:831914532:832438332",
   "beat:g:831914533:832438308",
-  "beat:g:831914532:832438383"
+  "beat:g:831914532:832438383",
+  "beat:g:831914533:832438357"
  ],
  "current": {
   "832438274": {
@@ -709,7 +711,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-02T10:39:28.050Z",
+ "updated": "2026-12-02T17:02:39.824Z",
  "start": {
   "season": 2026,
   "week": 1
