@@ -20,7 +20,8 @@
    "outlet": "SMU Tailgate Times",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on GLIZZYSAURUS. Predicted 8-4. Lot mood is hopeful but nervous about the brutal schedule. Track whether he wins a big home game."
+    "2026 Wk 1: First column on GLIZZYSAURUS. Predicted 8-4. Lot mood is hopeful but nervous about the brutal schedule. Track whether he wins a big home game.",
+    "2026 Wk 2: GLIZZYSAURUS blew a home lead in Week 2; fans are nervous but hopeful, and the big-home-win test is still open. Watch the fourth quarter."
    ]
   },
   "bbbglaspie@832438363": {
@@ -127,7 +128,8 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Tough love on PENGUIN: predicted 7-5, expects him to beat Clemson, Florida and the cupcakes. Will gloat or scold depending on Miami."
+    "2026 Wk 1: First column. Tough love on PENGUIN: predicted 7-5, expects him to beat Clemson, Florida and the cupcakes. Will gloat or scold depending on Miami.",
+    "2026 Wk 2: PENGUIN: praised the 30-25 road win, hammered three Sperry picks, Daniels bench question growing; 7-5 prediction still stands."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -471,7 +473,9 @@
   "beat:g:831914555:832438377",
   "beat:g:831914547:832438281",
   "beat:exit:guerillarob1126:832438394:1567",
-  "beat:g:831914547:832438408"
+  "beat:g:831914547:832438408",
+  "beat:g:831914037:832438375",
+  "beat:g:831914037:832438310"
  ],
  "current": {
   "832438274": {
@@ -695,7 +699,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-02T02:11:13.926Z",
+ "updated": "2026-12-02T02:57:18.136Z",
  "start": {
   "season": 2026,
   "week": 1
