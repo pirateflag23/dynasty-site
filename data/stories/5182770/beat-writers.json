@@ -161,8 +161,10 @@
    "outlet": "UCLA Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Warm toward guerillarob1126; predicted 6-6 against a brutal slate. Track whether the defense holds and whether Weeks 6-7 and the USC finale deliver."
-   ]
+    "2026 Wk 1: First column. Warm toward guerillarob1126; predicted 6-6 against a brutal slate. Track whether the defense holds and whether Weeks 6-7 and the USC finale deliver.",
+    "2026 Wk 2: Final column. Warm, fair, predicted 6-6, never got to test the D. Send-off, no grudge, no betrayal."
+   ],
+   "ended": "2026 Wk 2"
   },
   "h0ldstillplease@832438377": {
    "gt": "H0ldStillPlease",
@@ -300,7 +302,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Running bit: brutal schedule, nine ranked foes, unranked hopes. Predicted 5-7. Tease him warmly, but give credit if he steals a big one.",
-    "2026 Wk 2: Still on the 5-7 call and the nine-ranked-foes bit. Warmly teasing; he earned credit landing Zimmons over Ohio State. Watch whether the class grows past one commit."
+    "2026 Wk 2: Still on the 5-7 call and the nine-ranked-foes bit. Warmly teasing; he earned credit landing Zimmons over Ohio State. Watch whether the class grows past one commit.",
+    "2026 Wk 2: Warm tease, but Auburn's 52-21 win over No. 23 Washington forces a 5-7 reassessment. Credit given once. Watch whether the class grows past Zimmons."
    ]
   },
   "sgt_lingus330@832438407": {
@@ -405,7 +408,8 @@
    "since": "2026 Wk 2",
    "notes": [
     "2026 Wk 2: First column on tim21wright at Washington; early read is cautious optimism, judging him on energy and swagger, bar is loose confidence on the field.",
-    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline."
+    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline.",
+    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting."
    ]
   }
  },
@@ -464,7 +468,10 @@
   "beat:g:831914553:832438407",
   "beat:g:831914553:832438364",
   "beat:g:831914555:832438361",
-  "beat:g:831914555:832438377"
+  "beat:g:831914555:832438377",
+  "beat:g:831914547:832438281",
+  "beat:exit:guerillarob1126:832438394:1567",
+  "beat:g:831914547:832438408"
  ],
  "current": {
   "832438274": {
@@ -663,13 +670,6 @@
    "since": "2026 Wk 1",
    "coach": "TEXACOTEA"
   },
-  "832438394": {
-   "writer": "lindqvist",
-   "by": "Tessa Lindqvist",
-   "outlet": "UCLA Daily Ledger",
-   "since": "2026 Wk 1",
-   "coach": "GUERILLAROB"
-  },
   "832438398": {
    "writer": "malloy",
    "by": "Gus Malloy",
@@ -695,7 +695,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-01T23:44:44.915Z",
+ "updated": "2026-12-02T02:09:08.804Z",
  "start": {
   "season": 2026,
   "week": 1
