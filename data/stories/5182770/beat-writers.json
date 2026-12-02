@@ -376,7 +376,8 @@
    "outlet": "The Tennessee Sentinel",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6."
+    "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6.",
+    "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding."
    ]
   },
   "skettieddie0@832438299": {
@@ -483,7 +484,8 @@
   "beat:g:831914531:832438363",
   "beat:g:831914531:832438293",
   "beat:g:831914532:832438332",
-  "beat:g:831914533:832438308"
+  "beat:g:831914533:832438308",
+  "beat:g:831914532:832438383"
  ],
  "current": {
   "832438274": {
@@ -707,7 +709,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-02T10:37:19.389Z",
+ "updated": "2026-12-02T10:39:28.050Z",
  "start": {
   "season": 2026,
   "week": 1
