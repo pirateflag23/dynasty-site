@@ -154,7 +154,8 @@
    "outlet": "The Florida Enquirer",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Skeptical of the newcomer, wants proof against Oregon and Georgia. Predicted 8-4. Will grudgingly admit it if the defense carries him."
+    "2026 Wk 1: First column. Skeptical of the newcomer, wants proof against Oregon and Georgia. Predicted 8-4. Will grudgingly admit it if the defense carries him.",
+    "2026 Wk 2: Skeptic of GOTDATWEEFEE; credits Florida's defense and Baugh, not the coach. Wk2 win over No.3 ND was lucky-looking. Still waiting on Oregon/Georgia proof. 8-4 pick stands."
    ]
   },
   "guerillarob1126@832438394": {
@@ -363,7 +364,8 @@
    "outlet": "Louisville Times-Herald",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Skeptical but fair: defense-first, brutal September, predicted 8-5. Track CHOP's promises against results and raise hot-seat talk if September goes badly."
+    "2026 Wk 1: First column. Skeptical but fair: defense-first, brutal September, predicted 8-5. Track CHOP's promises against results and raise hot-seat talk if September goes badly.",
+    "2026 Wk 2: CHOP wins with the run game and special teams-style discipline, but his defense fades late; watch fourth-quarter leads and whether the sack pressure holds."
    ]
   },
   "xcomebackid@832438383": {
@@ -479,7 +481,9 @@
   "beat:g:831914037:832438375",
   "beat:g:831914037:832438310",
   "beat:g:831914531:832438363",
-  "beat:g:831914531:832438293"
+  "beat:g:831914531:832438293",
+  "beat:g:831914532:832438332",
+  "beat:g:831914533:832438308"
  ],
  "current": {
   "832438274": {
@@ -703,7 +707,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-02T03:46:58.848Z",
+ "updated": "2026-12-02T10:37:19.389Z",
  "start": {
   "season": 2026,
   "week": 1
