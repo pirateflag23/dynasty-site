@@ -32,7 +32,8 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on BIGBRIAN. Picked 9-3. Skeptical until the defense tackles; November road games at Georgia and Alabama are my test."
+    "2026 Wk 1: First column on BIGBRIAN. Picked 9-3. Skeptical until the defense tackles; November road games at Georgia and Alabama are my test.",
+    "2026 Wk 2: Skeptical of BIGBRIAN's defense after Clemson tackling collapse. Still holding 9-win pick; November at Georgia and Alabama decides if he's real."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -106,7 +107,8 @@
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games."
+    "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games.",
+    "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3."
    ]
   },
   "epicvic3@832438339": {
@@ -475,7 +477,9 @@
   "beat:exit:guerillarob1126:832438394:1567",
   "beat:g:831914547:832438408",
   "beat:g:831914037:832438375",
-  "beat:g:831914037:832438310"
+  "beat:g:831914037:832438310",
+  "beat:g:831914531:832438363",
+  "beat:g:831914531:832438293"
  ],
  "current": {
   "832438274": {
@@ -699,7 +703,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-02T02:57:18.136Z",
+ "updated": "2026-12-02T03:43:08.458Z",
  "start": {
   "season": 2026,
   "week": 1
