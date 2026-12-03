@@ -377,7 +377,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Skeptical but fair: defense-first, brutal September, predicted 8-5. Track CHOP's promises against results and raise hot-seat talk if September goes badly.",
-    "2026 Wk 2: CHOP wins with the run game and special teams-style discipline, but his defense fades late; watch fourth-quarter leads and whether the sack pressure holds."
+    "2026 Wk 2: CHOP wins with the run game and special teams-style discipline, but his defense fades late; watch fourth-quarter leads and whether the sack pressure holds.",
+    "2026 Wk 3: CHOP wins with the run game but his defense fades after halftime; track third-quarter scoring and sack pressure, and my 8-5 call is looking shaky."
    ]
   },
   "xcomebackid@832438383": {
@@ -527,7 +528,8 @@
   "beat:g:831914536:832438384",
   "beat:g:831914600:832438385",
   "beat:g:831914602:832438344",
-  "beat:g:831914055:832438337"
+  "beat:g:831914055:832438337",
+  "beat:g:831914055:832438332"
  ],
  "current": {
   "832438274": {
@@ -758,7 +760,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-03T14:04:08.005Z",
+ "updated": "2026-12-03T19:57:39.642Z",
  "start": {
   "season": 2026,
   "week": 1
