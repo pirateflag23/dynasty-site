@@ -87,5 +87,5 @@
     "total_td": 5,
     "sacks": 3, "def_int": 2, "tackles": 15
   },
-  "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "max_questions_per_advance": 2 }
+  "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "max_questions_per_advance": 2, "observers": ["agerm40"] }
 }

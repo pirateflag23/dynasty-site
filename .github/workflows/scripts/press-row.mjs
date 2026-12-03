@@ -211,6 +211,27 @@ async function main() {
     }
     if (!cid) log(`⚠️  ${team.name}: no Discord account matched for ${m.user_name}; channel stays empty until it resolves`);
   }
+  // observers (press_row.observers: Discord usernames or ids) can read every room but not post in them
+  const OBS = String(VIEW | HIST);
+  const obsIds = [];
+  for (const v of P.observers || []) {
+    const q = lc(String(v).replace(/^@/, ""));
+    const id = /^\d{15,22}$/.test(q) ? q : dstate.coach_ids?.[q] || await (async () => { try {
+      const found = searchCache[q] ??= await dc("GET", `/guilds/${guild}/members/search?query=${encodeURIComponent(q)}&limit=10`);
+      return (found.find((x) => [x.user.username, x.nick, x.user.global_name].some((n) => n && lc(n) === q)) || (found.length === 1 ? found[0] : null))?.user.id || null; } catch { return null; } })();
+    if (id) obsIds.push(id); else log(`⚠️  observer "${v}" not found in the server`);
+  }
+  state.observers ??= {};
+  for (const t of Object.values(state.teams)) {
+    const had = state.observers[t.channel] || [];
+    for (const id of obsIds) if (id !== t.coach_id && !had.includes(id))
+      await dc("PUT", `/channels/${t.channel}/permissions/${id}`, { type: 1, allow: OBS, deny: String(SEND) }).then(() => had.push(id)).catch((e) => log("observer perm failed", e.message));
+    for (const id of had.filter((x) => !obsIds.includes(x) && x !== t.coach_id))
+      await dc("DELETE", `/channels/${t.channel}/permissions/${id}`).then(() => had.splice(had.indexOf(id), 1)).catch(() => {});
+    state.observers[t.channel] = had;
+  }
+  if (obsIds.length) log(`observers on every room: ${obsIds.join(", ")}`);
+
   // teams that went back to the CPU: nobody in the room
   for (const [tk, t] of Object.entries(state.teams)) {
     if (userKeys.has(Number(tk)) || userKeys.has(tk) || !t.coach_id) continue;
