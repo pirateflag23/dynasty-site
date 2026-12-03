@@ -1041,12 +1041,30 @@
    "at": "2026-12-03T21:54:17.728Z",
    "msg": "1578166595442708553",
    "text": "I'm Brynn Okafor, beat writer for Wake Forest Insider. I'll be writing a column on the program after every game, plus recruiting and coaching moves. This channel is just you and me. The 22-30 loss at Oregon is the first thing I want to dig into: what did the film show you that the final score didn't?\n\n📰 **My columns on Wake Forest:** https://thedynastycfb.com/#team/832438407 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438344:831914549",
+   "kind": "recap",
+   "team": 832438344,
+   "period": 1828,
+   "at": "2026-12-03T23:28:13.230Z",
+   "msg": "1578191156372570244",
+   "text": "605 yards to Washington's 453 and we still needed a fourth-quarter comeback to hold on 35-31. Which call in the fourth quarter do you want credit for, and was it the one you'd make again?"
+  },
+  {
+   "key": "recap:832438408:831914549",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 1828,
+   "at": "2026-12-03T23:28:16.713Z",
+   "msg": "1578191170063040614",
+   "text": "Clawed back from 21 down and still dropped it 35-31 at Missouri. Which play flipped it? I've been stuck on it all week and need you to tell me what I missed."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-03T23:01:19.305Z",
+ "updated": "2026-12-03T23:28:16.713Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

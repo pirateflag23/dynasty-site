@@ -268,7 +268,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on MAZEWORLD. Predicted 7-5. Praise the roster, hold him accountable for any loss, especially in the November ranked stretch. Watch the Battle Line game.",
-    "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game."
+    "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game.",
+    "2026 Wk 3: MAZEWORLD's offense is fine, defense and fourth-quarter management are the problem; players get praise, staff gets grilled. Keep 7-5, watch November and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -430,7 +431,8 @@
    "notes": [
     "2026 Wk 2: First column on tim21wright at Washington; early read is cautious optimism, judging him on energy and swagger, bar is loose confidence on the field.",
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline.",
-    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting."
+    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting.",
+    "2026 Wk 3: VICKTIM7 has energy and swagger but no finish yet; 9-3 prediction is busted, watch weeks 6-8 gauntlet and recruiting."
    ]
   },
   "iimgrii@832438394": {
@@ -529,7 +531,9 @@
   "beat:g:831914600:832438385",
   "beat:g:831914602:832438344",
   "beat:g:831914055:832438337",
-  "beat:g:831914055:832438332"
+  "beat:g:831914055:832438332",
+  "beat:g:831914549:832438408",
+  "beat:g:831914549:832438344"
  ],
  "current": {
   "832438274": {
@@ -760,7 +764,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-03T23:00:55.062Z",
+ "updated": "2026-12-03T23:27:49.084Z",
  "start": {
   "season": 2026,
   "week": 1
