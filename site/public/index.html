@@ -2144,7 +2144,7 @@ let psState = { cat: "passing", sort: null, dir: "desc" };
 let allPlayersP = null;
 function loadAllPlayers() {
   if (isDemo) return Promise.resolve(SAMPLE.players);
-  if (!allPlayersP) allPlayersP = fetch("https://pirateflag23.github.io/dynasty-site/data/player-stats-all.json").then((r) => r.json()).then((j) => { for (const p of j.data) for (const k of j.stat_keys) p.stats[k] ??= 0; return j.data; }).catch(() => { allPlayersP = null; return []; });
+  if (!allPlayersP) allPlayersP = fetch("https://pirateflag23.github.io/dynasty-site/data/player-stats-all.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { for (const p of j.data) for (const k of j.stat_keys) p.stats[k] ??= 0; return j.data; }).catch(() => { allPlayersP = null; return []; });
   return allPlayersP;
 }
 const numFmt = (v, dec) => (v == null || !isFinite(v) ? "—" : dec ? f1(v) : Number.isInteger(v) ? v.toLocaleString() : f1(v));
