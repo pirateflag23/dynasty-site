@@ -123,8 +123,10 @@ async function main() {
   const firstRun = !Object.keys(state.teams).length;
 
   // quotes coaches have given (kept by the odl-dispatch Worker)
-  let quotes = [];
-  try { const r = await fetch(`${PRESS_API}?t=${Date.now()}`); if (r.ok) quotes = (await r.json()).quotes || []; } catch { /* none yet */ }
+  let quotes = [], rapport = {};
+  try { const r = await fetch(`${PRESS_API}?t=${Date.now()}`); if (r.ok) { const j = await r.json(); quotes = j.quotes || []; rapport = j.rapport || {}; } } catch { /* none yet */ }
+  const RELATION = { feud: "Open feud: he keeps disrespecting you. Your question is petty and cutting; bring up how he's treated you if it fits.", frosty: "Soured: he's been disrespecting you. Sharper, more pointed question, less benefit of the doubt.",
+    friendly: "He treats you well: a bit warmer, still a real question.", tight: "You two are tight: warm, inside-joke energy, still a real question." };
 
   /* ---- Discord: category + one channel per league team ---- */
   const me = await dc("GET", "/users/@me");
@@ -258,6 +260,7 @@ async function main() {
     const ignored = (() => { let n = 0; for (const a of lastQ.filter((x) => !x.seeded)) { if (Date.now() - Date.parse(a.at) < 12 * 3600e3) continue; if (quotesBy(tk).some((q) => q.at > a.at)) break; n++; } return n; })();
     const base = { your_team: teamLine(tk), coach: t.coach, season_stage: cur.season_text,
       coach_ignored_your_last_questions: ignored || 0,
+      your_relationship_with_him: RELATION[rapport[tk]?.tier] || "normal working relationship",
       what_he_told_you_before: quotesBy(tk).slice(-4).map((q) => q.text) };
     const lastPlayed = mine.filter((g) => g.played).sort((a, b) => b.week - a.week)[0];
     const nextUp = mine.filter((g) => !g.played).sort((a, b) => a.week - b.week)[0];

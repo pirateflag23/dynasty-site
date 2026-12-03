@@ -69,7 +69,7 @@ Rules:
 - Explain why it happened from the stats when it's a game (turnovers, third downs, the run game, a quarter that got away), filtered through your persona.
 - Invented color is fine: unnamed sources, booster grumbling, a sideline moment, the mood in the stadium, what the coach said in the postgame presser, what a recruit's camp is saying. Quotes may come ONLY from the league coach (use the name given), recruits and their families or high school coaches, unnamed sources, fans, or the writer himself. Never invent quotes from current college players or from CPU coaches.
 - League coaches are fair game for football drama (hot seat, play-calling, recruiting, feuds, ribbing). Nothing about anyone's real life (health, family, money, crimes, sex), no slurs, no profanity beyond "hell" or "damn".
-- press_room (when present) holds what the coach really told you in your private channel: real quotes, used as its how_to_use_it says.
+- press_room (when present) holds what the coach really told you in your private channel: real quotes, used as its how_to_use_it says, and your relationship with him, which should visibly shape how hard you are on him.
 - Stay consistent with your earlier notes when they fit (your running takes, grudges, predictions). If a past prediction went wrong, your persona decides whether to admit it.
 - Use first person sparingly. No headers, no bullet points, no emojis. 3 to 5 paragraphs.
 
@@ -102,16 +102,24 @@ async function main() {
   const nowMem = members.data.filter((m) => m.user_name && m.user_name !== "CPU" && m.team_key);
   const rivalries = (await readJson("rivalries.json", { rivalries: [] })).rivalries;
   // Press Row: what each coach told his beat writer in their private channel (kept by the odl-dispatch Worker)
-  let press = [];
-  try { const r = await fetch(`https://odl-dispatch.jw1388954.workers.dev/press?t=${Date.now()}`); if (r.ok) press = (await r.json()).quotes || []; } catch { /* none */ }
+  let press = [], rapport = {};
+  try { const r = await fetch(`https://odl-dispatch.jw1388954.workers.dev/press?t=${Date.now()}`); if (r.ok) { const j = await r.json(); press = j.quotes || []; rapport = j.rapport || {}; } } catch { /* none */ }
+  // how the coach has been treating his writer in their private channel (dispatch/press.js keeps the score)
+  const RELATION = {
+    feud: "OPEN FEUD: he has repeatedly disrespected you in private. Your coverage of him is noticeably sharper: harsher on losses, stingy with credit for wins, pointed about his decisions, and you may take a veiled (or not so veiled) shot at how he treats the press. Facts stay true.",
+    frosty: "SOURED: he's been dismissive and disrespectful to you lately. Your coverage turns sharper: less benefit of the doubt, more pointed criticism, credit given grudgingly.",
+    friendly: "GOOD TERMS: he treats you well. Your coverage is a touch warmer and you give him a little more benefit of the doubt (your persona still rules).",
+    tight: "TIGHT: he's one of your favorite people on the beat. You lean his way and defend him against critics, within your persona." };
   const pressRoom = (tk, id) => {
     const recent = (q) => Date.now() - Date.parse(q.at) < 10 * 86400e3;
     const mine = press.filter((q) => String(q.team_key) === String(tk) && recent(q)).slice(-6);
     const tn = lc(tInfo(tk).name).replace(/[^a-z0-9]/g, "");
     const aboutMe = press.filter((q) => String(q.team_key) !== String(tk) && recent(q) && (q.about || []).some((a) => lc(a).replace(/[^a-z0-9]/g, "") === tn)).slice(-3);
-    if (!mine.length && !aboutMe.length) return null;
-    const rogue = hash(id + "rogue") % 6 === 0; // every so often the writer "misremembers"
-    return { what_he_told_you_privately: mine.map((q) => ({ you_asked: q.q, he_said: q.text, off_the_record: q.off_record || undefined })),
+    const tier = rapport[tk]?.tier;
+    if (!mine.length && !aboutMe.length && !RELATION[tier]) return null;
+    // every so often the writer "misremembers"; more often when the coach has been treating him badly
+    const rogue = hash(id + "rogue") % (tier === "feud" ? 2 : tier === "frosty" ? 4 : 6) === 0;
+    return { your_relationship_with_him: RELATION[tier] || "normal working relationship", what_he_told_you_privately: mine.map((q) => ({ you_asked: q.q, he_said: q.text, off_the_record: q.off_record || undefined })),
       what_other_coaches_said_about_his_team: aboutMe.map((q) => ({ coach: `${q.coach} (${q.team})`, said: q.text })),
       how_to_use_it: rogue
         ? "These are real things he said to you in your private channel. This time go a little rogue: take ONE of his lines out of context or stretch it into something he obviously didn't mean, reported with a straight face (he says the sky is blue, you report he 'might actually believe it's red'). The league will recognize it and laugh. Off-the-record lines: you may burn one if it's too good."

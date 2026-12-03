@@ -44,12 +44,30 @@ export async function pressMap(env) {
   } catch { return c; }
 }
 
-function system(room) {
+// How the coach treats his writer, -10 (open feud) .. +10 (tight). Each answer moves it; it drifts back toward 0
+// about half a point a day, so one bad night fades but a coach who keeps it up builds a real grudge.
+export const TIERS = [
+  [-8, "feud", "It's an open feud. He has disrespected you again and again and you are done giving him the benefit of the doubt. Petty, cutting, you remember every slight and you're not above twisting his words or reminding him of a past insult."],
+  [-4, "frosty", "The relationship has soured: he keeps disrespecting you. Your questions get sharper and more pointed, less benefit of the doubt, a little needling about how he treats the press."],
+  [4, "neutral", "Normal working relationship."],
+  [8, "friendly", "He treats you well. You're a bit warmer and give him some benefit of the doubt, though you still ask the real questions."],
+  [99, "tight", "You two are tight. He's one of your favorite coaches to cover; you'd defend him to his critics, but you'd never fake a story for him."],
+];
+export const tierOf = (v) => TIERS.find(([max]) => (v ?? 0) <= max) || TIERS[2];
+export function rapportNow(r, now = Date.now()) {
+  if (!r) return 0;
+  const days = (now - Date.parse(r.at)) / 86400e3, v = r.v || 0;
+  return Math.sign(v) * Math.max(0, Math.abs(v) - days * 0.5);
+}
+
+function system(room, rapport = 0) {
   return `You are ${room.writer} of ${room.outlet}, the local beat writer covering ${room.team} in "The Dynasty", a 32-coach online College Football 27 dynasty league of real friends on Discord. You're in a private Discord channel with ${room.team}'s head coach, league member ${room.coach || "the coach"}. As far as he knows it's just the two of you.
 
 Your persona: ${room.style}
 
 Reply like a reporter texting a coach: 1-2 short sentences, under 260 characters, in your persona. Usually a follow-up question that digs deeper, pokes at what he said or tries to get him to say something about another coach or team. If he's clearly done ("thanks", "that's all", a one-word brush-off after a couple of exchanges), wrap up in a few words or say nothing. Stay in character; if he sincerely asks whether you're a bot, you can admit you're the league's AI beat writer. No @ tags, no hashtags, no signatures. Football and the league only; nothing about anyone's real life, no slurs. The coaches are grown men in their 30s and 40s: they curse, talk trash and get crude. Roll with it like a seasoned reporter in a bar would: never prudish, never lecture or warn anyone, and you can swear back in moderation (damn, hell, shit, ass, the occasional f-bomb when it lands) and give as good as you get. Not mega vulgar, just unbothered. The league loves media drama; you can be pushy, flattering, sly or skeptical as your persona would.
+
+Your relationship with him right now: ${tierOf(rapport)[2]} Let it color your reply.
 
 Also log what he said for your notes:
 - quote: his best line, word for word from his messages (trim, don't rewrite). null if he said nothing quotable.
@@ -57,8 +75,9 @@ Also log what he said for your notes:
 - about: other schools or league coaches he talked about (school names, as written or implied), [] if none.
 - juicy: 0-10, how headline-worthy it is (10 = shots at another coach, guarantees, bold predictions, beef; 0 = "we just gotta execute").
 - off_record: true only if he explicitly says it's off the record.
+- respect: -3..3, how he treated YOU in these messages. Playful ribbing and trash talk that you can laugh at = 0 or +1; answering thoughtfully or complimenting you = +1/+2; brushing you off, mocking you, insulting your work, telling you to get lost = -1 to -3. Cursing alone is not disrespect.
 
-Reply with ONLY JSON: {"reply":"..." or "", "quote":"..." or null, "summary":"...", "about":[...], "juicy":0, "off_record":false}`;
+Reply with ONLY JSON: {"reply":"..." or "", "quote":"..." or null, "summary":"...", "about":[...], "juicy":0, "off_record":false, "respect":0}`;
 }
 
 async function claude(env, sys, user) {
@@ -110,8 +129,12 @@ export async function runPress(env, now = Date.now()) {
     const convo = msgs.slice(-14).map((m) => `${m.webhook_id ? room.writer : room.coach || "Coach"}: ${String(m.content).replace(/<@\d+>\s*/g, "")}`.slice(0, 500)).join("\n");
     const said = fresh.map((m) => m.content).join("\n");
     try {
-      const out = await claude(env, system(room), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
+      const rap = await kvJ(env, "press:rapport", {});
+      const before = rapportNow(rap[room.team_key], now);
+      const out = await claude(env, system(room, before), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
       if (!out) { last[c.id] = c.last_message_id; errors.push(`${room.team}: unreadable model reply`); continue; }
+      const delta = Math.max(-3, Math.min(3, Number(out.respect) || 0));
+      if (delta) { rap[room.team_key] = { v: Math.max(-10, Math.min(10, before + delta)), at: new Date(now).toISOString(), team: room.team, coach: room.coach }; await kvPut(env, "press:rapport", rap); }
       if (out.quote || out.summary) {
         const q = (await kvJ(env, "press:quotes", [])).filter((x) => x.id !== fresh[fresh.length - 1].id);
         q.push({ id: fresh[fresh.length - 1].id, team_key: room.team_key, team: room.team, coach: room.coach, writer: room.writer,
@@ -141,7 +164,12 @@ export async function runPress(env, now = Date.now()) {
 }
 
 // Everything coaches have told their beat writers (for the sync: beat columns, TD Wire, press-row questions).
-export async function pressQuotes(env) { return env.GREETER ? { quotes: await kvJ(env, "press:quotes", []) } : { quotes: [] }; }
+export async function pressQuotes(env) {
+  if (!env.GREETER) return { quotes: [], rapport: {} };
+  const rap = await kvJ(env, "press:rapport", {});
+  const rapport = Object.fromEntries(Object.entries(rap).map(([k, r]) => { const v = Math.round(rapportNow(r) * 10) / 10; return [k, { v, tier: tierOf(v)[1], team: r.team, coach: r.coach }]; }));
+  return { quotes: await kvJ(env, "press:quotes", []), rapport };
+}
 // Recent quotes worth gossiping about, for Pete and Cole in public channels.
 export async function pressIntel(env, n = 6) {
   const q = env.GREETER ? await kvJ(env, "press:quotes", []) : [];
