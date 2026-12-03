@@ -9,7 +9,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Treat ANDY as a young prince facing a gauntlet. Predicted 9-3, losses at A&M, Notre Dame and Miami. Keep milking PSUSNOOP 'betrayal' bit.",
-    "2026 Wk 2: Class is No. 1 with one commit (Flanagan, DT). Mock the class-of-one mirage, demand five-stars, keep PSUSNOOP-as-Brutus bit alive. Preseason pick still 9-3."
+    "2026 Wk 2: Class is No. 1 with one commit (Flanagan, DT). Mock the class-of-one mirage, demand five-stars, keep PSUSNOOP-as-Brutus bit alive. Preseason pick still 9-3.",
+    "2026 Wk 2: ANDY as young prince on a gauntlet; 9-3 preseason prophecy still stands but is nervous. Keep the PSUSNOOP Brutus bit alive."
    ]
   },
   "aldotimko@832438375": {
@@ -357,7 +358,8 @@
    "outlet": "The LSU Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: Polite knives for UNCHAINED. Predicted 8-4 in 2026 and blamed the brutal slate of nine ranked opponents. Watch the Weeks 4-6 gauntlet; mock any slip."
+    "2026 Wk 1: Polite knives for UNCHAINED. Predicted 8-4 in 2026 and blamed the brutal slate of nine ranked opponents. Watch the Weeks 4-6 gauntlet; mock any slip.",
+    "2026 Wk 2: UNCHAINED's LSU is talented and ranked but fragile late; keep mocking the 0-1 start and watch Weeks 4-6 closely."
    ]
   },
   "xch0px@832438332": {
@@ -509,7 +511,9 @@
   "beat:g:831914535:832438319",
   "beat:g:831914535:832438274",
   "beat:hire:iimgrii:832438394:1567",
-  "beat:open:2026:iimgrii:832438394"
+  "beat:open:2026:iimgrii:832438394",
+  "beat:g:831914546:832438333",
+  "beat:g:831914546:832438366"
  ],
  "current": {
   "832438274": {
@@ -740,7 +744,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-03T02:22:56.236Z",
+ "updated": "2026-12-03T03:25:28.523Z",
  "start": {
   "season": 2026,
   "week": 1
