@@ -105,7 +105,9 @@ export async function runPress(env, now = Date.now()) {
   if ((await kvJ(env, "press:off")) === true) return { ok: true, off: true };
   const map = await pressMap(env);
   if (!map?.guild || !Object.keys(map.channels || {}).length) return { ok: true, rooms: 0 };
-  const chans = (await dc(env, "GET", `/guilds/${map.guild}/channels`)).filter((c) => map.channels[c.id]);
+  const allChans = await dc(env, "GET", `/guilds/${map.guild}/channels`);
+  const said = await runSays(env, map, allChans).catch((e) => [`says: ${String(e.message).slice(0, 150)}`]);
+  const chans = allChans.filter((c) => map.channels[c.id]);
   const last = await kvJ(env, "press:last", {});
   const day = new Date(now).toISOString().slice(0, 10);
   const counts = await kvJ(env, `press:day:${day}`, {});
@@ -160,7 +162,36 @@ export async function runPress(env, now = Date.now()) {
   await kvPut(env, "press:last", last);
   if (did.length) await kvPut(env, `press:day:${day}`, counts, 3 * 86400);
   if (did.length || errors.length) await kvPut(env, "press:lastrun", { at: new Date(now).toISOString(), did, errors });
-  return { ok: !errors.length, did, errors };
+  return { ok: !errors.length, did, errors, said };
+}
+
+// On-demand lines: bot-says.json at the repo root, e.g.
+//   { "says": [{ "id": "wash-brutal-1", "as": "Washington", "channel": "general", "text": "Absolutely brutal way to lose a football game." }] }
+// "as" = a league school (its beat writer posts) or "cole" / "pete". Each id posts once; old entries can stay in the file.
+async function runSays(env, map, allChans) {
+  let says = [];
+  try { const r = await fetch(`${RAW}/bot-says.json?t=${Date.now()}`); if (r.ok) says = (await r.json()).says || []; } catch { return []; }
+  const done = await kvJ(env, "press:said", []);
+  const todo = says.filter((x) => x.id && x.text && !done.includes(x.id)).slice(0, 3);
+  if (!todo.length) return [];
+  const cfg = await fetch(`${RAW}/discord.config.json?t=${Date.now()}`).then((r) => r.json()).catch(() => ({}));
+  const out = [];
+  for (const x of todo) {
+    done.push(x.id); // once, even if it fails (no double posts)
+    const who = String(x.as || "").toLowerCase();
+    const room = Object.values(map.channels).find((r) => r.team.toLowerCase() === who);
+    const rep = (cfg.reporters || []).find((r) => r.id === who || r.name.toLowerCase().includes(who));
+    const name = room ? room.writer : rep?.name, avatar = room ? room.avatar : rep?.avatar;
+    const ch = allChans.find((c) => c.type === 0 && c.name.toLowerCase() === String(x.channel || "general").replace(/^#/, "").toLowerCase());
+    if (!name || !ch) { out.push(`${x.id}: ${!name ? `no writer for "${x.as}"` : `no #${x.channel}`}`); continue; }
+    const h = await hookFor(env, ch.id);
+    const r = await fetch(`${DC}/webhooks/${h.id}/${h.token}?wait=true`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: name.slice(0, 80), avatar_url: avatar, content: String(x.text).replace(/@(everyone|here)/g, "$1").slice(0, 1900), allowed_mentions: { parse: [] } }) });
+    out.push(`${x.id}: ${r.ok ? `posted as ${name} in #${ch.name}` : `webhook ${r.status}`}`);
+  }
+  await kvPut(env, "press:said", done.slice(-200));
+  if (out.length) await kvPut(env, "press:lastsay", { at: new Date().toISOString(), out });
+  return out;
 }
 
 // Everything coaches have told their beat writers (for the sync: beat columns, TD Wire, press-row questions).
