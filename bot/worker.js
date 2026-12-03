@@ -21,6 +21,11 @@ export default {
     if (!(await verify(req, body, env.DISCORD_PUBLIC_KEY))) return new Response("bad signature", { status: 401 });
     const i = JSON.parse(body);
     if (i.type === 1) return json({ type: 1 }); // PING
+    if (i.type === 2 && i.data?.name === "clip") {
+      // Highlight clips go privately to the video desk: answer only the sender.
+      ctx.waitUntil(clip(i, env).catch((e) => ({ content: `⚠️ ${e.message}` })).then((msg) => edit(env, i.token, msg)));
+      return json({ type: 5, data: { flags: 64 } });
+    }
     if (i.type === 2) {
       // Defer (Discord needs an answer within 3 s), then edit the reply when the data is ready.
       ctx.waitUntil(handle(i, env).catch((e) => ({ content: `⚠️ ${e.message}` })).then((msg) => edit(env, i.token, msg)));
@@ -88,6 +93,44 @@ async function edit(env, token, msg) {
     method: "PATCH", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ allowed_mentions: { parse: [] }, ...msg }),
   });
+}
+
+/* ---------------- /clip: private highlight submissions → R2 bucket td-clips (inbox at /clips/inbox on the site) ---------------- */
+async function clip(i, env) {
+  if (!env.CLIPS) return { content: "Clip uploads aren't set up yet. Use https://thedynastycfb.com/clips for now." };
+  const atts = (i.data.options || []).filter((o) => o.type === 11).map((o) => i.data.resolved?.attachments?.[o.value]).filter(Boolean);
+  const note = String(opt(i, "note") || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 200);
+  const u = i.member?.user || i.user || {};
+  const names = [i.member?.nick, u.global_name, u.username].filter(Boolean).map((n) => n.toLowerCase());
+  let team = "";
+  try {
+    const cfg = await (await fetch("https://raw.githubusercontent.com/pirateflag23/dynasty-site/main/discord.config.json", { cf: { cacheTtl: 300 } })).json();
+    const disp = cfg.display_names || {};
+    team = Object.entries(cfg.coaches || {}).find(([, c]) => names.includes(String(c).toLowerCase()) || names.includes(String(disp[c] || "").toLowerCase()))?.[0] || "";
+    // fallback: server nicknames like "Lockdownd05 - Indiana" or "Andy Penn St"
+    if (!team) {
+      const nick = ` ${(i.member?.nick || u.global_name || "").toLowerCase().replace(/\bst\b\.?/g, "state")} `;
+      team = Object.keys(cfg.coaches || {}).filter((t) => nick.includes(` ${t.toLowerCase()} `) || nick.includes(` ${t.toLowerCase()}`)).sort((a, b) => b.length - a.length)[0] || "";
+    }
+  } catch { /* team stays blank */ }
+  const ok = [], bad = [];
+  for (const a of atts) {
+    if (!/^video\//.test(a.content_type || "") && !/\.(mp4|mov|m4v|webm|mkv)$/i.test(a.filename)) { bad.push(`${a.filename} (not a video)`); continue; }
+    try {
+      const r = await fetch(a.url);
+      if (!r.ok) throw new Error(`download ${r.status}`);
+      const now = Date.now();
+      const key = `${new Date(now).toISOString().slice(0, 10)}/${now}-${Math.random().toString(36).slice(2, 7)}-${a.filename.replace(/[^\w.-]+/g, "_")}`;
+      const { readable, writable } = new FixedLengthStream(a.size);
+      const pipe = r.body.pipeTo(writable);
+      await env.CLIPS.put(key, readable, { httpMetadata: { contentType: a.content_type || "video/mp4" },
+        customMetadata: { team, note, from: "discord", by: i.member?.nick || u.global_name || u.username || "", file: a.filename } });
+      await pipe;
+      ok.push(a.filename);
+    } catch (e) { bad.push(`${a.filename} (${e.message})`); }
+  }
+  if (!ok.length) return { content: `⚠️ Nothing sent. ${bad.join(" · ")}`.slice(0, 1900) };
+  return { content: `🎬 Got it: ${ok.length} clip${ok.length > 1 ? "s" : ""} sent privately to the video desk${team ? ` for ${team}` : ""}. Only you can see this.${bad.length ? `\n⚠️ Skipped: ${bad.join(" · ")}` : ""}\nBigger than Discord allows? Use https://thedynastycfb.com/clips`.slice(0, 1900) };
 }
 
 /* ---------------- data ---------------- */
