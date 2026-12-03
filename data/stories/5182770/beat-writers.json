@@ -120,7 +120,8 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: Called Michigan 11-1 with the only loss at Oregon and a win over Ohio State. Bullish on VIC, defense-first. Pivot fast if it goes wrong."
+    "2026 Wk 1: Called Michigan 11-1 with the only loss at Oregon and a win over Ohio State. Bullish on VIC, defense-first. Pivot fast if it goes wrong.",
+    "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going."
    ]
   },
   "fsupenguin@832438310": {
@@ -205,7 +206,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on Jcrue44. Picked Texas 10-2 in the preview. Trust the defense, watch the October road trips and the A&M finale, and keep the weather metaphors coming.",
-    "2026 Wk 2: Class is 1 commit, No. 4 nationally; I called it a lone cloud. Keep pressing for blue-chip names. Still trusting the defense, October road trips, A&M finale."
+    "2026 Wk 2: Class is 1 commit, No. 4 nationally; I called it a lone cloud. Keep pressing for blue-chip names. Still trusting the defense, October road trips, A&M finale.",
+    "2026 Wk 3: Jcrue's Texas is a stubborn, defense-anchored team; trust the D, distrust the October road swings, keep pressing for blue-chip names, and watch the A&M finale."
    ]
   },
   "junks_87@832438288": {
@@ -216,7 +218,8 @@
    "outlet": "Cougars Nation Dispatch",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Total homer, bought in on ROBBIEYOONCH. Predicted 11-1, with the loss pre-blamed on the refs. Track the Texas, Oklahoma and Texas A&M games."
+    "2026 Wk 1: First column. Total homer, bought in on ROBBIEYOONCH. Predicted 11-1, with the loss pre-blamed on the refs. Track the Texas, Oklahoma and Texas A&M games.",
+    "2026 Wk 3: Homer to the bone: blame refs and bad luck, keep the 11-1 prediction alive, and track Texas, Oklahoma and Texas A&M."
    ]
   },
   "k dot 0024@832438274": {
@@ -263,7 +266,8 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on MAZEWORLD. Predicted 7-5. Praise the roster, hold him accountable for any loss, especially in the November ranked stretch. Watch the Battle Line game."
+    "2026 Wk 1: First column on MAZEWORLD. Predicted 7-5. Praise the roster, hold him accountable for any loss, especially in the November ranked stretch. Watch the Battle Line game.",
+    "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -298,7 +302,8 @@
    "outlet": "Texas A&M Business Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI."
+    "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI.",
+    "2026 Wk 3: Frame PSUSNOOP as an expensive top-eight asset; 1-0 start, ROI still unproven. Demand a quality-opponent test before calling it a return."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -435,7 +440,8 @@
    "since": "2026 Wk 2",
    "notes": [
     "2026 Wk 2: First look at IIMGRII: judging him on QB development and pocket decisions; no results yet, bar set high, skeptical until the passer shows progress.",
-    "2026 Wk 2: First preview on IIMGRII: optimistic about Iamaleava's talent, skeptical that the coach can develop the passer. Watch the offense-vs-defense rating gap."
+    "2026 Wk 2: First preview on IIMGRII: optimistic about Iamaleava's talent, skeptical that the coach can develop the passer. Watch the offense-vs-defense rating gap.",
+    "2026 Wk 3: Iamaleava has real talent; JARV099 still hasn't shown he can develop the passer in the pocket. Watch the offense-defense gap closely next week."
    ]
   }
  },
@@ -513,7 +519,13 @@
   "beat:hire:iimgrii:832438394:1567",
   "beat:open:2026:iimgrii:832438394",
   "beat:g:831914546:832438333",
-  "beat:g:831914546:832438366"
+  "beat:g:831914546:832438366",
+  "beat:g:831914536:832438394",
+  "beat:g:831914540:832438339",
+  "beat:g:831914540:832438288",
+  "beat:g:831914536:832438384",
+  "beat:g:831914600:832438385",
+  "beat:g:831914602:832438344"
  ],
  "current": {
   "832438274": {
@@ -744,7 +756,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-03T03:29:00.567Z",
+ "updated": "2026-12-03T04:23:31.745Z",
  "start": {
   "season": 2026,
   "week": 1
