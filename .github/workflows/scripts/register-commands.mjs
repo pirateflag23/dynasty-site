@@ -24,7 +24,7 @@ const commands = [
     { type: S, name: "scope", description: "All FBS (default) or league teams only", required: false, choices: [{ name: "All FBS", value: "all" }, { name: "League teams", value: "league" }] }] },
   { name: "rta", description: "Who's ready to advance and which games are unplayed" },
   { name: "rules", description: "League rules sheet (image + PDF)" },
-  { name: "clip", description: "Send highlight clips privately to the video desk (only you see the reply)", options: [
+  { name: "clip", description: "Send highlight clips (these go direct to Pirate)", options: [
     { type: 11, name: "clip1", description: "Video clip", required: true },
     { type: S, name: "note", description: "What happens? e.g. 40-yd TD run, 4th qtr", required: false },
     ...[2, 3, 4, 5].map((n) => ({ type: 11, name: `clip${n}`, description: "Another clip", required: false }))] },
