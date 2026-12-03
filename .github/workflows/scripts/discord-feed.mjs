@@ -1009,6 +1009,16 @@ async function main() {
         }
         continue;
       }
+      // A chat for this exact game already sits in the category but isn't tracked (state lost, overlapping run):
+      // adopt it instead of making a duplicate and re-tagging both coaches. The topic is never renamed, so match on it.
+      const topicKey = `${weekLabel(g)}: ${g.away.team} at ${g.home.team}`;
+      const existing = !DRY && allChans.find((c) => c.parent_id === cat && c.type === 0 && String(c.topic || "").startsWith(topicKey)
+        && !Object.values(state.chats).some((t) => t.id === c.id));
+      if (existing) {
+        state.chats[g.key] = { id: existing.id, week: wk, coaches: [coachId(g.away.team_key), coachId(g.home.team_key)].filter(Boolean) };
+        log(`adopted existing chat #${existing.name} for ${g.key} (no duplicate)`);
+        continue;
+      }
       const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       // No week tag in the name (keeps it short); the week lives in the channel topic ("Week N: ...").
       const name = `${slug(g.away.team)}-at-${slug(g.home.team)}`.slice(0, 95);
@@ -1022,6 +1032,8 @@ async function main() {
       if (seeding && !REPLAY.has("matchups")) { /* still create this week's chats on first run */ }
       const ch = await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, parent_id: cat, topic: `${weekLabel(g)}: ${g.away.team} at ${g.home.team}. Set your game time here.`, permission_overwrites: overwrites });
       state.chats[g.key] = { id: ch.id, week: wk, coaches };
+      liveIds.add(ch.id); // the channel list was fetched before this chat existed: without this the cleanup below forgot it
+      allChans.push(ch); // and treated it as missing, so the next run built a duplicate and re-tagged both coaches
       const pv = await previewPost(g);
       await dc("POST", `/channels/${ch.id}/messages`, {
         content: g.kind === "user_vs_user"
