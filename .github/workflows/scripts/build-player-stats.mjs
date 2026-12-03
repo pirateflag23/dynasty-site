@@ -15,6 +15,7 @@ const BASE = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev
 const KEY = process.env.DYNASTY_API_KEY;
 const OUT = process.env.OUT || "data/player-stats-all.json";
 const CONCURRENCY = 4;
+const BUILDER = 2; // bump to force one rebuild after a logic change
 
 if (!KEY) { console.error("DYNASTY_API_KEY is not set"); process.exit(1); }
 
@@ -96,7 +97,7 @@ async function main() {
   try {
     const prev = JSON.parse(await readFile(OUT, "utf8"));
     if (prev.source?.period_id === userStats.period?.id && prev.source?.games === gameKeys.length
-        && prev.source?.data_version === userStats.data_version && !process.env.FORCE) {
+        && prev.source?.data_version === userStats.data_version && prev.source?.builder === BUILDER && !process.env.FORCE) {
       console.log("No new games since last build; nothing to do."); return;
     }
   } catch { /* first run */ }
@@ -108,7 +109,6 @@ async function main() {
   const agg = new Map();
   for (const g of games) {
     for (const p of g.box_score?.Players || []) {
-      if (userKeys.has(p.Key)) continue;
       let a = agg.get(p.Key);
       if (!a) agg.set(p.Key, (a = { key: p.Key, name: p.Name, team: p.Team, stats: { gamesPlayed: 0 } }));
       a.team = p.Team; // latest game wins (handles mid-season moves)
@@ -126,7 +126,7 @@ async function main() {
   const rosters = await api("/rosters?scope=all");
   const info = new Map(rosters.data.map((r) => [r.player_key, r]));
 
-  const cpu = [...agg.values()].filter((a) => a.stats.gamesPlayed > 0).map((a) => {
+  const cpu = [...agg.values()].filter((a) => !userKeys.has(a.key) && a.stats.gamesPlayed > 0).map((a) => {
     const r = info.get(a.key) || {};
     return {
       player_key: a.key, team_key: a.team, name: r.name || a.name,
@@ -134,7 +134,17 @@ async function main() {
       jersey: r.jersey, overall: r.overall, user_team: false, stats: finish(a.stats),
     };
   });
-  const users = userStats.data.map((p) => ({ ...p, user_team: true }));
+  // /player-stats sometimes comes back with empty stats for every user-team player
+  // (seen Wk 2, 2026). Fall back to box-score totals so coach teams still show in leaders.
+  let filled = 0;
+  const users = userStats.data.map((p) => {
+    const hasApi = p.stats && Object.values(p.stats).some((v) => typeof v === "number" && v !== 0);
+    const a = agg.get(p.player_key);
+    if (hasApi || !a || !(a.stats.gamesPlayed > 0)) return { ...p, stats: p.stats || {}, user_team: true };
+    filled++;
+    return { ...p, stats: finish({ ...a.stats }), user_team: true };
+  });
+  if (filled) console.log(`Filled ${filled} user-team players from box scores (API /player-stats had no stats for them).`);
   const all = [...users, ...cpu];
 
   const statKeys = [...new Set(all.flatMap((p) => Object.keys(p.stats)))].sort();
@@ -142,7 +152,7 @@ async function main() {
     league_id: userStats.league_id,
     period: userStats.period,
     generated_at: new Date().toISOString(),
-    source: { period_id: userStats.period?.id, data_version: userStats.data_version, games: gameKeys.length },
+    source: { builder: BUILDER, period_id: userStats.period?.id, data_version: userStats.data_version, games: gameKeys.length },
     // Zero-valued stats are dropped to keep the file small. Fill them back in with
     // stat_keys on load (see loadAllPlayerStats in the site snippet).
     stat_keys: statKeys,
