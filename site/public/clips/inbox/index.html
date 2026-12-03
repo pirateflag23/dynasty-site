@@ -84,9 +84,30 @@ function render() {
   $("#list").innerHTML = Object.entries(days).map(([d, cs]) => `<div class="day">${esc(d)}</div><div class="grid">${cs.map((c) => `
     <div class="c" data-k="${esc(c.key)}"><video src="${fileUrl(c.key)}#t=0.1" preload="metadata" controls playsinline></video>
     <div class="m"><b>${esc(c.team || "Unknown team")}${Date.parse(c.at) > seen ? '<span class="new">NEW</span>' : ""}</b>${esc(new Date(c.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))} · ${c.from === "discord" ? `Discord${c.by ? " · " + esc(c.by) : ""}` : "Site"} · ${(c.size / 1048576).toFixed(1)} MB${c.note ? `<p>${esc(c.note)}</p>` : ""}</div>
-    <div class="a"><a href="${fileUrl(c.key, 1)}" download>Save</a><button data-del>Delete</button></div></div>`).join("")}</div>`).join("") || '<p class="sub" style="margin-top:20px">No clips yet. Send people to thedynastycfb.com/clips or /clip in Discord.</p>';
+    <div class="a"><a href="${fileUrl(c.key, 1)}" download data-save>${canShare ? "Save to Photos" : "Save"}</a><button data-del>Delete</button></div></div>`).join("")}</div>`).join("") || '<p class="sub" style="margin-top:20px">No clips yet. Send people to thedynastycfb.com/clips or /clip in Discord.</p>';
+}
+// iPhone/Android: hand the video to the share sheet ("Save Video" puts it in Photos) instead of downloading to Files.
+const canShare = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "video/mp4" })], "t.mp4", { type: "video/mp4" })] }));
+const ready = new Map(); // key -> File, fetched on the first tap
+async function share(a, c) {
+  const f = ready.get(c.key);
+  try { await navigator.share({ files: [f] }); a.textContent = "Saved ✓"; }
+  catch (err) { if (err.name === "NotAllowedError") a.textContent = "Tap to save"; else if (err.name !== "AbortError") location.href = a.href; else a.textContent = "Save to Photos"; }
 }
 $("#list").onclick = async (e) => {
+  const a = e.target.closest("[data-save]");
+  if (a && canShare) {
+    e.preventDefault();
+    const c = all.find((x) => x.key === a.closest(".c").dataset.k); if (!c) return;
+    if (ready.has(c.key)) return share(a, c);
+    a.textContent = "Loading…";
+    try {
+      const b = await (await fetch(fileUrl(c.key))).blob();
+      ready.set(c.key, new File([b], c.file || c.key.split("/").pop(), { type: c.type || b.type || "video/mp4" }));
+      share(a, c); // Safari may say the tap expired while loading; then the button asks for one more tap
+    } catch { location.href = a.href; }
+    return;
+  }
   if (!e.target.matches("[data-del]")) return;
   const card = e.target.closest(".c"), k = card.dataset.k;
   if (!confirm("Delete this clip for good?")) return;
