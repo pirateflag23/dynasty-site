@@ -59,12 +59,26 @@ async function claude(system, user) {
   for (let i = 1; ; i++) {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
       headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 400, system, messages: [{ role: "user", content: user }] }) });
-    if (r.ok) { const t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join(""); const m = t.match(/\{[\s\S]*\}/); return m ? JSON.parse(m[0]) : { text: t }; }
+      body: JSON.stringify({ model: MODEL, max_tokens: 1000, system, messages: [{ role: "user", content: user }] }) });
+    if (r.ok) return { text: cleanText((await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("")) };
     if ((r.status === 429 || r.status >= 500) && i < 4) { await sleep(5000 * i); continue; }
     throw new Error(`Claude ${r.status} ${(await r.text()).slice(0, 200)}`);
   }
 }
+
+// The model answers {"text":"..."}; never let raw or cut-off JSON reach Discord.
+function cleanText(t) {
+  t = String(t || "").trim();
+  try { const m = t.match(/\{[\s\S]*\}/); if (m) { const j = JSON.parse(m[0]); if (typeof j.text === "string") return j.text.trim(); } } catch { /* fall through */ }
+  const f = t.match(/"text"\s*:\s*"((?:[^"\\]|\\.)*)"?/); // cut off mid-string: keep what's there
+  if (f) t = f[1].replace(/\\n/g, "\n").replace(/\\"/g, '"');
+  t = t.replace(/^[{\s]+|[}\s]+$/g, "").trim();
+  if (t.startsWith("{") || /"text"\s*:/.test(t)) return "";
+  // a reply cut off mid-sentence: drop the unfinished sentence
+  if (!/[.!?"')…]$/.test(t)) { const end = Math.max(t.lastIndexOf(". "), t.lastIndexOf("? "), t.lastIndexOf("! ")); t = end > 40 ? t.slice(0, end + 1) : ""; }
+  return t;
+}
+const isBroken = (t) => /^\s*\{|"text"\s*:/.test(String(t || ""));
 
 const SYSTEM = `You are a local beat writer covering one school in "The Dynasty", a 32-coach online College Football 27 dynasty league whose members are real friends on Discord. Right now you're messaging that school's head coach (a league member) in a private Discord channel: just you and him. You'll get your persona, the facts and what you're after.
 
@@ -153,6 +167,16 @@ async function main() {
     return r.json();
   }
 
+  async function edit(t, msgId, text) {
+    const content = `${t.coach_id ? `<@${t.coach_id}> ` : ""}${String(text).replace(/@(everyone|here)/g, "$1")}`.slice(0, 1900);
+    if (DRY) { log(`[dry] edit ${msgId} in #${t.channel_name}: ${content}`); return { id: msgId }; }
+    const h = await hook(t.channel);
+    const r = await fetch(`${DC}/webhooks/${h.id}/${h.token}/messages/${msgId}`, { method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content, allowed_mentions: { parse: [] } }) });
+    if (!r.ok) { log(`edit failed (${r.status}), posting fresh`); return say(t, text, false); }
+    log(`rewrote broken message in #${t.channel_name}`);
+    return r.json();
+  }
   const persona = (t) => { const w = staff.find((x) => x.id === t.writer_id) || {}; return `${t.writer}, ${t.outlet}. ${w.style || ""}`; };
   const teamLine = (tk) => { const t = teams.get(tk) || {}; return `${rk(t.rank)}${t.name} (${t.record || "0-0"}${t.conference_record ? `, ${t.conference_record} conf` : ""})`; };
   const coachOf = (tk) => { const m = nowMem.find((x) => x.team_key === tk); return m ? disp(m.user_name) : null; };
@@ -195,6 +219,10 @@ async function main() {
   }
 
   /* ---- questions ---- */
+  // repair: messages that went out as raw JSON get rewritten in place (edit, no new ping)
+  const repair = new Map(state.asked.filter((a) => !a.seeded && a.msg && isBroken(a.text)).map((a) => [a.key, a.msg]));
+  state.asked = state.asked.filter((a) => !repair.has(a.key));
+  if (repair.size) log(`${repair.size} broken message(s) to rewrite`);
   const asked = new Set(state.asked.map((a) => a.key));
   const advancedAt = Date.parse(cur.first_seen_at || "") || 0;
   const hoursIn = advancedAt ? (Date.now() - advancedAt) / 3600e3 : 99;
@@ -257,7 +285,8 @@ async function main() {
       let text = String(r.text || "").replace(/^<@\d+>\s*/, "").trim();
       if (!text) continue;
       if (q.kind === "intro") text += `\n\n📰 **My columns on ${q.t.team}:** ${teamUrl(q.t.team_key)} (bottom of your team page). Every league writer's work is under News → Beat writers.`;
-      const msg = await say(q.t, text, true);
+      const fix = repair.get(q.key);
+      const msg = fix ? await edit(q.t, fix, text) : await say(q.t, text, true);
       state.asked.push({ key: q.key, kind: q.kind, team: q.t.team_key, period: cur.id, at: new Date().toISOString(), msg: msg?.id, text });
       log(`${q.t.team} ${q.kind}: ${text}`);
     } catch (e) { log(`${q.t.team} ${q.kind} failed: ${e.message}`); }

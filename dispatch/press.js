@@ -64,7 +64,7 @@ Reply with ONLY JSON: {"reply":"..." or "", "quote":"..." or null, "summary":"..
 async function claude(env, sys, user) {
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 400, system: sys, messages: [{ role: "user", content: user }] }) });
+    body: JSON.stringify({ model: MODEL, max_tokens: 900, system: sys, messages: [{ role: "user", content: user }] }) });
   if (!r.ok) throw new Error(`Claude ${r.status} ${(await r.text()).slice(0, 200)}`);
   const t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("");
   const m = t.match(/\{[\s\S]*\}/); if (!m) return null;
@@ -111,7 +111,7 @@ export async function runPress(env, now = Date.now()) {
     const said = fresh.map((m) => m.content).join("\n");
     try {
       const out = await claude(env, system(room), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
-      if (!out) continue;
+      if (!out) { last[c.id] = c.last_message_id; errors.push(`${room.team}: unreadable model reply`); continue; }
       if (out.quote || out.summary) {
         const q = (await kvJ(env, "press:quotes", [])).filter((x) => x.id !== fresh[fresh.length - 1].id);
         q.push({ id: fresh[fresh.length - 1].id, team_key: room.team_key, team: room.team, coach: room.coach, writer: room.writer,
