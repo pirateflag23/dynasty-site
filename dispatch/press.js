@@ -1,0 +1,153 @@
+// Press Row, live side: when a coach writes in his private beat-writer channel, the writer answers him
+// (in persona, through the channel's "Press Row" webhook) and the answer is kept as a quote.
+// Channels, intros and the per-advance questions come from the sync (.github/workflows/scripts/press-row.mjs),
+// which publishes data/press-row.json: channel id → team, coach, writer.
+//
+// Quotes (GET /press) feed the beat columns, TD Wire (juicy ones become homepage stories) and Pete Garrison.
+// Runs from the 2-minute cron. Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV GREETER.
+
+const DC = "https://discord.com/api/v10";
+const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main";
+const MODEL = "claude-haiku-5-5";
+const HOOK = "Press Row";
+const WAIT_MS = 75e3;        // let a coach finish typing (several messages in a row) before the writer answers
+const MAX_CHANNELS = 3;      // per run, keeps the Worker's subrequest budget small
+const REPLIES_PER_DAY = 12;  // per channel
+
+const kvJ = async (env, k, d = null) => { try { return (await env.GREETER.get(k, "json")) ?? d; } catch { return d; } };
+const kvPut = async (env, k, v, ttl) => {
+  const s = JSON.stringify(v);
+  try { if ((await env.GREETER.get(k)) === s) return; } catch { /* write anyway */ }
+  return env.GREETER.put(k, s, ttl ? { expirationTtl: ttl } : undefined).catch((e) => console.error("kv put", k, String(e)));
+};
+async function dc(env, method, path, body) {
+  for (let i = 0; i < 4; i++) {
+    const r = await fetch(DC + path, { method, body: body ? JSON.stringify(body) : undefined,
+      headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, "Content-Type": "application/json", "User-Agent": "DiscordBot (https://thedynastycfb.com, 1.0) TD" } });
+    if (r.status === 429) { const j = await r.json().catch(() => ({})); await new Promise((s) => setTimeout(s, (j.retry_after || 1) * 1000 + 100)); continue; }
+    if (!r.ok) throw new Error(`${method} ${path} -> ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return r.status === 204 ? null : r.json();
+  }
+  throw new Error("rate limited");
+}
+
+export async function pressMap(env) {
+  const c = await kvJ(env, "press:map");
+  if (c && Date.now() - c.at < 10 * 60e3) return c;
+  try {
+    const r = await fetch(`${RAW}/data/press-row.json?t=${Date.now()}`);
+    if (!r.ok) return c;
+    const j = await r.json();
+    const map = { at: Date.now(), guild: j.guild, category_id: j.category_id, channels: j.channels || {} };
+    await kvPut(env, "press:map", map);
+    return map;
+  } catch { return c; }
+}
+
+function system(room) {
+  return `You are ${room.writer} of ${room.outlet}, the local beat writer covering ${room.team} in "The Dynasty", a 32-coach online College Football 27 dynasty league of real friends on Discord. You're in a private Discord channel with ${room.team}'s head coach, league member ${room.coach || "the coach"}. As far as he knows it's just the two of you.
+
+Your persona: ${room.style}
+
+Reply like a reporter texting a coach: 1-2 short sentences, under 260 characters, in your persona. Usually a follow-up question that digs deeper, pokes at what he said or tries to get him to say something about another coach or team. If he's clearly done ("thanks", "that's all", a one-word brush-off after a couple of exchanges), wrap up in a few words or say nothing. Stay in character; if he sincerely asks whether you're a bot, you can admit you're the league's AI beat writer. No @ tags, no hashtags, no signatures. Football and the league only; nothing about anyone's real life, no slurs. The league loves media drama; you can be pushy, flattering, sly or skeptical as your persona would.
+
+Also log what he said for your notes:
+- quote: his best line, word for word from his messages (trim, don't rewrite). null if he said nothing quotable.
+- summary: one plain sentence of what he said, max 25 words.
+- about: other schools or league coaches he talked about (school names, as written or implied), [] if none.
+- juicy: 0-10, how headline-worthy it is (10 = shots at another coach, guarantees, bold predictions, beef; 0 = "we just gotta execute").
+- off_record: true only if he explicitly says it's off the record.
+
+Reply with ONLY JSON: {"reply":"..." or "", "quote":"..." or null, "summary":"...", "about":[...], "juicy":0, "off_record":false}`;
+}
+
+async function claude(env, sys, user) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: MODEL, max_tokens: 400, system: sys, messages: [{ role: "user", content: user }] }) });
+  if (!r.ok) throw new Error(`Claude ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("");
+  const m = t.match(/\{[\s\S]*\}/); if (!m) return null;
+  try { return JSON.parse(m[0]); } catch { return null; }
+}
+
+async function hookFor(env, chId) {
+  const hooks = await kvJ(env, "press:hooks", {});
+  if (hooks[chId]) return hooks[chId];
+  let h = (await dc(env, "GET", `/channels/${chId}/webhooks`)).find((w) => w.name === HOOK && w.token);
+  if (!h) h = await dc(env, "POST", `/channels/${chId}/webhooks`, { name: HOOK });
+  hooks[chId] = { id: h.id, token: h.token };
+  await kvPut(env, "press:hooks", hooks);
+  return hooks[chId];
+}
+
+export async function runPress(env, now = Date.now()) {
+  if (!env.DISCORD_BOT_TOKEN || !env.ANTHROPIC_API_KEY || !env.GREETER) return { ok: false, why: "needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY and KV" };
+  if ((await kvJ(env, "press:off")) === true) return { ok: true, off: true };
+  const map = await pressMap(env);
+  if (!map?.guild || !Object.keys(map.channels || {}).length) return { ok: true, rooms: 0 };
+  const chans = (await dc(env, "GET", `/guilds/${map.guild}/channels`)).filter((c) => map.channels[c.id]);
+  const last = await kvJ(env, "press:last", {});
+  const day = new Date(now).toISOString().slice(0, 10);
+  const counts = await kvJ(env, `press:day:${day}`, {});
+  const did = [], errors = [];
+  let handled = 0;
+  for (const c of chans) {
+    if (handled >= MAX_CHANNELS) break;
+    if (!c.last_message_id || c.last_message_id === last[c.id]) continue;
+    const room = map.channels[c.id];
+    const msgs = (await dc(env, "GET", `/channels/${c.id}/messages?limit=20`).catch(() => [])).reverse();
+    handled++;
+    const after = last[c.id] || "0";
+    const fromCoach = (m) => !m.author.bot && !m.webhook_id && m.content && (!room.coach_id || m.author.id === room.coach_id);
+    const fresh = msgs.filter((m) => BigInt(m.id) > BigInt(after) && fromCoach(m));
+    if (!fresh.length) { last[c.id] = c.last_message_id; continue; }
+    // he may still be typing: come back next run
+    if (now - Date.parse(fresh[fresh.length - 1].timestamp) < WAIT_MS) continue;
+    if (now - Date.parse(fresh[fresh.length - 1].timestamp) > 6 * 3600e3) { last[c.id] = c.last_message_id; continue; } // stale (first look at an old channel)
+    if ((counts[c.id] || 0) >= REPLIES_PER_DAY) { last[c.id] = c.last_message_id; continue; }
+    const writerQ = [...msgs].filter((m) => m.webhook_id && BigInt(m.id) < BigInt(fresh[0].id)).pop();
+    const convo = msgs.slice(-14).map((m) => `${m.webhook_id ? room.writer : room.coach || "Coach"}: ${String(m.content).replace(/<@\d+>\s*/g, "")}`.slice(0, 500)).join("\n");
+    const said = fresh.map((m) => m.content).join("\n");
+    try {
+      const out = await claude(env, system(room), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
+      if (!out) continue;
+      if (out.quote || out.summary) {
+        const q = (await kvJ(env, "press:quotes", [])).filter((x) => x.id !== fresh[fresh.length - 1].id);
+        q.push({ id: fresh[fresh.length - 1].id, team_key: room.team_key, team: room.team, coach: room.coach, writer: room.writer,
+          q: writerQ ? String(writerQ.content).replace(/<@\d+>\s*/g, "").slice(0, 300) : null, text: String(out.quote || said).slice(0, 400), summary: String(out.summary || "").slice(0, 200),
+          about: Array.isArray(out.about) ? out.about.map(String).slice(0, 4) : [], juicy: Math.max(0, Math.min(10, Number(out.juicy) || 0)), off_record: !!out.off_record,
+          at: new Date(now).toISOString() });
+        await kvPut(env, "press:quotes", q.slice(-300));
+      }
+      const reply = String(out.reply || "").replace(/@(everyone|here)/g, "$1").trim();
+      if (reply) {
+        const h = await hookFor(env, c.id);
+        const r = await fetch(`${DC}/webhooks/${h.id}/${h.token}?wait=true`, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: room.writer.slice(0, 80), avatar_url: room.avatar, content: reply.slice(0, 1900), allowed_mentions: { parse: [] } }) });
+        if (!r.ok) throw new Error(`webhook ${r.status} ${(await r.text()).slice(0, 150)}`);
+        counts[c.id] = (counts[c.id] || 0) + 1;
+        // our own reply is now the channel's last message: skip it next run
+        last[c.id] = (await r.json()).id;
+      }
+      else last[c.id] = c.last_message_id; // nothing to say: handled
+      did.push(`${room.team}${reply ? " replied" : " noted"}`);
+    } catch (e) { errors.push(String(e.message).slice(0, 200)); }
+  }
+  await kvPut(env, "press:last", last);
+  if (did.length) await kvPut(env, `press:day:${day}`, counts, 3 * 86400);
+  if (did.length || errors.length) await kvPut(env, "press:lastrun", { at: new Date(now).toISOString(), did, errors });
+  return { ok: !errors.length, did, errors };
+}
+
+// Everything coaches have told their beat writers (for the sync: beat columns, TD Wire, press-row questions).
+export async function pressQuotes(env) { return env.GREETER ? { quotes: await kvJ(env, "press:quotes", []) } : { quotes: [] }; }
+// Recent quotes worth gossiping about, for Pete and Cole in public channels.
+export async function pressIntel(env, n = 6) {
+  const q = env.GREETER ? await kvJ(env, "press:quotes", []) : [];
+  return q.filter((x) => x.juicy >= 5 && Date.now() - Date.parse(x.at) < 7 * 86400e3).slice(-n);
+}
+export async function pressStatus(env) {
+  const map = await pressMap(env);
+  return { rooms: Object.keys(map?.channels || {}).length, off: (await kvJ(env, "press:off")) === true, quotes: (await kvJ(env, "press:quotes", [])).length, last_event: await kvJ(env, "press:lastrun") };
+}

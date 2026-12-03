@@ -69,6 +69,7 @@ Rules:
 - Explain why it happened from the stats when it's a game (turnovers, third downs, the run game, a quarter that got away), filtered through your persona.
 - Invented color is fine: unnamed sources, booster grumbling, a sideline moment, the mood in the stadium, what the coach said in the postgame presser, what a recruit's camp is saying. Quotes may come ONLY from the league coach (use the name given), recruits and their families or high school coaches, unnamed sources, fans, or the writer himself. Never invent quotes from current college players or from CPU coaches.
 - League coaches are fair game for football drama (hot seat, play-calling, recruiting, feuds, ribbing). Nothing about anyone's real life (health, family, money, crimes, sex), no slurs, no profanity beyond "hell" or "damn".
+- press_room (when present) holds what the coach really told you in your private channel: real quotes, used as its how_to_use_it says.
 - Stay consistent with your earlier notes when they fit (your running takes, grudges, predictions). If a past prediction went wrong, your persona decides whether to admit it.
 - Use first person sparingly. No headers, no bullet points, no emojis. 3 to 5 paragraphs.
 
@@ -100,6 +101,22 @@ async function main() {
   const rk = (r) => (r > 0 && r <= 25 ? r : null);
   const nowMem = members.data.filter((m) => m.user_name && m.user_name !== "CPU" && m.team_key);
   const rivalries = (await readJson("rivalries.json", { rivalries: [] })).rivalries;
+  // Press Row: what each coach told his beat writer in their private channel (kept by the odl-dispatch Worker)
+  let press = [];
+  try { const r = await fetch(`https://odl-dispatch.jw1388954.workers.dev/press?t=${Date.now()}`); if (r.ok) press = (await r.json()).quotes || []; } catch { /* none */ }
+  const pressRoom = (tk, id) => {
+    const recent = (q) => Date.now() - Date.parse(q.at) < 10 * 86400e3;
+    const mine = press.filter((q) => String(q.team_key) === String(tk) && recent(q)).slice(-6);
+    const tn = lc(tInfo(tk).name).replace(/[^a-z0-9]/g, "");
+    const aboutMe = press.filter((q) => String(q.team_key) !== String(tk) && recent(q) && (q.about || []).some((a) => lc(a).replace(/[^a-z0-9]/g, "") === tn)).slice(-3);
+    if (!mine.length && !aboutMe.length) return null;
+    const rogue = hash(id + "rogue") % 6 === 0; // every so often the writer "misremembers"
+    return { what_he_told_you_privately: mine.map((q) => ({ you_asked: q.q, he_said: q.text, off_the_record: q.off_record || undefined })),
+      what_other_coaches_said_about_his_team: aboutMe.map((q) => ({ coach: `${q.coach} (${q.team})`, said: q.text })),
+      how_to_use_it: rogue
+        ? "These are real things he said to you in your private channel. This time go a little rogue: take ONE of his lines out of context or stretch it into something he obviously didn't mean, reported with a straight face (he says the sky is blue, you report he 'might actually believe it's red'). The league will recognize it and laugh. Off-the-record lines: you may burn one if it's too good."
+        : "These are real things he said to you in your private channel: quote them word for word where they fit (they beat invented quotes). Off-the-record lines stay unquoted; you can hint. What other coaches said about his team can come in as 'word around the league'." };
+  };
   const nk = (s) => lc(s).replace(/[^a-z0-9]/g, "");
   const rivalOf = new Map(); for (const [a, b, n] of rivalries) { rivalOf.set(nk(a) + "|" + nk(b), n); rivalOf.set(nk(b) + "|" + nk(a), n); }
 
@@ -225,6 +242,7 @@ async function main() {
     const base = { league_coach: { name: coachLabel(e.gt), call_him: coachShort(e.gt), career_at_school: careerAt(e.gt, e.tk), career_overall: careerAll(e.gt) },
       school: t.name, nickname: t.nickname || null, conference: t.conference || null, record: t.record || null, conference_record: t.conference_record || null,
       ranking: rk(t.rank) ? `No. ${t.rank}` : "unranked", streak: streakOf(e.tk), season_stage: cur.season_text };
+    const pr = pressRoom(e.tk, e.id); if (pr) base.press_room = pr;
     if (e.kind === "game") {
       const g = e.g, me = g.home.team_key === e.tk ? g.home : g.away, op = me === g.home ? g.away : g.home, b = boxes.get(g.key);
       const MB = b ? (me === g.home ? b.Home : b.Away) : null, OB = b ? (me === g.home ? b.Away : b.Home) : null;

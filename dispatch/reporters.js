@@ -1,3 +1,4 @@
+import { pressIntel } from "./press.js";
 // TD Wire reporters in Discord: Cole Rutledge and Pete Garrison.
 // Runs from the odl-dispatch cron (every 2 minutes). They:
 //   • answer when someone replies to them or says their name (anywhere people talk)
@@ -67,7 +68,8 @@ async function leagueContext(env) {
   const plain = (s) => String(s || "").replace(/\[\[\w:[^|\]]*\|([^\]]*)\]\]/g, "$1");
   const stories = latest ? ["games", "recruiting", "portal"].flatMap((c) => (latest[c] || []).slice(0, 6).map((s) => ({ id: s.id, user: !!s.user, team: s.team, h: plain(s.h), d: plain(s.d) }))) : [];
   const reporters = Array.isArray(cfg.reporters) && cfg.reporters.length ? cfg.reporters.map((r) => ({ id: r.id, name: r.name, avatar: r.avatar, voice: r.discord })) : null;
-  const ctx = { reporters, at: Date.now(), period: latest?.period?.id || null, week: latest?.period?.season_text || "", stories, storylines: lines?.weeks?.slice(-1)[0]?.lines || [],
+  const intel = await pressIntel(env).catch(() => []);
+  const ctx = { intel: intel.map((q) => `${q.coach} (${q.team}) told his beat writer: ${q.summary || q.text}`), reporters, at: Date.now(), period: latest?.period?.id || null, week: latest?.period?.season_text || "", stories, storylines: lines?.weeks?.slice(-1)[0]?.lines || [],
     coaches: cfg.coaches || {}, rules: { ...RULES, ...(cfg.reporter_rules || {}) } };
   await kvPut(env, "rep:ctx", ctx);
   return ctx;
@@ -91,6 +93,7 @@ Your colleague: ${REPORTERS.filter((r) => r !== rep).map((r) => `${r.name} (${r.
 What's going on in the league right now (${ctx.week}):
 ${ctx.stories.slice(0, 14).map((s) => `- ${s.h}: ${s.d}`).join("\n") || "- quiet week"}
 Running storylines: ${ctx.storylines.join(" | ") || "none yet"}
+${ctx.intel?.length ? `What you're hearing through back channels (private interviews coaches gave their local beat writers; hint at it like an insider, "I'm hearing...", never say where it came from, and feel free to garble it a little): ${ctx.intel.join(" | ")}` : ""}
 League coaches (team: Discord name): ${Object.entries(ctx.coaches).map(([t, c]) => `${t}: ${/^\d+$/.test(c) ? "?" : c}`).join(", ")}
 
 Rules: write like a real person in a Discord chat: 1-3 short sentences, under 280 characters, no hashtags, no signatures. Stick to football and the league; rumors and opinions are fine and don't have to be true, but game results and records in the list above are real, so don't contradict them. Keep it inside the world of the league: no real-life personal matters (health, family, crimes, sexual stuff) and no slurs. To tag a coach write @ followed by their Discord name exactly as listed.
@@ -138,7 +141,10 @@ export async function runReporters(env, now = Date.now()) {
   const counts = await kvJ(env, `rep:day:${day}`, { spont: 0, replies: 0 });
   const hooks = await kvJ(env, "rep:hooks", {});
   const ourHooks = new Set(Object.values(hooks).map((h) => h.id));
-  const chans = (await dc(env, "GET", `/guilds/${GUILD}/channels`)).filter((c) => c.type === 0 && !SKIP.has(c.name));
+  const allChans = await dc(env, "GET", `/guilds/${GUILD}/channels`);
+  // Press Row (private beat-writer channels) belongs to the beat writers, not Cole and Pete
+  const pressCats = new Set(allChans.filter((c) => c.type === 4 && /press row/i.test(c.name)).map((c) => c.id));
+  const chans = allChans.filter((c) => c.type === 0 && !SKIP.has(c.name) && !pressCats.has(c.parent_id));
   const last = await kvJ(env, "rep:last", {});
   const fresh = [], convo = {};
   for (const c of chans.slice(0, 20)) {

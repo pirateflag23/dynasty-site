@@ -81,6 +81,19 @@ async function main() {
     // What league coaches told Cole and Pete in Discord (kept by the odl-dispatch Worker).
     let quotes = { quotes: [] };
     try { const r = await fetch("https://odl-dispatch.jw1388954.workers.dev/quotes"); if (r.ok) quotes = { quotes: (await r.json()).map((q) => ({ coach: q.coach, text: q.text })) }; } catch { /* none */ }
+    // Press Row: what coaches told their beat writers in private. Juicy lines become homepage stories; Pete has sources.
+    let press = [];
+    try { const r = await fetch(`https://odl-dispatch.jw1388954.workers.dev/press?t=${Date.now()}`); if (r.ok) press = ((await r.json()).quotes || []).filter((q) => Date.now() - Date.parse(q.at) < 5 * 86400e3); } catch { /* none */ }
+    const juicy = press.filter((q) => q.juicy >= 7).slice(-4);
+    latest.games = (latest.games || []).filter((s) => s.kind !== "press");
+    for (const q of juicy) {
+      const leak = q.off_record || parseInt(hash(q.id), 36) % 3 === 0; // some of it gets out through Pete's sources instead
+      latest.games.unshift({ id: `press:${q.id}`, cat: "game", kind: "press", team: q.team_key, user: true, score: 140 + q.juicy,
+        kick: leak ? "Sources say" : "On the record", angle: leak
+          ? "Pete Garrison got wind of what this coach said in a private interview with his local beat writer. Report it as what he's hearing from sources, a little garbled, without saying exactly where it came from. Rumor tag on."
+          : "The coach said this to his local beat writer and it got out. Lead with the shot or the bold claim and what it means for the teams involved; quote him word for word.",
+        h: `${q.coach} on ${(q.about || []).join(" and ") || q.team}: ${q.summary}`, d: q.summary, quote: leak ? null : { text: q.text, by: `${q.coach}, ${q.team}` } });
+    }
     const cats = ["games", "recruiting", "portal"];
     // if a story was already rewritten (build-stories skipped this sync), go back to its template facts
     const base = (s) => (s.facts ? { ...s, h: s.facts.h, d: s.facts.d, quote: s.facts.quote ?? null, kick: s.facts.kick ?? s.kick } : s);
@@ -99,6 +112,7 @@ async function main() {
 League coaches by team: ${coaches || "see stories"}.
 Running storylines from earlier weeks (follow up where the facts fit, don't force it):
 ${memory.weeks.slice(-3).flatMap((w) => w.lines.map((l) => `- [${w.label}] ${l}`)).join("\n") || "- none yet"}
+${press.length ? `Pete Garrison's back channels: what coaches told their local beat writers in private interviews this week (Pete can hint at any of it as "what I'm hearing"; garbling it a little is fine):\n${press.filter((q) => !q.off_record || parseInt(hash(q.id), 36) % 2).slice(-12).map((q) => `- ${q.coach} (${q.team}): ${q.summary || q.text}`).join("\n")}` : ""}
 ${quotes.quotes.length ? `Things league coaches actually said to reporters recently (you may quote these verbatim, attributed):\n${quotes.quotes.slice(-12).map((q) => `- ${q.coach}: "${q.text}"`).join("\n")}` : ""}
 
 Fact sheet (${sheet.length} stories):
