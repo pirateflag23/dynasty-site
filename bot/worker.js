@@ -130,7 +130,7 @@ async function clip(i, env) {
     } catch (e) { bad.push(`${a.filename} (${e.message})`); }
   }
   if (!ok.length) return { content: `⚠️ Nothing sent. ${bad.join(" · ")}`.slice(0, 1900) };
-  return { content: `🎬 Got it: ${ok.length} clip${ok.length > 1 ? "s" : ""} sent privately to the video desk${team ? ` for ${team}` : ""}. Only you can see this.${bad.length ? `\n⚠️ Skipped: ${bad.join(" · ")}` : ""}\nBigger than Discord allows? Use https://thedynastycfb.com/clips`.slice(0, 1900) };
+  return { content: `🎬 Got it: ${ok.length} clip${ok.length > 1 ? "s" : ""} sent${team ? ` for ${team}` : ""}. These go direct to Pirate.${bad.length ? `\n⚠️ Skipped: ${bad.join(" · ")}` : ""}\nBigger than Discord allows? Use https://thedynastycfb.com/clips`.slice(0, 1900) };
 }
 
 /* ---------------- data ---------------- */
