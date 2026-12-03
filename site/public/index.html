@@ -94,6 +94,18 @@ img.tb{background:none!important;box-shadow:none!important;border-radius:0;objec
 .hero-score .l{color:#6f7073}
 .hero-score .f{font:700 12px var(--body);color:var(--nav-dim);display:block;text-align:center;margin-top:6px}
 .hero-line{font:700 26px/1.1 var(--head);padding:4px 18px 20px;margin:0}
+.brk{background:var(--nav-2);color:#fff;border:0;overflow:hidden}
+.brk-tag{display:flex;align-items:center;gap:8px;background:var(--red);font:800 12px/1 var(--head);padding:7px 14px;letter-spacing:.6px;text-transform:uppercase}
+.brk-tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:brkPulse 1.2s ease-in-out infinite}
+@keyframes brkPulse{50%{opacity:.25}}
+.brk-body{display:flex;gap:14px;align-items:flex-start;padding:16px 18px 18px}
+.brk-body .tb{flex:none}
+.brk h2{font:800 26px/1.1 var(--head);margin:0 0 8px}
+.brk p{margin:0 0 10px;color:#d7d8da;font-size:15px;line-height:1.45}
+.brk-by{display:flex;align-items:center;gap:8px;font:700 12px var(--body);color:#c9cacd}
+.brk-by img{width:26px;height:26px;border-radius:50%}
+@media (max-width:520px){.brk h2{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.brk-tag i{animation:none}}
 @media (max-width:520px){.hero-score{font-size:38px;gap:10px}.hero-team .n{font-size:17px}.tb.lg{width:48px;height:48px;font-size:17px}.hero-line{font-size:21px}}
 
 /* ---------- Headlines ---------- */
@@ -1098,6 +1110,7 @@ function mostRecentFinal() {
 
 function renderHome() {
   setTimeout(enrichStories, 0);
+  setTimeout(loadBreaking, 0);
   const w = latestPlayedWeek();
   const played = sortGames(games().filter((g) => g.week === w && g.played));
   const userGames = played.filter((g) => g.kind !== "cpu_vs_cpu");
@@ -1114,7 +1127,7 @@ function renderHome() {
   $("#view").innerHTML = `<div class="grid">
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
-      ${featureCards()}${tourCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
+      <div id="breaking"></div>${featureCards()}${tourCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
       <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
@@ -1237,6 +1250,19 @@ function storiesHtml(list) {
   return list.length ? list.map((st) => `<article class="story-card"><div class="art">${storyArt(st)}</div><div class="txt"><div class="kick">${esc(st.kick)}</div><h3>${esc(st.h)}</h3>${st.d ? `<p>${esc(st.d)}</p>` : ""}</div></article>`).join("")
     : '<div class="empty">Stories show up once league games are played.</div>';
 }
+// Breaking-news banner at the top of the homepage: data/breaking.json { from?, until, tag?, team?, h, d?, by?, by_avatar?, link? }.
+// Shows only between from and until, so it takes itself down. Edit or delete the file to change it.
+function loadBreaking() {
+  fetch("https://pirateflag23.github.io/dynasty-site/data/breaking.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((b) => {
+    const el = $("#breaking"), now = Date.now();
+    if (!el || !b?.h || !(now < Date.parse(b.until)) || (b.from && now < Date.parse(b.from))) return;
+    el.innerHTML = `<section class="card brk"><div class="brk-tag"><i></i>${esc(b.tag || "Breaking")}</div>
+      <div class="brk-body">${b.team ? badge(b.team, true) : ""}<div><h2>${b.link ? `<a href="${esc(b.link)}" style="color:inherit">${esc(b.h)}</a>` : esc(b.h)}</h2>${b.d ? `<p>${esc(b.d)}</p>` : ""}
+      ${b.by ? `<div class="brk-by">${b.by_avatar ? `<img src="${esc(b.by_avatar)}" alt="">` : ""}<span>${esc(b.by)}</span></div>` : ""}</div></div></section>`;
+    setTimeout(() => { const e = $("#breaking"); if (e) e.innerHTML = ""; }, Math.min(Date.parse(b.until) - now, 2 ** 31 - 1));
+  }).catch(() => {});
+}
+
 function enrichStories() {
   const w = latestPlayedWeek();
   const wk = games().filter((g) => g.week === w && g.played && g.has_box_score);
