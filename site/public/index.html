@@ -1376,7 +1376,6 @@ function renderStandings() {
   const confs = Object.keys(byConf).sort().filter((c) => !standingsUsersOnly || byConf[c].some((t) => t.user_controlled));
   const sortConf = (a, b) => { const A = parseRec(a.conference_record), B = parseRec(b.conference_record); return (B.w - B.l) - (A.w - A.l) || b.wins - a.wins || a.losses - b.losses; };
   $("#view").innerHTML = `<nav class="subnav" aria-label="Standings"><h1>Standings</h1><a href="#standings" aria-current="page">Conferences</a><a href="#standings/cfp">Playoff odds</a></nav>
-    <div class="std-top" id="std-top">${scenariosCard(WIRE?.cfp)}</div>
     <div class="card"><div class="ctrl" style="border:0"><button class="pill" id="uo" aria-pressed="${standingsUsersOnly}">Conferences with league coaches</button></div></div>
     ${confs.map((c) => `<section class="card"><h2 class="card-h">${esc(c)}</h2><div class="scroll"><table class="tbl">
       <thead><tr><th>Team</th><th>Conf</th><th>Overall</th><th>PF</th><th>PA</th><th>OVR</th><th>OFF</th><th>DEF</th></tr></thead>
@@ -1384,7 +1383,8 @@ function renderStandings() {
         <td><div class="team-cell">${badge(t.name)}<span class="nm">${rk(t.rank)}${tLink(t.name, t.team_key)}</span></div></td>
         <td>${esc(t.conference_record)}</td><td>${esc(t.record)}</td><td>${t.points_for ?? ""}</td><td>${t.points_against ?? ""}</td>
         <td>${t.overall ?? ""}</td><td>${t.offense ?? ""}</td><td>${t.defense ?? ""}</td></tr>`).join("")}</tbody></table></div></section>`).join("")
-      || '<div class="card"><div class="empty">Standings not synced yet.</div></div>'}`;
+      || '<div class="card"><div class="empty">Standings not synced yet.</div></div>'}
+    <div class="std-top" id="std-top">${scenariosCard(WIRE?.cfp)}</div>`;
   $("#uo").onclick = () => { standingsUsersOnly = !standingsUsersOnly; renderStandings(); };
   wireScn(renderStandings);
   if (!WIRE) wireLoad().then((w) => { if (w?.cfp && location.hash.replace(/^#/, "") === "standings") renderStandings(); });
