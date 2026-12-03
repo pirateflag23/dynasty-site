@@ -663,6 +663,7 @@ footer{max-width:1280px;margin:0 auto;padding:8px 16px 32px;color:var(--dim);fon
 .tour-x{border:0;background:none;color:var(--dim);font:700 12px var(--body);cursor:pointer;padding:4px 0 4px 12px}
 .tour-x:hover{color:var(--red)}
 .tour video{display:block;width:100%;aspect-ratio:16/9;background:#08080a}
+.tour-frame{position:relative;width:100%;aspect-ratio:16/9;background:#08080a}.tour-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -707,12 +708,22 @@ const CONFIG = {
   STORY_PHOTOS: { hotseat: [], win: [], h2h: [], performer: [], defense: [], perfect: [], heisman: [], recruit: [], preview: [] }
 };
 
-/* ---------- onboarding tour video (temporary: delete tourCard() from renderHome to remove for everyone) ---------- */
-const tourHidden = () => { try { return localStorage.getItem("dyn-tour3-off") === "1"; } catch (e) { return false; } };
-function tourOff() { try { localStorage.setItem("dyn-tour3-off", "1"); } catch (e) {} document.querySelector(".tour")?.remove(); }
-function tourCard() {
-  return tourHidden() ? "" : `<section class="card tour"><h2 class="card-h">New Here? Take the tour <button class="tour-x" type="button" onclick="tourOff()" aria-label="Hide the tour video">Hide ✕</button></h2>
-    <video controls playsinline preload="none" poster="tour-poster.jpg?v=3" src="tour.mp4?v=3"></video></section>`;
+/* ---------- homepage video card ----------
+   To swap the video: paste the Streamable share link (https://streamable.com/xxxxx) into url and set a title.
+   Leave url "" to fall back to the original onboarding tour (tour.mp4). Each new link shows again for everyone,
+   even people who hit Hide on the previous one. Delete featuredVideoCard() from renderHome to remove it entirely. */
+const FEATURED_VIDEO = { url: "", title: "Latest from TheDynasty" };
+const streamableId = (u) => (String(u || "").match(/streamable\.com\/(?:[eo]\/)?([a-z0-9]+)/i) || [])[1] || "";
+const vidKey = () => { const id = streamableId(FEATURED_VIDEO.url); return id ? "dyn-vid-off-" + id : "dyn-tour3-off"; };
+const tourHidden = () => { try { return localStorage.getItem(vidKey()) === "1"; } catch (e) { return false; } };
+function tourOff() { try { localStorage.setItem(vidKey(), "1"); } catch (e) {} document.querySelector(".tour")?.remove(); }
+function featuredVideoCard() {
+  if (tourHidden()) return "";
+  const id = streamableId(FEATURED_VIDEO.url), title = id ? esc(FEATURED_VIDEO.title) : "New Here? Take the tour";
+  const media = id
+    ? `<div class="tour-frame"><iframe src="https://streamable.com/e/${id}?loop=0" title="${title}" allow="fullscreen;autoplay" allowfullscreen loading="lazy"></iframe></div>`
+    : `<video controls playsinline preload="none" poster="tour-poster.jpg?v=3" src="tour.mp4?v=3"></video>`;
+  return `<section class="card tour"><h2 class="card-h">${title} <button class="tour-x" type="button" onclick="tourOff()" aria-label="Hide this video">Hide ✕</button></h2>${media}</section>`;
 }
 
 /* ---------- helpers ---------- */
@@ -1127,7 +1138,7 @@ function renderHome() {
   $("#view").innerHTML = `<div class="grid">
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
-      <div id="breaking"></div>${featureCards()}${tourCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
+      <div id="breaking"></div>${featureCards()}${featuredVideoCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
       <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
@@ -2163,6 +2174,8 @@ const PS_CATS = {
   receiving: { label: "Receiving", show: (s) => s.receiveReceptions > 0, cols: [["G", "gamesPlayed"], ["REC", "receiveReceptions"], ["YDS", "receivingYards"], ["AVG", "receiveAvgYdsPerReception", 1], ["TD", "receiveTouchdowns"], ["LONG", "receiveLongReception"], ["YAC", "receiveYardsAfterCatch"], ["DROP", "receiveDropPasses", 0, "asc"]], sort: "receivingYards" },
   defense: { label: "Defense", show: (s) => s.defenseTotalTackles > 0 || s.defenseSacks > 0 || s.defenseInterceptions > 0, cols: [["G", "gamesPlayed"], ["TOT", "defenseTotalTackles"], ["SOLO", "defenseTacklesSolo"], ["TFL", "defenseTacklesForLoss"], ["SACK", "defenseSacks"], ["INT", "defenseInterceptions"], ["PD", "defensePassDeflections"], ["FF", "defenseFumbleForced"], ["TD", "defenseTouchdowns"]], sort: "defenseTotalTackles" },
   kicking: { label: "Kicking", show: (s) => s.kickFieldGoalAttempts > 0 || s.kickXPAttempts > 0, cols: [["FGM", "kickFieldGoalsMade"], ["FGA", "kickFieldGoalAttempts"], ["PCT", "kickFieldGoalPercentage", 1], ["LONG", "kickFieldGoalLong"], ["XPM", "kickXPMade"], ["XPA", "kickXPAttempts"]], sort: "kickFieldGoalsMade" },
+  kickret: { label: "Kick Returns", show: (s) => s.kickReturnAttempts > 0, cols: [["G", "gamesPlayed"], ["RET", "kickReturnAttempts"], ["YDS", "kickReturnYards"], ["AVG", "kickReturnAverage", 1], ["LONG", "kickReturnLong"], ["TD", "kickReturnTouchdowns"]], sort: "kickReturnYards" },
+  puntret: { label: "Punt Returns", show: (s) => s.puntReturnAttempts > 0, cols: [["G", "gamesPlayed"], ["RET", "puntReturnAttempts"], ["YDS", "puntReturnYards"], ["AVG", "puntReturnAverage", 1], ["LONG", "puntReturnLong"], ["TD", "puntReturnTouchdown"]], sort: "puntReturnYards" },
   punting: { label: "Punting", show: (s) => s.punts > 0, cols: [["PUNTS", "punts"], ["YDS", "puntYards"], ["AVG", "puntsAverage", 1], ["NET", "puntsNetAverage", 1], ["IN 20", "puntsDownIn20"], ["LONG", "puntsLong"]], sort: "puntsAverage" },
 };
 let tsState = { cat: "offense", sort: 0, dir: null, users: false };
