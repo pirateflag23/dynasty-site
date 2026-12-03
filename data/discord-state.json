@@ -634,11 +634,11 @@
    "game": 831914555
   },
   "game:rushYards": {
-   "k": 557727620,
-   "n": "J.Hatton Jr.",
-   "v": 190,
+   "k": 557712759,
+   "n": "D.Brooks",
+   "v": 195,
    "season": 2026,
-   "game": 831914554
+   "game": 831914679
   },
   "game:rushTD": {
    "k": 557716943,
@@ -648,39 +648,39 @@
    "game": 831913989
   },
   "game:receivingYards": {
-   "k": 557723485,
-   "n": "W.Young",
-   "v": 192,
+   "k": 557714487,
+   "n": "C.Durr Jr.",
+   "v": 198,
    "season": 2026,
-   "game": 831914555
+   "game": 831914889
   },
   "game:receiveReceptions": {
-   "k": 557727314,
-   "n": "R.Dorsey",
-   "v": 10,
+   "k": 557715349,
+   "n": "G.Givens III",
+   "v": 11,
    "season": 2026,
-   "game": 831914884
+   "game": 831914690
   },
   "game:receiveTouchdowns": {
-   "k": 557716554,
-   "n": "K.Hutchinson",
-   "v": 3,
+   "k": 557723270,
+   "n": "U.Hatcher",
+   "v": 4,
    "season": 2026,
-   "game": 831914238
+   "game": 831914619
   },
   "game:defenseTotalTackles": {
-   "k": 557719089,
-   "n": "G.Moul",
-   "v": 14,
+   "k": 557717874,
+   "n": "O.Long",
+   "v": 17,
    "season": 2026,
-   "game": 831914238
+   "game": 831914743
   },
   "game:defenseSacks": {
-   "k": 557719765,
-   "n": "R.Perry",
-   "v": 2,
+   "k": 557721935,
+   "n": "I.Terrell",
+   "v": 3.5,
    "season": 2026,
-   "game": 831913989
+   "game": 831914612
   },
   "game:defenseInterceptions": {
    "k": 557712671,
@@ -690,18 +690,18 @@
    "game": 831914639
   },
   "game:kickFieldGoalsMade": {
-   "k": 557722443,
-   "n": "R.Villela",
-   "v": 4,
+   "k": 557724001,
+   "n": "S.Carpenter",
+   "v": 5,
    "season": 2026,
-   "game": 831913990
+   "game": 831914713
   },
   "season:passYards": {
-   "k": 557718708,
-   "n": "D.Mestemaker",
-   "v": 484,
+   "k": 557718023,
+   "n": "M.Madsen",
+   "v": 773,
    "y": 2026,
-   "tn": "Oklahoma State"
+   "tn": "Boise State"
   },
   "season:passTD": {
    "k": 557718708,
@@ -711,53 +711,53 @@
    "tn": "Oklahoma State"
   },
   "season:rushYards": {
-   "k": 557727620,
-   "n": "J.Hatton Jr.",
-   "v": 190,
+   "k": 557720395,
+   "n": "D.Riley",
+   "v": 229,
    "y": 2026,
-   "tn": "Oklahoma"
+   "tn": "Boise State"
   },
   "season:rushTD": {
-   "k": 557716943,
-   "n": "J.Johnson",
-   "v": 3,
+   "k": 557720881,
+   "n": "J.Scott",
+   "v": 5,
    "y": 2026,
-   "tn": "Syracuse"
+   "tn": "NC State"
   },
   "season:receivingYards": {
-   "k": 557723485,
-   "n": "W.Young",
-   "v": 192,
+   "k": 557725041,
+   "n": "R.Jones",
+   "v": 274,
    "y": 2026,
-   "tn": "Oklahoma State"
+   "tn": "Boise State"
   },
   "season:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 10,
+   "v": 18,
    "y": 2026,
    "tn": "Georgia State"
   },
   "season:receiveTouchdowns": {
-   "k": 557716554,
-   "n": "K.Hutchinson",
-   "v": 3,
-   "y": 2026,
-   "tn": "Western Kentucky"
-  },
-  "season:defenseTotalTackles": {
-   "k": 557719089,
-   "n": "G.Moul",
-   "v": 14,
-   "y": 2026,
-   "tn": "Delaware"
-  },
-  "season:defenseSacks": {
-   "k": 557719765,
-   "n": "R.Perry",
-   "v": 2,
+   "k": 557723270,
+   "n": "U.Hatcher",
+   "v": 4,
    "y": 2026,
    "tn": "Syracuse"
+  },
+  "season:defenseTotalTackles": {
+   "k": 557726512,
+   "n": "A.Vaughan",
+   "v": 18,
+   "y": 2026,
+   "tn": "Liberty"
+  },
+  "season:defenseSacks": {
+   "k": 557721935,
+   "n": "I.Terrell",
+   "v": 3.5,
+   "y": 2026,
+   "tn": "Iowa State"
   },
   "season:defenseInterceptions": {
    "k": 557712671,
@@ -767,17 +767,17 @@
    "tn": "Michigan State"
   },
   "season:kickFieldGoalsMade": {
-   "k": 557722443,
-   "n": "R.Villela",
-   "v": 4,
+   "k": 557723823,
+   "n": "L.Boyd",
+   "v": 6,
    "y": 2026,
-   "tn": "UNLV"
+   "tn": "Michigan State"
   },
   "career:passYards": {
-   "k": 557718708,
-   "n": "D.Mestemaker",
-   "v": 484,
-   "tn": "Oklahoma State"
+   "k": 557718023,
+   "n": "M.Madsen",
+   "v": 773,
+   "tn": "Boise State"
   },
   "career:passTD": {
    "k": 557718708,
@@ -786,46 +786,46 @@
    "tn": "Oklahoma State"
   },
   "career:rushYards": {
-   "k": 557727620,
-   "n": "J.Hatton Jr.",
-   "v": 190,
-   "tn": "Oklahoma"
+   "k": 557720395,
+   "n": "D.Riley",
+   "v": 229,
+   "tn": "Boise State"
   },
   "career:rushTD": {
-   "k": 557716943,
-   "n": "J.Johnson",
-   "v": 3,
-   "tn": "Syracuse"
+   "k": 557720881,
+   "n": "J.Scott",
+   "v": 5,
+   "tn": "NC State"
   },
   "career:receivingYards": {
-   "k": 557723485,
-   "n": "W.Young",
-   "v": 192,
-   "tn": "Oklahoma State"
+   "k": 557725041,
+   "n": "R.Jones",
+   "v": 274,
+   "tn": "Boise State"
   },
   "career:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 10,
+   "v": 18,
    "tn": "Georgia State"
   },
   "career:receiveTouchdowns": {
-   "k": 557716554,
-   "n": "K.Hutchinson",
-   "v": 3,
-   "tn": "Western Kentucky"
+   "k": 557723270,
+   "n": "U.Hatcher",
+   "v": 4,
+   "tn": "Syracuse"
   },
   "career:defenseTotalTackles": {
-   "k": 557719089,
-   "n": "G.Moul",
-   "v": 14,
-   "tn": "Delaware"
+   "k": 557726512,
+   "n": "A.Vaughan",
+   "v": 18,
+   "tn": "Liberty"
   },
   "career:defenseSacks": {
-   "k": 557719765,
-   "n": "R.Perry",
-   "v": 2,
-   "tn": "Syracuse"
+   "k": 557721935,
+   "n": "I.Terrell",
+   "v": 3.5,
+   "tn": "Iowa State"
   },
   "career:defenseInterceptions": {
    "k": 557712671,
@@ -834,10 +834,10 @@
    "tn": "Michigan State"
   },
   "career:kickFieldGoalsMade": {
-   "k": 557722443,
-   "n": "R.Villela",
-   "v": 4,
-   "tn": "UNLV"
+   "k": 557723823,
+   "n": "L.Boyd",
+   "v": 6,
+   "tn": "Michigan State"
   }
  },
  "top25Sig": "832438359,832438337,832438364,832438319,832438384,832438385,832438360,832438312,832438339,832438366,832438398,832438357,832438333,832438400,832438274,832438363,832438317,832438332,832438288,832438308,832438344,832438387,832438281,832438377,832438320",
