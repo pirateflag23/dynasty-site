@@ -30,6 +30,17 @@ jobs:
           if [ -z "$ID" ]; then echo "::error::Could not create the td-pickem KV namespace"; exit 1; fi
           sed -i "s|\"keep_vars\": true|\"keep_vars\": true,\n  \"kv_namespaces\": [{ \"binding\": \"PICKS\", \"id\": \"$ID\" }]|" wrangler.jsonc
           echo "KV td-pickem = $ID"
+      - name: R2 bucket for highlight clips (td-clips)
+        working-directory: bot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          # Needs R2 turned on in the Cloudflare dashboard. Until then, deploy without it (clips just say "not set up yet").
+          if ! npx --yes wrangler@4 r2 bucket list 2>/dev/null | grep -q "td-clips"; then npx --yes wrangler@4 r2 bucket create td-clips >/dev/null 2>&1 || true; fi
+          if npx --yes wrangler@4 r2 bucket list 2>/dev/null | grep -q "td-clips"; then
+            node -e 'const fs=require("fs");let s=fs.readFileSync("wrangler.jsonc","utf8");s=s.replace(/\n\}\s*$/,",\n  \"r2_buckets\": [{ \"binding\": \"CLIPS\", \"bucket_name\": \"td-clips\" }]\n}\n");fs.writeFileSync("wrangler.jsonc",s)'
+            echo "R2 td-clips bound as CLIPS"
+          else echo "::warning::R2 bucket td-clips not available (turn on R2 in Cloudflare). Deploying without clip storage."; fi
       - name: Deploy odl-bot
         working-directory: bot
         env:

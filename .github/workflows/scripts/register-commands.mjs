@@ -24,6 +24,10 @@ const commands = [
     { type: S, name: "scope", description: "All FBS (default) or league teams only", required: false, choices: [{ name: "All FBS", value: "all" }, { name: "League teams", value: "league" }] }] },
   { name: "rta", description: "Who's ready to advance and which games are unplayed" },
   { name: "rules", description: "League rules sheet (image + PDF)" },
+  { name: "clip", description: "Send highlight clips privately to the video desk (only you see the reply)", options: [
+    { type: 11, name: "clip1", description: "Video clip", required: true },
+    { type: S, name: "note", description: "What happens? e.g. 40-yd TD run, 4th qtr", required: false },
+    ...[2, 3, 4, 5].map((n) => ({ type: 11, name: `clip${n}`, description: "Another clip", required: false }))] },
   { name: "carousel", description: "Commish: log a coaching move the game made (posts the breaking news)", default_member_permissions: "32", options: [
     { type: S, name: "coach", description: "Coach's gamertag or Discord name", required: true, autocomplete: true },
     { type: S, name: "school", description: "The school he's taking over", required: true, autocomplete: true },

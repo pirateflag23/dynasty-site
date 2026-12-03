@@ -245,6 +245,67 @@ export class AlertBoard extends DurableObject {
   }
 }
 
+// Highlight clips: coaches send clips privately (/clips page here, or /clip in Discord via odl-bot);
+// they land in the R2 bucket td-clips, and only Matt sees them at /clips/inbox (passcode).
+const CLIPS_PATH = "/api/clips";
+const CLIPS_PASS_SHA256 = "612753126afd068c129b325f71e0d108f6d6d40852b1b6d7237bf0f123390db3"; // sha256 of the inbox passcode (the passcode itself is not in the repo)
+const CLIP_MAX = 100 * 1024 * 1024; // Workers request body limit
+const clipHits = new Map();
+const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const clipClean = (s, n) => String(s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
+async function clips(request, env, url) {
+  if (!env.CLIPS) return json({ error: "Clip storage isn't set up yet (R2 bucket td-clips)." }, 503);
+  const authed = async () => (await sha256(request.headers.get("x-clips-key") || url.searchParams.get("k") || "")) === CLIPS_PASS_SHA256;
+  const sub = url.pathname.slice(CLIPS_PATH.length);
+  // upload: POST /api/clips?team=&note=&name=  body = the video file
+  if (sub === "" && request.method === "POST") {
+    const len = Number(request.headers.get("content-length") || 0);
+    const type = request.headers.get("content-type") || "";
+    if (!/^video\//.test(type)) return json({ error: "Videos only" }, 415);
+    if (!len) return json({ error: "Empty file" }, 400);
+    if (len > CLIP_MAX) return json({ error: "That clip is over 100 MB. Trim it or lower the quality and try again." }, 413);
+    const ip = request.headers.get("CF-Connecting-IP") || "?", now = Date.now();
+    const hits = (clipHits.get(ip) || []).filter((t) => t > now - 3600e3);
+    if (hits.length >= 40) return json({ error: "Too many uploads this hour, try again later" }, 429);
+    hits.push(now); clipHits.set(ip, hits); if (clipHits.size > 5000) clipHits.clear();
+    const name = clipClean(url.searchParams.get("name"), 120) || "clip.mp4";
+    const key = `${new Date(now).toISOString().slice(0, 10)}/${now}-${Math.random().toString(36).slice(2, 7)}-${name.replace(/[^\w.-]+/g, "_")}`;
+    const { readable, writable } = new FixedLengthStream(len);
+    const pipe = request.body.pipeTo(writable);
+    await env.CLIPS.put(key, readable, { httpMetadata: { contentType: type },
+      customMetadata: { team: clipClean(url.searchParams.get("team"), 40), note: clipClean(url.searchParams.get("note"), 200), from: "site", file: name } });
+    await pipe;
+    return json({ ok: true });
+  }
+  if (!(await authed())) return json({ error: "Wrong passcode" }, 401);
+  if (sub === "" && request.method === "GET") {
+    const out = []; let cursor;
+    do {
+      const l = await env.CLIPS.list({ cursor, limit: 1000, include: ["customMetadata", "httpMetadata"] });
+      for (const o of l.objects) out.push({ key: o.key, size: o.size, at: o.uploaded, type: o.httpMetadata?.contentType, ...o.customMetadata });
+      cursor = l.truncated ? l.cursor : null;
+    } while (cursor);
+    return json({ clips: out.sort((a, b) => (a.at < b.at ? 1 : -1)) });
+  }
+  if (sub.startsWith("/f/")) {
+    const key = decodeURIComponent(sub.slice(3));
+    if (request.method === "DELETE") { await env.CLIPS.delete(key); return json({ ok: true }); }
+    const range = request.headers.get("range");
+    const obj = await env.CLIPS.get(key, range ? { range: request.headers } : {});
+    if (!obj) return json({ error: "not found" }, 404);
+    const h = new Headers({ "content-type": obj.httpMetadata?.contentType || "video/mp4", "accept-ranges": "bytes", "cache-control": "private, no-store" });
+    if (url.searchParams.get("dl")) h.set("content-disposition", `attachment; filename="${(obj.customMetadata?.file || key.split("/").pop()).replace(/"/g, "")}"`);
+    if (range && obj.range) {
+      const off = obj.range.offset ?? 0, end = obj.range.length != null ? off + obj.range.length - 1 : obj.size - 1;
+      h.set("content-range", `bytes ${off}-${end}/${obj.size}`); h.set("content-length", String(end - off + 1));
+      return new Response(obj.body, { status: 206, headers: h });
+    }
+    h.set("content-length", String(obj.size));
+    return new Response(obj.body, { headers: h });
+  }
+  return json({ error: "not found" }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -255,6 +316,9 @@ export default {
     if (url.pathname === BKU_PATH) {
       const stub = env.TRIVIA.get(env.TRIVIA.idFromName("bku-2"));
       return stub.fetch(request);
+    }
+    if (url.pathname === CLIPS_PATH || url.pathname.startsWith(CLIPS_PATH + "/")) {
+      try { return await clips(request, env, url); } catch (e) { return json({ error: String(e.message || e).slice(0, 200) }, 500); }
     }
     if (url.pathname === ALERT_PATH) {
       return env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch(request);
