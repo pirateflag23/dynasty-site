@@ -226,7 +226,8 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on KDOT. Preseason call: 9-3, losses at Indiana, Georgia and LSU. Demanding on 4th-down aggression, respects the defense, skeptical of the offense against elite D."
+    "2026 Wk 1: First column on KDOT. Preseason call: 9-3, losses at Indiana, Georgia and LSU. Demanding on 4th-down aggression, respects the defense, skeptical of the offense against elite D.",
+    "2026 Wk 2: KDOT is 0-2 and my preseason loss call hit. Respects the D, not sold on offense vs elite teams, still demands fourth-down aggression. Watch for whether he finally goes for it."
    ]
   },
   "lazydayz44@832438357": {
@@ -332,7 +333,8 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on LOCKDOWN. Hyped on the 89 defense and the brutal schedule. Predicted 10-3, with losses at LSU, Ohio State and Oregon. Watch Alabama in Week 2."
+    "2026 Wk 1: First column on LOCKDOWN. Hyped on the 89 defense and the brutal schedule. Predicted 10-3, with losses at LSU, Ohio State and Oregon. Watch Alabama in Week 2.",
+    "2026 Wk 2: LOCKDOWN's Indiana is legit: 89 defense real, went 2-0 with Alabama win; still skeptical of offense, watch LSU/OSU/Oregon, raised prediction to 11-2."
    ]
   },
   "tuddy_roosevelt@832438359": {
@@ -343,7 +345,8 @@
    "outlet": "Buckeyes Defense Daily",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Sold on TUDDY's 96-rated defense. Judge him by sacks, turnovers and red-zone stops, not points. Predicted 11-2; watch the Week 8-14 gauntlet."
+    "2026 Wk 1: First column. Sold on TUDDY's 96-rated defense. Judge him by sacks, turnovers and red-zone stops, not points. Predicted 11-2; watch the Week 8-14 gauntlet.",
+    "2026 Wk 2: TUDDY wins with offense, but the 96 defense leaked 21 to Duke; keep demanding sacks, takeaways and red-zone stops before believing."
    ]
   },
   "unchtime@832438333": {
@@ -391,7 +394,8 @@
    "notes": [
     "2026 Wk 1: First column. Welcomed him fairly, demanded a clear identity by October, and flagged turnovers and third downs as early tests. Judge him on those.",
     "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget.",
-    "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name."
+    "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name.",
+    "2026 Wk 2: Eddie's 0-1 start and 21-55 loss to Ohio State; judge him on turnovers and third downs, and watch for a second big recruit to back up the No. 3 class."
    ]
   },
   "jhubbard83@832438320": {
@@ -418,6 +422,18 @@
     "2026 Wk 2: First column on tim21wright at Washington; early read is cautious optimism, judging him on energy and swagger, bar is loose confidence on the field.",
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline.",
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting."
+   ]
+  },
+  "iimgrii@832438394": {
+   "gt": "IIMGRII",
+   "team": 832438394,
+   "team_name": "UCLA",
+   "writer": "ellison",
+   "outlet": "Bruins QB Club",
+   "since": "2026 Wk 2",
+   "notes": [
+    "2026 Wk 2: First look at IIMGRII: judging him on QB development and pocket decisions; no results yet, bar set high, skeptical until the passer shows progress.",
+    "2026 Wk 2: First preview on IIMGRII: optimistic about Iamaleava's talent, skeptical that the coach can develop the passer. Watch the offense-vs-defense rating gap."
    ]
   }
  },
@@ -487,7 +503,13 @@
   "beat:g:831914532:832438332",
   "beat:g:831914533:832438308",
   "beat:g:831914532:832438383",
-  "beat:g:831914533:832438357"
+  "beat:g:831914533:832438357",
+  "beat:g:831914563:832438299",
+  "beat:g:831914563:832438359",
+  "beat:g:831914535:832438319",
+  "beat:g:831914535:832438274",
+  "beat:hire:iimgrii:832438394:1567",
+  "beat:open:2026:iimgrii:832438394"
  ],
  "current": {
   "832438274": {
@@ -686,6 +708,13 @@
    "since": "2026 Wk 1",
    "coach": "TEXACOTEA"
   },
+  "832438394": {
+   "writer": "ellison",
+   "by": "Duke Ellison",
+   "outlet": "Bruins QB Club",
+   "since": "2026 Wk 2",
+   "coach": "IIMGRII"
+  },
   "832438398": {
    "writer": "malloy",
    "by": "Gus Malloy",
@@ -711,7 +740,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-03T01:01:51.468Z",
+ "updated": "2026-12-03T02:19:11.703Z",
  "start": {
   "season": 2026,
   "week": 1
