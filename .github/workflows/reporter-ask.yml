@@ -1,0 +1,26 @@
+name: Reporter ask (TD Wire)
+# Have Cole or Pete go after a specific message in Discord. Run from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      reporter: { description: "Who asks", type: choice, options: [pete, cole], default: pete }
+      match: { description: "Text from the message to answer (latest match wins; blank = latest message)", default: "" }
+      ask: { description: "What to go after", default: "Ask a pointed follow-up and try to get them on the record." }
+      channel: { description: "Channel name", default: "general" }
+      dry: { description: "Preview only (don't post)", type: boolean, default: false }
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/workflows/scripts/reporter-ask.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REPORTER: ${{ inputs.reporter }}
+          MATCH: ${{ inputs.match }}
+          ASK: ${{ inputs.ask }}
+          CHANNEL: ${{ inputs.channel }}
+          DRY: ${{ inputs.dry && '1' || '' }}
