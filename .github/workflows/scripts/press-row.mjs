@@ -100,6 +100,8 @@ async function main() {
   const untok = (s) => String(s || "").replace(/\[\[\w:[^|\]]*\|([^\]]*)\]\]/g, "$1");
   const disp = (gt) => Object.entries(cfg.display_names || {}).find(([k]) => lc(k) === lc(gt))?.[1] || Object.entries(coachNames).find(([k]) => lc(k) === lc(gt))?.[1]?.replace(/\s*\p{Extended_Pictographic}/gu, "").trim() || gt;
   const abbr = (tk) => dstate.abbr?.[tk] || (() => { const w = String(teams.get(tk)?.name || "").replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean); return (w.length > 1 ? w.map((x) => x[0]).join("") : w[0] || "x").slice(0, 4); })();
+  const SITE = String(cfg.site_url || "https://thedynastycfb.com").replace(/\/$/, "");
+  const teamUrl = (tk) => `${SITE}/#team/${tk}`;
   const logo = (name) => (cfg.logo_base ? `${cfg.logo_base.replace(/\/$/, "")}/logo/${encodeURIComponent(name)}` : undefined);
 
   const state = await readJson(FILE, null) || { teams: {}, asked: [] };
@@ -167,7 +169,7 @@ async function main() {
     const cid = await coachId(team, m.user_name);
     let t = state.teams[tk];
     if (t && !DRY && !live.has(t.channel)) { log(`#${t.channel_name} is gone, recreating`); t = null; }
-    const topic = `Private line between ${coachOf(tk) || "the coach"} and ${writer} (${outlet}). Nobody else in the league can see this channel.`;
+    const topic = `Private line between ${coachOf(tk) || "the coach"} and ${writer} (${outlet}). Nobody else in the league can see this channel. ${writer}'s columns: ${teamUrl(tk)} (bottom of the team page) or News → Beat writers.`;
     if (!t) {
       const existing = chans.find((c) => c.type === 0 && c.parent_id === cat.id && c.name === name);
       const ch = existing || await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, parent_id: cat.id, topic,
@@ -215,7 +217,7 @@ async function main() {
     if (!asked.has(introKey)) {
       const g = lastPlayed;
       items.push({ key: introKey, kind: "intro", facts: { ...base, latest_game: g ? gameLine(g, tk) : null, next_game: nextUp ? gameLine(nextUp, tk) : null },
-        ask: `This is your first message in your private line with him. Introduce yourself in a sentence (name and outlet, in your persona) and make it clear this channel is just between the two of you. Then ask one opening question: about ${g ? "his latest game" : "the season ahead"}.` });
+        ask: `This is your first message in your private line with him. Introduce yourself in a sentence: you're his beat writer (name and outlet, in your persona) and you write a column on his program after every game, recruiting splash and coaching move (a link to them gets added under your message, so don't write one). Make it clear this channel is just between the two of you. Then ask one opening question: about ${g ? "his latest game" : "the season ahead"}. Up to 400 characters for this one.` });
       // first run of the feature: everything already played counts as covered
       if (firstRun || !state.teams[tkS].seeded) for (const x of mine.filter((x) => x.played)) asked.add(`recap:${tk}:${x.key}`);
       state.teams[tkS].seeded = true;
@@ -252,8 +254,9 @@ async function main() {
   for (const q of out) {
     try {
       const r = await claude(SYSTEM, `YOUR PERSONA: ${persona(q.t)}\nYou cover ${q.t.coach || "the coach"} at ${q.t.team}.\n\nFACTS:\n${JSON.stringify(q.facts, null, 1)}\n\nWHAT YOU'RE AFTER: ${q.ask}`);
-      const text = String(r.text || "").replace(/^<@\d+>\s*/, "").trim();
+      let text = String(r.text || "").replace(/^<@\d+>\s*/, "").trim();
       if (!text) continue;
+      if (q.kind === "intro") text += `\n\n📰 **My columns on ${q.t.team}:** ${teamUrl(q.t.team_key)} (bottom of your team page). Every league writer's work is under News → Beat writers.`;
       const msg = await say(q.t, text, true);
       state.asked.push({ key: q.key, kind: q.kind, team: q.t.team_key, period: cur.id, at: new Date().toISOString(), msg: msg?.id, text });
       log(`${q.t.team} ${q.kind}: ${text}`);
