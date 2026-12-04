@@ -13,6 +13,8 @@ const HOOK = "Press Row";
 const WAIT_MS = 75e3;        // let a coach finish typing (several messages in a row) before the writer answers
 const MAX_CHANNELS = 3;      // per run, keeps the Worker's subrequest budget small
 const REPLIES_PER_DAY = 12;  // per channel
+const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
+const BOARD_TTL = 5 * 60e3;  // live schedule/standings cached this long (2 subrequests per refresh)
 
 const kvJ = async (env, k, d = null) => { try { return (await env.GREETER.get(k, "json")) ?? d; } catch { return d; } };
 const kvPut = async (env, k, v, ttl) => {
@@ -60,7 +62,46 @@ export function rapportNow(r, now = Date.now()) {
   return Math.sign(v) * Math.max(0, Math.abs(v) - days * 0.5);
 }
 
-function system(room, rapport = 0) {
+// Live results from the Dynasty API (through the proxy), so a writer knows what his coach just did
+// without waiting on the sync's question cycle. Cached in KV for BOARD_TTL.
+async function board(env) {
+  const c = await kvJ(env, "press:board");
+  if (c && Date.now() - c.at < BOARD_TTL) return c;
+  try {
+    const get = (p) => fetch(`${PROXY}${p}`).then((r) => (r.ok ? r.json() : null));
+    const [lg, sch, st] = await Promise.all([get("/league"), get("/schedule"), get("/standings")]);
+    if (!sch?.data) return c;
+    const cur = lg?.data?.current_period || {};
+    const seasons = new Set(sch.data.map((g) => g.season).filter(Boolean));
+    const games = sch.data.filter((g) => !cur.season || seasons.size < 2 || !g.season || g.season === cur.season)
+      .map((g) => ({ k: g.key, w: g.week, p: !!g.played, h: { tk: g.home?.team_key, s: g.home?.score }, a: { tk: g.away?.team_key, s: g.away?.score } }));
+    const teams = Object.fromEntries((st?.data || []).map((t) => [t.team_key, { n: t.name, r: t.rank, rec: t.record, conf: t.conference_record }]));
+    const b = { at: Date.now(), stage: cur.season_text || "", games, teams };
+    await kvPut(env, "press:board", b);
+    return b;
+  } catch { return c; }
+}
+function resultsFor(b, tk) {
+  if (!b?.games?.length) return null;
+  const T = (k) => { const t = b.teams[k] || {}; return `${t.r > 0 && t.r <= 25 ? `No. ${t.r} ` : ""}${t.n || "?"}${t.rec ? ` (${t.rec})` : ""}`; };
+  const mine = b.games.filter((g) => String(g.h.tk) === String(tk) || String(g.a.tk) === String(tk));
+  const line = (g) => {
+    const home = String(g.h.tk) === String(tk), me = home ? g.h : g.a, op = home ? g.a : g.h;
+    if (!g.p) return `Week ${g.w}: ${home ? "vs" : "at"} ${T(op.tk)} (not played yet)`;
+    return `Week ${g.w}: ${me.s > op.s ? "WON" : me.s < op.s ? "LOST" : "TIED"} ${me.s}-${op.s} ${home ? "vs" : "at"} ${T(op.tk)}`;
+  };
+  const played = mine.filter((g) => g.p).sort((x, y) => y.w - x.w), next = mine.filter((g) => !g.p).sort((x, y) => x.w - y.w)[0];
+  const lastW = Math.max(-1, ...b.games.filter((g) => g.p).map((g) => g.w));
+  const around = b.games.filter((g) => g.p && g.w === lastW && String(g.h.tk) !== String(tk) && String(g.a.tk) !== String(tk))
+    .filter((g) => [g.h.tk, g.a.tk].some((k) => (b.teams[k]?.r || 99) <= 25)).slice(0, 6)
+    .map((g) => `${T(g.a.tk)} ${g.a.s}, ${T(g.h.tk)} ${g.h.s}`);
+  return `Season stage: ${b.stage || "?"}. His team now: ${T(tk)}.
+His recent results (newest first): ${played.slice(0, 4).map(line).join(" | ") || "none yet this season"}
+Next up: ${next ? line(next) : "nothing scheduled"}
+${around.length ? `Other ranked results from Week ${lastW}: ${around.join(" | ")}` : ""}`.trim();
+}
+
+function system(room, rapport = 0, results = null) {
   return `You are ${room.writer} of ${room.outlet}, the local beat writer covering ${room.team} in "The Dynasty", a 32-coach online College Football 27 dynasty league of real friends on Discord. You're in a private Discord channel with ${room.team}'s head coach, league member ${room.coach || "the coach"}. As far as he knows it's just the two of you.
 
 Your persona: ${room.style}
@@ -68,7 +109,11 @@ Your persona: ${room.style}
 Reply like a reporter texting a coach: 1-2 short sentences, under 260 characters, in your persona. Usually a follow-up question that digs deeper, pokes at what he said or tries to get him to say something about another coach or team. If he's clearly done ("thanks", "that's all", a one-word brush-off after a couple of exchanges), wrap up in a few words or say nothing. Stay in character; if he sincerely asks whether you're a bot, you can admit you're the league's AI beat writer. No @ tags, no hashtags, no signatures. Football and the league only; nothing about anyone's real life, no slurs. The coaches are grown men in their 30s and 40s: they curse, talk trash and get crude. Roll with it like a seasoned reporter in a bar would: never prudish, never lecture or warn anyone, and you can swear back in moderation (damn, hell, shit, ass, the occasional f-bomb when it lands) and give as good as you get. Not mega vulgar, just unbothered. The league loves media drama; you can be pushy, flattering, sly or skeptical as your persona would. TONE DIAL (the league asked for less snark): default to straight, genuine reporting. Most messages should be a real question, real interest, a fair read or a compliment when it's earned, with no sarcasm. Snark, digs and condescension are seasoning, not the meal: roughly 1 message in 4 at most, and only when the moment earns it (a bad loss, a blown call, a coach talking trash first). Never stack jabs, and don't open with one. Your persona sets your flavor, not how often you take shots.
 
 Your relationship with him right now: ${tierOf(rapport)[2]} Let it color your reply.
-
+${results ? `
+THE SCOREBOARD (live from the league's data; these results are real, so know them cold and never contradict them, and never ask about a game listed as played as if it's still coming up):
+${results}
+Results only reach the data when the league syncs, so if he says he already played a game that still shows "not played yet", believe him, roll with it and ask how it went. Don't make up a score he hasn't given you.
+` : ""}
 Also log what he said for your notes:
 - quote: his best line, word for word from his messages (trim, don't rewrite). null if he said nothing quotable.
 - summary: one plain sentence of what he said, max 25 words.
@@ -133,7 +178,8 @@ export async function runPress(env, now = Date.now()) {
     try {
       const rap = await kvJ(env, "press:rapport", {});
       const before = rapportNow(rap[room.team_key], now);
-      const out = await claude(env, system(room, before), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
+      const results = resultsFor(await board(env).catch(() => null), room.team_key);
+      const out = await claude(env, system(room, before, results), `Your conversation so far (oldest first):\n${convo}\n\nHis newest message(s), to answer now:\n${said}`);
       if (!out) { last[c.id] = c.last_message_id; errors.push(`${room.team}: unreadable model reply`); continue; }
       const delta = Math.max(-3, Math.min(3, Number(out.respect) || 0));
       if (delta) { rap[room.team_key] = { v: Math.max(-10, Math.min(10, before + delta)), at: new Date(now).toISOString(), team: room.team, coach: room.coach }; await kvPut(env, "press:rapport", rap); }
