@@ -110,7 +110,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games.",
-    "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3."
+    "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3.",
+    "2026 Wk 3: DEALER's trenches are legit, but the back end keeps giving up chunk plays. Judge toughness in November; the 9-3 call is in trouble."
    ]
   },
   "epicvic3@832438339": {
@@ -330,7 +331,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Sgt_Lingus330 is new; judge him on process (third downs, turnovers, fourth-down calls) and on whether he wins the four circled games. Predicted 6-6.",
-    "2026 Wk 2: Lingus: process sound, ball security awful (6 TO at Oregon, 22-30). Lopez's picks are the test; 6-6 prediction on life support."
+    "2026 Wk 2: Lingus: process sound, ball security awful (6 TO at Oregon, 22-30). Lopez's picks are the test; 6-6 prediction on life support.",
+    "2026 Wk 3: Lingus: sound process, shaky ball security, credit when he names his own problems. Still judging him on turnovers and fourth downs."
    ]
   },
   "tsm_lockdownd05@832438319": {
@@ -533,7 +535,9 @@
   "beat:g:831914055:832438337",
   "beat:g:831914055:832438332",
   "beat:g:831914549:832438408",
-  "beat:g:831914549:832438344"
+  "beat:g:831914549:832438344",
+  "beat:g:831914562:832438293",
+  "beat:g:831914562:832438407"
  ],
  "current": {
   "832438274": {
@@ -764,7 +768,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T00:48:37.778Z",
+ "updated": "2026-12-04T01:45:19.530Z",
  "start": {
   "season": 2026,
   "week": 1

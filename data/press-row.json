@@ -1059,12 +1059,30 @@
    "at": "2026-12-03T23:28:16.713Z",
    "msg": "1578191170063040614",
    "text": "Clawed back from 21 down and still dropped it 35-31 at Missouri. Which play flipped it? I've been stuck on it all week and need you to tell me what I missed."
+  },
+  {
+   "key": "recap:832438293:831914562",
+   "kind": "recap",
+   "team": 832438293,
+   "period": 1828,
+   "at": "2026-12-04T01:45:43.362Z",
+   "msg": "1578225760270028872",
+   "text": "Trenches did their job Saturday, Coach. My column says the back end handed Wake that 27-24 win. What broke down in the secondary? I want it from you before I write the follow-up."
+  },
+  {
+   "key": "recap:832438407:831914562",
+   "kind": "recap",
+   "team": 832438407,
+   "period": 1828,
+   "at": "2026-12-04T01:45:46.894Z",
+   "msg": "1578225774987575337",
+   "text": "27-24 over Clemson. You said last week the picks were killing you, so did you clean up the ball this time, and was that the difference?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-04T00:48:54.901Z",
+ "updated": "2026-12-04T01:45:46.894Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
