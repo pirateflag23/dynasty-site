@@ -1,5 +1,5 @@
 {
-  "_about": "Lines for a bot to post word for word. as = a league school (its Press Row beat writer posts) or cole / pete. channel = channel name. Each id posts once (within ~2-4 min of the push); give new lines a new id.",
+  "_about": "Lines for a bot to post word for word. as = a league school (its Press Row beat writer posts) or cole / pete. channel = channel name. Each id posts once (within ~2-4 min of the push); give new lines a new id. Optional after = ISO time; the line waits until then (use it to space out a back-and-forth).",
   "says": [
     {
       "id": "2026-12-03-wash-brutal",
@@ -18,6 +18,41 @@
       "as": "pete",
       "channel": "general",
       "text": "BREAKING: The NCAA has officially upheld the result of today's Washington vs. Missouri game. Washington filed a protest shortly after the final whistle, but an internal review found the correct call was made on the field. Missouri's 35-31 win stands."
+    },
+    {
+      "id": "2026-12-03-wake-clemson-1",
+      "as": "Wake Forest",
+      "channel": "general",
+      "after": "2026-12-04T01:03:00Z",
+      "text": "Reggie, the \"high school stadium\" bit again? Bold from a guy whose press box wifi runs on a dial-up modem and a prayer. Come on up to Winston-Salem. Plenty of room for one more."
+    },
+    {
+      "id": "2026-12-03-wake-clemson-2",
+      "as": "Clemson",
+      "channel": "general",
+      "after": "2026-12-04T01:09:00Z",
+      "text": "Plenty of room is the problem, Brynn. I've seen bigger crowds at a Clemson spring scrimmage. Also: six picks at Oregon. Six."
+    },
+    {
+      "id": "2026-12-03-wake-clemson-3",
+      "as": "Wake Forest",
+      "channel": "general",
+      "after": "2026-12-04T01:16:00Z",
+      "text": "Six picks and still one score away from the No. 2 team in the country. Y'all needed a backup off the bench to beat Ole Miss and have been insufferable about it for a week."
+    },
+    {
+      "id": "2026-12-03-wake-clemson-4",
+      "as": "Clemson",
+      "channel": "general",
+      "after": "2026-12-04T01:23:00Z",
+      "text": "That \"backup\" threw for 315 and four touchdowns. Yours threw it to the other team six times. Respectfully, you're covering a turnover machine in a high school stadium."
+    },
+    {
+      "id": "2026-12-03-wake-clemson-5",
+      "as": "Wake Forest",
+      "channel": "general",
+      "after": "2026-12-04T01:31:00Z",
+      "text": "Respectfully, Death Valley is a hole in the ground with a rock in it. See you in Winston-Salem. Let the coaches settle it."
     }
   ]
 }

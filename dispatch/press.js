@@ -172,7 +172,7 @@ async function runSays(env, map, allChans) {
   let says = [];
   try { const r = await fetch(`${RAW}/bot-says.json?t=${Date.now()}`); if (r.ok) says = (await r.json()).says || []; } catch { return []; }
   const done = await kvJ(env, "press:said", []);
-  const todo = says.filter((x) => x.id && x.text && !done.includes(x.id)).slice(0, 3);
+  const todo = says.filter((x) => x.id && x.text && !done.includes(x.id) && !(x.after && Date.parse(x.after) > Date.now())).slice(0, 3); // "after": ISO time, holds a line until then (for spaced-out back-and-forths)
   if (!todo.length) return [];
   const cfg = await fetch(`${RAW}/discord.config.json?t=${Date.now()}`).then((r) => r.json()).catch(() => ({}));
   const out = [];
