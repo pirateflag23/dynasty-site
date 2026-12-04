@@ -295,7 +295,8 @@
    "notes": [
     "2026 Wk 1: First column on NTX. Picked 10-2 with losses at Alabama and A&M. Judge him by Red River and whether top visitors leave convinced.",
     "2026 Wk 2: NTX: 2-0 start, beat a ranked team in front of top visitors. Still judging by Red River and whether recruits leave convinced. Keep 10-2 pick until Dallas."
-   ]
+   ],
+   "ended": "2026 Wk 3"
   },
   "psusnoop@832438385": {
    "gt": "psusnoop",
@@ -659,13 +660,6 @@
    "since": "2026 Wk 1",
    "coach": "TUDDY"
   },
-  "832438360": {
-   "writer": "raintree",
-   "by": "Tommy Raintree",
-   "outlet": "Sooners Recruiting Report",
-   "since": "2026 Wk 1",
-   "coach": "NTX"
-  },
   "832438361": {
    "writer": "bonaventura",
    "by": "Ray Bonaventura",
@@ -768,7 +762,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T01:47:20.334Z",
+ "updated": "2026-12-04T04:07:45.505Z",
  "start": {
   "season": 2026,
   "week": 1

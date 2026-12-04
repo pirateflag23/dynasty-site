@@ -258,8 +258,8 @@
   "832438360": {
    "channel": "1578166208379752528",
    "channel_name": "tommy-raintree-okla",
-   "coach_id": "413473089104379904",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Oklahoma",
    "team_key": 832438360,
    "gt": "NTXblue1878",
@@ -1082,7 +1082,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-04T01:47:47.993Z",
+ "updated": "2026-12-04T04:08:18.576Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -1274,7 +1274,7 @@
   "1578166208379752528": {
    "team_key": 832438360,
    "team": "Oklahoma",
-   "coach_id": "413473089104379904",
+   "coach_id": null,
    "coach": "NTX",
    "writer": "Tommy Raintree",
    "writer_id": "raintree",
