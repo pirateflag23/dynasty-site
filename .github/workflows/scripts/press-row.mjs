@@ -91,7 +91,7 @@ async function main() {
   if (!TOKEN && !DRY) { log("no DISCORD_BOT_TOKEN, skipping"); return; }
   if (!AKEY && !DRY) { log("no ANTHROPIC_API_KEY, skipping"); return; }
   const cfg = await readJson("discord.config.json", {});
-  const P = { category: "Press Row", preview_after_hours: 24, max_questions_per_advance: 2, ...(cfg.press_row || {}) };
+  const P = { category: "Press Row", preview_after_hours: 24, max_questions_per_advance: 2, send_hours_et: [9, 22], ...(cfg.press_row || {}) };
   if (P.enabled === false) { log("press_row.enabled is false, skipping"); return; }
   const guild = cfg.guild_id;
   const dstate = await readJson("data/discord-state.json", {});
@@ -303,6 +303,15 @@ async function main() {
   }
 
   log(`${Object.keys(state.teams).length} press rooms; ${out.length} message(s) to send (${hoursIn.toFixed(0)}h into ${cur.season_text})`);
+  // Quiet hours: writers only start conversations between send_hours_et (Eastern). Outside that, new questions
+  // wait (they stay unasked, so the first sync after the window opens sends them). Fixing a broken message is fine anytime.
+  const etHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+  const [openH, closeH] = P.send_hours_et;
+  if (!(etHour >= openH && etHour < closeH)) {
+    const held = out.filter((q) => !repair.has(q.key)).length;
+    if (held) log(`quiet hours (${etHour}:00 ET; writers post ${openH}:00-${closeH}:00): holding ${held} question(s)`);
+    out.splice(0, out.length, ...out.filter((q) => repair.has(q.key)));
+  }
   for (const q of out) {
     try {
       const r = await claude(SYSTEM, `YOUR PERSONA: ${persona(q.t)}\nYou cover ${q.t.coach || "the coach"} at ${q.t.team}.\n\nFACTS:\n${JSON.stringify(q.facts, null, 1)}\n\nWHAT YOU'RE AFTER: ${q.ask}`);
