@@ -1266,12 +1266,21 @@
    "at": "2026-12-04T10:10:05.375Z",
    "msg": "1578352688238821571",
    "text": "Coach, Tennessee is 0-1 and xcomebackid's going to come in hungry. Kameryn Crawford's been a big jump you promised us, so what's on the Tennessee film that worries you most?"
+  },
+  {
+   "key": "preview:832438359:831914559",
+   "kind": "preview",
+   "team": 832438359,
+   "period": 1828,
+   "at": "2026-12-04T17:03:47.712Z",
+   "msg": "1578456800687030314",
+   "text": "Word around the league is Jeremiah Smith is the one guy keeping defensive coordinators up all night. Heading to Oklahoma State, is that a problem you're planning to lose sleep over, or does your D get first crack at him?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-04T13:25:34.933Z",
+ "updated": "2026-12-04T17:03:47.712Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
