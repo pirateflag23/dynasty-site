@@ -461,7 +461,8 @@
    "outlet": "Sooners Rivalry Watch",
    "since": "2026 Wk 3",
    "notes": [
-    "2026 Wk 3: Coach is a 1-1 homer-friendly rookie; push him on turnovers and Robinson's snaps, and keep Texas comparisons flowing."
+    "2026 Wk 3: Coach is a 1-1 homer-friendly rookie; push him on turnovers and Robinson's snaps, and keep Texas comparisons flowing.",
+    "2026 Wk 3: TEXANOLE__: 1-1 rookie homer, quote-friendly but short on visits; watch turnovers, QB snap counts, and keep Texas comparisons coming."
    ]
   }
  },
@@ -554,7 +555,8 @@
   "beat:g:831914562:832438407",
   "beat:exit:ntxblue1878:832438360:1828",
   "beat:g:831914570:832438360",
-  "beat:g:831914542:832438357"
+  "beat:g:831914542:832438357",
+  "beat:hire:texanole__:832438360:1828"
  ],
  "current": {
   "832438274": {
@@ -785,7 +787,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T19:05:51.318Z",
+ "updated": "2026-12-04T19:11:42.333Z",
  "start": {
   "season": 2026,
   "week": 1

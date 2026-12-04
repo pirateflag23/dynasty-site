@@ -1284,12 +1284,21 @@
    "at": "2026-12-04T19:07:54.974Z",
    "msg": "1578488036549984288",
    "text": "Hey, Lena Marchetti with Sooners Rivalry Watch. I'm your beat writer. I write a column on Oklahoma after every game, plus recruiting and coaching moves (link's going under this). This channel's just you and me. Be straight with me: what went wrong in the 35-45 loss to Duke?\n\n📰 **My columns on Oklahoma:** https://thedynastycfb.com/#team/832438360 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438360:831914570",
+   "kind": "recap",
+   "team": 832438360,
+   "period": 1828,
+   "at": "2026-12-04T19:12:02.446Z",
+   "msg": "1578489075004874864",
+   "text": "Six picks and 545 yards, and you still lost 45-35 to Duke. Texas fans are already screenshotting that. Was it the turnovers that decided it, or was there one call you'd want back?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-04T19:07:54.974Z",
+ "updated": "2026-12-04T19:12:02.446Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
