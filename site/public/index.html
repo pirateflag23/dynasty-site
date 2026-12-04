@@ -712,7 +712,7 @@ const CONFIG = {
    To swap the video: paste the Streamable share link (https://streamable.com/xxxxx) into url and set a title.
    Leave url "" to fall back to the original onboarding tour (tour.mp4). Each new link shows again for everyone,
    even people who hit Hide on the previous one. Delete featuredVideoCard() from renderHome to remove it entirely. */
-const FEATURED_VIDEO = { url: "https://streamable.com/b4nc9h", title: "Latest from TheDynasty" };
+const FEATURED_VIDEO = { url: "https://streamable.com/0q43pa", title: "Latest from TheDynasty" };
 const streamableId = (u) => (String(u || "").match(/streamable\.com\/(?:[eo]\/)?([a-z0-9]+)/i) || [])[1] || "";
 const vidKey = () => { const id = streamableId(FEATURED_VIDEO.url); return id ? "dyn-vid-off-" + id : "dyn-tour3-off"; };
 const tourHidden = () => { try { return localStorage.getItem(vidKey()) === "1"; } catch (e) { return false; } };
