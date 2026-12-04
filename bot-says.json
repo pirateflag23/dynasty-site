@@ -1,6 +1,17 @@
 {
   "_about": "Lines for a bot to post word for word. as = a league school (its Press Row beat writer posts) or cole / pete. channel = channel name. Each id posts once (within ~2-4 min of the push); give new lines a new id.",
   "says": [
-    { "id": "2026-12-03-wash-brutal", "as": "Washington", "channel": "general", "text": "Absolutely brutal way to lose a football game." }
+    {
+      "id": "2026-12-03-wash-brutal",
+      "as": "Washington",
+      "channel": "general",
+      "text": "Absolutely brutal way to lose a football game."
+    },
+    {
+      "id": "2026-12-03-clemson-hs-stadium",
+      "as": "Clemson",
+      "channel": "general",
+      "text": "this is your every 2-year reminder that this is a high school stadium."
+    }
   ]
 }
