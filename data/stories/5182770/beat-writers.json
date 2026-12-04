@@ -245,7 +245,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on RAZORBACK. Predicted 11-1 with the lone loss at USC. Trust the 96 defense, watch the road slate, and keep the movie-trailer bits coming.",
-    "2026 Wk 2: RAZORBACK's offense has a big-play arm but cracks under pressure; trust the 96 defense, but my 11-1 call is in trouble after Florida."
+    "2026 Wk 2: RAZORBACK's offense has a big-play arm but cracks under pressure; trust the 96 defense, but my 11-1 call is in trouble after Florida.",
+    "2026 Wk 3: RAZORBACK is a fighter with big-play arm and real heart, but the 96 defense has now failed twice; my 11-1 call is dead, so admit it and stop trusting the trust."
    ]
   },
   "lcjgl@832438398": {
@@ -451,6 +452,17 @@
     "2026 Wk 2: First preview on IIMGRII: optimistic about Iamaleava's talent, skeptical that the coach can develop the passer. Watch the offense-vs-defense rating gap.",
     "2026 Wk 3: Iamaleava has real talent; JARV099 still hasn't shown he can develop the passer in the pocket. Watch the offense-defense gap closely next week."
    ]
+  },
+  "texanole__@832438360": {
+   "gt": "TEXANOLE__",
+   "team": 832438360,
+   "team_name": "Oklahoma",
+   "writer": "marchetti",
+   "outlet": "Sooners Rivalry Watch",
+   "since": "2026 Wk 3",
+   "notes": [
+    "2026 Wk 3: Coach is a 1-1 homer-friendly rookie; push him on turnovers and Robinson's snaps, and keep Texas comparisons flowing."
+   ]
   }
  },
  "done": [
@@ -540,7 +552,9 @@
   "beat:g:831914549:832438344",
   "beat:g:831914562:832438293",
   "beat:g:831914562:832438407",
-  "beat:exit:ntxblue1878:832438360:1828"
+  "beat:exit:ntxblue1878:832438360:1828",
+  "beat:g:831914570:832438360",
+  "beat:g:831914542:832438357"
  ],
  "current": {
   "832438274": {
@@ -662,6 +676,13 @@
    "since": "2026 Wk 1",
    "coach": "TUDDY"
   },
+  "832438360": {
+   "writer": "marchetti",
+   "by": "Lena Marchetti",
+   "outlet": "Sooners Rivalry Watch",
+   "since": "2026 Wk 3",
+   "coach": "TEXANOLE__"
+  },
   "832438361": {
    "writer": "bonaventura",
    "by": "Ray Bonaventura",
@@ -764,7 +785,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T19:00:29.402Z",
+ "updated": "2026-12-04T19:05:51.318Z",
  "start": {
   "season": 2026,
   "week": 1

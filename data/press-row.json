@@ -257,16 +257,16 @@
   },
   "832438360": {
    "channel": "1578166208379752528",
-   "channel_name": "tommy-raintree-okla",
-   "coach_id": null,
-   "vacant": true,
+   "channel_name": "lena-marchetti-okla",
+   "coach_id": "413473089104379904",
+   "vacant": false,
    "team": "Oklahoma",
    "team_key": 832438360,
-   "gt": "NTXblue1878",
-   "coach": "NTX",
-   "writer": "Tommy Raintree",
-   "writer_id": "raintree",
-   "outlet": "Sooners Recruiting Report",
+   "gt": "TEXANOLE__",
+   "coach": "TEXANOLE__",
+   "writer": "Lena Marchetti",
+   "writer_id": "marchetti",
+   "outlet": "Sooners Rivalry Watch",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Oklahoma",
    "seeded": true
   },
@@ -1275,12 +1275,21 @@
    "at": "2026-12-04T17:03:47.712Z",
    "msg": "1578456800687030314",
    "text": "Word around the league is Jeremiah Smith is the one guy keeping defensive coordinators up all night. Heading to Oklahoma State, is that a problem you're planning to lose sleep over, or does your D get first crack at him?"
+  },
+  {
+   "key": "intro:832438360:marchetti:413473089104379904",
+   "kind": "intro",
+   "team": 832438360,
+   "period": 1828,
+   "at": "2026-12-04T19:07:54.974Z",
+   "msg": "1578488036549984288",
+   "text": "Hey, Lena Marchetti with Sooners Rivalry Watch. I'm your beat writer. I write a column on Oklahoma after every game, plus recruiting and coaching moves (link's going under this). This channel's just you and me. Be straight with me: what went wrong in the 35-45 loss to Duke?\n\n📰 **My columns on Oklahoma:** https://thedynastycfb.com/#team/832438360 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-04T19:00:46.159Z",
+ "updated": "2026-12-04T19:07:54.974Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -1472,13 +1481,13 @@
   "1578166208379752528": {
    "team_key": 832438360,
    "team": "Oklahoma",
-   "coach_id": null,
-   "coach": "NTX",
-   "writer": "Tommy Raintree",
-   "writer_id": "raintree",
-   "outlet": "Sooners Recruiting Report",
+   "coach_id": "413473089104379904",
+   "coach": "TEXANOLE__",
+   "writer": "Lena Marchetti",
+   "writer_id": "marchetti",
+   "outlet": "Sooners Rivalry Watch",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Oklahoma",
-   "style": "Recruiting-obsessed. Every result is about what the recruits watching think, which visitors were in the building, and what it does to the next class. Talks about 'the trail'."
+   "style": "Rival-obsessed. Measures every result against the program's biggest rival and conference foes. Petty, competitive, funny, always checking what the rival did this week."
   },
   "1578166206572273674": {
    "team_key": 832438361,
