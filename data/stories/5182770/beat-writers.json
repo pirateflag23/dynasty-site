@@ -294,7 +294,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on NTX. Picked 10-2 with losses at Alabama and A&M. Judge him by Red River and whether top visitors leave convinced.",
-    "2026 Wk 2: NTX: 2-0 start, beat a ranked team in front of top visitors. Still judging by Red River and whether recruits leave convinced. Keep 10-2 pick until Dallas."
+    "2026 Wk 2: NTX: 2-0 start, beat a ranked team in front of top visitors. Still judging by Red River and whether recruits leave convinced. Keep 10-2 pick until Dallas.",
+    "2026 Wk 3: NTX ran Oklahoma with a Iowa win but no visitors; I judged him by visits and Red River, never got to see Dallas. Gone before the test."
    ],
    "ended": "2026 Wk 3"
   },
@@ -538,7 +539,8 @@
   "beat:g:831914549:832438408",
   "beat:g:831914549:832438344",
   "beat:g:831914562:832438293",
-  "beat:g:831914562:832438407"
+  "beat:g:831914562:832438407",
+  "beat:exit:ntxblue1878:832438360:1828"
  ],
  "current": {
   "832438274": {
@@ -762,7 +764,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T04:11:26.300Z",
+ "updated": "2026-12-04T10:08:10.780Z",
  "start": {
   "season": 2026,
   "week": 1
