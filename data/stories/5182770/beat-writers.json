@@ -399,7 +399,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6.",
-    "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding."
+    "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding.",
+    "2026 Wk 3: Xcomebackid's Tennessee: 0-3 with the same turnovers and fourth-down gambles I flagged. Pessimism confirmed; keep watching the picks and secondary."
    ]
   },
   "skettieddie0@832438299": {
@@ -564,7 +565,8 @@
   "beat:g:831914557:832438375",
   "beat:g:831914542:832438377",
   "beat:g:831914557:832438319",
-  "beat:g:831914570:832438299"
+  "beat:g:831914570:832438299",
+  "beat:g:831914561:832438383"
  ],
  "current": {
   "832438274": {
@@ -795,7 +797,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-04T20:27:20.291Z",
+ "updated": "2026-12-05T00:51:15.926Z",
  "start": {
   "season": 2026,
   "week": 1
