@@ -285,7 +285,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Hyping JUMPER as a builder with a brutal schedule; predicted 7-5. Track Bedlam result and whether the booster grumbling grows or fades.}",
-    "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it."
+    "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it.",
+    "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt."
    ]
   },
   "ntxblue1878@832438360": {
@@ -362,7 +363,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Sold on TUDDY's 96-rated defense. Judge him by sacks, turnovers and red-zone stops, not points. Predicted 11-2; watch the Week 8-14 gauntlet.",
-    "2026 Wk 2: TUDDY wins with offense, but the 96 defense leaked 21 to Duke; keep demanding sacks, takeaways and red-zone stops before believing."
+    "2026 Wk 2: TUDDY wins with offense, but the 96 defense leaked 21 to Duke; keep demanding sacks, takeaways and red-zone stops before believing.",
+    "2026 Wk 3: TUDDY is my favorite coach to cover, so I defend him, but I keep grading the Buckeyes on sacks, takeaways, and red-zone stops. Still waiting for Week 8-14."
    ]
   },
   "unchtime@832438333": {
@@ -566,7 +568,9 @@
   "beat:g:831914542:832438377",
   "beat:g:831914557:832438319",
   "beat:g:831914570:832438299",
-  "beat:g:831914561:832438383"
+  "beat:g:831914561:832438383",
+  "beat:g:831914559:832438361",
+  "beat:g:831914559:832438359"
  ],
  "current": {
   "832438274": {
@@ -797,7 +801,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-05T01:44:31.667Z",
+ "updated": "2026-12-05T05:19:11.205Z",
  "start": {
   "season": 2026,
   "week": 1
