@@ -136,7 +136,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Tough love on PENGUIN: predicted 7-5, expects him to beat Clemson, Florida and the cupcakes. Will gloat or scold depending on Miami.",
-    "2026 Wk 2: PENGUIN: praised the 30-25 road win, hammered three Sperry picks, Daniels bench question growing; 7-5 prediction still stands."
+    "2026 Wk 2: PENGUIN: praised the 30-25 road win, hammered three Sperry picks, Daniels bench question growing; 7-5 prediction still stands.",
+    "2026 Wk 3: PENGUIN: tough-love target who earns praise on road wins; watch whether Wynn's reps translate and whether the defense stops giving up easy points."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -235,7 +236,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on KDOT. Preseason call: 9-3, losses at Indiana, Georgia and LSU. Demanding on 4th-down aggression, respects the defense, skeptical of the offense against elite D.",
-    "2026 Wk 2: KDOT is 0-2 and my preseason loss call hit. Respects the D, not sold on offense vs elite teams, still demands fourth-down aggression. Watch for whether he finally goes for it."
+    "2026 Wk 2: KDOT is 0-2 and my preseason loss call hit. Respects the D, not sold on offense vs elite teams, still demands fourth-down aggression. Watch for whether he finally goes for it.",
+    "2026 Wk 3: KDOT: respects the D, offense folds vs elite teams, still won't go for it on 4th. Lost 14-21 to FSU; 9-3 preseason call wobbling."
    ]
   },
   "lazydayz44@832438357": {
@@ -570,7 +572,9 @@
   "beat:g:831914570:832438299",
   "beat:g:831914561:832438383",
   "beat:g:831914559:832438361",
-  "beat:g:831914559:832438359"
+  "beat:g:831914559:832438359",
+  "beat:g:831914585:832438310",
+  "beat:g:831914585:832438274"
  ],
  "current": {
   "832438274": {
@@ -801,7 +805,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-05T16:22:52.239Z",
+ "updated": "2026-12-05T18:21:19.087Z",
  "start": {
   "season": 2026,
   "week": 1
