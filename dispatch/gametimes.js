@@ -26,7 +26,12 @@ async function dc(env, method, path, body) {
   throw new Error("rate limited");
 }
 const kvJ = async (env, k, d = null) => { try { return (await env.GREETER.get(k, "json")) ?? d; } catch { return d; } };
-const kvPut = (env, k, v) => env.GREETER.put(k, JSON.stringify(v)).catch(() => {});
+// skip the write when nothing changed (KV free tier: 1,000 writes/day account-wide)
+const kvPut = async (env, k, v) => {
+  const s = JSON.stringify(v);
+  try { if ((await env.GREETER.get(k)) === s) return; } catch { /* write anyway */ }
+  return env.GREETER.put(k, s).catch(() => {});
+};
 
 const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "short", month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
 const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -123,7 +128,7 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
     for (const k of Object.keys(seen)) if (!live.has(k)) delete seen[k];
     for (const k of Object.keys(set)) if (!live.has(k)) delete set[k];
     await kvPut(env, "gt:seen", seen); await kvPut(env, "gt:set", set);
-    await kvPut(env, "gt:last", { at: new Date(now).toISOString(), checked: sheets.length, did, errors });
+    if (did.length || errors.length) await kvPut(env, "gt:last", { at: new Date(now).toISOString(), checked: sheets.length, did, errors });
   }
   return { ok: !errors.length, week: wk, chats: mine.length, checked: sheets.length, did, errors, subrequests: used };
 }

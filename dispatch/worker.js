@@ -99,13 +99,19 @@ export default {
       ctx.waitUntil(runStreams(env, event.scheduledTime).then((x) => (x.posted?.length || x.errors?.length) && console.log("streams", JSON.stringify(x))).catch((e) => console.error("streams", String(e))));
       return;
     }
+    // KV free tier = 1,000 writes/day account-wide, so the less time-sensitive jobs run less often than every 2 min.
+    const min = new Date(event.scheduledTime).getUTCMinutes();
     ctx.waitUntil(runGreeter(env, event.scheduledTime).then((x) => console.log("greeter", JSON.stringify(x))).catch((e) => console.error("greeter", String(e))));
-    ctx.waitUntil(runNSD(env, event.scheduledTime).then((x) => x.posted?.length && console.log("nsd", JSON.stringify(x))).catch((e) => console.error("nsd", String(e))));
-    // new #1 on Breakaway / BKU -> NEW LEAGUE RECORD graphic in #general (via arcade-record.yml)
-    ctx.waitUntil(runArcade(env).then((x) => x.posted?.length && console.log("arcade", JSON.stringify(x))).catch((e) => console.error("arcade", String(e))));
-    // Press Row: beat writers answering coaches in their private channels
+    // Signing Day slideshow and arcade records: every 10 min is plenty
+    if (min % 10 === 0) {
+      ctx.waitUntil(runNSD(env, event.scheduledTime).then((x) => x.posted?.length && console.log("nsd", JSON.stringify(x))).catch((e) => console.error("nsd", String(e))));
+      // new #1 on Breakaway / BKU -> NEW LEAGUE RECORD graphic in #general (via arcade-record.yml)
+      ctx.waitUntil(runArcade(env).then((x) => x.posted?.length && console.log("arcade", JSON.stringify(x))).catch((e) => console.error("arcade", String(e))));
+    }
+    // Press Row: beat writers answering coaches in their private channels (stays every 2 min: it's a live conversation)
     ctx.waitUntil(runPress(env, event.scheduledTime).then((x) => (x.did?.length || x.errors?.length) && console.log("press", JSON.stringify(x))).catch((e) => console.error("press", String(e))));
-    ctx.waitUntil(runReporters(env, event.scheduledTime).then((x) => console.log("reporters", JSON.stringify(x))).catch((e) => console.error("reporters", String(e))));
+    // Cole / Pete: every 4 min (half as often as before)
+    if (min % 4 === 0) ctx.waitUntil(runReporters(env, event.scheduledTime).then((x) => console.log("reporters", JSON.stringify(x))).catch((e) => console.error("reporters", String(e))));
     // sync check every run (2 min); run() skips while a dispatched sync is still in progress
     ctx.waitUntil(run(env).then((x) => console.log(JSON.stringify(x))).catch((e) => console.error(String(e))));
   },

@@ -95,9 +95,10 @@ async function farewell(env, id, name, s) {
 export async function runGreeter(env, scheduledTime = Date.now(), windowMs = 120000) {
   let res;
   try { res = await greeterOnce(env, scheduledTime, windowMs); } catch (e) { res = { ok: false, error: String(e).slice(0, 400) }; }
-  // status for debugging: once an hour, plus whenever something happened (KV writes are capped at 1,000/day account-wide)
-  if (env.GREETER && (new Date(scheduledTime).getUTCMinutes() < 2 || !res.ok)) await env.GREETER.put("last_run", JSON.stringify({ at: new Date(scheduledTime).toISOString(), ...res })).catch(() => {});
-  if (res.joined?.length || res.left?.length || !res.ok) await env.GREETER?.put("last_event", JSON.stringify({ at: new Date(scheduledTime).toISOString(), ...res })).catch(() => {});
+  // status for debugging: every 6 hours, errors at most once an hour (KV writes are capped at 1,000/day account-wide)
+  const d = new Date(scheduledTime), topOfHour = d.getUTCMinutes() < 2;
+  if (env.GREETER && topOfHour && (d.getUTCHours() % 6 === 0 || !res.ok)) await env.GREETER.put("last_run", JSON.stringify({ at: d.toISOString(), ...res })).catch(() => {});
+  if (res.joined?.length || res.left?.length || (!res.ok && topOfHour)) await env.GREETER?.put("last_event", JSON.stringify({ at: new Date(scheduledTime).toISOString(), ...res })).catch(() => {});
   return res;
 }
 
