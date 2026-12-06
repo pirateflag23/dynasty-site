@@ -430,12 +430,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Welcomed him fairly, demanded a clear identity by October, and flagged turnovers and third downs as early tests. Judge him on those.",
     "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget.",
     "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name.",
     "2026 Wk 2: Eddie's 0-1 start and 21-55 loss to Ohio State; judge him on turnovers and third downs, and watch for a second big recruit to back up the No. 3 class.",
     "2026 Wk 3: Eddie's offense protected the ball and won with takeaways; still need third-down proof and a fourth-quarter defense. Warmer terms, but keep him honest.",
-    "2026 Wk 4: Eddie gets credit for the Oklahoma win and the pitch, but the No. 1 class is hollow until a four-star arrives; press on scheme fit for Hoese."
+    "2026 Wk 4: Eddie gets credit for the Oklahoma win and the pitch, but the No. 1 class is hollow until a four-star arrives; press on scheme fit for Hoese.",
+    "2026 Wk 4: Eddie's warmer terms, but he keeps saying turnovers are fixable and keeps repeating them. Hold him to the one-giveaway bar he set himself; watch third downs and the fourth quarter."
    ]
   },
   "jhubbard83@832438320": {
@@ -610,7 +610,8 @@
   "beat:g:831914548:832438394",
   "beat:rec:832438337:2095",
   "beat:rec:832438344:2095",
-  "beat:g:831914449:832438363"
+  "beat:g:831914449:832438363",
+  "beat:g:831914571:832438299"
  ],
  "current": {
   "832438274": {
@@ -841,7 +842,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T17:02:37.589Z",
+ "updated": "2026-12-06T20:23:39.839Z",
  "start": {
   "season": 2026,
   "week": 1

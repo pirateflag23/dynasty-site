@@ -1482,12 +1482,30 @@
    "at": "2026-12-06T17:04:13.598Z",
    "msg": "1579181684652384492",
    "text": "Knoxville, 31-29, and I'll let the ignored texts slide since you just survived a Vols fourth-quarter charge. What was the moment you felt that drive was dead and this one was yours?"
+  },
+  {
+   "key": "recap:832438299:831914571",
+   "kind": "recap",
+   "team": 832438299,
+   "period": 2095,
+   "at": "2026-12-06T20:23:56.435Z",
+   "msg": "1579231944602816543",
+   "text": "Duke hung with No. 12 Tech and still fell 31-38. My read is the ball security plan got away from you again. Was that an execution problem or something in the plan itself?"
+  },
+  {
+   "key": "recap:832438387:831914571",
+   "kind": "recap",
+   "team": 832438387,
+   "period": 2095,
+   "at": "2026-12-06T20:23:59.795Z",
+   "msg": "1579231958821765233",
+   "text": "Two of my messages unanswered and you still went into Durham and won 38-31. Fine, I'll let the road win do the talking. What was the moment that decided it? Was it on offense or a stop?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-06T17:04:13.599Z",
+ "updated": "2026-12-06T20:23:59.795Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
