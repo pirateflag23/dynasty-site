@@ -95,6 +95,11 @@ jobs:
           # one commit, no history: the branch never grows past the current photos
           git checkout -q --orphan fresh && git commit -qm "current temperature photos" && git push -qf origin fresh:photos
           rm -rf "$GITHUB_WORKSPACE/photos-out"
+      - name: Morning Edition (3 fresh homepage pieces each morning + rotating front-page lineup)
+        env:
+          DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node .github/workflows/scripts/morning-edition.mjs || echo "morning edition step failed, continuing"
       - name: News archive (keep every story for the News tab)
         run: node .github/workflows/scripts/build-news-archive.mjs || echo "build-news-archive step failed, continuing"
       - name: Register slash commands (only when they change)

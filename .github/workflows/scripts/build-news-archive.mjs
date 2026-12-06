@@ -96,6 +96,15 @@ async function archiveLeague(lid) {
       if (hit) Object.assign(hit, row); else { arc.stories.push(row); added++; }
     }
   }
+  // Morning Edition pieces (morning-edition.mjs): one Feature row each
+  const mo = await readJson(`${dir}/morning.json`, null);
+  if (mo?.period?.season) {
+    const arc = await load(mo.period.season);
+    for (const a of articles({ period: mo.period, week: mo.week, generated_at: mo.generated_at, games: mo.stories })) {
+      if (arc.stories.some((s) => s.uid === a.id)) continue;
+      arc.stories.push({ ...a, cat: "feature", uid: a.id, first_seen: a.at, first_period: a.period, last_seen: a.at }); added++;
+    }
+  }
   // reporters that were renamed (discord.config.json "was"): fix old bylines too
   const renames = new Map(((await readJson("discord.config.json", {})).reporters || []).flatMap((r) => (r.was || []).map((o) => [o, r.name])));
   for (const season of (await readdir(dir)).map((f) => /^news-(\d{4})\.json$/.exec(f)?.[1]).filter(Boolean).map(Number)) await load(season);

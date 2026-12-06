@@ -1283,7 +1283,10 @@ function enrichStories() {
     if (WIRE?.games?.length) return;
     el.innerHTML = storiesHtml(buildStories(boxes));
   });
-  wireLoad().then((w) => { const el = $("#stories"); if (el && w?.games?.length) el.innerHTML = wireGameCards(w.games.slice(0, 12)) + '<div class="wire-tag">TD Wire · storylines built from real box scores</div>'; });
+  // Morning Edition (front.json, rebuilt each sync, new pieces every morning); falls back to the week's TD Wire stories
+  wireLoad().then((w) => frontLoad().then((f) => { const el = $("#stories"); if (!el) return;
+    const list = f?.stories?.length && Date.now() - Date.parse(f.generated_at) < 48 * 36e5 ? f.stories : w?.games;
+    if (list?.length) el.innerHTML = wireGameCards(list.slice(0, 12)) + `<div class="wire-tag">TD Wire${list === f?.stories ? " · Morning Edition" : ""} · storylines built from real box scores</div>`; }));
 }
 
 function top25Card() {
@@ -2676,6 +2679,8 @@ async function playerHistory(key) {
    ========================================================= */
 const WIRE_BASE = "https://pirateflag23.github.io/dynasty-site/data/stories";
 let WIRE = null, wireP = null;
+let frontP = null;
+const frontLoad = () => (frontP ??= (() => { const lid = D.league?.league_id ?? D.league?.data?.league_id; return lid ? fetch(`${WIRE_BASE}/${lid}/front.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null); })());
 const wireLoad = () => (wireP ??= (() => { const lid = D.league?.league_id ?? D.league?.data?.league_id; return lid ? fetch(`${WIRE_BASE}/${lid}/latest.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((w) => (WIRE = w)).catch(() => null) : Promise.resolve(null); })());
 // Turns [[t:key|Name]] style tokens into site links; everything else is escaped.
 function wireHtml(s) {
@@ -2701,8 +2706,8 @@ function wireGameCards(list) {
   return list.map((st) => {
     const g = games().find((x) => x.key === st.game);
     const other = g ? (g.home.team_key === st.team ? g.away : g.home).team : "";
-    const art = storyArt({ id: st.id, type: st.kind.split(":")[0], team: wireTeamName(st.team), team2: pairKinds.test(st.kind) ? other : "" });
-    return `<article class="story-card"><div class="art">${art}</div><div class="txt"><div class="kick">${esc(st.kick)}</div><h3>${wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></article>`;
+    const art = storyArt({ id: st.id, type: String(st.kind || "").split(":")[0], team: wireTeamName(st.team), team2: pairKinds.test(st.kind) ? other : "" });
+    return `<article class="story-card"><div class="art">${art}</div><div class="txt"><div class="kick">${esc(st.kick)}</div><h3>${st.link ? `<a class="tl" href="${esc(st.link)}">${wireHtml(st.h)}</a>` : wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></article>`;
   }).join("");
 }
 const wireRecruit = (e) => WIRE?.recruiting?.find((s) => s.id === `${e.prospect_key}${e.kind}`);
