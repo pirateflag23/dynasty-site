@@ -3038,7 +3038,7 @@ function tempMedia(p, seed) {
   const drawn = tempImage(im, seed);
   if (!p.photo_file) return drawn;
   const tot = im.type === "receipt" ? (im.items || []).reduce((a, [, pr]) => a + (+pr || 0), 0) : 0;
-  const chip = im.type === "stadium" || im.type === "scene" ? im.caption : im.type === "receipt" ? `🧾 ${im.place ? im.place + " · " : ""}$${tot.toFixed(2)}` : ""; // signs and scoreboards carry their own text in the photo
+  const chip = im.type === "stadium" || im.type === "scene" || im.type === "food" ? im.caption : im.type === "receipt" ? `🧾 ${im.place ? im.place + " · " : ""}$${tot.toFixed(2)}` : ""; // signs and scoreboards carry their own text in the photo
   return `<div class="fz-img fz-photo"><img src="${PHOTO_BASE}${esc(p.photo_file)}" alt="${esc(p.photo || "Fan photo")}" loading="lazy" onerror="this.parentNode.outerHTML=this.parentNode.nextElementSibling.innerHTML">${chip ? `<span class="fz-cap">${esc(chip)}</span>` : ""}</div><template>${drawn}</template>`;
 }
 function tempImage(im, seed) {
@@ -3052,6 +3052,7 @@ function tempImage(im, seed) {
   if (im.type === "receipt") { const items = (im.items || []).slice(0, 8), tot = items.reduce((a, [, p]) => a + (+p || 0), 0);
     return `<div class="fz-img fz-receiptwrap"><div class="fz-receipt"><b>${esc(im.place || "Stadium Concessions")}</b><div class="fz-rl">********************************</div>${items.map(([n, pr]) => `<div class="fz-ri"><span>${esc(n)}</span><span>$${(+pr || 0).toFixed(2)}</span></div>`).join("")}<div class="fz-rl">--------------------------------</div><div class="fz-ri tot"><span>TOTAL</span><span>$${tot.toFixed(2)}</span></div><div class="fz-rl">THANK YOU · GO TEAM</div></div></div>`; }
   if (im.type === "sign") return `<div class="fz-img fz-signwrap"><div class="fz-sign">${esc(im.text || "")}</div></div>`;
+  if (im.type === "food") return `<div class="fz-img fz-scene"><span>${["🌭", "🍿", "🧀", "🥨", "🍺", "🍦", "🍔"][Math.abs(+seed || 0) % 7]}</span>${im.caption ? `<span class="fz-cap">${esc(im.caption)}</span>` : ""}</div>`;
   if (im.type === "scene") return `<div class="fz-img fz-scene"><span>📷</span>${im.caption ? `<span class="fz-cap">${esc(im.caption)}</span>` : ""}</div>`;
   if (im.type === "scoreboard") return `<div class="fz-img fz-board"><div><span>${esc(im.away || "AWAY")}</span><b>${esc(im.as ?? 0)}</b></div><div class="fin">FINAL</div><div><span>${esc(im.home || "HOME")}</span><b>${esc(im.hs ?? 0)}</b></div></div>`;
   return "";
