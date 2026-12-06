@@ -156,7 +156,8 @@
    "notes": [
     "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds.",
     "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming.",
-    "2026 Wk 4: TEXACOTEA: good defense, shaky QB decisions. Win over Oregon bought time, not a pass. Watch the picks, not the scoreboard."
+    "2026 Wk 4: TEXACOTEA: good defense, shaky QB decisions. Win over Oregon bought time, not a pass. Watch the picks, not the scoreboard.",
+    "2026 Wk 4: TEXACOTEA: aggressive fourth-down coach, shaky third downs, defense bends. Win keeps seat warm, not hot. Judge him on turnovers."
    ]
   },
   "gatorz0806@832438308": {
@@ -611,7 +612,8 @@
   "beat:rec:832438337:2095",
   "beat:rec:832438344:2095",
   "beat:g:831914449:832438363",
-  "beat:g:831914571:832438299"
+  "beat:g:831914571:832438299",
+  "beat:g:831914571:832438387"
  ],
  "current": {
   "832438274": {
@@ -842,7 +844,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T20:23:39.839Z",
+ "updated": "2026-12-06T20:27:27.190Z",
  "start": {
   "season": 2026,
   "week": 1
