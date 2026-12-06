@@ -1021,25 +1021,25 @@
    "game": 831914679
   },
   "game:rushTD": {
-   "k": 557716943,
-   "n": "J.Johnson",
-   "v": 3,
+   "k": 557724806,
+   "n": "K.Hicks",
+   "v": 4,
    "season": 2026,
-   "game": 831913989
+   "game": 831914667
   },
   "game:receivingYards": {
-   "k": 557714487,
-   "n": "C.Durr Jr.",
-   "v": 198,
+   "k": 557722104,
+   "n": "J.Tibbs",
+   "v": 200,
    "season": 2026,
-   "game": 831914889
+   "game": 831914885
   },
   "game:receiveReceptions": {
-   "k": 557715349,
-   "n": "G.Givens III",
-   "v": 11,
+   "k": 557720214,
+   "n": "C.Reed",
+   "v": 15,
    "season": 2026,
-   "game": 831914690
+   "game": 831914223
   },
   "game:receiveTouchdowns": {
    "k": 557723270,
@@ -1077,25 +1077,25 @@
    "game": 831914713
   },
   "season:passYards": {
-   "k": 557718023,
-   "n": "M.Madsen",
-   "v": 773,
+   "k": 557711671,
+   "n": "S.Angeli",
+   "v": 1087,
    "y": 2026,
-   "tn": "Boise State"
+   "tn": "Syracuse"
   },
   "season:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 6,
+   "v": 10,
    "y": 2026,
    "tn": "Oklahoma State"
   },
   "season:rushYards": {
-   "k": 557720395,
-   "n": "D.Riley",
-   "v": 229,
+   "k": 557714066,
+   "n": "K.Davis",
+   "v": 311,
    "y": 2026,
-   "tn": "Boise State"
+   "tn": "Liberty"
   },
   "season:rushTD": {
    "k": 557720881,
@@ -1105,46 +1105,46 @@
    "tn": "NC State"
   },
   "season:receivingYards": {
-   "k": 557725041,
-   "n": "R.Jones",
-   "v": 274,
+   "k": 557727314,
+   "n": "R.Dorsey",
+   "v": 417,
    "y": 2026,
-   "tn": "Boise State"
+   "tn": "Georgia State"
   },
   "season:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 18,
+   "v": 28,
    "y": 2026,
    "tn": "Georgia State"
   },
   "season:receiveTouchdowns": {
    "k": 557723270,
    "n": "U.Hatcher",
-   "v": 4,
+   "v": 5,
    "y": 2026,
    "tn": "Syracuse"
   },
   "season:defenseTotalTackles": {
-   "k": 557726512,
-   "n": "A.Vaughan",
-   "v": 18,
-   "y": 2026,
-   "tn": "Liberty"
-  },
-  "season:defenseSacks": {
-   "k": 557721935,
-   "n": "I.Terrell",
-   "v": 3.5,
-   "y": 2026,
-   "tn": "Iowa State"
-  },
-  "season:defenseInterceptions": {
-   "k": 557712671,
-   "n": "C.Brantley",
-   "v": 3,
+   "k": 557715715,
+   "n": "J.Hall",
+   "v": 27,
    "y": 2026,
    "tn": "Michigan State"
+  },
+  "season:defenseSacks": {
+   "k": 557711362,
+   "n": "J.Abasiri",
+   "v": 4,
+   "y": 2026,
+   "tn": "USC"
+  },
+  "season:defenseInterceptions": {
+   "k": 557722650,
+   "n": "E.Washington II",
+   "v": 4,
+   "y": 2026,
+   "tn": "Clemson"
   },
   "season:kickFieldGoalsMade": {
    "k": 557723823,
@@ -1154,22 +1154,22 @@
    "tn": "Michigan State"
   },
   "career:passYards": {
-   "k": 557718023,
-   "n": "M.Madsen",
-   "v": 773,
-   "tn": "Boise State"
+   "k": 557711671,
+   "n": "S.Angeli",
+   "v": 1087,
+   "tn": "Syracuse"
   },
   "career:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 6,
+   "v": 10,
    "tn": "Oklahoma State"
   },
   "career:rushYards": {
-   "k": 557720395,
-   "n": "D.Riley",
-   "v": 229,
-   "tn": "Boise State"
+   "k": 557714066,
+   "n": "K.Davis",
+   "v": 311,
+   "tn": "Liberty"
   },
   "career:rushTD": {
    "k": 557720881,
@@ -1178,40 +1178,40 @@
    "tn": "NC State"
   },
   "career:receivingYards": {
-   "k": 557725041,
-   "n": "R.Jones",
-   "v": 274,
-   "tn": "Boise State"
+   "k": 557727314,
+   "n": "R.Dorsey",
+   "v": 417,
+   "tn": "Georgia State"
   },
   "career:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 18,
+   "v": 28,
    "tn": "Georgia State"
   },
   "career:receiveTouchdowns": {
    "k": 557723270,
    "n": "U.Hatcher",
-   "v": 4,
+   "v": 5,
    "tn": "Syracuse"
   },
   "career:defenseTotalTackles": {
-   "k": 557726512,
-   "n": "A.Vaughan",
-   "v": 18,
-   "tn": "Liberty"
+   "k": 557715715,
+   "n": "J.Hall",
+   "v": 27,
+   "tn": "Michigan State"
   },
   "career:defenseSacks": {
-   "k": 557721935,
-   "n": "I.Terrell",
-   "v": 3.5,
-   "tn": "Iowa State"
+   "k": 557711362,
+   "n": "J.Abasiri",
+   "v": 4,
+   "tn": "USC"
   },
   "career:defenseInterceptions": {
-   "k": 557712671,
-   "n": "C.Brantley",
-   "v": 3,
-   "tn": "Michigan State"
+   "k": 557722650,
+   "n": "E.Washington II",
+   "v": 4,
+   "tn": "Clemson"
   },
   "career:kickFieldGoalsMade": {
    "k": 557723823,

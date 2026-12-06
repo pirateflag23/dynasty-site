@@ -88,7 +88,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on DCANADY. Called him 10-2 with talent but a punishing schedule; keep needling him about wasting blueblood-level ratings. Check Miami and Texas results.",
-    "2026 Wk 2: DCANADY's Georgia has blueblood talent but a bluebloods-minus ceiling; keep needling the wasted ratings and watch Miami's 1-0 start."
+    "2026 Wk 2: DCANADY's Georgia has blueblood talent but a bluebloods-minus ceiling; keep needling the wasted ratings and watch Miami's 1-0 start.",
+    "2026 Wk 4: DCANADY blames refs, sun, and mystery payoffs; keep needling the wasted talent and the four-pick mess. Watch Florida's Week 4 test."
    ]
   },
   "dcane29@832438337": {
@@ -151,7 +152,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds.",
-    "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming."
+    "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming.",
+    "2026 Wk 4: TEXACOTEA: good defense, shaky QB decisions. Win over Oregon bought time, not a pass. Watch the picks, not the scoreboard."
    ]
   },
   "gatorz0806@832438308": {
@@ -189,7 +191,8 @@
    "notes": [
     "2026 Wk 1: First column. Folksy optimist on PIRATE, predicted 7-5. Watch whether he protects home games and wins the Palmetto Bowl; diner old-timers are the running gag.",
     "2026 Wk 2: PIRATE is an offense-first folk hero I'm rooting for; keep grading the defense and home-game protection hard.",
-    "2026 Wk 3: Warm to PIRATE after a big road win; keep grading the defense and home-game protection, and the diner's old-timers stay the chorus."
+    "2026 Wk 3: Warm to PIRATE after a big road win; keep grading the defense and home-game protection, and the diner's old-timers stay the chorus.",
+    "2026 Wk 4: PIRATE is a fun offense-first folk hero, but he's overconfident on recruiting; keep asking where the bodies fit and grade the defense hard."
    ]
   },
   "hookemfan44@832438364": {
@@ -201,7 +204,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game.",
-    "2026 Wk 2: TEXASFAN44's Oregon is talented but sloppy in the second half; I'm still waiting for real blueblood polish, not gift-wrapped turnovers."
+    "2026 Wk 2: TEXASFAN44's Oregon is talented but sloppy in the second half; I'm still waiting for real blueblood polish, not gift-wrapped turnovers.",
+    "2026 Wk 4: TEXASFAN44's Oregon: talented, sloppy, and too quick to hide behind defensive stats. Keep demanding blueblood polish; watch third-down efficiency and penalties."
    ]
   },
   "jcrue44@832438384": {
@@ -397,7 +401,8 @@
    "notes": [
     "2026 Wk 1: First column. Skeptical but fair: defense-first, brutal September, predicted 8-5. Track CHOP's promises against results and raise hot-seat talk if September goes badly.",
     "2026 Wk 2: CHOP wins with the run game and special teams-style discipline, but his defense fades late; watch fourth-quarter leads and whether the sack pressure holds.",
-    "2026 Wk 3: CHOP wins with the run game but his defense fades after halftime; track third-quarter scoring and sack pressure, and my 8-5 call is looking shaky."
+    "2026 Wk 3: CHOP wins with the run game but his defense fades after halftime; track third-quarter scoring and sack pressure, and my 8-5 call is looking shaky.",
+    "2026 Wk 4: CHOP's class is top-12 on one commit; I'll hold him to his trench-first pitch and track whether the sack pressure shows up on the field."
    ]
   },
   "xcomebackid@832438383": {
@@ -588,7 +593,12 @@
   "beat:g:831914548:832438281",
   "beat:g:831914516:832438320",
   "beat:g:831914560:832438384",
-  "beat:g:831914605:832438366"
+  "beat:g:831914605:832438366",
+  "beat:g:831914538:832438387",
+  "beat:g:831914538:832438364",
+  "beat:g:831914560:832438312",
+  "beat:rec:832438377:2095",
+  "beat:rec:832438332:2095"
  ],
  "current": {
   "832438274": {
@@ -819,7 +829,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T04:18:01.855Z",
+ "updated": "2026-12-06T04:33:24.848Z",
  "start": {
   "season": 2026,
   "week": 1
