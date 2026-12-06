@@ -102,7 +102,8 @@
    "notes": [
     "2026 Wk 1: First column. Impressed by the roster, annoyed by the empty recruiting class. Keep measuring DCANE against Johnson-era ghosts; I'm predicting 9-3, and November is his test.",
     "2026 Wk 2: DCANE: beat a ranked No. 4 team, but 38 allowed is a defense problem. Still judged against Johnson ghosts. 9-3 stands; November is the test.",
-    "2026 Wk 3: DCANE is 2-0 and ranked No. 2, but the defense and Mensah's picks worry me. Still measuring him against Johnson ghosts. 9-3 stands; November decides it."
+    "2026 Wk 3: DCANE is 2-0 and ranked No. 2, but the defense and Mensah's picks worry me. Still measuring him against Johnson ghosts. 9-3 stands; November decides it.",
+    "2026 Wk 4: DCANE recruits for proximity and gets lucky with ranked wins; I keep 9-3 and November test. Culture doubts on Donnell are my running concern."
    ]
   },
   "dealer4014@832438293": {
@@ -127,7 +128,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: Called Michigan 11-1 with the only loss at Oregon and a win over Ohio State. Bullish on VIC, defense-first. Pivot fast if it goes wrong.",
-    "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going."
+    "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going.",
+    "2026 Wk 4: VIC's offense is the real story now; keep pivoting bold, and keep pressing him on the receiver rotation and sloppy penalties."
    ]
   },
   "fsupenguin@832438310": {
@@ -430,7 +432,8 @@
     "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget.",
     "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name.",
     "2026 Wk 2: Eddie's 0-1 start and 21-55 loss to Ohio State; judge him on turnovers and third downs, and watch for a second big recruit to back up the No. 3 class.",
-    "2026 Wk 3: Eddie's offense protected the ball and won with takeaways; still need third-down proof and a fourth-quarter defense. Warmer terms, but keep him honest."
+    "2026 Wk 3: Eddie's offense protected the ball and won with takeaways; still need third-down proof and a fourth-quarter defense. Warmer terms, but keep him honest.",
+    "2026 Wk 4: Eddie gets credit for the Oklahoma win and the pitch, but the No. 1 class is hollow until a four-star arrives; press on scheme fit for Hoese."
    ]
   },
   "jhubbard83@832438320": {
@@ -471,7 +474,8 @@
    "notes": [
     "2026 Wk 2: First look at IIMGRII: judging him on QB development and pocket decisions; no results yet, bar set high, skeptical until the passer shows progress.",
     "2026 Wk 2: First preview on IIMGRII: optimistic about Iamaleava's talent, skeptical that the coach can develop the passer. Watch the offense-vs-defense rating gap.",
-    "2026 Wk 3: Iamaleava has real talent; JARV099 still hasn't shown he can develop the passer in the pocket. Watch the offense-defense gap closely next week."
+    "2026 Wk 3: Iamaleava has real talent; JARV099 still hasn't shown he can develop the passer in the pocket. Watch the offense-defense gap closely next week.",
+    "2026 Wk 4: MGR has elite raw QB talent but hasn't shown he can develop decision-making; judge him on second-half offense and turnovers, not talent."
    ]
   },
   "texanole__@832438360": {
@@ -598,7 +602,11 @@
   "beat:g:831914538:832438364",
   "beat:g:831914560:832438312",
   "beat:rec:832438377:2095",
-  "beat:rec:832438332:2095"
+  "beat:rec:832438332:2095",
+  "beat:rec:832438299:2095",
+  "beat:g:831914518:832438339",
+  "beat:g:831914548:832438394",
+  "beat:rec:832438337:2095"
  ],
  "current": {
   "832438274": {
@@ -829,7 +837,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T04:33:24.848Z",
+ "updated": "2026-12-06T04:36:51.020Z",
  "start": {
   "season": 2026,
   "week": 1
