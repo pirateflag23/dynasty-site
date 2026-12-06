@@ -393,7 +393,8 @@
    "since": "2026 Wk 1",
    "notes": [
     "2026 Wk 1: Polite knives for UNCHAINED. Predicted 8-4 in 2026 and blamed the brutal slate of nine ranked opponents. Watch the Weeks 4-6 gauntlet; mock any slip.",
-    "2026 Wk 2: UNCHAINED's LSU is talented and ranked but fragile late; keep mocking the 0-1 start and watch Weeks 4-6 closely."
+    "2026 Wk 2: UNCHAINED's LSU is talented and ranked but fragile late; keep mocking the 0-1 start and watch Weeks 4-6 closely.",
+    "2026 Wk 4: UNCHAINED is a good, honest coach whose QB turnovers and RPO reads are the real problem; defend him, but keep the Weeks 4-6 mockery going."
    ]
   },
   "xch0px@832438332": {
@@ -613,7 +614,8 @@
   "beat:rec:832438344:2095",
   "beat:g:831914449:832438363",
   "beat:g:831914571:832438299",
-  "beat:g:831914571:832438387"
+  "beat:g:831914571:832438387",
+  "beat:g:831914449:832438333"
  ],
  "current": {
   "832438274": {
@@ -844,7 +846,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T22:03:38.660Z",
+ "updated": "2026-12-06T22:21:28.004Z",
  "start": {
   "season": 2026,
   "week": 1
