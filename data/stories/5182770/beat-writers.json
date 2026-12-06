@@ -37,7 +37,8 @@
    "notes": [
     "2026 Wk 1: First column on BIGBRIAN. Picked 9-3. Skeptical until the defense tackles; November road games at Georgia and Alabama are my test.",
     "2026 Wk 2: Skeptical of BIGBRIAN's defense after Clemson tackling collapse. Still holding 9-win pick; November at Georgia and Alabama decides if he's real.",
-    "2026 Wk 3: BIGBRIAN is a decent coach who talks in generalities. Defense won it, but the front seven still hasn't proven itself. November road games decide everything."
+    "2026 Wk 3: BIGBRIAN is a decent coach who talks in generalities. Defense won it, but the front seven still hasn't proven itself. November road games decide everything.",
+    "2026 Wk 4: BIGBRIAN is a good guy who wins with takeaways. Front seven still unproven; he dodges naming players. November decides him."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -608,7 +609,8 @@
   "beat:g:831914518:832438339",
   "beat:g:831914548:832438394",
   "beat:rec:832438337:2095",
-  "beat:rec:832438344:2095"
+  "beat:rec:832438344:2095",
+  "beat:g:831914449:832438363"
  ],
  "current": {
   "832438274": {
@@ -839,7 +841,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T13:27:29.246Z",
+ "updated": "2026-12-06T17:02:37.589Z",
  "start": {
   "season": 2026,
   "week": 1
