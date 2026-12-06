@@ -285,7 +285,8 @@
    "notes": [
     "2026 Wk 1: First column on MAZEWORLD. Predicted 7-5. Praise the roster, hold him accountable for any loss, especially in the November ranked stretch. Watch the Battle Line game.",
     "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game.",
-    "2026 Wk 3: MAZEWORLD's offense is fine, defense and fourth-quarter management are the problem; players get praise, staff gets grilled. Keep 7-5, watch November and Battle Line."
+    "2026 Wk 3: MAZEWORLD's offense is fine, defense and fourth-quarter management are the problem; players get praise, staff gets grilled. Keep 7-5, watch November and Battle Line.",
+    "2026 Wk 4: Players deserve praise, staff gets grilled. Class at 11th with one commit is thin; keep 7-5 and watch November and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -606,7 +607,8 @@
   "beat:rec:832438299:2095",
   "beat:g:831914518:832438339",
   "beat:g:831914548:832438394",
-  "beat:rec:832438337:2095"
+  "beat:rec:832438337:2095",
+  "beat:rec:832438344:2095"
  ],
  "current": {
   "832438274": {
@@ -837,7 +839,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-06T04:36:51.020Z",
+ "updated": "2026-12-06T08:07:02.258Z",
  "start": {
   "season": 2026,
   "week": 1

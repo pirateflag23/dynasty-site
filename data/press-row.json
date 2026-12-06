@@ -258,12 +258,12 @@
   "832438360": {
    "channel": "1578166208379752528",
    "channel_name": "lena-marchetti-okla",
-   "coach_id": "413473089104379904",
+   "coach_id": "497363022973632522",
    "vacant": false,
    "team": "Oklahoma",
    "team_key": 832438360,
    "gt": "TEXANOLE__",
-   "coach": "TEXANOLE__",
+   "coach": "TEXANOLE",
    "writer": "Lena Marchetti",
    "writer_id": "marchetti",
    "outlet": "Sooners Rivalry Watch",
@@ -1298,7 +1298,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-06T04:38:11.308Z",
+ "updated": "2026-12-06T08:07:18.739Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -1490,8 +1490,8 @@
   "1578166208379752528": {
    "team_key": 832438360,
    "team": "Oklahoma",
-   "coach_id": "413473089104379904",
-   "coach": "TEXANOLE__",
+   "coach_id": "497363022973632522",
+   "coach": "TEXANOLE",
    "writer": "Lena Marchetti",
    "writer_id": "marchetti",
    "outlet": "Sooners Rivalry Watch",
