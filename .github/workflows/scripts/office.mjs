@@ -163,7 +163,8 @@ Each item is one recruit and one real thing that happened in the game data this 
 Reply ONLY with JSON: {"texts":[{"key":"<item key>","text":"..."}]}`;
 const SYS_ANALYST = `You are a football staff analyst (quality-control analyst or graduate assistant) writing to your head coach in "The Dynasty", an online College Football 27 dynasty league. You refer to the coordinators only by title ("Coach OC", "the DC"), never by name.
 Write a game-week scouting memo or post-game review: a one-line headline, then 4-5 bullets. Every bullet is built on specific numbers from the sheet (player names with their real stat lines, team rates) and ends with what to do about it. Never invent a number, player or result; if the sheet is thin, write fewer bullets. Plain, direct staff-room voice; a little personality is fine.
-Reply ONLY with JSON: {"headline":"...","bullets":["...","..."]}`;
+Also give "keys": exactly 3 snapshot lines for a coach who only has 10 seconds: each under 12 words, plain and punchy, the single most important thing (e.g. "Spy their QB: 9 of their 14 runs over 10 yards are his").
+Reply ONLY with JSON: {"headline":"...","keys":["...","...","..."],"bullets":["...","..."]}`;
 
 async function main() {
   const cfg = await readJson("discord.config.json", {});
@@ -201,6 +202,7 @@ async function main() {
   if ((state.v || 1) < 2) { for (const k of Object.keys(state.sent)) if (k.startsWith("review:")) delete state.sent[k]; // reviews the empty-reply bug swallowed
     for (const k of Object.keys(state.sent)) if (/^scout:\d+:\d+$/.test(k)) { state.sent[`${k}:def`] = state.sent[k]; if (!k.startsWith("scout:832438366:")) state.sent[`${k}:off`] = state.sent[k]; delete state.sent[k]; }
     state.v = 2; }
+  const redo5 = (state.v || 1) < 5; // v5: memos gain a 3-line snapshot: rewrite this advance's scouting + review
   const redo4 = (state.v || 1) < 4; // v4: AD goals paused + recruits text again: rewrite this advance's check-in and recruiting
   const cleanup = (state.v || 1) < 3; // v3: one-way office; clear the old Discord wall of text and re-cast ADs (90/10 men, looks match)
   const sent = (k) => !!state.sent[k], mark = (k) => (state.sent[k] = nowIso());
@@ -261,6 +263,7 @@ async function main() {
       T.viewers = viewerIds;
     }
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
+    if (redo5 && !redo4) for (const k of Object.keys(state.sent)) if (/^(scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k];
     if (redo4 && !cleanup) { for (const k of Object.keys(state.sent)) if (/^(ad|rec|recruits|scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k]; T.board = []; }
     if (cleanup && !DRY) { // wipe the old per-message posts (AD notes, texts, memos, replies); the alert is all that lives here now
       try {
@@ -387,7 +390,7 @@ async function main() {
           outs.push(out);
           const img = who.img && await isLive(who.img) ? who.img : null;
           mark(`scout:${tk}:${nextG.key}:${who.id}`);
-          items.push({ id: `scout:${tk}:${nextG.key}:${who.id}`, team: tk, kind: "scout", at: nowIso(), from: { name: who.name, role: who.role, img }, headline: out.headline, bullets: out.bullets, game: nextG.key, opponent: g.opponent, why });
+          items.push({ id: `scout:${tk}:${nextG.key}:${who.id}`, team: tk, kind: "scout", at: nowIso(), from: { name: who.name, role: who.role, img }, headline: out.headline, keys: (out.keys || []).slice(0, 3), bullets: out.bullets, game: nextG.key, opponent: g.opponent, why });
         }
         if (outs.length) { log(`${team.name}: scouting report on ${g.opponent}`); }
       }
@@ -400,7 +403,7 @@ async function main() {
           const out = await claude(SYS_ANALYST, `You are ${OA.name}, ${OA.role}, ${team.name}.\nTASK: POST-GAME REVIEW for the head coach: what worked, what didn't, on both sides of the ball, from the box score. If we lost, a little blame-shifting toward "execution" is in character; if we won, still flag what will get us beat.\n\nSHEET:\n${JSON.stringify(sheet)}`, 8000);
           if (out.bullets?.length) {
             const img = OA.img && await isLive(OA.img) ? OA.img : null;
-            items.push({ id: `review:${tk}:${lastG.key}`, team: tk, kind: "review", at: nowIso(), from: { name: OA.name, role: OA.role, img }, headline: out.headline, bullets: out.bullets, game: lastG.key, opponent: g.opponent, why: [`Box score: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`] });
+            items.push({ id: `review:${tk}:${lastG.key}`, team: tk, kind: "review", at: nowIso(), from: { name: OA.name, role: OA.role, img }, headline: out.headline, keys: (out.keys || []).slice(0, 3), bullets: out.bullets, game: lastG.key, opponent: g.opponent, why: [`Box score: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`] });
             log(`${team.name}: post-game review`); mark(`review:${tk}:${lastG.key}`);
           }
         } else mark(`review:${tk}:${lastG.key}`);
@@ -532,7 +535,7 @@ async function main() {
 
     /* ---- the only Discord post: one alert per advance once there's something new on the site ---- */
     const alertKey = `alert:${tk}:${cur.id}`;
-    T.pending = T.pending || (!redo4 && items.some((i) => String(i.team) === String(tk)));
+    T.pending = T.pending || (!redo5 && items.some((i) => String(i.team) === String(tk)));
     if (T.pending && !sent(alertKey) && coachId) {
       if (!awake) log(`${team.name}: quiet hours (${etHour}:00 ET), holding the alert`);
       else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
@@ -548,7 +551,7 @@ async function main() {
   }
 
   // keep sent markers from growing forever
-  state.v = 4;
+  state.v = 5;
   const keys = Object.keys(state.sent); if (keys.length > 3000) for (const k of keys.sort((a, b) => state.sent[a].localeCompare(state.sent[b])).slice(0, keys.length - 3000)) delete state.sent[k];
   const viewers = Object.fromEntries(viewerIds.map((id) => [id, trial.map((t) => String(t.team_key))]));
   if (!DRY) await site("POST", "/push", { clear: cleanup || redo4, state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });

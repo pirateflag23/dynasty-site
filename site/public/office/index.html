@@ -136,12 +136,22 @@ function recTab(p, items) {
 }
 
 function planTab(p, items) {
+  // snapshot lines: the analyst's own "keys", or (older memos) the first clause of his first bullets
+  const keysOf = (m) => (m.keys?.length ? m.keys : (m.bullets || []).slice(0, 3).map((x) => { const c = String(x).split(/(?<=[.;:])\s|\s[—–]\s/)[0].replace(/[.;:]$/, ""); return c.length > 110 ? c.slice(0, 107).replace(/\s\S*$/, "") + "…" : c; }));
   const memo = (m) => `<article class="msg"><div class="top"><span>${m.kind === "review" ? "Post-game review" : "Scouting report"} · ${esc(m.opponent || "")}</span><span>${when(m.at)}</span></div>
     <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
-    <h3>${esc(m.headline)}</h3><ul class="b">${(m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${whyBox(m.why)}</article>`;
+    <h3>${esc(m.headline)}</h3><ul class="b" style="font-weight:600">${keysOf(m).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font:700 13px Inter;color:var(--red);text-transform:uppercase;letter-spacing:.06em">Full ${m.kind === "review" ? "review" : "report"} (${(m.bullets || []).length} points)</summary>
+      <ul class="b" style="margin-top:10px">${(m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${whyBox(m.why)}</details></article>`;
   const scouts = items.filter((i) => i.kind === "scout").sort((a, b) => b.at.localeCompare(a.at));
-  const nextKey = scouts[0]?.game, now = scouts.filter((s) => s.game === nextKey), reviews = items.filter((i) => i.kind === "review").sort((a, b) => b.at.localeCompare(a.at));
+  const nextKey = scouts[0]?.game, now = scouts.filter((s) => s.game === nextKey).sort((a, b) => (a.from?.role || "").localeCompare(b.from?.role || "")), reviews = items.filter((i) => i.kind === "review").sort((a, b) => b.at.localeCompare(a.at));
+  const side = (m) => (/defens/i.test(m.from?.role || "") ? "Defense" : "Offense");
+  const snap = now.length ? `<div class="card" style="border-top:4px solid var(--ink)"><div class="lbl">Snapshot · keys to the game</div>
+    ${now.map((m) => `<div style="margin-top:10px"><b style="font:800 16px var(--head);text-transform:uppercase;letter-spacing:.04em">${side(m)}</b><ul class="b">${keysOf(m).map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>`).join("")}
+    ${reviews[0] ? `<div style="margin-top:10px"><b style="font:800 16px var(--head);text-transform:uppercase;letter-spacing:.04em">Last game</b><ul class="b">${keysOf(reviews[0]).map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : ""}
+    <p class="note" style="margin-top:10px">Full reports below: tap "Full report" on any memo for every number.</p></div>` : "";
   return `<div class="grid"><div class="main"><h2>${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : "Game plan"}</h2>
+    ${snap}
     ${now.length ? now.map(memo).join("") : `<div class="card empty">The scouting report on your next opponent lands after the advance.</div>`}
     ${reviews.length ? `<h2 style="margin-top:12px">Film room: last games</h2>${reviews.slice(0, 3).map(memo).join("")}` : ""}</div>
     <div class="side"><div class="card"><div class="lbl">Your analysts</div>${(p.analysts || []).map((a) => `<div class="who" style="margin-top:12px">${a.img ? `<img src="${esc(a.img)}" alt="">` : ""}<div><b>${esc(a.name)}</b><div class="note">${esc(a.role)}</div></div></div>`).join("")}
