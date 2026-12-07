@@ -56,6 +56,7 @@ h2{margin:0;font:800 24px var(--head);text-transform:uppercase}
 .th.on{background:var(--panel2);border-left-color:var(--c3)}.th img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--panel2);flex:none}
 .th .s{font-size:12px;color:var(--dim)}.th .p{font-size:14px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;margin-top:4px;line-height:1.4}
 .th > span{min-width:0;flex:1}
+.rl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;cursor:pointer}.rl:hover{text-decoration-color:currentColor}
 .bub{max-width:640px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--panel2);font-size:15px;white-space:pre-line;align-self:flex-start}
 .chat{display:flex;flex-direction:column;gap:8px}
 ul.b{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
@@ -264,7 +265,7 @@ function renderPage() {
     <p class="note" style="margin-top:28px">Eyes only · ${esc(p.team)} football staff. Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
   document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => { TEAM = b.dataset.team; THREAD = null; render(); }));
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; render(); }));
-  document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); document.getElementById("convo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+  document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = (ev) => { const rl = ev.target.closest("[data-recruit]"); if (rl) { window.open(recHref(rl.dataset.recruit), "_blank", "noopener"); return; } THREAD = b.dataset.thread; render(); document.getElementById("convo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }));
 }
 function tiles(p, items, recs) {
   const sec = p.security || {}, col = sec.score >= 75 ? "var(--good)" : sec.score >= 55 ? "#9bd8a8" : sec.score >= 35 ? "#f0b45a" : "var(--bad)";
@@ -297,6 +298,9 @@ function adTab(p, items) {
   </div></div>`;
 }
 
+// recruit names open his profile on the main site's recruiting page (new tab, so the office stays put)
+const recHref = (k) => `/#recruit/${encodeURIComponent(k)}`;
+const recA = (k, name) => (k ? `<a class="rl" href="${recHref(k)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name));
 function recTab(p, items) {
   const wk = p.stage || "", recs = p.recruits || {}, board = (p.board || []).filter((r) => (r.stars || 0) >= 3);
   const texts = items.filter((i) => i.kind === "recruit" && i.text && !i.headline && (recs[i.thread]?.stars ?? 3) >= 3);
@@ -306,14 +310,14 @@ function recTab(p, items) {
   const unread = (t) => t.msgs.at(-1).period === wk;
   const chg = (n) => (n > 0 ? `<b class="good">+${n}</b>` : n < 0 ? `<b class="bad">${n}</b>` : `<span class="note">—</span>`);
   const boardCard = `<div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><h2>Your board</h2><div class="note">3★ and up with you on their list · ${esc(wk)}</div></div>
-    ${board.length ? board.map((r) => `<div class="th" style="cursor:default">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="s">${"★".repeat(r.stars || 0)} ${esc(r.pos)} · No. ${esc(r.rank)} · ${esc(r.home)}</div>
+    ${board.length ? board.map((r) => `<div class="th" style="cursor:default">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="flex:1;min-width:0"><b>${recA(r.key, r.name)}</b><div class="s">${"★".repeat(r.stars || 0)} ${esc(r.pos)} · No. ${esc(r.rank)} · ${esc(r.home)}</div>
       <div class="s">${esc(r.stage || "")} · ${String(r.stage || "").startsWith("Committed to you") ? "" : r.leading ? `<b class="good">You lead</b> · ` : `You're ${r.place}${["", "st", "nd", "rd"][r.place] || "th"} of ${r.of} · ${esc(r.leader || "")} leads · `}this week ${chg(r.change)}</div></span></div>`).join("")
       : `<div class="empty" style="padding:14px 16px">Your board fills in after the next sync.</div>`}</div>`;
   if (!threads.length) return `<div class="grid"><div class="main"><div class="card empty">No texts yet. Recruits hit your phone when something real happens on your board: a big visit, a rival closing in, a list cut, a commitment, an NIL ask, or just their Friday night highlights.</div></div><div class="side">${boardCard}</div></div>`;
   return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><h2>Messages</h2></div>
-    ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b>${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
+    ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b class="rl" data-recruit="${esc(t.k)}">${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
     ${boardCard}</div>
-  <div class="main"><div class="card" id="convo"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
+  <div class="main"><div class="card" id="convo"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${recA(sel.k, sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
     <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="note" style="text-align:center;margin-top:6px">${esc(m.period || "")} · ${when(m.at)}</div><div class="bub">${esc(m.text)}</div>${m.why ? `<div class="note" style="margin-left:6px">From the data: ${m.why.map(esc).join(" · ")}</div>` : ""}`).join("")}</div></div></div></div>`;
 }
 
