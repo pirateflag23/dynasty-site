@@ -168,6 +168,9 @@ async function main() {
   const state = (await site("GET", "/state").catch((e) => { log("state read failed:", e.message); return null; }))?.state;
   if (!state) { log("site office store not reachable yet (deploy the site first)"); return; }
   state.teams ??= {}; state.sent ??= {};
+  if ((state.v || 1) < 2) { for (const k of Object.keys(state.sent)) if (k.startsWith("review:")) delete state.sent[k]; // reviews the empty-reply bug swallowed
+    for (const k of Object.keys(state.sent)) if (/^scout:\d+:\d+$/.test(k)) { state.sent[`${k}:def`] = state.sent[k]; if (!k.startsWith("scout:832438366:")) state.sent[`${k}:off`] = state.sent[k]; delete state.sent[k]; }
+    state.v = 2; }
   const sent = (k) => !!state.sent[k], mark = (k) => (state.sent[k] = nowIso());
   const items = [], profiles = {};
 
@@ -323,14 +326,13 @@ async function main() {
       if (stab) T.last_stability = stab.letter; T.last_band = sec.band;
 
       /* ---- analysts: scouting report for the next game, review of the last one ---- */
-      log(`${team.name}: next ${nextG?.key || "none"} scouted=${!!(nextG && sent(`scout:${tk}:${nextG.key}`))} analyst pic ${OA.img || "none"} live=${OA.img ? await isLive(OA.img) : false} patient=${patient}`);
       const statPick = (s, keys) => Object.fromEntries(keys.filter((k) => s?.[k] != null).map((k) => [k, s[k]]));
       const TEAM_KEYS = ["OffPointsPerGame", "OffYardsPerGame", "OffYardsPerPlay", "OffPassYardsPerGame", "OffRushYardsPerGame", "ThirdDownPercentage", "RedZoneOffAttend", "RedZoneOffTD", "RedZoneOffFG", "OffSacksAllowed", "TurnoverGiveaways", "TurnoverOffInt", "TurnoverFumblesLost",
         "DefPointsPerGame", "DefYardsPerGame", "DefPassYardsPerGame", "DefRushYardsPerGame", "DefSacks", "DefInterceptions", "RedZoneDefAttend", "RedZoneDefTD", "TurnoverTakeaways", "PensPerGame", "PenYardsPerGame", "FourthDownAttempts", "FourthDownConversions", "GamesPlayed"];
       const players = async (k) => { const r = await api(`/player-stats?team=${k}`).catch(() => ({ data: [] }));
         return (r.data || []).filter((p) => p.stats?.gamesPlayed > 0 && p.stats?.genDownsPlayed >= 6).map((p) => ({ name: p.name, pos: p.position, ovr: p.overall,
           stats: Object.fromEntries(Object.entries(p.stats).filter(([k, v]) => v && !/Percentage|PerGame|Rate|Avg|Average|Adj|Net|kickFGA|kickFGM|TouchbackRate/.test(k))) })); };
-      if (nextG && !sent(`scout:${tk}:${nextG.key}`) && (OA.img && await isLive(OA.img) || !patient)) {
+      if (nextG && !(sent(`scout:${tk}:${nextG.key}:def`) && sent(`scout:${tk}:${nextG.key}:off`)) && (OA.img && await isLive(OA.img) || !patient)) {
         const [, op] = side(nextG), oppK = op.team_key, g = gl(nextG);
         const oppRes = (await api(`/teams/${oppK}/schedule`).catch(() => ({ data: [] }))).data?.filter((x) => x.status === "completed").map((x) => `${x.outcome} ${x.team_score}-${x.opponent_score} ${x.location === "home" ? "vs" : "at"} ${x.opponent}`) || [];
         const sheet = { game: g, opponent_results: oppRes, opponent_team_stats: statPick(ts.get(oppK)?.stats, TEAM_KEYS), opponent_players: await players(oppK), our_team_stats: statPick(ts.get(tk)?.stats, TEAM_KEYS) };
@@ -338,14 +340,16 @@ async function main() {
         const outs = [];
         for (const [who, job] of [[DA, "DEFENSIVE scouting memo: how to stop their offense and special teams (their QB, run game split, targets, line protection, red zone, returners, kicker), using opponent_players and opponent_team_stats."],
           [OA, "OFFENSIVE scouting memo: how our offense attacks their defense (run D, pass D, who makes their tackles, pass rush by player, ball-hawks, red-zone D, penalties), plus one line on our own numbers that matters for this game (our_team_stats)."]]) {
+          if (sent(`scout:${tk}:${nextG.key}:${who.id}`)) continue;
           const out = await claude(SYS_ANALYST, `You are ${who.name}, ${who.role}, ${team.name}.\nTASK: ${job}\n\nSHEET:\n${JSON.stringify(sheet)}`, 8000);
           if (!out.bullets?.length) { log(`${team.name}: ${who.role} memo came back empty: ${JSON.stringify(out).slice(0, 200)}`); continue; }
           outs.push(out);
           const img = who.img && await isLive(who.img) ? who.img : null;
           const msg = await post(T, { name: `${who.name} · ${who.role}`, img }, `**${out.headline}**\n${out.bullets.map((b) => `• ${b}`).join("\n")}`, undefined, who === DA);
+          mark(`scout:${tk}:${nextG.key}:${who.id}`);
           items.push({ id: `scout:${tk}:${nextG.key}:${who.id}`, team: tk, kind: "scout", at: nowIso(), from: { name: who.name, role: who.role, img }, headline: out.headline, bullets: out.bullets, game: nextG.key, opponent: g.opponent, why, msg: msg?.id });
         }
-        if (outs.length) { mark(`scout:${tk}:${nextG.key}`); log(`${team.name}: scouting report on ${g.opponent}`); }
+        if (outs.length) { log(`${team.name}: scouting report on ${g.opponent}`); }
       }
       if (lastG && !sent(`review:${tk}:${lastG.key}`) && played.length && (OA.img && await isLive(OA.img) || !patient)) {
         const full = await api(`/games/${lastG.key}`).catch(() => null), b = full?.data?.box_score || full?.box_score;
@@ -358,10 +362,9 @@ async function main() {
             const img = OA.img && await isLive(OA.img) ? OA.img : null;
             const msg = await post(T, { name: `${OA.name} · ${OA.role}`, img }, `**${out.headline}**\n${out.bullets.map((x) => `• ${x}`).join("\n")}`, undefined, false);
             items.push({ id: `review:${tk}:${lastG.key}`, team: tk, kind: "review", at: nowIso(), from: { name: OA.name, role: OA.role, img }, headline: out.headline, bullets: out.bullets, game: lastG.key, opponent: g.opponent, why: [`Box score: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`], msg: msg?.id });
-            log(`${team.name}: post-game review`);
+            log(`${team.name}: post-game review`); mark(`review:${tk}:${lastG.key}`);
           }
-        }
-        mark(`review:${tk}:${lastG.key}`);
+        } else mark(`review:${tk}:${lastG.key}`);
       }
 
       /* ---- recruiting phone: texts triggered by this week's recruiting data ---- */
