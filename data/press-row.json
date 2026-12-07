@@ -1500,12 +1500,30 @@
    "at": "2026-12-06T20:23:59.795Z",
    "msg": "1579231958821765233",
    "text": "Two of my messages unanswered and you still went into Durham and won 38-31. Fine, I'll let the road win do the talking. What was the moment that decided it? Was it on offense or a stop?"
+  },
+  {
+   "key": "recap:832438344:831914550",
+   "kind": "recap",
+   "team": 832438344,
+   "period": 2095,
+   "at": "2026-12-07T01:13:59.551Z",
+   "msg": "1579304938570256405",
+   "text": "Tough one at UCLA, 35-43 on the road. What's the moment from that game you keep replaying?"
+  },
+  {
+   "key": "recap:832438394:831914550",
+   "kind": "recap",
+   "team": 832438394,
+   "period": 2095,
+   "at": "2026-12-07T01:14:03.027Z",
+   "msg": "1579304952835342418",
+   "text": "Forty-three on No. 18 Missouri is a real win, and I mean that. Question I keep asking and you keep skipping: what was the biggest decision your QB made in this one, and did he get it right?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-07T01:07:04.673Z",
+ "updated": "2026-12-07T01:14:03.028Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
