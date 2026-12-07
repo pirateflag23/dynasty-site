@@ -76,7 +76,8 @@ async function claude(system, user, max = 4000) {
 }
 
 /* ---------- pictures (OpenAI Images → office-media branch) ---------- */
-let photoBudget = 24; // per run
+let photoBudget = 60; // per run (recruit photos have their own cap below)
+let recPhotos = 30;
 async function image(prompt, file, quality = "low", base = null) {
   if (!OKEY || DRY || photoBudget <= 0) return false;
   photoBudget--;
@@ -103,6 +104,20 @@ async function isLive(file) { // Discord fetches avatars by URL, so a picture is
   return live.get(file);
 }
 const imgUrl = (file) => `${MEDIA_URL}/${file}`;
+
+/* ---------- recruit photo: in his high-school uniform, from behind, helmet on, last name on the nameplate ---------- */
+// Seen from behind with the helmet on, so his build is what you see (from his real height/weight), not a face that may not match him.
+function recruitPhoto(r) {
+  const ht = r.height ? `${Math.floor(r.height / 12)}'${r.height % 12}"` : "", wt = r.weight ? `${r.weight} lb` : "";
+  const w = +r.weight || 200, h = +r.height || 73;
+  const build = w >= 280 ? "a huge, wide offensive/defensive lineman's body, thick legs and a broad back" : w >= 245 ? "a big, thick, powerful frame with broad shoulders" : w >= 215 ? "a solid, muscular, athletic frame" : w >= 190 ? "an athletic, well-built frame" : "a lean, quick, wiry athletic frame";
+  const tall = h >= 76 ? "tall" : h <= 70 ? "compact, shorter" : "average-height";
+  const cols = [["navy", "gold"], ["maroon", "white"], ["black", "orange"], ["royal blue", "white"], ["forest green", "gold"], ["red", "black"], ["purple", "gold"], ["kelly green", "white"], ["burnt orange", "white"], ["black", "silver"]][hash(r.prospect_key + "kit") % 10];
+  const num = /OL|LT|RT|LG|RG|^C$/.test(r.position) ? 50 + (hash(r.prospect_key) % 30) : /DT|DE|EDG|LEDG|REDG/.test(r.position) ? 90 + (hash(r.prospect_key) % 10) : 1 + (hash(r.prospect_key) % 39);
+  const last = String(r.last_name || "").toUpperCase().replace(/[^A-Z' -]/g, "");
+  const scene = ["walking off the field after a Friday night high-school game under stadium lights", "standing on the sideline during a Friday night high-school game, stadium lights and a crowd blurred behind", "jogging out of the tunnel at a high-school stadium on a fall evening"][hash(r.prospect_key + "sc") % 3];
+  return `Photorealistic photo taken from directly BEHIND a fictional American high-school football player (${r.position}, ${ht} ${wt}), ${tall}, with ${build}. He wears his helmet on and a ${cols[0]} high-school game jersey with ${cols[1]} trim, number ${num}, and the name "${last}" in block letters on the jersey's back nameplate above the number. Full game uniform: pants, socks, cleats, pads under the jersey. ${scene}. Sports-photography look, shallow depth of field, natural light. His face is not visible. Only the text "${last}" and the number ${num} appear; no logos, no other text, not a real person.`;
+}
 
 /* ---------- people ---------- */
 // ADs are at least 90% men: gender is decided first (1 in 10 women), and the name, look and style all follow it
@@ -420,14 +435,15 @@ async function main() {
           // stage changes are the biggest news a kid can text
           if (known && r.committed && r.school?.team_id === tid && ps !== "Committed" && ps !== "Signed") add("committed_us", 90, "He just COMMITTED to this school. He's texting the head coach first: fired up, grateful, maybe tells him what sealed it.");
           else if (known && r.committed && r.school && r.school.team_id !== tid && ps !== "Committed" && ps !== "Signed") add("committed_elsewhere", 80, `He just committed to ${r.school.name}, not this school. He's letting the coach know himself: respectful, a little awkward, maybe leaves the door cracked.`, { committed_to: r.school.name });
-          else if (known && st === "Verbal" && ps !== "Verbal" && lead?.team_id === tid) add("close", 70, "He's close to a decision and this school is out front. He's hinting he's about ready, wants to know the spot is still his.");
+          else if (known && st === "Verbal" && ps !== "Verbal" && (r.school?.team_id ?? lead?.team_id) === tid) add("verbal_us", 88, "He just gave this school his VERBAL. He's texting the head coach: he's coming (\"im coming coach\" energy), hyped, maybe what sealed it, maybe asks the staff to keep the spot locked.");
+          else if (known && st === "Verbal" && ps !== "Verbal" && (r.school?.team_id ?? lead?.team_id) !== tid) add("verbal_elsewhere", 75, `He just gave his verbal to ${r.school?.name || lead?.name}. He lets this coach know himself: respectful, a little awkward; it's only a verbal, so maybe he leaves the door cracked.`, { verbal_to: r.school?.name || lead?.name });
           else if (known && st === "Battle" && ps !== "Battle") add("battle", 65, `He's down to a final battle and this school is in it${top.length > 1 ? ` against ${rivals.map((s) => s.name).slice(0, 2).join(" and ")}` : ""}. He says so, and he's feeling the pressure from both sides.`);
           else if (known && st === "Top 3" && ps !== "Top 3") add("top3", 55, "He just cut his list to a top 3 and this school made it. He's telling the coach first.");
           else if (st === "Top 5" && ps === "Open") add("top5", 40, "He just put out a top 5 and this school is on it.");
           if (!r.committed) {
             if (d >= 40 && d === biggest) add("great_visit", 45, "This school made the biggest move with him of anyone this week: whatever the staff did (the visit, the calls) clearly landed. He's buzzing." + (hot && hot.d >= d * 0.5 ? ` But ${hot.name} has been on him hard too and he can't help mentioning it.` : ""));
-            if (hot && hot.d >= d + 25 && hot.influence >= (mine_?.influence || 0) * 0.75) add(bigNil.has(pk) ? "nil" : "rival_calling", 40,
-              bigNil.has(pk) ? `${hot.name} is coming on strong and he wants real NIL money. He's leveraging it: asking if this is the best this school can do, because he's hearing bigger numbers elsewhere.` : `${hot.name} has been all over him this week and gained ground. He lets it slip, half-honest, half-leverage.`,
+            if (hot && hot.d >= 20 && hot.d >= Math.max(d * 1.6, d + 12) && hot.influence >= (mine_?.influence || 0) * 0.6) add(bigNil.has(pk) ? "nil" : "rival_calling", 40,
+              bigNil.has(pk) ? `${hot.name} is coming on strong and he wants real NIL money. He's leveraging it: asking if this is the best this school can do, because he's hearing bigger numbers elsewhere.` : `This school gained some ground with him this week, but ${hot.name} gained a lot more (${hot.d >= d * 2 ? "about double or more" : "clearly more"}). He lets it slip, half-honest, half-leverage: they've been all over him.`,
               { school_coming_on_strong: hot.name, its_coach_is_a_league_member: hot.coach || null }, [`${hot.name} +${hot.d} this week`]);
             if (wasLead === true && lead && lead.team_id !== tid) add("slipping", 45, `This school WAS his leader; now ${lead.name} is. He's drifting: polite but shorter, hints at why ${lead.name} feels right.`, { new_leader: lead.name }, [`${lead.name} passed you`]);
             if (wasLead === false && lead?.team_id === tid && d > 0) add("took_lead", 40, "This school just moved to the top of his list. He tells the coach, low-key hyped.");
@@ -448,6 +464,18 @@ async function main() {
                 : "Nothing big changed this week. He sends the coach his highlights from his Friday night high-school game (describe a play or two and a believable stat line in his words; it's his HS game, nothing from college).");
           }
         }
+        // dropped: he was on our board last advance, now we're off his list (or he went elsewhere)
+        const onBoard = new Set(board.map((r) => String(r.prospect_key))), all = new Map((recruitsRes.data || []).map((r) => [String(r.prospect_key), r]));
+        for (const pk of Object.keys(prevStage)) {
+          if (onBoard.has(pk)) continue;
+          const r = all.get(pk); if (!r || r.stars < 3 || r.transfer) continue;
+          const top = r.top_schools || [], facts = { recruit: `${r.first_name} ${r.last_name}`, stars: r.stars, position: r.position, hometown: `${r.hometown}, ${r.state}`, your_school: team.name, schools_now_on_his_list: top.map((x) => x.name), committed_to: r.school?.name || null };
+          const base = r.stars * 10 + Math.max(0, 300 - r.national_rank) / 20, why = [`You fell off his list`, top[0] ? `${top[0].name} leads` : ""].filter(Boolean);
+          if (r.committed || r.stage === "Verbal") { if (r.school?.team_id !== tid && !["Committed", "Signed", "Verbal"].includes(prevStage[pk])) cands.push({ r, kind: "committed_elsewhere", w: base + 70, why, facts,
+            ask: `He just ${r.stage === "Verbal" ? "gave his verbal" : "committed"} to ${r.school?.name || top[0]?.name}, and this school is no longer on his list. He lets the coach know himself: respectful, a little awkward.` }); }
+          else cands.push({ r, kind: "dropped", w: base + 50, why, facts,
+            ask: `This school just fell out of his top schools (${top.map((x) => x.name).join(", ") || "others"} are ahead now). He tells the coach straight but kindly: the other offers are stronger right now, but he's not shutting the door / not blocking this school out.` });
+        }
         T.style = Object.fromEntries(board.filter((r) => r.dealbreaker === "Playing Style").map((r) => [r.archetype, styleRank(r.archetype)?.rank]).filter(([, v]) => v));
         T.stages = Object.fromEntries(board.map((r) => [r.prospect_key, r.committed ? (r.signed ? "Signed" : "Committed") : r.stage]));
         T.board = board.filter((r) => !(r.committed && r.school?.team_id !== tid)).map((r) => { const top = r.top_schools || [], i = top.findIndex((s) => s.team_id === tid);
@@ -463,10 +491,11 @@ async function main() {
           for (const c of picks) {
             const rk_ = c.r.prospect_key, prof = (T.recruits[rk_] ??= { name: `${c.r.first_name} ${c.r.last_name}`, pos: c.r.position, stars: c.r.stars, rank: c.r.national_rank, home: `${c.r.hometown}, ${c.r.state}`, dealbreaker: c.r.dealbreaker, img: null });
             Object.assign(prof, { rank: c.r.national_rank, stars: c.r.stars });
-            if (!prof.img && OKEY && !prof.tried) {
-              prof.tried = true;
-              const file = `rec-${rk_}.jpg`, build = /OL|LT|RT|LG|RG|C$|DT/.test(c.r.position) ? "big, heavyset lineman build" : /EDG|MIKE|SAM|WILL|TE/.test(c.r.position) ? "tall, athletic, muscular build" : "lean, athletic build";
-              if (await image(`Photorealistic phone photo of a fictional 17-year-old American high school football player, ${build}, ${c.r.height ? `${Math.floor(c.r.height / 12)}'${c.r.height % 12}" ` : ""}from ${c.r.hometown}, ${c.r.state}, wearing a plain high school practice t-shirt, standing on his high school field after practice in evening light, friendly confident look. Casual, natural, not posed. No logos, no numbers, no readable text, not a real person.`, file, "low")) prof.img = file;
+            if (prof.photo !== 2) { prof.img = null; prof.tried = false; prof.photo = 2; } // v2: uniform, from behind (old t-shirt faces retired)
+            if (!prof.img && OKEY && !prof.tried && recPhotos > 0) {
+              prof.tried = true; recPhotos--;
+              const file = `rec-${rk_}-u.jpg`;
+              if (await image(recruitPhoto(c.r), file, "medium")) prof.img = file;
             }
           }
           const earlier = (k) => (T.texts?.[k] || []).slice(-3);
@@ -486,6 +515,18 @@ async function main() {
         }
         for (const b of T.board) b.img = T.recruits?.[b.key]?.img || null;
         mark(`recruits:${tk}:${cur.id}`);
+      }
+    }
+
+    /* ---- re-shoot any recruit photo still in the old style (uniform, from behind), even between advances ---- */
+    if (OKEY && T.recruits) {
+      const allR = new Map((recruitsRes.data || []).map((r) => [String(r.prospect_key), r]));
+      for (const [k, prof] of Object.entries(T.recruits)) {
+        if (prof.photo === 2 || recPhotos <= 0) continue;
+        const r = allR.get(String(k)); if (!r) continue;
+        recPhotos--; prof.photo = 2; prof.tried = true;
+        if (await image(recruitPhoto(r), `rec-${k}-u.jpg`, "medium")) { prof.img = `rec-${k}-u.jpg`; for (const b of T.board || []) if (b.key === String(k)) b.img = prof.img; log(`${team.name}: new uniform photo for ${prof.name}`); }
+        else prof.img = null;
       }
     }
 
