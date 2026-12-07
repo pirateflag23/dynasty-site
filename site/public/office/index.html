@@ -65,7 +65,7 @@ try { if (key) localStorage.setItem("td_office_k", key); else key = localStorage
 let DATA = null, TEAM = null, TAB = "ad", THREAD = null;
 
 async function load() {
-  if (!key) return fail("Open your office from the link TD posted in your private #office channel on Discord.");
+  if (!key) return fail("Open your office from the link TD posts in your private #office channel on Discord.");
   const r = await fetch(`/api/office?k=${encodeURIComponent(key)}`).catch(() => null);
   const j = r ? await r.json().catch(() => null) : null;
   if (!r || !r.ok) return fail(j?.error || "Couldn't open your office right now.");
@@ -76,7 +76,7 @@ const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(T
 
 function render() {
   const { profile: p, items } = cur();
-  const recs = items.filter((i) => i.kind === "recruit" && i.sub !== "reply");
+  const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk);
   $("#app").innerHTML = `
   <header>${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}
     <div><div class="k">TheDynasty · Coach's Office · private to you</div><h1>${esc(p.team)} ${esc(p.nickname || "")} · Coach ${esc(p.coach || "")}</h1></div>
@@ -84,23 +84,21 @@ function render() {
   ${DATA.teams.length > 1 ? `<div class="teams" role="group" aria-label="Offices">${DATA.teams.map((t) => `<button class="${String(t.profile.team_key) === String(TEAM) ? "on" : ""}" data-team="${esc(t.profile.team_key)}">${esc(t.profile.team)}</button>`).join("")}</div>` : ""}
   <nav class="tabs" aria-label="Office sections">
     <button class="${TAB === "ad" ? "on" : ""}" data-tab="ad">Athletic Director</button>
-    <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting Phone${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
+    <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
     <button class="${TAB === "plan" ? "on" : ""}" data-tab="plan">Game Plan</button></nav>
   <main>${TAB === "ad" ? adTab(p, items) : TAB === "rec" ? recTab(p, items) : planTab(p, items)}
-    <p class="note" style="margin-top:28px">Answer anyone by replying to their message in your #office channel on Discord. Everything here comes from your dynasty's real data; the AD, analysts and their words are TheDynasty's.</p></main>`;
+    <p class="note" style="margin-top:28px">Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
   document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => { TEAM = b.dataset.team; THREAD = null; render(); }));
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; render(); }));
   document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); }));
 }
-const whyBox = (w) => (w?.length ? `<div class="why"><b>Why you got this</b> · ${w.map(esc).join(" · ")}</div>` : "");
-const replies = (items, thread, after) => items.filter((i) => i.thread === thread && (i.kind === "coach" || i.sub === "reply") && i.at >= after).sort((a, b) => a.at.localeCompare(b.at));
+const whyBox = (w) => (w?.length ? `<div class="why"><b>From the data</b> · ${w.map(esc).join(" · ")}</div>` : "");
 
 function adTab(p, items) {
   const ad = p.ad || {}, s = p.security || { score: 0, band: "", inputs: [] }, g = p.goal || {};
-  const msgs = items.filter((i) => i.kind === "ad" && i.sub !== "reply").sort((a, b) => b.at.localeCompare(a.at));
+  const msgs = items.filter((i) => i.kind === "ad" && i.sub !== "reply" && !i.from?.role?.startsWith("You")).sort((a, b) => b.at.localeCompare(a.at));
   const latest = msgs[0], img = latest?.from?.img || ad.imgs?.[ad.mood] || ad.imgs?.neutral;
   const col = s.score >= 75 ? "var(--good)" : s.score >= 55 ? "#3f7d4e" : s.score >= 35 ? "#b45309" : "var(--bad)";
-  const thread = items.filter((i) => i.thread === "ad").sort((a, b) => a.at.localeCompare(b.at));
   return `<div class="grid"><div class="side">
     <div class="portrait">${img ? `<img src="${esc(img)}" alt="${esc(ad.name)}">` : ""}<div class="cap"><div class="r">Director of Athletics</div><div class="n">${esc(ad.name)}</div>${latest?.headline ? `<div class="q">“${esc(latest.headline.replace(/^["“]|["”]$/g, ""))}”</div>` : ""}</div></div>
     <div class="card"><div class="lbl">Your boss</div><div style="font:800 22px var(--head)">${esc(ad.name)} · ${esc(ad.label || "")}</div><div class="note">${esc(ad.voice || "")}</div></div>
@@ -109,24 +107,28 @@ function adTab(p, items) {
       ${s.inputs.map((x) => `<div class="row"><span>${esc(x.k)}</span><b class="${x.tone || ""}">${esc(x.v)}</b></div>`).join("")}</div>
     <div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
       <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--red)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>
-  </div><div class="main"><h2>Messages from the AD</h2>
-    ${msgs.length ? msgs.map((m) => `<article class="msg"><div class="top"><span>${esc(m.sub === "intro" ? "Season opener" : m.sub === "postgame" ? "After the game" : m.sub === "gameweek" ? "Game week" : m.sub || "")}</span><span>${when(m.at)}</span></div>
-      ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}
-      ${replies(items, "ad", m.at).filter((r) => !msgs.some((x) => x.at > m.at && x.at <= r.at)).map((r) => r.kind === "coach" ? `<div class="you">${esc(r.text)}</div>` : `<div class="reply"><b>${esc(r.from?.name)}:</b> ${esc(r.text)}</div>`).join("")}</article>`).join("")
-      : `<div class="card empty">Your AD hasn't reached out yet. He will after your next game or a big change in your standing.</div>`}
+  </div><div class="main"><h2>Weekly check-in</h2>
+    ${msgs.length ? msgs.map((m, i) => `<article class="msg"${i ? ' style="opacity:.85"' : ""}><div class="top"><span>${esc(m.period || "Check-in")}${i ? "" : " · latest"}</span><span>${when(m.at)}</span></div>
+      ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}</article>`).join("")
+      : `<div class="card empty">Your AD checks in once every advance. The first note lands with the next sync.</div>`}
   </div></div>`;
 }
 
 function recTab(p, items) {
-  const recs = p.recruits || {};
-  const threads = Object.entries(recs).map(([k, r]) => ({ k, r, msgs: items.filter((i) => i.thread === k).sort((a, b) => a.at.localeCompare(b.at)) })).filter((t) => t.msgs.length).sort((a, b) => b.msgs.at(-1).at.localeCompare(a.msgs.at(-1).at));
-  if (!threads.length) return `<div class="card empty">No texts yet. Recruits reach out when something real happens on your board: a great visit, a rival closing in, a dealbreaker question.</div>`;
-  const sel = threads.find((t) => t.k === THREAD) || threads[0];
-  return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Texts</h2></div>
-    ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px"></span>`}<span><b>${esc(t.r.name)}</b><div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · No. ${esc(t.r.rank)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div></div>
-  <div class="main"><div class="card"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)} · Dealbreaker: <b>${esc(sel.r.dealbreaker || "—")}</b></div></div></div>
-    <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="bub ${m.kind === "coach" ? "me" : ""}">${esc(m.text)}</div>${m.kind !== "coach" && m.why ? whyBox(m.why) : ""}`).join("")}</div>
-    <p class="note" style="margin-top:14px">Reply to ${esc(sel.r.name.split(" ")[0])}'s text in your #office channel. A good answer to what he cares about warms him up; a dodge cools him off.</p></div></div></div>`;
+  const board = p.board || [], wk = p.stage || "";
+  const stories = items.filter((i) => i.kind === "recruit" && i.headline).sort((a, b) => b.at.localeCompare(a.at));
+  const now = stories.filter((s) => s.period === wk), older = stories.filter((s) => s.period !== wk).slice(0, 8);
+  const story = (m) => `<article class="msg"><div class="top"><span>${esc(m.period || "")}</span><span>${when(m.at)}</span></div>
+    <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
+    <h3>${esc(m.headline)}</h3><p>${esc(m.text)}</p>${m.quote ? `<p style="margin-top:8px;font-style:italic">“${esc(String(m.quote).replace(/^["“]|["”]$/g, ""))}”</p>` : ""}${whyBox(m.why)}</article>`;
+  const chg = (n) => (n > 0 ? `<b class="good">+${n}</b>` : n < 0 ? `<b class="bad">${n}</b>` : `<span class="note">—</span>`);
+  return `<div class="grid"><div class="main"><h2>This week on your board</h2>
+    ${now.length ? now.map(story).join("") : `<div class="card empty">Nothing big moved on your board this advance. Stories show up when the game data does: a big jump, a rival closing in, a lead slipping, a dealbreaker problem.</div>`}
+    ${older.length ? `<h2 style="margin-top:12px">Earlier</h2>${older.map(story).join("")}` : ""}</div>
+  <div class="side"><div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Your board</h2><div class="note">${board.length} recruits with you in their top schools · ${esc(wk)}</div></div>
+    ${board.length ? board.map((r) => `<div class="th" style="cursor:default">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="s">${"★".repeat(r.stars || 0)} ${esc(r.pos)} · No. ${esc(r.rank)} · ${esc(r.home)}</div>
+      <div class="s">${r.leading ? `<b class="good">You lead</b>` : `You're ${r.place}${["", "st", "nd", "rd"][r.place] || "th"} of ${r.of} · ${esc(r.leader || "")} leads`} · this week ${chg(r.change)} · Dealbreaker: ${esc(r.dealbreaker || "—")}</div></span></div>`).join("")
+      : `<div class="empty" style="padding:14px 16px">Your board fills in after the next sync.</div>`}</div></div></div>`;
 }
 
 function planTab(p, items) {
@@ -135,13 +137,11 @@ function planTab(p, items) {
     <h3>${esc(m.headline)}</h3><ul class="b">${(m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${whyBox(m.why)}</article>`;
   const scouts = items.filter((i) => i.kind === "scout").sort((a, b) => b.at.localeCompare(a.at));
   const nextKey = scouts[0]?.game, now = scouts.filter((s) => s.game === nextKey), reviews = items.filter((i) => i.kind === "review").sort((a, b) => b.at.localeCompare(a.at));
-  const staffChat = items.filter((i) => i.thread === "staff" && (i.kind === "coach" || i.kind === "staffreply")).sort((a, b) => a.at.localeCompare(b.at)).slice(-10);
   return `<div class="grid"><div class="main"><h2>${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : "Game plan"}</h2>
     ${now.length ? now.map(memo).join("") : `<div class="card empty">The scouting report on your next opponent lands after the advance.</div>`}
     ${reviews.length ? `<h2 style="margin-top:12px">Film room: last games</h2>${reviews.slice(0, 3).map(memo).join("")}` : ""}</div>
     <div class="side"><div class="card"><div class="lbl">Your analysts</div>${(p.analysts || []).map((a) => `<div class="who" style="margin-top:12px">${a.img ? `<img src="${esc(a.img)}" alt="">` : ""}<div><b>${esc(a.name)}</b><div class="note">${esc(a.role)}</div></div></div>`).join("")}
-      <p class="note" style="margin-top:12px">Every number in their memos is from your dynasty: team stats, player stats and box scores.</p></div>
-      ${staffChat.length ? `<div class="card"><div class="lbl">Staff room</div><div class="chat" style="margin-top:10px">${staffChat.map((m) => `<div class="bub ${m.kind === "coach" ? "me" : ""}">${m.kind === "coach" ? "" : `<b>${esc(m.from?.name)}:</b> `}${esc(m.text)}</div>`).join("")}</div></div>` : ""}</div></div>`;
+      <p class="note" style="margin-top:12px">Every number in their memos is from your dynasty: team stats, player stats and box scores.</p></div></div></div>`;
 }
 load();
 </script>

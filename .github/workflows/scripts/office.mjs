@@ -1,17 +1,17 @@
-// Coach's Office (trial): a private office per coach, in Discord (#office-<team>) and on the site (/office/?k=…).
+// Coach's Office (trial): a private, read-only office per coach on the site (/office/?k=…). One-way: nobody to talk back to.
+// Discord only gets ONE short alert per advance in the coach's private #office channel: "your Coach's Office has updates" + his link.
 //
 //   Athletic Director   a fictional AD per school (name, voice, portrait in 3 moods) reacting ONLY to real game data:
 //                       record vs. expectations for the program's prestige, ranked wins, bad losses, school grades
 //                       (Coach Stability, Coach Prestige…), the fan Temperature, game-week stakes. Job security score.
-//   Recruiting phone    recruits on your board text you when the game data says something happened: a big influence
-//                       jump (great visit), a rival gaining, losing the lead, a dealbreaker you grade poorly in,
-//                       a crowded depth chart for a playing-time guy, your playing-style rank sliding.
+//   Recruiting report   weekly stories about recruits on your board, built from what actually moved in the game: a big
+//                       influence jump, a rival gaining, losing the lead, a dealbreaker you grade poorly in, a crowded
+//                       depth chart for a playing-time guy, your playing-style rank sliding. Plus the full board as a table.
 //   Analysts            a quality-control analyst (offense) and a graduate assistant (defense) send a scouting report
 //                       on the next opponent from real team and player stats, and a review after each game.
 //
 // Content never goes into this public repo: state and messages are kept by the site Worker (/api/office, a Durable
 // Object), authorized with a key derived from the bot token. Pictures go to the office-media branch.
-// Replies: a coach answers by REPLYING to a message in Discord; dispatch/office.js answers in that persona.
 //
 // Trial: only discord.config.json office.trial_teams get offices, and only office viewers (the trial coaches) can see them.
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY; OPENAI_API_KEY for pictures.
@@ -26,7 +26,7 @@ const DRY = process.env.DRY_RUN === "1";
 const MODEL = process.env.OFFICE_MODEL || "claude-haiku-5-5";
 const MEDIA_DIR = "office-media", MEDIA_URL = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/office-media";
 const HOOK = "Coach's Office";
-const VIEW = 1 << 10, SEND = 1 << 11, EMBED = 1 << 14, ATTACH = 1 << 15, HIST = 1 << 16, REACT = 1 << 6, HOOKS = 1 << 29;
+const MANAGE = 1 << 13, VIEW = 1 << 10, SEND = 1 << 11, EMBED = 1 << 14, ATTACH = 1 << 15, HIST = 1 << 16, REACT = 1 << 6, HOOKS = 1 << 29;
 const log = (...a) => console.log("[office]", ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const lc = (s) => String(s || "").toLowerCase();
@@ -105,7 +105,9 @@ async function isLive(file) { // Discord fetches avatars by URL, so a picture is
 const imgUrl = (file) => `${MEDIA_URL}/${file}`;
 
 /* ---------- people ---------- */
-const FIRST = ["Ray", "Dale", "Marcus", "Grant", "Curtis", "Warren", "Leland", "Theo", "Vince", "Russell", "Andre", "Cliff", "Harold", "Darnell", "Pat", "Gordon", "Lionel", "Wade", "Monica", "Diane", "Sharon", "Celeste"];
+// ADs are at least 90% men: gender is decided first (1 in 10 women), and the name, look and style all follow it
+const FIRST_M = ["Ray", "Dale", "Marcus", "Grant", "Curtis", "Warren", "Leland", "Theo", "Vince", "Russell", "Andre", "Cliff", "Harold", "Darnell", "Pat", "Gordon", "Lionel", "Wade"];
+const FIRST_W = ["Monica", "Diane", "Sharon", "Celeste"];
 const LAST = ["Whitlock", "Ashby", "Pruitt", "Holloway", "Vance", "Merriman", "Calloway", "Thornton", "Brandt", "Okafor", "Lindqvist", "Dupree", "Garrity", "Hale", "Kessler", "Whitfield", "Rourke", "Abernathy", "Pemberton", "Sutter"];
 const AD_STYLES = [
   { id: "builder", label: "Patient builder", voice: "Calm, measured, long-view. Praises process, worries quietly, protects his coach in public but is honest in private." },
@@ -113,9 +115,17 @@ const AD_STYLES = [
   { id: "explayer", label: "Former player, blunt", voice: "Ex-lineman turned AD. Short, blunt, a little profane, football-first. Respects toughness, hates soft losses." },
   { id: "corporate", label: "Corporate, numbers-driven", voice: "Polished, MBA-speak, data-driven. Cites metrics, grades and rankings. Polite but you can feel the evaluation." },
 ];
-const LOOKS = ["a man in his late 50s with short gray hair and a navy suit", "a man in his 40s with a neat dark beard and a charcoal suit", "a Black man in his early 60s with a gray goatee and a dark suit",
-  "a woman in her 50s with shoulder-length auburn hair and a tailored blazer", "a heavyset man in his 60s with a white crew cut and a sport coat", "a Latino man in his late 40s with slicked-back black hair and a gray suit",
-  "a tall man in his 50s with thinning sandy hair and glasses, open-collar shirt and blazer", "a Black woman in her late 40s with short natural hair and a navy pantsuit"];
+const LOOKS_M = ["a man in his late 50s with short gray hair and a navy suit", "a man in his 40s with a neat dark beard and a charcoal suit", "a Black man in his early 60s with a gray goatee and a dark suit",
+  "a heavyset man in his 60s with a white crew cut and a sport coat", "a Latino man in his late 40s with slicked-back black hair and a gray suit",
+  "a tall man in his 50s with thinning sandy hair and glasses, open-collar shirt and blazer", "a broad-shouldered Black man in his 50s with a shaved head and a dark suit"];
+const LOOKS_W = ["a woman in her 50s with shoulder-length auburn hair and a tailored blazer", "a Black woman in her late 40s with short natural hair and a navy pantsuit"];
+function makeAD(tk) {
+  const woman = hash(tk + "gender") % 10 === 0;
+  const styles = woman ? AD_STYLES.filter((x) => x.id !== "explayer") : AD_STYLES; // "former player" is a men's-football background
+  const st = pick(tk + "ads", styles);
+  return { name: `${pick(tk + "adf", woman ? FIRST_W : FIRST_M)} ${pick(tk + "adl", LAST)}`, woman, style: st.id, label: st.label,
+    voice: woman ? st.voice.replace(/\bhis coach\b/g, "her coach").replace(/\bHe\b/g, "She") : st.voice, look: pick(tk + "look", woman ? LOOKS_W : LOOKS_M), imgs: {} };
+}
 const QC_FIRST = ["Tyler", "Josh", "Brady", "Cam", "Nate", "Drew", "Kyle", "Logan", "Jalen", "Trey", "Zach", "Eli"], QC_LAST = ["Morrow", "Pickett", "Sloane", "Dunleavy", "Harmon", "Briggs", "Castellano", "Yates", "Fenwick", "Odom", "Riggs", "Tully"];
 
 // season goal from the program's prestige (stars) the way the in-game expectations scale
@@ -125,19 +135,19 @@ const LETTER = { "A+": 13, A: 12, "A-": 11, "B+": 10, B: 9, "B-": 8, "C+": 7, C:
 const band = (s) => (s >= 75 ? "Secure" : s >= 55 ? "Stable" : s >= 35 ? "Uneasy" : s >= 20 ? "Hot seat" : "On the brink");
 const mood = (s) => (s >= 70 ? "pleased" : s >= 45 ? "neutral" : "stern");
 
-const SYS_AD = `You write private messages from a college football athletic director to his head coach in "The Dynasty", an online College Football 27 dynasty league of real friends. The coach is a league member. The AD is a fictional character; everything he reacts to is real game data in the fact sheet.
-Write like a real AD texting/emailing his coach: 2-4 sentences, under 420 characters, in his voice. Use only facts from the sheet (records, scores, ranks, grades, temperature, goals); never invent a number or a result. Opinions, donor/board chatter and pressure are his. No emojis, no hashtags, don't start with the coach's name. Nothing about anyone's real life.
+const SYS_AD = `You write the weekly check-in from a college football athletic director to the head coach in "The Dynasty", an online College Football 27 dynasty league of real friends. The coach is a league member. The AD is a fictional character; everything he reacts to is real game data in the fact sheet.
+Write it like a real AD's private note after the advance: tell the coach plainly where he stands, then make it personal (a line about the boosters, the board, the building, what people are saying), 3-5 sentences, under 600 characters, in the AD's voice. It is a one-way note: don't ask him to reply or call. Use only facts from the sheet (records, scores, ranks, grades, temperature, goals); never invent a number or a result. Opinions, donor/board chatter and pressure are his. No emojis, no hashtags, don't start with the coach's name. Nothing about anyone's real life.
 Reply ONLY with JSON: {"headline":"<the one line a 2K-style cutscene caption would show, under 90 chars, in quotes-style voice>","text":"..."}`;
-const SYS_RECRUIT = `You write text messages from a high-school football recruit to a head coach recruiting him in "The Dynasty", an online College Football 27 dynasty league. The recruit is from the game; the trigger and facts are real game data.
-Write like a 17-year-old texting a coach: 1-3 short texts joined with \\n, lowercase-ish, casual, maybe one emoji, under 280 characters total. React to the trigger the way a real recruit would (excited after a great visit, nervous about playing time, asking about something he cares about, mentioning another school that's been calling). Never quote influence points, ratings or rankings; say it the way a kid would. Use only schools and facts in the sheet. Ask the coach one thing he can answer.
-Reply ONLY with JSON: {"text":"..."}`;
+const SYS_RECRUIT = `You are the recruiting desk writing a head coach's private weekly recruiting report in "The Dynasty", an online College Football 27 dynasty league. Each item is a real recruit on his board and a real thing that moved in the game data this week.
+Write one short story per item, like a recruiting-site insider update: a headline under 90 characters, then 2-3 sentences on what happened and what it means for this school's chances. You may add one short quote from the recruit (or "a source close to him") that fits what the data says, the way a 17-year-old would put it. Never quote influence points, ratings or rankings; describe them in words (pulled ahead, gaining fast, slipping). Use only schools and facts in the sheet; never invent a visit date, offer or result. It's read-only: no questions to the coach, no advice on what to say to the kid.
+Reply ONLY with JSON: {"stories":[{"key":"<the item key>","headline":"...","text":"...","quote":"<optional>"}]}`;
 const SYS_ANALYST = `You are a football staff analyst (quality-control analyst or graduate assistant) writing to your head coach in "The Dynasty", an online College Football 27 dynasty league. You refer to the coordinators only by title ("Coach OC", "the DC"), never by name.
 Write a game-week scouting memo or post-game review: a one-line headline, then 4-5 bullets. Every bullet is built on specific numbers from the sheet (player names with their real stat lines, team rates) and ends with what to do about it. Never invent a number, player or result; if the sheet is thin, write fewer bullets. Plain, direct staff-room voice; a little personality is fine.
 Reply ONLY with JSON: {"headline":"...","bullets":["...","..."]}`;
 
 async function main() {
   const cfg = await readJson("discord.config.json", {});
-  const O = { enabled: false, category: "Coach's Office", trial_teams: [], send_hours_et: [9, 22], max_recruit_texts: 3, max_ad_per_advance: 2, ...(cfg.office || {}) };
+  const O = { enabled: false, category: "Coach's Office", trial_teams: [], send_hours_et: [9, 22], max_recruit_stories: 5, ...(cfg.office || {}) };
   if (!O.enabled) { log("office.enabled is false, skipping"); return; }
   if (!DKEY || !TOKEN || !AKEY) { log("missing DYNASTY_API_KEY / DISCORD_BOT_TOKEN / ANTHROPIC_API_KEY, skipping"); return; }
   const guild = cfg.guild_id;
@@ -171,6 +181,7 @@ async function main() {
   if ((state.v || 1) < 2) { for (const k of Object.keys(state.sent)) if (k.startsWith("review:")) delete state.sent[k]; // reviews the empty-reply bug swallowed
     for (const k of Object.keys(state.sent)) if (/^scout:\d+:\d+$/.test(k)) { state.sent[`${k}:def`] = state.sent[k]; if (!k.startsWith("scout:832438366:")) state.sent[`${k}:off`] = state.sent[k]; delete state.sent[k]; }
     state.v = 2; }
+  const cleanup = (state.v || 1) < 3; // v3: one-way office; clear the old Discord wall of text and re-cast ADs (90/10 men, looks match)
   const sent = (k) => !!state.sent[k], mark = (k) => (state.sent[k] = nowIso());
   const items = [], profiles = {};
 
@@ -179,8 +190,9 @@ async function main() {
   const chans = await dc("GET", `/guilds/${guild}/channels`);
   const liveCh = new Set(chans.map((c) => c.id));
   const viewerIds = trial.map((t) => press.teams?.[t.team_key]?.coach_id).filter(Boolean);
-  const hidden = [{ id: guild, type: 0, allow: "0", deny: String(VIEW) }, { id: me.id, type: 1, allow: String(VIEW | SEND | EMBED | ATTACH | HIST | HOOKS), deny: "0" },
-    ...viewerIds.map((id) => ({ id, type: 1, allow: String(VIEW | SEND | EMBED | ATTACH | HIST | REACT), deny: "0" }))];
+  const BOT = VIEW | SEND | EMBED | ATTACH | HIST | HOOKS | MANAGE, RO = VIEW | HIST | REACT; // coaches read the alert; nothing to answer
+  const hidden = [{ id: guild, type: 0, allow: "0", deny: String(VIEW) }, { id: me.id, type: 1, allow: String(BOT), deny: "0" },
+    ...viewerIds.map((id) => ({ id, type: 1, allow: String(RO), deny: String(SEND) }))];
   let cat = chans.find((c) => c.type === 4 && lc(c.name) === lc(O.category));
   if (!cat) { cat = await dc("POST", `/guilds/${guild}/channels`, { name: O.category, type: 4, permission_overwrites: hidden }); log(`created category ${O.category}`); }
   const hooks = {};
@@ -217,23 +229,43 @@ async function main() {
     if (!T.channel || (!DRY && !liveCh.has(T.channel))) {
       const ex = chans.find((c) => c.type === 0 && c.parent_id === cat.id && c.name === name);
       const ch = ex || await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, parent_id: cat.id, permission_overwrites: hidden,
-        topic: `${team.name}'s Coach's Office: your AD, your recruiting phone and your analysts. Reply to a message to answer that person. Private (trial: commissioners only).` });
+        topic: `${team.name}'s Coach's Office alerts. Everything lives on the site: your AD, recruiting report and game plan. Private (trial: commissioners only).` });
       T.channel = ch.id; log(`${ex ? "adopted" : "created"} #${name}`);
     }
     // keep the viewer list exact on every channel (trial: only the trial coaches)
-    if (!DRY && JSON.stringify(T.viewers || []) !== JSON.stringify(viewerIds)) {
-      for (const id of viewerIds) await dc("PUT", `/channels/${T.channel}/permissions/${id}`, { type: 1, allow: String(VIEW | SEND | EMBED | ATTACH | HIST | REACT), deny: "0" }).catch((e) => log("perm", e.message));
+    if (!DRY && (cleanup || JSON.stringify(T.viewers || []) !== JSON.stringify(viewerIds))) {
+      await dc("PUT", `/channels/${T.channel}/permissions/${me.id}`, { type: 1, allow: String(BOT), deny: "0" }).catch((e) => log("perm", e.message));
+      for (const id of viewerIds) await dc("PUT", `/channels/${T.channel}/permissions/${id}`, { type: 1, allow: String(RO), deny: String(SEND) }).catch((e) => log("perm", e.message));
       for (const id of (T.viewers || []).filter((x) => !viewerIds.includes(x))) await dc("DELETE", `/channels/${T.channel}/permissions/${id}`).catch(() => {});
       T.viewers = viewerIds;
     }
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
+    if (cleanup && !DRY) { // wipe the old per-message posts (AD notes, texts, memos, replies); the alert is all that lives here now
+      try {
+        await dc("PATCH", `/channels/${T.channel}`, { topic: `${team.name}'s Coach's Office alerts. Everything lives on the site: your AD, recruiting report and game plan. Private (trial: commissioners only).` }).catch(() => {});
+        for (let round = 0; round < 5; round++) {
+          const old = await dc("GET", `/channels/${T.channel}/messages?limit=100`); if (!old?.length) break;
+          const fresh = old.filter((m) => Date.now() - Date.parse(m.timestamp) < 13 * 864e5).map((m) => m.id), stale = old.filter((m) => !fresh.includes(m.id));
+          if (fresh.length > 1) await dc("POST", `/channels/${T.channel}/messages/bulk-delete`, { messages: fresh }); else if (fresh.length) await dc("DELETE", `/channels/${T.channel}/messages/${fresh[0]}`);
+          for (const m of stale) await dc("DELETE", `/channels/${T.channel}/messages/${m.id}`).catch(() => {});
+          if (old.length < 100) break;
+        }
+        // start the site fresh too (the store is cleared below): rewrite this advance's report, game plan and film review
+        for (const k of Object.keys(state.sent)) if (/^(link|alert|ad|rec|recruits|scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k];
+        delete T.pending;
+        log(`${team.name}: cleared the old office messages`);
+      } catch (e) { log(`${team.name}: cleanup failed: ${e.message}`); }
+    }
     T.since ??= nowIso();
     const patient = OKEY && Date.now() - Date.parse(T.since) < 3 * 3600e3; // wait up to 3h for pictures, then go without
 
     /* people (created once, kept) */
+    if (T.ad && cleanup) { // re-cast an AD whose look, name or background doesn't match the 90/10 rule (keeps him if he already fits)
+      const want = makeAD(tk), isW = /\bwoman\b/.test(T.ad.look || ""), wrong = isW !== want.woman || (isW && T.ad.style === "explayer") || (!want.woman && FIRST_W.includes(T.ad.name.split(" ")[0]));
+      if (wrong) { log(`${team.name}: re-cast AD ${T.ad.name} → ${want.name} (${want.woman ? "woman" : "man"}, ${want.label})`); T.ad = want; }
+    }
     if (!T.ad) {
-      const st = pick(tk + "ads", AD_STYLES);
-      T.ad = { name: `${pick(tk + "adf", FIRST)} ${pick(tk + "adl", LAST)}`, style: st.id, label: st.label, voice: st.voice, look: pick(tk + "look", LOOKS), imgs: {} };
+      T.ad = makeAD(tk);
       T.analysts = [
         { id: "off", name: `${pick(tk + "o1", QC_FIRST)} ${pick(tk + "o2", QC_LAST)}`, role: "Offensive Quality Control Analyst", img: null },
         { id: "def", name: `${pick(tk + "d1", QC_FIRST.slice().reverse())} ${pick(tk + "d2", QC_LAST.slice().reverse())}`, role: "Defensive Graduate Assistant", img: null }];
@@ -287,44 +319,30 @@ async function main() {
       fan_temperature: tmp ? `${tmp.temp}° ${tmp.band}: ${tmp.mood}` : null, grades: { coach_stability: stab, coach_prestige: prest, championship_contender: contender, program_tradition: trad },
       team_stats: (() => { const s = ts.get(tk)?.stats || {}; return { points_per_game: s.OffPointsPerGame, points_allowed_per_game: s.DefPointsPerGame, pass_yards_allowed_per_game: s.DefPassYardsPerGame, turnover_margin: s.TurnoverDiff }; })() };
 
-    const adSay = async (key, kind, ask, why, pingIt = true) => {
-      if (sent(key)) return;
-      const per = Object.keys(state.sent).filter((k) => k.startsWith(`ad:${tk}:`) && k.includes(`@${cur.id}`)).length;
-      if (kind !== "intro" && per >= O.max_ad_per_advance) return;
+    /* ---- AD: one check-in per advance (where you stand + a personal blurb) ---- */
+    const adKey = `ad:${tk}:checkin:${cur.id}`;
+    if (!sent(adKey)) {
       const m = mood(score), img = AD.imgs[m] && await isLive(AD.imgs[m]) ? AD.imgs[m] : AD.imgs.neutral && await isLive(AD.imgs.neutral) ? AD.imgs.neutral : null;
-      if (!img && patient) return; // wait for his portrait
-      const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nWHAT THIS MESSAGE IS: ${ask}`);
-      if (!out.text) return;
-      const as = { name: `${AD.name} · Athletic Director`, img };
-      const msg = await post(T, as, `**"${out.headline || ""}"**\n${out.text}`);
-      items.push({ id: `${key}`, team: tk, kind: "ad", sub: kind, at: nowIso(), from: { name: AD.name, role: "Director of Athletics", img, mood: m }, headline: out.headline, text: out.text, why, msg: msg?.id });
-      mark(`${key}@${cur.id}`); mark(key); log(`${team.name} AD ${kind}: ${out.headline}`);
-    };
-
-    if (awake) {
-      /* ---- personal site link + AD intro (once) ---- */
-      if (coachId && !sent(`link:${tk}:${coachId}`)) {
-        await post(T, { name: "TD", img: null }, `🔑 **Your Coach's Office on the site:** ${viewerLink(coachId)}\nThis link is yours: it opens your office with photos, full scouting reports and every text. Don't share it.\nTo answer your AD, a recruit or an analyst here, **reply** to their message.`);
-        mark(`link:${tk}:${coachId}`);
+      if (img || !patient) {
+        const notes = [];
+        if (T.ad_season !== cur.season) notes.push(`This is his first check-in of the ${cur.season} season: introduce yourself in a line and set the goal (${goal.line}).`);
+        if (lastG) { const g = gl(lastG), [a, b] = side(lastG), won = a.score > b.score, ranked = b.rank_at_game > 0 && b.rank_at_game <= 25;
+          notes.push(`Last game: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}${g.rivalry ? ` (${g.rivalry})` : ""}. ${won ? (ranked ? "A ranked win: proud, but push." : "A win: acknowledge it.") : ranked ? "A loss to a ranked team: disappointed but measured." : "A loss to an unranked team: it hurts and the boosters heard about it."}`); }
+        if (nextG) { const g = gl(nextG), [, op] = side(nextG), ot = teams.get(op.team_key) || {};
+          if (g.rivalry || (ot.rank > 0 && ot.rank <= 25)) notes.push(`Next: ${g.where === "home" ? "vs" : "at"} ${g.opponent}${g.rivalry ? `, the ${g.rivalry}` : ""}. Say what it means.`); }
+        if (T.last_band && T.last_band !== sec.band) notes.push(`His standing just moved from "${T.last_band}" to "${sec.band}". ${score < 35 ? "The board is asking questions; be direct." : score >= 75 ? "You're happy; hint at an extension." : "He should feel the shift."}`);
+        if (stab && T.last_stability && T.last_stability !== stab.letter) notes.push(`His Coach Stability grade moved ${T.last_stability} → ${stab.letter} (recruits see it).`);
+        if (score >= 85 && pace >= 2 && rankedWins >= 1) notes.push("Other programs have started asking about him; you want to lock him up.");
+        const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nTHIS WEEK'S CHECK-IN: start by telling him where he stands (${sec.band}, ${score}/100, ${wins}-${losses} against a ${goal.wins}-win goal). Then cover what matters most of:\n- ${notes.join("\n- ") || "Nothing dramatic: a steady-state note on the season so far."}`);
+        if (out.text) {
+          items.push({ id: adKey, team: tk, kind: "ad", sub: "checkin", at: nowIso(), period: cur.season_text, from: { name: AD.name, role: "Director of Athletics", img, mood: m }, headline: out.headline, text: out.text,
+            why: [`${sec.band} · ${score}/100`, `${wins}-${losses}, goal ${goal.wins} wins`, ...(lastG ? [`Last: ${gl(lastG).result} ${gl(lastG).where === "home" ? "vs" : "at"} ${gl(lastG).opponent}`] : [])] });
+          mark(adKey); T.ad_season = cur.season; log(`${team.name} AD check-in: ${out.headline}`);
+          if (stab) T.last_stability = stab.letter; T.last_band = sec.band;
+        }
       }
-      await adSay(`ad:${tk}:intro:${cur.season}`, "intro", `First meeting of the season. Introduce yourself in one line, set the season goal (${goal.line}) and say what you expect, referencing where the program is (record, grades, temperature). Tell him your door is open.`,
-        [`Season goal from a ${team.prestige_stars}-star program: ${goal.line}`, stab ? `Coach Stability grade ${stab.letter} (${stab.rank}th)` : null].filter(Boolean));
-
-      /* ---- AD: after a game ---- */
-      if (lastG) { const g = gl(lastG), [a, b] = side(lastG), won = a.score > b.score, upset = !won && !(b.rank_at_game > 0 && b.rank_at_game <= 25);
-        await adSay(`ad:${tk}:post:${lastG.key}`, "postgame", `React to the last game (${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}${g.rivalry ? `, the ${g.rivalry}` : ""}). ${won ? (b.rank_at_game > 0 && b.rank_at_game <= 25 ? "A win over a ranked team: proud, but push." : "A win: acknowledge it, then mention whatever still worries you in the facts.") : upset ? "A loss to an unranked team: this hurts and the boosters will hear about it." : "A loss to a ranked team: disappointed, but measured."} Tie it to the season goal and job security.`,
-          [`${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`, `Record ${wins}-${losses}, goal ${goal.wins} wins`, `Job security ${score}/100 (${sec.band})`]); }
-      /* ---- AD: game week stakes ---- */
-      if (nextG) { const g = gl(nextG), [, op] = side(nextG), ot = teams.get(op.team_key) || {};
-        const big = g.rivalry || (ot.rank > 0 && ot.rank <= 25) || (ot.losses > ot.wins && ot.wins + ot.losses >= 2);
-        if (big) await adSay(`ad:${tk}:week:${nextG.key}`, "gameweek", `Game week: ${g.where === "home" ? "vs" : "at"} ${g.opponent}${g.rivalry ? ` (${g.rivalry})` : ""}. Say what this game means to you and the program: ${g.rivalry ? "a rivalry game" : ot.rank > 0 && ot.rank <= 25 ? "a ranked opponent, a chance to make a statement" : `the opponent is ${ot.record}, so this is a must-win, not a nice win`}.`,
-          [`Next: ${g.where === "home" ? "vs" : "at"} ${g.opponent}`, g.rivalry ? `Rivalry: ${g.rivalry}` : ot.rank > 0 && ot.rank <= 25 ? `Opponent ranked No. ${ot.rank}` : `Opponent ${ot.record}`]); }
-      /* ---- AD: grade moved / security band crossed / in demand ---- */
-      if (stab && T.last_stability && T.last_stability !== stab.letter) await adSay(`ad:${tk}:stab:${stab.letter}:${cur.id}`, "grade", `His Coach Stability grade moved from ${T.last_stability} to ${stab.letter}. Recruits see this grade when they compare schools. React accordingly.`, [`Coach Stability ${T.last_stability} → ${stab.letter}`]);
-      if (T.last_band && T.last_band !== sec.band) await adSay(`ad:${tk}:band:${sec.band}:${cur.id}`, "security", `His standing with you just moved from "${T.last_band}" to "${sec.band}". ${score < 35 ? "This is the 'we need to talk' message: the board is asking questions; be direct." : score >= 75 ? "You're happy: tell him so, maybe hint at an extension." : "Keep it measured, but he should feel the shift."}`, sec.inputs.map((x) => `${x.k}: ${x.v}`));
-      if (score >= 85 && pace >= 2 && rankedWins >= 1 && !sent(`ad:${tk}:demand:${cur.season}`)) await adSay(`ad:${tk}:demand:${cur.season}`, "demand", "Other programs have started asking about him (he's winning well above what this program's prestige says he should). You want to lock him up before December: talk extension.", [`${wins} wins vs. a ${goal.wins}-win goal`, `${rankedWins} ranked win(s)`, `Job security ${score}`]);
-      if (stab) T.last_stability = stab.letter; T.last_band = sec.band;
-
+    }
+    {
       /* ---- analysts: scouting report for the next game, review of the last one ---- */
       const statPick = (s, keys) => Object.fromEntries(keys.filter((k) => s?.[k] != null).map((k) => [k, s[k]]));
       const TEAM_KEYS = ["OffPointsPerGame", "OffYardsPerGame", "OffYardsPerPlay", "OffPassYardsPerGame", "OffRushYardsPerGame", "ThirdDownPercentage", "RedZoneOffAttend", "RedZoneOffTD", "RedZoneOffFG", "OffSacksAllowed", "TurnoverGiveaways", "TurnoverOffInt", "TurnoverFumblesLost",
@@ -345,9 +363,8 @@ async function main() {
           if (!out.bullets?.length) { log(`${team.name}: ${who.role} memo came back empty: ${JSON.stringify(out).slice(0, 200)}`); continue; }
           outs.push(out);
           const img = who.img && await isLive(who.img) ? who.img : null;
-          const msg = await post(T, { name: `${who.name} · ${who.role}`, img }, `**${out.headline}**\n${out.bullets.map((b) => `• ${b}`).join("\n")}`, undefined, who === DA);
           mark(`scout:${tk}:${nextG.key}:${who.id}`);
-          items.push({ id: `scout:${tk}:${nextG.key}:${who.id}`, team: tk, kind: "scout", at: nowIso(), from: { name: who.name, role: who.role, img }, headline: out.headline, bullets: out.bullets, game: nextG.key, opponent: g.opponent, why, msg: msg?.id });
+          items.push({ id: `scout:${tk}:${nextG.key}:${who.id}`, team: tk, kind: "scout", at: nowIso(), from: { name: who.name, role: who.role, img }, headline: out.headline, bullets: out.bullets, game: nextG.key, opponent: g.opponent, why });
         }
         if (outs.length) { log(`${team.name}: scouting report on ${g.opponent}`); }
       }
@@ -360,14 +377,13 @@ async function main() {
           const out = await claude(SYS_ANALYST, `You are ${OA.name}, ${OA.role}, ${team.name}.\nTASK: POST-GAME REVIEW for the head coach: what worked, what didn't, on both sides of the ball, from the box score. If we lost, a little blame-shifting toward "execution" is in character; if we won, still flag what will get us beat.\n\nSHEET:\n${JSON.stringify(sheet)}`, 8000);
           if (out.bullets?.length) {
             const img = OA.img && await isLive(OA.img) ? OA.img : null;
-            const msg = await post(T, { name: `${OA.name} · ${OA.role}`, img }, `**${out.headline}**\n${out.bullets.map((x) => `• ${x}`).join("\n")}`, undefined, false);
-            items.push({ id: `review:${tk}:${lastG.key}`, team: tk, kind: "review", at: nowIso(), from: { name: OA.name, role: OA.role, img }, headline: out.headline, bullets: out.bullets, game: lastG.key, opponent: g.opponent, why: [`Box score: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`], msg: msg?.id });
+            items.push({ id: `review:${tk}:${lastG.key}`, team: tk, kind: "review", at: nowIso(), from: { name: OA.name, role: OA.role, img }, headline: out.headline, bullets: out.bullets, game: lastG.key, opponent: g.opponent, why: [`Box score: ${g.result} ${g.where === "home" ? "vs" : "at"} ${g.opponent}`] });
             log(`${team.name}: post-game review`); mark(`review:${tk}:${lastG.key}`);
           }
         } else mark(`review:${tk}:${lastG.key}`);
       }
 
-      /* ---- recruiting phone: texts triggered by this week's recruiting data ---- */
+      /* ---- recruiting report: stories built from what moved on this week's board ---- */
       const tid = idOf.get(tk), infCur = influence?.cur?.period === cur.id ? influence.cur.d : null, infPrev = influence?.prev?.d || {};
       if (infCur && tid && !sent(`recruits:${tk}:${cur.id}`)) {
         const board = (recruitsRes.data || []).filter((r) => (r.top_schools || []).some((s) => s.team_id === tid));
@@ -385,53 +401,70 @@ async function main() {
             schools_in_his_top_5: top.map((s) => s.name), your_school: team.name };
           const why = [`Dealbreaker: ${r.dealbreaker}`, `Your influence ${(mine_.influence - d)} → ${mine_.influence} (${d >= 0 ? "+" : ""}${d})`];
           const base = r.stars * 10 + Math.max(0, 300 - r.national_rank) / 20;
-          if (d >= 40 && d === biggest) cands.push({ r, w: base + 40, kind: "great_visit", facts, why: [...why, "Biggest jump on your board this week"], ask: "His visit / your pitch this week clearly went great (you made the biggest move with him of anyone). He's hyped about it." + (hot && hot.d >= d * 0.5 ? ` But ${hot.name} has also been on him a lot.` : "") });
-          if (hot && hot.d >= d + 25 && hot.influence >= mine_.influence * 0.75) cands.push({ r, w: base + 30, kind: "rival_calling", facts: { ...facts, school_coming_on_strong: hot.name, its_coach_is_a_league_member: hot.coach || null }, why: [...why, `${hot.name} ${hot.influence - hot.d} → ${hot.influence} (+${hot.d})`], ask: `${hot.name} has been recruiting him hard this week and gained ground on you. Let it slip that they've been calling / he visited, and ask you something that makes you sell him.` });
-          if (wasLead && lead.team_id !== tid) cands.push({ r, w: base + 35, kind: "slipping", facts: { ...facts, new_leader: lead.name }, why: [...why, `${lead.name} passed you for the lead`], ask: `You were his leader, now ${lead.name} is. He's drifting: polite but distant, and hints at why ${lead.name} feels right.` });
+          if (d >= 40 && d === biggest) cands.push({ r, w: base + 40, kind: "great_visit", facts, why: [...why, "Biggest jump on your board this week"], ask: "This school made its biggest move of the week with him: the visit / pitch clearly landed and he's buzzing about it." + (hot && hot.d >= d * 0.5 ? ` ${hot.name} has also been on him a lot.` : "") });
+          if (hot && hot.d >= d + 25 && hot.influence >= mine_.influence * 0.75) cands.push({ r, w: base + 30, kind: "rival_calling", facts: { ...facts, school_coming_on_strong: hot.name, its_coach_is_a_league_member: hot.coach || null }, why: [...why, `${hot.name} ${hot.influence - hot.d} → ${hot.influence} (+${hot.d})`], ask: `${hot.name} recruited him hard this week and gained real ground on this school.` });
+          if (wasLead && lead.team_id !== tid) cands.push({ r, w: base + 35, kind: "slipping", facts: { ...facts, new_leader: lead.name }, why: [...why, `${lead.name} passed you for the lead`], ask: `This school was his leader last week; now ${lead.name} is. He's drifting.` });
           const g = r.dealbreaker && gradeOf(tk, r.dealbreaker === "Playing Style" || r.dealbreaker === "Playing Time" || r.dealbreaker === "Pro Potential" || r.dealbreaker === "Proximity To Home" ? "" : r.dealbreaker);
-          if (g && LETTER[g.letter] <= 8) cands.push({ r, w: base + 20, kind: "dealbreaker", facts: { ...facts, your_grade_in_his_dealbreaker: `${g.letter} (${g.rank}th nationally)` }, why: [...why, `${team.name} grades ${g.letter} (${g.rank}th) in ${r.dealbreaker}`], ask: `His dealbreaker is ${r.dealbreaker} and your school grades poorly there (other schools have been pointing that out). Ask about it in his own words.` });
+          if (g && LETTER[g.letter] <= 8) cands.push({ r, w: base + 20, kind: "dealbreaker", facts: { ...facts, your_grade_in_his_dealbreaker: `${g.letter} (${g.rank}th nationally)` }, why: [...why, `${team.name} grades ${g.letter} (${g.rank}th) in ${r.dealbreaker}`], ask: `His dealbreaker is ${r.dealbreaker} and this school grades poorly there; rival staffs are pointing it out to him.` });
           if (r.dealbreaker === "Playing Time") { const room = myPos(r.position).filter((p) => at(p, "ovr") >= 78 && at(p, "class") !== "SR");
-            if (room.length >= 2) cands.push({ r, w: base + 25, kind: "playing_time", facts: { ...facts, players_ahead_of_him_returning: room.length }, why: [...why, `${room.length} returning ${r.position}s rated 78+ on your roster`], ask: "Playing time is his dealbreaker and your depth chart at his position is crowded with returning players. He's worried about sitting." }); }
+            if (room.length >= 2) cands.push({ r, w: base + 25, kind: "playing_time", facts: { ...facts, players_ahead_of_him_returning: room.length }, why: [...why, `${room.length} returning ${r.position}s rated 78+ on your roster`], ask: "Playing time is his dealbreaker and this school's depth chart at his position is crowded with returning players. Sitting is a real worry for him." }); }
           if (r.dealbreaker === "Playing Style") { const s = styleRank(r.archetype), prev = T.style?.[r.archetype];
-            if (s && prev && s.rank - prev >= 8) cands.push({ r, w: base + 30, kind: "style_shift", facts: { ...facts, scheme_stat: s.stat }, why: [...why, `Your ${s.stat} rank fell ${prev} → ${s.rank}`], ask: `Playing style is his dealbreaker and your offense/defense stopped featuring guys like him (${s.stat}). He noticed. He's asking whether he'd fit.` }); }
+            if (s && prev && s.rank - prev >= 8) cands.push({ r, w: base + 30, kind: "style_shift", facts: { ...facts, scheme_stat: s.stat }, why: [...why, `Your ${s.stat} rank fell ${prev} → ${s.rank}`], ask: `Playing style is his dealbreaker and this school's scheme has stopped featuring guys like him (${s.stat}). He noticed.` }); }
         }
         T.style = Object.fromEntries(board.filter((r) => r.dealbreaker === "Playing Style").map((r) => [r.archetype, styleRank(r.archetype)?.rank]).filter(([, v]) => v));
-        const texted = new Set(); let n = Object.keys(state.sent).filter((k) => k.startsWith(`rec:${tk}:`) && k.endsWith(`:${cur.id}`)).length, waiting = 0;
-        for (const c of cands.sort((a, b) => b.w - a.w)) {
-          if (n + waiting >= O.max_recruit_texts || texted.has(c.r.prospect_key) || sent(`rec:${tk}:${c.r.prospect_key}:${cur.id}`)) continue;
-          texted.add(c.r.prospect_key); // one trigger per recruit per week: his best one
-          const rk_ = c.r.prospect_key, prof = (T.recruits[rk_] ??= { name: `${c.r.first_name} ${c.r.last_name}`, pos: c.r.position, stars: c.r.stars, rank: c.r.national_rank, home: `${c.r.hometown}, ${c.r.state}`, dealbreaker: c.r.dealbreaker, img: null });
-          if (!prof.img && OKEY && !prof.tried) {
-            prof.tried = true;
-            const file = `rec-${rk_}.jpg`, build = /OL|LT|RT|LG|RG|C$|DT/.test(c.r.position) ? "big, heavyset lineman build" : /EDG|MIKE|SAM|WILL|TE/.test(c.r.position) ? "tall, athletic, muscular build" : "lean, athletic build";
-            waiting++;
-            if (await image(`Photorealistic phone photo of a fictional 17-year-old American high school football player, ${build}, ${c.r.height ? `${Math.floor(c.r.height / 12)}'${c.r.height % 12}" ` : ""}from ${c.r.hometown}, ${c.r.state}, wearing a plain high school practice t-shirt, standing on his high school field after practice in evening light, friendly confident look. Casual, natural, not posed. No logos, no numbers, no readable text, not a real person.`, file, "low")) { prof.img = file; prof.made = nowIso(); }
-            continue; // text him once his picture is up
+        // the board itself, every advance (pure game data)
+        T.board = board.map((r) => { const top = r.top_schools || [], i = top.findIndex((s) => s.team_id === tid), d = delta(r, tid);
+          return { key: String(r.prospect_key), name: `${r.first_name} ${r.last_name}`, stars: r.stars, pos: r.position, rank: r.national_rank, home: `${r.hometown}, ${r.state}`, dealbreaker: r.dealbreaker,
+            place: i + 1, of: top.length, leader: top[0]?.name || null, leading: top[0]?.team_id === tid, influence: top[i]?.influence ?? null, change: d, img: T.recruits?.[r.prospect_key]?.img || null }; })
+          .sort((a, b) => b.stars - a.stars || a.rank - b.rank);
+        // this week's stories: the best trigger per recruit, top N, written together in one call
+        const seen = new Set(), picks = [];
+        for (const c of cands.sort((a, b) => b.w - a.w)) { if (picks.length >= O.max_recruit_stories || seen.has(c.r.prospect_key)) continue; seen.add(c.r.prospect_key); picks.push(c); }
+        if (picks.length) {
+          for (const c of picks) {
+            const rk_ = c.r.prospect_key, prof = (T.recruits[rk_] ??= { name: `${c.r.first_name} ${c.r.last_name}`, pos: c.r.position, stars: c.r.stars, rank: c.r.national_rank, home: `${c.r.hometown}, ${c.r.state}`, dealbreaker: c.r.dealbreaker, img: null });
+            if (!prof.img && OKEY && !prof.tried) {
+              prof.tried = true;
+              const file = `rec-${rk_}.jpg`, build = /OL|LT|RT|LG|RG|C$|DT/.test(c.r.position) ? "big, heavyset lineman build" : /EDG|MIKE|SAM|WILL|TE/.test(c.r.position) ? "tall, athletic, muscular build" : "lean, athletic build";
+              if (await image(`Photorealistic phone photo of a fictional 17-year-old American high school football player, ${build}, ${c.r.height ? `${Math.floor(c.r.height / 12)}'${c.r.height % 12}" ` : ""}from ${c.r.hometown}, ${c.r.state}, wearing a plain high school practice t-shirt, standing on his high school field after practice in evening light, friendly confident look. Casual, natural, not posed. No logos, no numbers, no readable text, not a real person.`, file, "low")) prof.img = file;
+            }
           }
-          if (prof.img && !(await isLive(prof.img)) && Date.now() - Date.parse(prof.made || nowIso()) < 3 * 3600e3) { waiting++; continue; }
-          const out = await claude(SYS_RECRUIT, `FACTS:\n${JSON.stringify(c.facts, null, 1)}\n\nTRIGGER: ${c.ask}`);
-          if (!out.text) continue;
-          const name = `${prof.name} · ${"★".repeat(prof.stars)} ${prof.pos}`;
-          const msg = await post(T, { name, img: prof.img }, `📱 ${out.text}`);
-          items.push({ id: `rec:${tk}:${rk_}:${cur.id}`, team: tk, kind: "recruit", sub: c.kind, thread: String(rk_), at: nowIso(), from: { name: prof.name, role: `${"★".repeat(prof.stars)} ${prof.pos} · No. ${prof.rank} · ${prof.home}`, img: prof.img }, text: out.text, why: c.why, msg: msg?.id });
-          n++; mark(`rec:${tk}:${rk_}:${cur.id}`); log(`${team.name}: text from ${prof.name} (${c.kind})`);
+          const sheet = picks.map((c) => ({ key: String(c.r.prospect_key), what_happened: c.ask, ...c.facts }));
+          const out = await claude(SYS_RECRUIT, `SCHOOL: ${team.name}\n\nITEMS:\n${JSON.stringify(sheet, null, 1)}`, 6000);
+          for (const st of out.stories || []) {
+            const c = picks.find((x) => String(x.r.prospect_key) === String(st.key)); if (!c || !st.text) continue;
+            const prof = T.recruits[c.r.prospect_key];
+            items.push({ id: `rec:${tk}:${c.r.prospect_key}:${cur.id}`, team: tk, kind: "recruit", sub: c.kind, thread: String(c.r.prospect_key), at: nowIso(), period: cur.season_text,
+              from: { name: prof.name, role: `${"★".repeat(prof.stars)} ${prof.pos} · No. ${prof.rank} · ${prof.home}`, img: prof.img }, headline: st.headline, text: st.text, quote: st.quote || null, why: c.why });
+          }
+          log(`${team.name}: ${(out.stories || []).length} recruiting stories`);
         }
-        if (n >= O.max_recruit_texts || !waiting) mark(`recruits:${tk}:${cur.id}`);
+        mark(`recruits:${tk}:${cur.id}`);
       }
-    } else log(`${team.name}: quiet hours (${etHour}:00 ET), holding messages`);
+    }
+
+    /* ---- the only Discord post: one alert per advance once there's something new on the site ---- */
+    const alertKey = `alert:${tk}:${cur.id}`;
+    T.pending = T.pending || items.some((i) => String(i.team) === String(tk));
+    if (T.pending && !sent(alertKey) && coachId) {
+      if (!awake) log(`${team.name}: quiet hours (${etHour}:00 ET), holding the alert`);
+      else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
+    }
 
     profiles[tk] = { team_key: String(tk), team: team.name, nickname: team.nickname, coach: coachOf(tk), coach_id: coachId, channel: T.channel, record: team.record, rank: team.rank, stage: cur.season_text,
-      ad: { name: AD.name, label: AD.label, voice: AD.voice, imgs: Object.fromEntries(Object.entries(AD.imgs).map(([k, v]) => [k, imgUrl(v)])), mood: mood(score) },
+      ad: { name: AD.name, label: AD.label, voice: AD.voice, woman: !!AD.woman, imgs: Object.fromEntries(Object.entries(AD.imgs).map(([k, v]) => [k, imgUrl(v)])), mood: mood(score) },
       analysts: T.analysts.map((a) => ({ id: a.id, name: a.name, role: a.role, img: a.img ? imgUrl(a.img) : null })),
       recruits: Object.fromEntries(Object.entries(T.recruits || {}).map(([k, v]) => [k, { ...v, img: v.img ? imgUrl(v.img) : null }])),
+      board: (T.board || []).map((b) => ({ ...b, img: T.recruits?.[b.key]?.img ? imgUrl(T.recruits[b.key].img) : null })),
       security: sec, goal: { line: goal.line, wins: goal.wins, have: wins, losses },
       next: nextG ? gl(nextG) : null, last: lastG ? gl(lastG) : null, logo: cfg.logo_base ? `${cfg.logo_base.replace(/\/$/, "")}/logo/${encodeURIComponent(team.name)}` : null, updated: nowIso() };
   }
 
   // keep sent markers from growing forever
+  state.v = 3;
   const keys = Object.keys(state.sent); if (keys.length > 3000) for (const k of keys.sort((a, b) => state.sent[a].localeCompare(state.sent[b])).slice(0, keys.length - 3000)) delete state.sent[k];
   const viewers = Object.fromEntries(viewerIds.map((id) => [id, trial.map((t) => String(t.team_key))]));
-  if (!DRY) await site("POST", "/push", { state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });
+  if (!DRY) await site("POST", "/push", { clear: cleanup, state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });
   log(`done: ${items.length} new message(s); ${OKEY ? 24 - photoBudget : 0} picture(s) made`);
 }
 main().catch((e) => { console.error("[office] failed:", e.message); process.exit(0); });

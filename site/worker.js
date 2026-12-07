@@ -310,7 +310,7 @@ async function clips(request, env, url) {
 // ---------- Coach's Office (private per-coach pages; trial) ----------
 // Content lives only here (never in the public repo). The sync pushes it with a key derived from the bot token;
 // a coach opens /office/?k=<his personal key>, which only TD hands out (in his private #office channel).
-//   POST /api/office/push   x-office-key  { state?, profiles?: {team_key: {...}}, items?: [...], viewers?: {discord_id: [team_key]} }
+//   POST /api/office/push   x-office-key  { clear?, state?, profiles?: {team_key: {...}}, items?: [...], viewers?: {discord_id: [team_key]} }
 //   GET  /api/office/state  x-office-key  -> { state }
 //   GET  /api/office/map    x-office-key  -> { profiles, viewers }
 //   POST /api/office/item   x-office-key  { item }  (live replies from the dispatch Worker)
@@ -341,6 +341,7 @@ export class OfficeStore extends DurableObject {
     if (sub === "/push" && request.method === "POST") {
       if (!authed) return json({ error: "forbidden" }, 403);
       const b = await request.json();
+      if (b.clear) this.sql.exec("DELETE FROM items"); // one-way office reset: drop the old texts, replies and memos
       if (b.state) this.put("state", b.state);
       if (b.viewers) this.put("viewers", b.viewers);
       if (b.profiles) this.put("profiles", { ...this.get("profiles", {}), ...b.profiles });
