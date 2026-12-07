@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coach's Office · TheDynasty</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--red:#9e1b22;--ink:#16181b;--dim:#5b6068;--line:#dcdcd8;--bg:#f2f2f0;--good:#1d6b3a;--bad:#9a3412;--head:'Barlow Condensed',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,sans-serif;color:var(--ink)}
+a{color:var(--red)}
+header{background:var(--red);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img.logo{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+header .k{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+header h1{margin:0;font:800 30px var(--head)}
+header .rec{margin-left:auto;text-align:right;font-size:13px}header .rec b{font-size:18px;display:block}
+.teams{display:flex;gap:8px;flex-wrap:wrap;padding:10px 28px;background:#fff;border-bottom:1px solid var(--line)}
+.teams button{font:700 13px Inter;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:16px;cursor:pointer}.teams button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;gap:28px;font:700 15px var(--head);text-transform:uppercase;letter-spacing:.06em;overflow-x:auto}
+nav.tabs button{background:none;border:0;padding:14px 0;font:inherit;letter-spacing:inherit;color:var(--dim);cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button.on{color:var(--red);border-color:var(--red)}
+.badge{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+.grid{display:flex;flex-wrap:wrap;gap:24px}.side{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:18px}.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.lbl{font:700 12px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+h2{margin:0;font:800 24px var(--head);text-transform:uppercase}
+.portrait{position:relative;background:#222;aspect-ratio:1/1;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;padding:40px 16px 14px}
+.portrait .cap .r{font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:#f2b134}
+.portrait .cap .n{font:800 26px var(--head)}
+.portrait .cap .q{font-size:14px;margin-top:4px}
+.meter{height:10px;background:#e7e7e5;margin:10px 0 6px}.meter i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-top:1px solid #eee}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.msg{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 20px}
+.msg .top{display:flex;justify-content:space-between;gap:10px;font:600 12px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.msg h3{margin:6px 0;font:800 22px var(--head)}
+.msg p{margin:0;font-size:14px;color:#2b2f34;white-space:pre-line}
+.why{margin-top:12px;background:#f6f6f4;border:1px solid #e3e3e0;padding:8px 12px;font-size:12px;color:#3b4047}.why b{color:var(--good);text-transform:uppercase;letter-spacing:.06em}
+.you{margin-top:10px;margin-left:auto;max-width:80%;background:#e9eef7;padding:10px 12px;border-radius:12px 12px 4px 12px;font-size:14px}
+.reply{margin-top:10px;background:#f1f1ef;padding:10px 12px;border-radius:12px 12px 12px 4px;font-size:14px;max-width:85%}
+.who{display:flex;align-items:center;gap:12px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#ddd}
+.threads{padding:0}.th{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #eee;cursor:pointer;background:#fff;border-left:4px solid transparent;width:100%;text-align:left;font:inherit}
+.th.on{background:#fbf3f3;border-left-color:var(--red)}.th img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#ddd;flex:none}
+.th .s{font-size:12px;color:var(--dim)}.th .p{font-size:13px;color:#2b2f34;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.bub{max-width:640px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#ececea;font-size:14px;white-space:pre-line}.bub.me{align-self:flex-end;background:#dfe7f5;border-radius:14px 14px 4px 14px}
+.chat{display:flex;flex-direction:column;gap:8px}
+ul.b{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.empty{color:var(--dim);font-size:14px;padding:10px 0}
+.note{font-size:12px;color:var(--dim)}
+#err{max-width:560px;margin:80px auto;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><div id="err">Loading your office…</div></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const when = (t) => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }); };
+let key = new URLSearchParams(location.search).get("k");
+try { if (key) localStorage.setItem("td_office_k", key); else key = localStorage.getItem("td_office_k"); } catch {}
+let DATA = null, TEAM = null, TAB = "ad", THREAD = null;
+
+async function load() {
+  if (!key) return fail("Open your office from the link TD posted in your private #office channel on Discord.");
+  const r = await fetch(`/api/office?k=${encodeURIComponent(key)}`).catch(() => null);
+  const j = r ? await r.json().catch(() => null) : null;
+  if (!r || !r.ok) return fail(j?.error || "Couldn't open your office right now.");
+  DATA = j; TEAM = TEAM || j.home; render();
+}
+function fail(m) { $("#app").innerHTML = `<div id="err"><h2>Coach's Office</h2><p>${esc(m)}</p></div>`; }
+const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(TEAM)) || DATA.teams[0];
+
+function render() {
+  const { profile: p, items } = cur();
+  const recs = items.filter((i) => i.kind === "recruit" && i.sub !== "reply");
+  $("#app").innerHTML = `
+  <header>${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}
+    <div><div class="k">TheDynasty · Coach's Office · private to you</div><h1>${esc(p.team)} ${esc(p.nickname || "")} · Coach ${esc(p.coach || "")}</h1></div>
+    <div class="rec"><b>${esc(p.record || "")}${p.rank > 0 && p.rank <= 25 ? ` · No. ${p.rank}` : ""}</b>${esc(p.stage || "")}${p.next ? ` · next: ${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : ""}</div></header>
+  ${DATA.teams.length > 1 ? `<div class="teams" role="group" aria-label="Offices">${DATA.teams.map((t) => `<button class="${String(t.profile.team_key) === String(TEAM) ? "on" : ""}" data-team="${esc(t.profile.team_key)}">${esc(t.profile.team)}</button>`).join("")}</div>` : ""}
+  <nav class="tabs" aria-label="Office sections">
+    <button class="${TAB === "ad" ? "on" : ""}" data-tab="ad">Athletic Director</button>
+    <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting Phone${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
+    <button class="${TAB === "plan" ? "on" : ""}" data-tab="plan">Game Plan</button></nav>
+  <main>${TAB === "ad" ? adTab(p, items) : TAB === "rec" ? recTab(p, items) : planTab(p, items)}
+    <p class="note" style="margin-top:28px">Answer anyone by replying to their message in your #office channel on Discord. Everything here comes from your dynasty's real data; the AD, analysts and their words are TheDynasty's.</p></main>`;
+  document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => { TEAM = b.dataset.team; THREAD = null; render(); }));
+  document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; render(); }));
+  document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); }));
+}
+const whyBox = (w) => (w?.length ? `<div class="why"><b>Why you got this</b> · ${w.map(esc).join(" · ")}</div>` : "");
+const replies = (items, thread, after) => items.filter((i) => i.thread === thread && (i.kind === "coach" || i.sub === "reply") && i.at >= after).sort((a, b) => a.at.localeCompare(b.at));
+
+function adTab(p, items) {
+  const ad = p.ad || {}, s = p.security || { score: 0, band: "", inputs: [] }, g = p.goal || {};
+  const msgs = items.filter((i) => i.kind === "ad" && i.sub !== "reply").sort((a, b) => b.at.localeCompare(a.at));
+  const latest = msgs[0], img = latest?.from?.img || ad.imgs?.[ad.mood] || ad.imgs?.neutral;
+  const col = s.score >= 75 ? "var(--good)" : s.score >= 55 ? "#3f7d4e" : s.score >= 35 ? "#b45309" : "var(--bad)";
+  const thread = items.filter((i) => i.thread === "ad").sort((a, b) => a.at.localeCompare(b.at));
+  return `<div class="grid"><div class="side">
+    <div class="portrait">${img ? `<img src="${esc(img)}" alt="${esc(ad.name)}">` : ""}<div class="cap"><div class="r">Director of Athletics</div><div class="n">${esc(ad.name)}</div>${latest?.headline ? `<div class="q">“${esc(latest.headline.replace(/^["“]|["”]$/g, ""))}”</div>` : ""}</div></div>
+    <div class="card"><div class="lbl">Your boss</div><div style="font:800 22px var(--head)">${esc(ad.name)} · ${esc(ad.label || "")}</div><div class="note">${esc(ad.voice || "")}</div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lbl">Job security</div><div style="font:800 28px var(--head);color:${col}">${esc(s.band)}</div></div>
+      <div class="meter"><i style="width:${Math.max(3, s.score)}%;background:${col}"></i></div><div class="note">${s.score}/100 · built only from the inputs below, every sync</div>
+      ${s.inputs.map((x) => `<div class="row"><span>${esc(x.k)}</span><b class="${x.tone || ""}">${esc(x.v)}</b></div>`).join("")}</div>
+    <div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
+      <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--red)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>
+  </div><div class="main"><h2>Messages from the AD</h2>
+    ${msgs.length ? msgs.map((m) => `<article class="msg"><div class="top"><span>${esc(m.sub === "intro" ? "Season opener" : m.sub === "postgame" ? "After the game" : m.sub === "gameweek" ? "Game week" : m.sub || "")}</span><span>${when(m.at)}</span></div>
+      ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}
+      ${replies(items, "ad", m.at).filter((r) => !msgs.some((x) => x.at > m.at && x.at <= r.at)).map((r) => r.kind === "coach" ? `<div class="you">${esc(r.text)}</div>` : `<div class="reply"><b>${esc(r.from?.name)}:</b> ${esc(r.text)}</div>`).join("")}</article>`).join("")
+      : `<div class="card empty">Your AD hasn't reached out yet. He will after your next game or a big change in your standing.</div>`}
+  </div></div>`;
+}
+
+function recTab(p, items) {
+  const recs = p.recruits || {};
+  const threads = Object.entries(recs).map(([k, r]) => ({ k, r, msgs: items.filter((i) => i.thread === k).sort((a, b) => a.at.localeCompare(b.at)) })).filter((t) => t.msgs.length).sort((a, b) => b.msgs.at(-1).at.localeCompare(a.msgs.at(-1).at));
+  if (!threads.length) return `<div class="card empty">No texts yet. Recruits reach out when something real happens on your board: a great visit, a rival closing in, a dealbreaker question.</div>`;
+  const sel = threads.find((t) => t.k === THREAD) || threads[0];
+  return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Texts</h2></div>
+    ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px"></span>`}<span><b>${esc(t.r.name)}</b><div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · No. ${esc(t.r.rank)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div></div>
+  <div class="main"><div class="card"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)} · Dealbreaker: <b>${esc(sel.r.dealbreaker || "—")}</b></div></div></div>
+    <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="bub ${m.kind === "coach" ? "me" : ""}">${esc(m.text)}</div>${m.kind !== "coach" && m.why ? whyBox(m.why) : ""}`).join("")}</div>
+    <p class="note" style="margin-top:14px">Reply to ${esc(sel.r.name.split(" ")[0])}'s text in your #office channel. A good answer to what he cares about warms him up; a dodge cools him off.</p></div></div></div>`;
+}
+
+function planTab(p, items) {
+  const memo = (m) => `<article class="msg"><div class="top"><span>${m.kind === "review" ? "Post-game review" : "Scouting report"} · ${esc(m.opponent || "")}</span><span>${when(m.at)}</span></div>
+    <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
+    <h3>${esc(m.headline)}</h3><ul class="b">${(m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${whyBox(m.why)}</article>`;
+  const scouts = items.filter((i) => i.kind === "scout").sort((a, b) => b.at.localeCompare(a.at));
+  const nextKey = scouts[0]?.game, now = scouts.filter((s) => s.game === nextKey), reviews = items.filter((i) => i.kind === "review").sort((a, b) => b.at.localeCompare(a.at));
+  const staffChat = items.filter((i) => i.thread === "staff" && (i.kind === "coach" || i.kind === "staffreply")).sort((a, b) => a.at.localeCompare(b.at)).slice(-10);
+  return `<div class="grid"><div class="main"><h2>${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : "Game plan"}</h2>
+    ${now.length ? now.map(memo).join("") : `<div class="card empty">The scouting report on your next opponent lands after the advance.</div>`}
+    ${reviews.length ? `<h2 style="margin-top:12px">Film room: last games</h2>${reviews.slice(0, 3).map(memo).join("")}` : ""}</div>
+    <div class="side"><div class="card"><div class="lbl">Your analysts</div>${(p.analysts || []).map((a) => `<div class="who" style="margin-top:12px">${a.img ? `<img src="${esc(a.img)}" alt="">` : ""}<div><b>${esc(a.name)}</b><div class="note">${esc(a.role)}</div></div></div>`).join("")}
+      <p class="note" style="margin-top:12px">Every number in their memos is from your dynasty: team stats, player stats and box scores.</p></div>
+      ${staffChat.length ? `<div class="card"><div class="lbl">Staff room</div><div class="chat" style="margin-top:10px">${staffChat.map((m) => `<div class="bub ${m.kind === "coach" ? "me" : ""}">${m.kind === "coach" ? "" : `<b>${esc(m.from?.name)}:</b> `}${esc(m.text)}</div>`).join("")}</div></div>` : ""}</div></div>`;
+}
+load();
+</script>
+</body>
+</html>

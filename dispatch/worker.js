@@ -13,6 +13,7 @@ import { runStreams } from "./streams.js";
 import { runGameTimes } from "./gametimes.js";
 import { runArcade } from "./arcade.js";
 import { runPress, pressQuotes, pressStatus } from "./press.js";
+import { runOffice } from "./office.js";
 
 const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
 const PAGES = "https://pirateflag23.github.io/dynasty-site/data/stories";
@@ -110,6 +111,9 @@ export default {
     }
     // Press Row: beat writers answering coaches in their private channels (stays every 2 min: it's a live conversation)
     ctx.waitUntil(runPress(env, event.scheduledTime).then((x) => (x.did?.length || x.errors?.length) && console.log("press", JSON.stringify(x))).catch((e) => console.error("press", String(e))));
+    // Coach's Office (trial): answer coaches who replied to their AD / recruits / analysts. Every 4 min, offset from Cole/Pete
+    // so the two don't share one run's subrequest budget.
+    if (min % 4 === 2) ctx.waitUntil(runOffice(env, event.scheduledTime).then((x) => (x.did?.length || x.errors?.length) && console.log("office", JSON.stringify(x))).catch((e) => console.error("office", String(e))));
     // Cole / Pete: every 4 min (half as often as before)
     if (min % 4 === 0) ctx.waitUntil(runReporters(env, event.scheduledTime).then((x) => console.log("reporters", JSON.stringify(x))).catch((e) => console.error("reporters", String(e))));
     // sync check every run (2 min); run() skips while a dispatched sync is still in progress

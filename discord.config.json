@@ -87,5 +87,7 @@
     "total_td": 5,
     "sacks": 3, "def_int": 2, "tackles": 15
   },
-  "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "send_hours_et": [9, 22], "max_questions_per_advance": 2, "observers": ["agerm40", "474065074982748171"] }
+  "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "send_hours_et": [9, 22], "max_questions_per_advance": 2, "observers": ["agerm40", "474065074982748171"] },
+  "office": { "enabled": true, "category": "Coach's Office", "trial_teams": ["Ohio State", "Penn State", "South Carolina"], "send_hours_et": [9, 22], "max_recruit_texts": 3, "max_ad_per_advance": 2,
+    "note": "TRIAL: only these teams get an office, and only their three coaches can see the channels and pages. Add teams to roll it out." }
 }

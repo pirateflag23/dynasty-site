@@ -306,6 +306,75 @@ async function clips(request, env, url) {
   return json({ error: "not found" }, 404);
 }
 
+
+// ---------- Coach's Office (private per-coach pages; trial) ----------
+// Content lives only here (never in the public repo). The sync pushes it with a key derived from the bot token;
+// a coach opens /office/?k=<his personal key>, which only TD hands out (in his private #office channel).
+//   POST /api/office/push   x-office-key  { state?, profiles?: {team_key: {...}}, items?: [...], viewers?: {discord_id: [team_key]} }
+//   GET  /api/office/state  x-office-key  -> { state }
+//   GET  /api/office/map    x-office-key  -> { profiles, viewers }
+//   POST /api/office/item   x-office-key  { item }  (live replies from the dispatch Worker)
+//   GET  /api/office?k=<uid.sig>          -> { viewer, teams: [{ profile, items }] }
+const OFFICE_PATH = "/api/office";
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function officeKey(env) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-office:" + env.DISCORD_BOT_TOKEN));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function viewerSig(env, uid) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.DISCORD_BOT_TOKEN), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("office:" + uid))).slice(0, 24);
+}
+export class OfficeStore extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY, team TEXT NOT NULL, at TEXT NOT NULL, v TEXT NOT NULL)");
+  }
+  get(k, d = null) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray()[0]; return r ? JSON.parse(r.v) : d; }
+  put(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, JSON.stringify(v)); }
+  async fetch(request) {
+    const url = new URL(request.url), sub = url.pathname.slice(OFFICE_PATH.length);
+    if (!this.env.DISCORD_BOT_TOKEN) return json({ error: "not set up" }, 503);
+    const authed = request.headers.get("x-office-key") === (await officeKey(this.env));
+    if (sub === "/push" && request.method === "POST") {
+      if (!authed) return json({ error: "forbidden" }, 403);
+      const b = await request.json();
+      if (b.state) this.put("state", b.state);
+      if (b.viewers) this.put("viewers", b.viewers);
+      if (b.profiles) this.put("profiles", { ...this.get("profiles", {}), ...b.profiles });
+      for (const it of b.items || []) if (it?.id && it.team != null) this.sql.exec("INSERT OR REPLACE INTO items (id, team, at, v) VALUES (?, ?, ?, ?)", String(it.id), String(it.team), String(it.at || new Date().toISOString()), JSON.stringify(it));
+      return json({ ok: true });
+    }
+    if (sub === "/item" && request.method === "POST") {
+      if (!authed) return json({ error: "forbidden" }, 403);
+      const { item: it } = await request.json();
+      if (!it?.id || it.team == null) return json({ error: "bad item" }, 400);
+      this.sql.exec("INSERT OR REPLACE INTO items (id, team, at, v) VALUES (?, ?, ?, ?)", String(it.id), String(it.team), String(it.at || new Date().toISOString()), JSON.stringify(it));
+      return json({ ok: true });
+    }
+    if (sub === "/state") return authed ? json({ state: this.get("state", {}) }) : json({ error: "forbidden" }, 403);
+    if (sub === "/map") {
+      if (!authed) return json({ error: "forbidden" }, 403);
+      const recent = this.sql.exec("SELECT v FROM items ORDER BY at DESC LIMIT 200").toArray().map((r) => JSON.parse(r.v));
+      return json({ profiles: this.get("profiles", {}), viewers: this.get("viewers", {}), recent });
+    }
+    if (sub === "" && request.method === "GET") {
+      const [uid, sig] = String(url.searchParams.get("k") || "").split(".");
+      if (!uid || !sig || sig !== (await viewerSig(this.env, uid))) return json({ error: "This link isn't valid. Ask TD for a fresh one in your office channel." }, 403);
+      const teams = (this.get("viewers", {})[uid] || []).map(String);
+      if (!teams.length) return json({ error: "No office is open for you yet." }, 403);
+      const profiles = this.get("profiles", {});
+      const out = teams.map((tk) => ({ profile: profiles[tk] || { team_key: tk },
+        items: this.sql.exec("SELECT v FROM items WHERE team = ? ORDER BY at DESC LIMIT 150", tk).toArray().map((r) => JSON.parse(r.v)) }));
+      const mine = Object.values(profiles).find((p) => String(p.coach_id) === uid)?.team_key;
+      return json({ viewer: uid, home: mine != null ? String(mine) : teams[0], teams: out });
+    }
+    return json({ error: "not found" }, 404);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -319,6 +388,9 @@ export default {
     }
     if (url.pathname === CLIPS_PATH || url.pathname.startsWith(CLIPS_PATH + "/")) {
       try { return await clips(request, env, url); } catch (e) { return json({ error: String(e.message || e).slice(0, 200) }, 500); }
+    }
+    if (url.pathname === OFFICE_PATH || url.pathname.startsWith(OFFICE_PATH + "/")) {
+      return env.OFFICE.get(env.OFFICE.idFromName("office")).fetch(request);
     }
     if (url.pathname === ALERT_PATH) {
       return env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch(request);
