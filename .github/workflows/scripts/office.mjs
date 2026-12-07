@@ -142,6 +142,7 @@ const SYS_RECRUIT = `You write the text messages that high-school football recru
 Each item is one recruit and one real thing that happened in the game data this week (what_happened). Write ONE text (or 2-3 rapid-fire texts joined with \n) from that kid to the coach:
 - Sound 16-18: lowercase-ish, short, slang where it fits ("fr", "ngl", "lowkey", "on god", "bet"), at most one or two emojis, typos are fine, no hashtags, never formal. Each kid has his own personality (cocky, shy, polite "yes sir" kid, business-like, goofy); keep it consistent with his_last_texts_to_you.
 - Recruiting is cutthroat: other schools are in his ear every day. When the item involves other schools, name them the way a kid would ("Bama been calling me every day", "ngl Clemson's staff showed out on my visit"). If that school's head coach is a league member, the kid can mention him by that name ("coach PIRATE been in my DMs"). Leverage is real: NIL asks ("is that the best we can do? im hearing more elsewhere"), playing-time worries, his mom/dad/trainer's opinions.
+- Every kid on the list is in a fight: several schools are chasing him and he knows it. Even a quiet-week text can carry that (who called, who's in his ear, who he's comparing).
 - Use only schools, facts and changes in the item; never quote influence points, ratings, rankings or "dealbreaker" (say it like a kid: "PT matters to me", "my family wants me close to home"). For quiet-week texts (highlights, checking in) you may invent his high-school Friday night details, nothing about colleges.
 - It's a one-way read for the coach: the kid doesn't need an answer, though he can ask something rhetorical.
 Reply ONLY with JSON: {"texts":[{"key":"<item key>","text":"..."}]}`;
@@ -436,9 +437,15 @@ async function main() {
               if (room.length >= 2) add("playing_time", 30, "Playing time is his dealbreaker and this school's depth chart at his spot is stacked with returning guys. Other coaches are telling him he'll sit there.", { returning_players_ahead_of_him: room.length }, [`${room.length} returning ${r.position}s rated 78+`]); }
             if (r.dealbreaker === "Playing Style") { const s = styleRank(r.archetype), prev = T.style?.[r.archetype];
               if (s && prev && s.rank - prev >= 8) add("style_shift", 30, `Playing style is his dealbreaker and this school's scheme stopped featuring guys like him (${s.stat}). He noticed.`, { scheme_stat: s.stat }, [`${s.stat} rank ${prev} → ${s.rank}`]); }
-            // quiet-week texts so the phone feels alive (no data behind them, so no claims about other schools)
-            if (st !== "Open" && Math.abs(d) < 15) add(hash(pk + cur.id) % 3 ? "highlights" : "checking_in", 5 + (hash(pk + cur.id + "q") % 10),
-              hash(pk + cur.id) % 3 ? "Nothing big changed this week. He sends the coach his highlights from his Friday night high-school game (describe a play or two and a believable stat line in his words; it's his HS game, nothing from college)." : "Nothing big changed. A quick check-in: what he's up to, school, practice, his family asking about the program.");
+            // every recruit always has something to say, so the phone fills even in a quiet week (weights stay under the real triggers)
+            const others = rivals.length, leader = lead?.team_id === tid ? null : lead?.name, roll = hash(pk + cur.id) % 4;
+            const homeNext = nextG && nextG.home.team_key === tk ? gl(nextG) : null;
+            if (others >= 3) add("crowded", 12 + others * 3, `He has ${others} other schools on him right now (${rivals.map((s) => s.name).join(", ")})${leader ? `, and ${leader} is out front` : " and this school is out front"}. He lets the coach know how crazy his phone's been and where his head is, honest about the competition.`,
+              {}, [`${others + 1} schools on his list`]);
+            if (homeNext && roll === 0) add("game_visit", 10, `This school's next game is at home ${homeNext.where === "home" ? "vs" : "at"} ${homeNext.opponent}${homeNext.rivalry ? ` (${homeNext.rivalry})` : ""}. He's hinting he wants to get on campus for a game, or asking if that's the one.`, { next_home_game: homeNext.opponent }, [`Your next home game: ${homeNext.opponent}`]);
+            add(roll === 1 ? "checking_in" : "highlights", 6 + (hash(pk + cur.id + "q") % 6),
+              roll === 1 ? "Nothing big changed. A quick check-in: what he's up to, school, practice, his family asking about the program, where things stand with this school in his own words." + (leader ? ` ${leader} is still the school to beat for him; he can mention it.` : "")
+                : "Nothing big changed this week. He sends the coach his highlights from his Friday night high-school game (describe a play or two and a believable stat line in his words; it's his HS game, nothing from college).");
           }
         }
         T.style = Object.fromEntries(board.filter((r) => r.dealbreaker === "Playing Style").map((r) => [r.archetype, styleRank(r.archetype)?.rank]).filter(([, v]) => v));
@@ -450,7 +457,7 @@ async function main() {
         // the week's texts: best trigger per recruit, real triggers before quiet-week ones
         const seen = new Set(), picks = [];
         for (const c of cands.sort((a, b) => b.w - a.w)) { if (picks.length >= O.max_recruit_texts || seen.has(c.r.prospect_key)) continue;
-          if (["highlights", "checking_in"].includes(c.kind) && picks.filter((x) => ["highlights", "checking_in"].includes(x.kind)).length >= 2) continue;
+          if (c.kind === "highlights" && picks.filter((x) => x.kind === "highlights").length >= 3) continue; // variety
           seen.add(c.r.prospect_key); picks.push(c); }
         if (picks.length) {
           for (const c of picks) {
@@ -468,7 +475,7 @@ async function main() {
           T.texts ??= {};
           let n = 0;
           for (const m of out.texts || []) {
-            const c = picks.find((x) => String(x.r.prospect_key) === String(m.key)); if (!c || !m.text) continue;
+            const c = picks.find((x) => String(x.r.prospect_key) === String(m.key)); if (!c || !m.text || c.done) continue; c.done = true;
             const prof = T.recruits[c.r.prospect_key];
             (T.texts[c.r.prospect_key] ??= []).push(m.text); T.texts[c.r.prospect_key] = T.texts[c.r.prospect_key].slice(-6);
             items.push({ id: `rec:${tk}:${c.r.prospect_key}:${cur.id}`, team: tk, kind: "recruit", sub: c.kind, thread: String(c.r.prospect_key), at: nowIso(), period: cur.season_text,

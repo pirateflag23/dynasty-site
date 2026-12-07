@@ -76,7 +76,7 @@ const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(T
 
 function render() {
   const { profile: p, items } = cur();
-  const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk);
+  const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk && i.text && !i.headline);
   $("#app").innerHTML = `
   <header>${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}
     <div><div class="k">TheDynasty · Coach's Office · private to you</div><h1>${esc(p.team)} ${esc(p.nickname || "")} · Coach ${esc(p.coach || "")}</h1></div>
