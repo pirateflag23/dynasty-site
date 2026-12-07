@@ -159,7 +159,7 @@ const SYS_RECRUIT = `You write the text messages that high-school football recru
 Each item is one recruit and one real thing that happened in the game data this week (what_happened). Write ONE text (or 2-3 rapid-fire texts joined with \n) from that kid to the coach:
 - Sound 16-18: lowercase-ish, short, slang where it fits ("fr", "ngl", "lowkey", "on god", "bet"), at most one or two emojis, typos are fine, no hashtags, never formal. Each kid has his own personality (cocky, shy, polite "yes sir" kid, business-like, goofy); keep it consistent with his_last_texts_to_you.
 - Recruiting is cutthroat: other schools are in his ear every day. When the item involves other schools, name them the way a kid would ("Bama been calling me every day", "ngl Clemson's staff showed out on my visit"). If that school's head coach is a league member, the kid can mention him by that name ("coach PIRATE been in my DMs"). Leverage is real: NIL asks ("is that the best we can do? im hearing more elsewhere"), playing-time worries, his mom/dad/trainer's opinions.
-- Every kid on the list is in a fight: several schools are chasing him and he knows it. Even a quiet-week text can carry that (who called, who's in his ear, who he's comparing).
+- Variety matters: the coach reads 8 of these at once. Only bring up other schools when what_happened is about them. Most weeks a kid texts about himself: his film, a nagging bump from Friday night, his visit, his family, school, nerves, excitement, wanting to be noticed. Capture the real emotional range of recruiting: joy, worry, stress, gratitude, pride, doubt.
 - Use only schools, facts and changes in the item; never quote influence points, ratings, rankings or "dealbreaker" (say it like a kid: "PT matters to me", "my family wants me close to home"). For quiet-week texts (highlights, checking in) you may invent his high-school Friday night details, nothing about colleges.
 - It's a one-way read for the coach: the kid doesn't need an answer, though he can ask something rhetorical.
 Reply ONLY with JSON: {"texts":[{"key":"<item key>","text":"..."}]}`;
@@ -467,7 +467,7 @@ async function main() {
           else if (known && st === "Top 3" && ps !== "Top 3") add("top3", 55, "He just cut his list to a top 3 and this school made it. He's telling the coach first.");
           else if (st === "Top 5" && ps === "Open") add("top5", 40, "He just put out a top 5 and this school is on it.");
           if (!r.committed) {
-            if (d >= 40 && d === biggest) add("great_visit", 45, "This school made the biggest move with him of anyone this week: whatever the staff did (the visit, the calls) clearly landed. He's buzzing." + (hot && hot.d >= d * 0.5 ? ` But ${hot.name} has been on him hard too and he can't help mentioning it.` : ""));
+            if (d >= 40) add("great_visit", d === biggest ? 45 : 28, "This school made the biggest move with him of anyone this week: whatever the staff did (the visit, the calls) clearly landed. He's buzzing." + (hot && hot.d >= d * 0.5 ? ` But ${hot.name} has been on him hard too and he can't help mentioning it.` : ""));
             if (hot && hot.d >= 20 && hot.d >= Math.max(d * 1.6, d + 12) && hot.influence >= (mine_?.influence || 0) * 0.6) add(bigNil.has(pk) ? "nil" : "rival_calling", 40,
               bigNil.has(pk) ? `${hot.name} is coming on strong and he wants real NIL money. He's leveraging it: asking if this is the best this school can do, because he's hearing bigger numbers elsewhere.` : `This school gained some ground with him this week, but ${hot.name} gained a lot more (${hot.d >= d * 2 ? "about double or more" : "clearly more"}). He lets it slip, half-honest, half-leverage: they've been all over him.`,
               { school_coming_on_strong: hot.name, its_coach_is_a_league_member: hot.coach || null }, [`${hot.name} +${hot.d} this week`]);
@@ -479,14 +479,35 @@ async function main() {
               if (room.length >= 2) add("playing_time", 30, "Playing time is his dealbreaker and this school's depth chart at his spot is stacked with returning guys. Other coaches are telling him he'll sit there.", { returning_players_ahead_of_him: room.length }, [`${room.length} returning ${r.position}s rated 78+`]); }
             if (r.dealbreaker === "Playing Style") { const s = styleRank(r.archetype), prev = T.style?.[r.archetype];
               if (s && prev && s.rank - prev >= 8) add("style_shift", 30, `Playing style is his dealbreaker and this school's scheme stopped featuring guys like him (${s.stat}). He noticed.`, { scheme_stat: s.stat }, [`${s.stat} rank ${prev} → ${s.rank}`]); }
-            // every recruit always has something to say, so the phone fills even in a quiet week (weights stay under the real triggers)
-            const others = rivals.length, leader = lead?.team_id === tid ? null : lead?.name, roll = hash(pk + cur.id) % 4;
+            // Everyday texts: every recruit always has something to say, read off where he really stands with this school.
+            // Weights sit under the real triggers; a per-recruit jitter keeps the mix changing week to week.
+            const others = rivals.length, leader = lead?.team_id === tid ? null : lead?.name, roll = hash(pk + cur.id) % 4, jit = (k) => hash(pk + cur.id + k) % 8;
+            const place = facts.your_place_on_his_list, gap = lead && mine_ ? (lead.influence || 0) - (mine_.influence || 0) : 0;
             const homeNext = nextG && nextG.home.team_key === tk ? gl(nextG) : null;
-            if (others >= 3) add("crowded", 12 + others * 3, `He has ${others} other schools on him right now (${rivals.map((s) => s.name).join(", ")})${leader ? `, and ${leader} is out front` : " and this school is out front"}. He lets the coach know how crazy his phone's been and where his head is, honest about the competition.`,
+            const late = /bowl|champ|week 1[0-9]|post/i.test(cur.season_text || "");
+            const QUIET = "Nothing about other colleges in this one unless he slips in a passing mention.";
+            // low on the totem pole: he wants this staff to notice him
+            if (place >= 3 && d < 20) add("film_check", 18 + jit("f"), `He's ${place === top.length ? "at the bottom" : "toward the bottom"} of the list for this school and the staff hasn't put much time into him lately. He's trying to get on the coach's radar: asks if the coach has seen his film this season, mentions a big game or a stat he's proud of, says he'd fit what they do. Humble-hungry, a little nervous. ${QUIET}`,
+              {}, ["You're " + place + " of " + top.length + " on his list", `Your influence this week +${Math.max(0, d)}`]);
+            if (place >= 3 && d >= 20) add("noticed", 20 + jit("n"), `This school is low on his list but just started putting real time into him. He's surprised and grateful: "didn't think y'all were that interested", asks what the staff sees in him. ${QUIET}`);
+            // quiet on our end while others keep working: a little worried he's been forgotten
+            if (d <= 0 && place <= 3 && rivals.some((s) => s.d >= 15)) add("ghosted", 22 + jit("g"), `This school put no time into him this week while others kept calling. He's a little worried: "haven't heard from y'all in a minute, we still good?" Honest, not angry. Can mention that others have been reaching out, briefly.`,
+              {}, ["No influence gained this week"]);
+            // a visit coming up: near the top and the staff is investing (CFB27's API has no visit calendar, so this reads off steady gains)
+            if (place <= 2 && d >= 12 && d < 40) add("visit_soon", 20 + jit("v"), `This school is near the top for him and the staff keeps investing. He's excited about his official visit: ${["getting it locked in / scheduled", "it's finally the week of his visit", "asking what he and his family should expect, what to bring"][hash(pk + cur.id + "vv") % 3]}. ${QUIET}`);
+            // out front and comfortable: joy, family
+            if (lead?.team_id === tid && gap === 0 && d > 0 && (top[1] ? (mine_.influence || 0) - (top[1].influence || 0) : 99) >= 60) add("family_vibes", 18 + jit("fam"), `This school is clearly out front for him and it's going well. A warm, happy text: his mom/dad/grandma loved talking with the staff, little brother wants the gear, his family keeps bringing the program up at dinner. ${QUIET}`);
+            // high-school life, invented (the game has none of this): bumps, school, nerves
+            if (hash(pk + cur.id + "hurt") % 7 === 0) add("banged_up", 16 + jit("h"), `He got a little banged up in his high-school game Friday night (ankle, shoulder, hand, something believable) and wants the coach to hear it from him first: he's fine, won't be a problem, already back at practice. ${QUIET}`);
+            if (hash(pk + cur.id + "life") % 6 === 0) add("life", 14 + jit("l"), `A text about his life off the field: ${["grades/report card or finally getting his test score", "homecoming or senior night", "his high-school team's playoff push", "his coach putting him at a new spot", "working out early with his trainer", "his little cousin who looks up to him"][hash(pk + cur.id + "lt") % 6]}. Teen voice, can tie it back to the program loosely. ${QUIET}`);
+            if (others >= 4) add("stress", 10 + jit("s"), `He has ${others} other schools on him and it's getting to him: the process is a lot, his phone won't stop, he wants to make the right choice for his family. Real nerves, not leverage. He can name one or two schools in passing.`,
               {}, [`${others + 1} schools on his list`]);
-            if (homeNext && roll === 0) add("game_visit", 10, `This school's next game is at home ${homeNext.where === "home" ? "vs" : "at"} ${homeNext.opponent}${homeNext.rivalry ? ` (${homeNext.rivalry})` : ""}. He's hinting he wants to get on campus for a game, or asking if that's the one.`, { next_home_game: homeNext.opponent }, [`Your next home game: ${homeNext.opponent}`]);
+            if (others >= 3) add("crowded", 8 + jit("c"), `He has ${others} other schools on him right now (${rivals.map((s) => s.name).join(", ")})${leader ? `, and ${leader} is out front` : " and this school is out front"}. He lets the coach know how crazy his phone's been and where his head is, honest about the competition.`,
+              {}, [`${others + 1} schools on his list`]);
+            if (homeNext && roll === 0) add("game_visit", 12 + jit("gv"), `This school's next game is at home ${homeNext.where === "home" ? "vs" : "at"} ${homeNext.opponent}${homeNext.rivalry ? ` (${homeNext.rivalry})` : ""}. He's hinting he wants to get on campus for a game, or asking if that's the one.`, { next_home_game: homeNext.opponent }, [`Your next home game: ${homeNext.opponent}`]);
+            if (late) add("decision_nerves", 12 + jit("dn"), `It's getting late in the cycle and he hasn't decided. He's thinking out loud about the decision: pressure from home, wanting to get it right, maybe a timeline. ${QUIET}`);
             add(roll === 1 ? "checking_in" : "highlights", 6 + (hash(pk + cur.id + "q") % 6),
-              roll === 1 ? "Nothing big changed. A quick check-in: what he's up to, school, practice, his family asking about the program, where things stand with this school in his own words." + (leader ? ` ${leader} is still the school to beat for him; he can mention it.` : "")
+              roll === 1 ? `Nothing big changed. A quick check-in: what he's up to, school, practice, his family asking about the program, where things stand with this school in his own words. ${QUIET}`
                 : "Nothing big changed this week. He sends the coach his highlights from his Friday night high-school game (describe a play or two and a believable stat line in his words; it's his HS game, nothing from college).");
           }
         }
@@ -509,10 +530,18 @@ async function main() {
             place: i + 1, of: top.length, leader: top[0]?.name || null, leading: top[0]?.team_id === tid, change: delta(r, tid), img: null }; })
           .sort((a, b) => b.stars - a.stars || a.rank - b.rank);
         // the week's texts: best trigger per recruit, real triggers before quiet-week ones
-        const seen = new Set(), picks = [];
+        // variety: an everyday topic shows up at most twice a week, texts about other schools pressuring him at most 3 of the 8
+        // (big news like commits, verbals, list cuts and slipping always gets through), and a kid doesn't repeat last week's topic.
+        const NEWS = new Set(["committed_us", "committed_elsewhere", "verbal_us", "verbal_elsewhere", "battle", "top3", "top5", "slipping", "took_lead", "dropped"]);
+        const RIVAL = new Set(["rival_calling", "nil", "crowded", "dealbreaker", "playing_time", "style_shift"]);
+        T.kinds ??= {};
+        for (const c of cands) if (!NEWS.has(c.kind) && T.kinds[c.r.prospect_key] === c.kind) c.w -= 25;
+        const seen = new Set(), picks = [], nKind = (k) => picks.filter((x) => x.kind === k).length;
         for (const c of cands.sort((a, b) => b.w - a.w)) { if (picks.length >= O.max_recruit_texts || seen.has(c.r.prospect_key)) continue;
-          if (c.kind === "highlights" && picks.filter((x) => x.kind === "highlights").length >= 3) continue; // variety
+          if (!NEWS.has(c.kind) && nKind(c.kind) >= 2) continue;
+          if (RIVAL.has(c.kind) && picks.filter((x) => RIVAL.has(x.kind)).length >= 3) continue;
           seen.add(c.r.prospect_key); picks.push(c); }
+        for (const c of picks) T.kinds[c.r.prospect_key] = c.kind;
         if (picks.length) {
           for (const c of picks) {
             const rk_ = c.r.prospect_key, prof = (T.recruits[rk_] ??= { name: `${c.r.first_name} ${c.r.last_name}`, pos: c.r.position, stars: c.r.stars, rank: c.r.national_rank, home: `${c.r.hometown}, ${c.r.state}`, dealbreaker: c.r.dealbreaker, img: null });
