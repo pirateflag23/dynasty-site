@@ -137,7 +137,7 @@ function recTab(p, items) {
 
 function planTab(p, items) {
   // snapshot lines: the analyst's own "keys", or (older memos) the first clause of his first bullets
-  const keysOf = (m) => (m.keys?.length ? m.keys : (m.bullets || []).slice(0, 3).map((x) => { const c = String(x).split(/(?<=[.;:])\s|\s[—–]\s/)[0].replace(/[.;:]$/, ""); return c.length > 110 ? c.slice(0, 107).replace(/\s\S*$/, "") + "…" : c; }));
+  const keysOf = (m) => (m.keys?.length ? m.keys.filter((k) => String(k).trim().length > 3) : (m.bullets || []).slice(0, 3).map((x) => { const c = String(x).split(/(?<=[a-z0-9)%][.;:])\s|\s[—–]\s/)[0].replace(/[.;:]$/, ""); // never split after an initial like "D." return c.length > 110 ? c.slice(0, 107).replace(/\s\S*$/, "") + "…" : c; }));
   const memo = (m) => `<article class="msg"><div class="top"><span>${m.kind === "review" ? "Post-game review" : "Scouting report"} · ${esc(m.opponent || "")}</span><span>${when(m.at)}</span></div>
     <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
     <h3>${esc(m.headline)}</h3><ul class="b" style="font-weight:600">${keysOf(m).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
