@@ -357,7 +357,8 @@ async function main() {
   const retention = [];
   if (/OFF/i.test(cur.season_text || "") && allRos.length) try {
     const tp = (await api("/recruits?type=transfers").catch(() => ({ data: [] }))).data || [];
-    const inPortal = new Set(tp.filter((r) => r.transfer_from?.name).map((r) => `${nk(r.first_name)}${nk(r.last_name)}|${r.position}|${nk(r.transfer_from.name)}`));
+    // name|pos|old school → prospect_key, so a flagged player who enters the portal links to his recruit profile
+    const inPortal = new Map(tp.filter((r) => r.transfer_from?.name).map((r) => [`${nk(r.first_name)}${nk(r.last_name)}|${r.position}|${nk(r.transfer_from.name)}`, r.prospect_key]));
     const arc = await readJson(`${DIR}/news-${cur.season}.json`, { stories: [] });
     const flags = new Map();
     for (const st of arc.stories) {
@@ -376,14 +377,16 @@ async function main() {
       const name = x?.name || was?.[5] || "", pos = x?.position || was?.[3] || "";
       // roster names look like "T.St. Clair"; portal rows carry first + last name
       const ini = nk(name.split(".")[0]).slice(0, 1), last = nk(name.slice(name.indexOf(".") + 1));
-      const gone = (first && inPortal.has(`${first}|${pos}|${nk(tName(tk))}`)) || (!!last && [...inPortal].some((k) => { const [nm, ps, sc] = k.split("|"); return ps === pos && sc === nk(tName(tk)) && nm.endsWith(last) && nm.startsWith(ini); }));
+      const exact = first ? inPortal.get(`${first}|${pos}|${nk(tName(tk))}`) : undefined;
+      const fuzzy = exact == null && last ? [...inPortal].find(([k]) => { const [nm, ps, sc] = k.split("|"); return ps === pos && sc === nk(tName(tk)) && nm.endsWith(last) && nm.startsWith(ini); }) : null;
+      const gone = exact != null || !!fuzzy, recruitKey = exact ?? fuzzy?.[1] ?? null;
       if (!x && !gone) continue; // graduated, drafted or otherwise off the books
       if (x && x.team_key !== tk) continue;
       const kinds = [...f.kinds].sort((a, b) => W[b] - W[a]), weeks = f.periods.size;
       const risk = W[kinds[0]] + Math.min(weeks, 6) * 0.5 + (kinds.length > 1 ? 1 : 0); // ~2 … 7.5
       const level = risk >= 5 ? "high" : risk >= 3.5 ? "medium" : "low";
       const nilWas = was?.[2] ?? null, nilNow = x?.nil_compensation ?? null, raise = nilWas != null && nilNow != null && nilNow - nilWas >= 25 ? nilNow - nilWas : 0;
-      const PT = P(pk, name), TT = tTok(tk), user = userTeams.has(tk), seed = pk + "ret" + cur.season, why = kinds.slice(0, 2).map((k) => WHY[k]).join(" and ");
+      const PT = gone && recruitKey ? R(recruitKey, name) : P(pk, name), TT = tTok(tk), user = userTeams.has(tk), seed = pk + "ret" + cur.season, why = kinds.slice(0, 2).map((k) => WHY[k]).join(" and ");
       const wk = `${weeks} week${weeks === 1 ? "" : "s"}`;
       if (!gone) retention.push({ id: `${pk}:stayed:${cur.season}`, cat: "portal", kind: "stayed", player: +pk, team: tk, user, risk: level,
         kick: level === "high" ? "Against the odds" : "Staying put", score: 60 + risk * 8 + (user ? 30 : 0) + (raise ? 10 : 0),
@@ -391,7 +394,7 @@ async function main() {
           : pick(seed, [`${PT} is staying at ${TT}`, `${TT} keeps ${PT} out of the portal`, `Portal Watch had ${PT} on the list. He isn't going anywhere`])),
         d: `${PT} spent ${wk} on TD Wire's Portal Watch, ${why}${level === "high" ? ", and our read had him as one of the likelier names to leave" : ""}. The portal is open and he's still on the ${TT} roster.${raise ? ` The money helped: his NIL went from ${money(nilWas)} to ${money(nilNow)}.` : ""}`,
         quote: { text: pick(seed + "q", level === "high" ? ["Honestly, I thought he was gone. The staff went to work on him.", "That one was closer than people think.", "They had to sell him on the plan, and they did."] : ["He likes it there. It was never as close as the outside noise made it.", "The staff kept him in the loop the whole way.", "He wants to finish what he started."]), by: user ? `a source close to ${tName(tk)}` : "a source familiar with the decision" } });
-      else retention.push({ id: `${pk}:gone:${cur.season}`, cat: "portal", kind: "gone", player: +pk, team: tk, user, risk: level, kick: "Portal Watch called it",
+      else retention.push({ id: `${pk}:gone:${cur.season}`, cat: "portal", kind: "gone", player: +pk, ...(recruitKey ? { recruit: recruitKey } : {}), team: tk, user, risk: level, kick: "Portal Watch called it",
         score: 55 + risk * 6 + (user ? 30 : 0),
         h: capH(pick(seed, [`${PT} hits the portal, and Portal Watch saw it coming`, `${TT} couldn't keep ${PT}: he's in the transfer portal`, `${PT} is officially in the portal after ${wk} on the watch list`])),
         d: `TD Wire flagged ${PT} for ${wk}, ${why}. He's now in the transfer portal, leaving a hole at ${TT}.` });
@@ -401,7 +404,7 @@ async function main() {
       const out_ = tp.filter((r) => r.transfer_from?.name && nk(r.transfer_from.name) === nk(tName(tk))).sort((a, b) => (b.stars - a.stars) || ((a.national_rank || 9999) - (b.national_rank || 9999)));
       if (!out_.length) continue;
       const big = out_.filter((r) => r.stars >= 4), coachN = members.data.find((m) => m.team_key === tk)?.user_name || "", TT = tTok(tk), seed = tk + "exodus" + cur.season;
-      const nm = (r) => `${r.stars}-star ${POS_WORD[r.position] || r.position} ${[r.first_name, r.last_name].filter(Boolean).join(" ")}`;
+      const nm = (r) => { const full = [r.first_name, r.last_name].filter(Boolean).join(" "); return `${r.stars}-star ${POS_WORD[r.position] || r.position} ${r.prospect_key ? R(r.prospect_key, full) : full}`; };
       const lead = out_.slice(0, 3).map(nm);
       retention.push({ id: `${tk}:exodus:${cur.season}`, cat: "portal", kind: "gone", team: tk, user: true, risk: out_.length >= 10 ? "high" : "medium",
         kick: out_.length >= 10 ? "Portal exodus" : "Portal departures", score: 120 + out_.length * 2 + big.length * 4,

@@ -2716,7 +2716,26 @@ function wireBattlesCard() {
   return b.length ? `<section class="card"><h2 class="card-h">Recruiting battles <small>TD Wire</small></h2>${b.map((s) => `<div class="wire-b"><div class="kick">${esc(s.kick)}</div><h3>${wireHtml(s.h)}</h3><p>${wireHtml(s.d)}</p>${wireBy(s)}</div>`).join("")}</section>` : "";
 }
 const PW_KINDS = [["", "All"], ["breakout", "Price tag rising"], ["underpaid", "Underpaid"], ["fit", "Bad fit"], ["buried", "Buried"], ["struggling", "Under fire"], ["sinking", "Sinking ship"], ["stayed", "Stayed"], ["gone", "Left"], ["position", "Position moves"], ["encouraged", "Shown the door"]];
-const pwItem = (s) => { const tn = wireTeamName(s.team); return `<div class="pw${s.user ? " mine" : ""}" data-k="${esc(s.kind)}"><div class="lg">${tn ? badge(tn) : ""}</div><div><div class="kick">${esc(s.kick)}</div><h3>${wireHtml(s.h)}</h3><p>${wireHtml(s.d)}</p>${wireBy(s)}${s.user ? '<div class="meta">League team</div>' : ""}</div></div>`; };
+// Portal Watch: make sure the player's name is a link even when the rewrite dropped the token.
+// Once he's in the portal (story carries a recruit key) every mention points at his recruit profile.
+function pwLinkName(str, s) {
+  if (!str || !s.player) return str;
+  const tok = /\[\[(\w):([^|\]]*)\|([^\]]*)\]\]/g, t = s.recruit ? "r" : "p", key = s.recruit || s.player;
+  str = str.replace(tok, (m, k, id, n) => (k === "p" && id == s.player && s.recruit ? `[[r:${s.recruit}|${n}]]` : m));
+  if (str.includes(`[[${t}:${key}|`)) return str;
+  const nm = [s.h, s.d, s.facts?.h, s.facts?.d].join(" ").match(new RegExp(`\\[\\[[pr]:(?:${s.player}${s.recruit ? "|" + s.recruit : ""})\\|([^\\]]*)\\]\\]`))?.[1];
+  if (!nm) return str;
+  const last = nm.slice(nm.lastIndexOf(".") + 1).trim().split(" ").pop();
+  const rx = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const cands = [nm, nm.replace(/\.(?=\S)/, ". "), nm.replace(/\.\s+/, ".")].map(rx).concat(last && last.length > 2 ? [`\\b${rx(last)}\\b`] : []);
+  const parts = str.split(/(\[\[\w:[^|\]]*\|[^\]]*\]\])/);
+  for (const c of cands) for (let i = 0; i < parts.length; i += 2) {
+    const m = parts[i].match(new RegExp(c));
+    if (m) { parts[i] = parts[i].slice(0, m.index) + `[[${t}:${key}|${m[0]}]]` + parts[i].slice(m.index + m[0].length); return parts.join(""); }
+  }
+  return str;
+}
+const pwItem = (s) => { const tn = wireTeamName(s.team); return `<div class="pw${s.user ? " mine" : ""}" data-k="${esc(s.kind)}"><div class="lg">${tn ? badge(tn) : ""}</div><div><div class="kick">${esc(s.kick)}</div><h3>${wireHtml(pwLinkName(s.h, s))}</h3><p>${wireHtml(pwLinkName(s.d, s))}</p>${wireBy(s)}${s.user ? '<div class="meta">League team</div>' : ""}</div></div>`; };
 function wirePortalTeaser() {
   const p = (WIRE?.portal || []).slice(0, 3);
   return p.length ? `<section class="card"><h2 class="card-h">Portal Watch <small><a class="tl" href="#recruiting/portal">See all ${WIRE.portal.length}</a></small></h2>${p.map(pwItem).join("")}</section>` : "";
