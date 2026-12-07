@@ -222,7 +222,7 @@ function tint(hex) {
   return "#ececea";
 }
 function theme(team) {
-  const c = TEAM_COLORS[team] || ["#9e1b22", "#000000"], dark = (h) => { const v = parseInt(h.slice(1), 16); return ((v >> 16) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 < 40; };
+  const c = TEAM_COLORS[team] || ["#9e1b22", "#000000"], dark = (h) => { const v = parseInt(h.slice(1), 16); return ((v >> 16) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 < 30; };
   const lift = (h, t) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return "#" + v.map((x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0")).join(""); };
   const c1 = dark(c[0]) ? lift(c[0], 0.22) : c[0]; // a near-black/navy primary is lifted a touch so it shows on the dark page
   document.documentElement.style.setProperty("--c1", c1);
