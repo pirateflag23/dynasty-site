@@ -321,6 +321,7 @@ async function main() {
       if (stab) T.last_stability = stab.letter; T.last_band = sec.band;
 
       /* ---- analysts: scouting report for the next game, review of the last one ---- */
+      log(`${team.name}: next ${nextG?.key || "none"} scouted=${!!(nextG && sent(`scout:${tk}:${nextG.key}`))} analyst pic ${OA.img || "none"} live=${OA.img ? await isLive(OA.img) : false} patient=${patient}`);
       const statPick = (s, keys) => Object.fromEntries(keys.filter((k) => s?.[k] != null).map((k) => [k, s[k]]));
       const TEAM_KEYS = ["OffPointsPerGame", "OffYardsPerGame", "OffYardsPerPlay", "OffPassYardsPerGame", "OffRushYardsPerGame", "ThirdDownPercentage", "RedZoneOffAttend", "RedZoneOffTD", "RedZoneOffFG", "OffSacksAllowed", "TurnoverGiveaways", "TurnoverOffInt", "TurnoverFumblesLost",
         "DefPointsPerGame", "DefYardsPerGame", "DefPassYardsPerGame", "DefRushYardsPerGame", "DefSacks", "DefInterceptions", "RedZoneDefAttend", "RedZoneDefTD", "TurnoverTakeaways", "PensPerGame", "PenYardsPerGame", "FourthDownAttempts", "FourthDownConversions", "GamesPlayed"];
@@ -336,7 +337,7 @@ async function main() {
         for (const [who, job] of [[DA, "DEFENSIVE scouting memo: how to stop their offense and special teams (their QB, run game split, targets, line protection, red zone, returners, kicker), using opponent_players and opponent_team_stats."],
           [OA, "OFFENSIVE scouting memo: how our offense attacks their defense (run D, pass D, who makes their tackles, pass rush by player, ball-hawks, red-zone D, penalties), plus one line on our own numbers that matters for this game (our_team_stats)."]]) {
           const out = await claude(SYS_ANALYST, `You are ${who.name}, ${who.role}, ${team.name}.\nTASK: ${job}\n\nSHEET:\n${JSON.stringify(sheet)}`, 1600);
-          if (!out.bullets?.length) continue;
+          if (!out.bullets?.length) { log(`${team.name}: ${who.role} memo came back empty: ${JSON.stringify(out).slice(0, 200)}`); continue; }
           outs.push(out);
           const img = who.img && await isLive(who.img) ? who.img : null;
           const msg = await post(T, { name: `${who.name} · ${who.role}`, img }, `**${out.headline}**\n${out.bullets.map((b) => `• ${b}`).join("\n")}`, undefined, who === DA);
