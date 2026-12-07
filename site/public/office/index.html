@@ -45,7 +45,8 @@ h2{margin:0;font:800 24px var(--head);text-transform:uppercase}
 .who{display:flex;align-items:center;gap:12px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#ddd}
 .threads{padding:0}.th{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #eee;cursor:pointer;background:#fff;border-left:4px solid transparent;width:100%;text-align:left;font:inherit}
 .th.on{background:#fbf3f3;border-left-color:var(--red)}.th img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#ddd;flex:none}
-.th .s{font-size:12px;color:var(--dim)}.th .p{font-size:13px;color:#2b2f34;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.th .s{font-size:12px;color:var(--dim)}.th .p{font-size:14px;color:#2b2f34;white-space:pre-line;overflow-wrap:anywhere;margin-top:4px;line-height:1.4}
+.th > span{min-width:0;flex:1}
 .bub{max-width:640px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#ececea;font-size:14px;white-space:pre-line}.bub.me{align-self:flex-end;background:#dfe7f5;border-radius:14px 14px 4px 14px}
 .chat{display:flex;flex-direction:column;gap:8px}
 ul.b{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -90,7 +91,7 @@ function render() {
     <p class="note" style="margin-top:28px">Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
   document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => { TEAM = b.dataset.team; THREAD = null; render(); }));
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; render(); }));
-  document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); }));
+  document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); document.getElementById("convo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }));
 }
 const whyBox = (w) => (w?.length ? `<div class="why"><b>From the data</b> · ${w.map(esc).join(" · ")}</div>` : "");
 
@@ -130,7 +131,7 @@ function recTab(p, items) {
   return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Messages</h2></div>
     ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b>${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
     ${boardCard}</div>
-  <div class="main"><div class="card"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
+  <div class="main"><div class="card" id="convo"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
     <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="note" style="text-align:center;margin-top:6px">${esc(m.period || "")} · ${when(m.at)}</div><div class="bub">${esc(m.text)}</div>${m.why ? `<div class="note" style="margin-left:6px">From the data: ${m.why.map(esc).join(" · ")}</div>` : ""}`).join("")}</div></div></div></div>`;
 }
 
