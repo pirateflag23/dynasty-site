@@ -7,52 +7,62 @@
 <title>Coach's Office · TheDynasty</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--red:#9e1b22;--ink:#16181b;--dim:#5b6068;--line:#dcdcd8;--bg:#f2f2f0;--good:#1d6b3a;--bad:#9a3412;--head:'Barlow Condensed',sans-serif}
+:root{--c1:#9e1b22;--c3:#e8a0a6;--ink:#ececea;--dim:#a3a6ab;--line:#2a2c30;--bg:#0f1012;--panel:#1a1c1f;--panel2:#24262a;--good:#5fd08a;--bad:#f08a6c;--head:'Barlow Condensed',sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,sans-serif;color:var(--ink)}
-a{color:var(--red)}
-header{background:var(--red);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header img.logo{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
-header .k{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-header h1{margin:0;font:800 30px var(--head)}
-header .rec{margin-left:auto;text-align:right;font-size:13px}header .rec b{font-size:18px;display:block}
-.teams{display:flex;gap:8px;flex-wrap:wrap;padding:10px 28px;background:#fff;border-bottom:1px solid var(--line)}
-.teams button{font:700 13px Inter;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:16px;cursor:pointer}.teams button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-nav.tabs{background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;gap:28px;font:700 15px var(--head);text-transform:uppercase;letter-spacing:.06em;overflow-x:auto}
-nav.tabs button{background:none;border:0;padding:14px 0;font:inherit;letter-spacing:inherit;color:var(--dim);cursor:pointer;border-bottom:3px solid transparent}
-nav.tabs button.on{color:var(--red);border-color:var(--red)}
-.badge{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
-main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
-.grid{display:flex;flex-wrap:wrap;gap:24px}.side{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:18px}.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.card{background:#fff;border:1px solid var(--line);padding:18px 20px}
-.lbl{font:700 12px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+a{color:var(--c3)}
+.topbar{height:6px;background:var(--c1)}
+header{padding:16px 24px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;max-width:1240px;margin:0 auto}
+header .strip{display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 15px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+header .strip .wk{font:700 11px Inter;letter-spacing:.06em;color:var(--bg);background:var(--c3);padding:3px 8px;border-radius:3px}
+header .lead{display:flex;align-items:center;gap:14px;margin-top:10px}
+header img.logo{width:56px;height:56px;object-fit:contain;flex:none}
+header .k{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--c3)}
+header h1{margin:0;font:800 clamp(40px,9vw,64px)/.95 var(--head);text-transform:uppercase}
+header .rec{font-size:14px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1240px;margin:0 auto;padding:16px 24px 4px}
+.tile{background:var(--panel);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:96px}
+.tile .l{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tile .v{font:800 26px/1 var(--head);text-transform:uppercase}
+.tile .s{font-size:12px;color:var(--dim)}
+.tile .bar{height:6px;background:var(--line);margin-top:auto}.tile .bar i{display:block;height:6px}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:last-child{grid-column:span 2;min-height:0}header,.tiles{padding-left:16px;padding-right:16px}}
+.teams{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px;max-width:1240px;margin:0 auto}
+.teams button{font:700 13px Inter;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:16px;cursor:pointer}.teams button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+nav.tabs{border-bottom:1px solid var(--line);padding:0 24px;display:flex;gap:26px;font:700 15px var(--head);text-transform:uppercase;letter-spacing:.06em;overflow-x:auto;max-width:1240px;margin:8px auto 0}
+nav.tabs button{background:none;border:0;padding:14px 0;font:inherit;letter-spacing:inherit;color:var(--dim);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--c3)}
+.badge{background:var(--c1);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+main{max-width:1240px;margin:0 auto;padding:20px 20px 60px}
+.grid{display:flex;flex-wrap:wrap;gap:20px}.side{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:16px}.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px;box-shadow:inset 0 3px 0 var(--c1)}
+.lbl{font:700 12px Inter;text-transform:uppercase;letter-spacing:.1em;color:var(--c3)}
 h2{margin:0;font:800 24px var(--head);text-transform:uppercase}
-.portrait{position:relative;background:#222;aspect-ratio:1/1;overflow:hidden}
+.portrait{position:relative;background:#000;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;padding:40px 16px 14px}
-.portrait .cap .r{font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:#f2b134}
+.portrait .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;padding:40px 16px 14px}
+.portrait .cap .r{font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--c3)}
 .portrait .cap .n{font:800 26px var(--head)}
 .portrait .cap .q{font-size:14px;margin-top:4px}
-.meter{height:10px;background:#e7e7e5;margin:10px 0 6px}.meter i{display:block;height:100%}
-.row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-top:1px solid #eee}
+.meter{height:8px;background:var(--line);margin:10px 0 6px}.meter i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
 .good{color:var(--good)}.bad{color:var(--bad)}
-.msg{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 20px}
-.msg .top{display:flex;justify-content:space-between;gap:10px;font:600 12px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-.msg h3{margin:6px 0;font:800 22px var(--head)}
-.msg p{margin:0;font-size:14px;color:#2b2f34;white-space:pre-line}
-.why{margin-top:12px;background:#f6f6f4;border:1px solid #e3e3e0;padding:8px 12px;font-size:12px;color:#3b4047}.why b{color:var(--good);text-transform:uppercase;letter-spacing:.06em}
-.you{margin-top:10px;margin-left:auto;max-width:80%;background:#e9eef7;padding:10px 12px;border-radius:12px 12px 4px 12px;font-size:14px}
-.reply{margin-top:10px;background:#f1f1ef;padding:10px 12px;border-radius:12px 12px 12px 4px;font-size:14px;max-width:85%}
-.who{display:flex;align-items:center;gap:12px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#ddd}
-.threads{padding:0}.th{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #eee;cursor:pointer;background:#fff;border-left:4px solid transparent;width:100%;text-align:left;font:inherit}
-.th.on{background:#fbf3f3;border-left-color:var(--red)}.th img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#ddd;flex:none}
-.th .s{font-size:12px;color:var(--dim)}.th .p{font-size:14px;color:#2b2f34;white-space:pre-line;overflow-wrap:anywhere;margin-top:4px;line-height:1.4}
+.msg{background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 3px 0 var(--c1);padding:16px 18px}
+.msg .top{display:flex;justify-content:space-between;gap:10px;font:700 12px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--c3)}
+.msg h3{margin:6px 0;font:700 23px/1.15 var(--head)}
+.msg p{margin:0;font-size:15px;color:var(--ink);white-space:pre-line}
+.why{margin-top:12px;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;font-size:12px;color:var(--dim)}.why b{color:var(--c3);text-transform:uppercase;letter-spacing:.06em}
+.who{display:flex;align-items:center;gap:12px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--panel2)}
+.threads{padding:0}.th{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:var(--panel);color:var(--ink);border-left:4px solid transparent;width:100%;text-align:left;font:inherit}
+.th.on{background:var(--panel2);border-left-color:var(--c3)}.th img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--panel2);flex:none}
+.th .s{font-size:12px;color:var(--dim)}.th .p{font-size:14px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;margin-top:4px;line-height:1.4}
 .th > span{min-width:0;flex:1}
-.bub{max-width:640px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#ececea;font-size:14px;white-space:pre-line}.bub.me{align-self:flex-end;background:#dfe7f5;border-radius:14px 14px 4px 14px}
+.bub{max-width:640px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--panel2);font-size:15px;white-space:pre-line;align-self:flex-start}
 .chat{display:flex;flex-direction:column;gap:8px}
-ul.b{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+ul.b{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+details summary{color:var(--c3)!important}
 .empty{color:var(--dim);font-size:14px;padding:10px 0}
 .note{font-size:12px;color:var(--dim)}
-#err{max-width:560px;margin:80px auto;text-align:center}
+#err{max-width:560px;margin:80px auto;text-align:center;padding:0 20px}
 </style>
 </head>
 <body>
@@ -63,6 +73,161 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const when = (t) => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }); };
 let key = new URLSearchParams(location.search).get("k");
 try { if (key) localStorage.setItem("td_office_k", key); else key = localStorage.getItem("td_office_k"); } catch {}
+const TEAM_COLORS = {
+  "Air Force": ["#003087", "#8A8D8F"],
+  "Akron": ["#041E42", "#A89968"],
+  "Alabama": ["#9E1B32", "#828A8F"],
+  "Appalachian State": ["#222222", "#FFCC00"],
+  "Arizona": ["#CC0033", "#003366"],
+  "Arizona State": ["#8C1D40", "#FFC627"],
+  "Arkansas": ["#9D2235", "#FFFFFF"],
+  "Arkansas State": ["#CC092F", "#000000"],
+  "Army": ["#2C2A29", "#D3BC8D"],
+  "Auburn": ["#0C2340", "#E87722"],
+  "BYU": ["#002E5D", "#FFFFFF"],
+  "Ball State": ["#BA0C2F", "#FFFFFF"],
+  "Baylor": ["#154734", "#FFB81C"],
+  "Boise State": ["#0033A0", "#D64309"],
+  "Boston College": ["#98002E", "#BC9B6A"],
+  "Bowling Green": ["#4F2C1D", "#FE5000"],
+  "Buffalo": ["#005BBB", "#FFFFFF"],
+  "California": ["#003262", "#FDB515"],
+  "Central Michigan": ["#6A0032", "#FFC82E"],
+  "Charlotte": ["#046A38", "#B9975B"],
+  "Cincinnati": ["#E00122", "#000000"],
+  "Clemson": ["#F56600", "#522D80"],
+  "Coastal Carolina": ["#006F71", "#A27752"],
+  "Colorado": ["#000000", "#CFB87C"],
+  "Colorado State": ["#1E4D2B", "#C8C372"],
+  "Delaware": ["#00539F", "#FFD200"],
+  "Duke": ["#003087", "#FFFFFF"],
+  "East Carolina": ["#592A8A", "#FDC82F"],
+  "Eastern Michigan": ["#046A38", "#FFFFFF"],
+  "Florida": ["#0021A5", "#FA4616"],
+  "Florida Atlantic": ["#003366", "#CC0000"],
+  "Florida International": ["#081E3F", "#B6862C"],
+  "Florida State": ["#782F40", "#CEB888"],
+  "Fresno State": ["#DB0032", "#002E6D"],
+  "Georgia": ["#BA0C2F", "#000000"],
+  "Georgia Southern": ["#011E41", "#A3AAAE"],
+  "Georgia State": ["#0039A6", "#C60C30"],
+  "Georgia Tech": ["#003057", "#B3A369"],
+  "Hawai'i": ["#024731", "#FFFFFF"],
+  "Houston": ["#C8102E", "#FFFFFF"],
+  "Illinois": ["#E84A27", "#13294B"],
+  "Indiana": ["#990000", "#EEEDEB"],
+  "Iowa": ["#000000", "#FFCD00"],
+  "Iowa State": ["#C8102E", "#F1BE48"],
+  "Jacksonville State": ["#CC0000", "#FFFFFF"],
+  "James Madison": ["#450084", "#CBB677"],
+  "Kansas": ["#0051BA", "#E8000D"],
+  "Kansas State": ["#512888", "#FFFFFF"],
+  "Kennesaw State": ["#FDBB30", "#0B1315"],
+  "Kent State": ["#002664", "#EAAB00"],
+  "Kentucky": ["#0033A0", "#FFFFFF"],
+  "LSU": ["#461D7C", "#FDD023"],
+  "Liberty": ["#0A254E", "#C8102E"],
+  "Louisiana": ["#CE181E", "#0A0A0A"],
+  "Louisiana Tech": ["#002F8B", "#E31B23"],
+  "Louisville": ["#AD0000", "#000000"],
+  "Marshall": ["#00B140", "#FFFFFF"],
+  "Maryland": ["#E03A3E", "#FFD520"],
+  "Massachusetts": ["#881C1C", "#FFFFFF"],
+  "Memphis": ["#003087", "#898D8D"],
+  "Miami": ["#F47321", "#005030"],
+  "Miami University": ["#C3142D", "#FFFFFF"],
+  "Michigan": ["#00274C", "#FFCB05"],
+  "Michigan State": ["#18453B", "#FFFFFF"],
+  "Middle Tennessee": ["#0066CC", "#FFFFFF"],
+  "Minnesota": ["#7A0019", "#FFCC33"],
+  "Mississippi State": ["#660000", "#FFFFFF"],
+  "Missouri": ["#F1B82D", "#000000"],
+  "Missouri State": ["#5E0009", "#FFFFFF"],
+  "NC State": ["#CC0000", "#000000"],
+  "Navy": ["#00205B", "#C5B783"],
+  "Nebraska": ["#E41C38", "#FDF2D9"],
+  "Nevada": ["#003366", "#807F84"],
+  "New Mexico": ["#BA0C2F", "#A7A8AA"],
+  "New Mexico State": ["#8C0B42", "#FFFFFF"],
+  "North Carolina": ["#7BAFD4", "#13294B"],
+  "North Dakota State": ["#0A5640", "#FFC72A"],
+  "North Texas": ["#00853E", "#000000"],
+  "Northern Illinois": ["#BA0C2F", "#000000"],
+  "Northwestern": ["#4E2A84", "#FFFFFF"],
+  "Notre Dame": ["#0C2340", "#C99700"],
+  "Ohio": ["#00694E", "#FFFFFF"],
+  "Ohio State": ["#BB0000", "#666666"],
+  "Oklahoma": ["#841617", "#FDF9D8"],
+  "Oklahoma State": ["#FF7300", "#000000"],
+  "Old Dominion": ["#003057", "#7C878E"],
+  "Ole Miss": ["#CE1126", "#14213D"],
+  "Oregon": ["#154733", "#FEE123"],
+  "Oregon State": ["#DC4405", "#000000"],
+  "Penn State": ["#041E42", "#FFFFFF"],
+  "Pittsburgh": ["#003594", "#FFB81C"],
+  "Purdue": ["#CEB888", "#000000"],
+  "Rice": ["#00205B", "#7C7E7F"],
+  "Rutgers": ["#CC0033", "#5F6A72"],
+  "SMU": ["#0033A0", "#C8102E"],
+  "Sacramento State": ["#043927", "#C4B581"],
+  "Sam Houston": ["#F76800", "#FFFFFF"],
+  "San Diego State": ["#A6192E", "#000000"],
+  "San Jose State": ["#0055A2", "#E5A823"],
+  "South Alabama": ["#00205B", "#BF0D3E"],
+  "South Carolina": ["#73000A", "#000000"],
+  "Southern Mississippi": ["#000000", "#FFAB00"],
+  "Stanford": ["#8C1515", "#FFFFFF"],
+  "Syracuse": ["#F76900", "#000E54"],
+  "TCU": ["#4D1979", "#A3A9AC"],
+  "Temple": ["#9D2235", "#FFFFFF"],
+  "Tennessee": ["#FF8200", "#FFFFFF"],
+  "Texas": ["#BF5700", "#FFFFFF"],
+  "Texas A&M": ["#500000", "#FFFFFF"],
+  "Texas State": ["#501214", "#8D734A"],
+  "Texas Tech": ["#CC0000", "#000000"],
+  "Toledo": ["#15397F", "#FFDA00"],
+  "Troy": ["#8A2432", "#B3B5B8"],
+  "Tulane": ["#006747", "#418FDE"],
+  "Tulsa": ["#002D72", "#C8102E"],
+  "UAB": ["#1E6B52", "#F4C300"],
+  "UCF": ["#000000", "#BA9B37"],
+  "UCLA": ["#2774AE", "#FFD100"],
+  "UConn": ["#000E2F", "#FFFFFF"],
+  "UL Monroe": ["#840029", "#BA9B37"],
+  "UNLV": ["#CF0A2C", "#666666"],
+  "USC": ["#990000", "#FFC72C"],
+  "USF": ["#006747", "#CFC493"],
+  "UTEP": ["#041E42", "#FF8200"],
+  "UTSA": ["#0C2340", "#F15A22"],
+  "Utah": ["#CC0000", "#FFFFFF"],
+  "Utah State": ["#0F2439", "#8A8D8F"],
+  "Vanderbilt": ["#000000", "#866D4B"],
+  "Virginia": ["#232D4B", "#F84C1E"],
+  "Virginia Tech": ["#630031", "#CF4420"],
+  "Wake Forest": ["#9E7E38", "#000000"],
+  "Washington": ["#4B2E83", "#B7A57A"],
+  "Washington State": ["#981E32", "#5E6A71"],
+  "West Virginia": ["#002855", "#EAAA00"],
+  "Western Kentucky": ["#C60C30", "#FFFFFF"],
+  "Western Michigan": ["#6C4023", "#B5A167"],
+  "Wisconsin": ["#C5050C", "#FFFFFF"],
+  "Wyoming": ["#492F24", "#FFC425"]
+};
+// a light tint of the school's primary that reads on the dark panels (>= 4.5:1 on #1a1c1f)
+function tint(hex) {
+  const n = (h) => parseInt(h, 16), rgb = [n(hex.slice(1, 3)), n(hex.slice(3, 5)), n(hex.slice(5, 7))];
+  const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const bg = lum([26, 28, 31]);
+  for (let t = 0; t <= 1; t += 0.05) { const c = rgb.map((v) => Math.round(v + (255 - v) * t)); if ((lum(c) + 0.05) / (bg + 0.05) >= 4.5) return `rgb(${c.join(",")})`; }
+  return "#ececea";
+}
+function theme(team) {
+  const c = TEAM_COLORS[team] || ["#9e1b22", "#000000"], dark = (h) => { const v = parseInt(h.slice(1), 16); return ((v >> 16) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 < 40; };
+  const lift = (h, t) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return "#" + v.map((x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0")).join(""); };
+  const c1 = dark(c[0]) ? lift(c[0], 0.22) : c[0]; // a near-black/navy primary is lifted a touch so it shows on the dark page
+  document.documentElement.style.setProperty("--c1", c1);
+  document.documentElement.style.setProperty("--c3", tint(c1));
+}
 let DATA = null, TEAM = null, TAB = "ad", THREAD = null;
 
 async function load() {
@@ -81,21 +246,34 @@ const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(T
 function render() { try { renderPage(); } catch (e) { console.error(e); fail(`Something on this page broke: ${e?.message || e}. Send Pirate a screenshot of this.`); } }
 function renderPage() {
   const { profile: p, items } = cur();
+  theme(p.team);
   const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk && i.text && !i.headline);
   $("#app").innerHTML = `
-  <header>${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}
-    <div><div class="k">TheDynasty · Coach's Office · private to you</div><h1>${esc(p.team)} ${esc(p.nickname || "")} · Coach ${esc(p.coach || "")}</h1></div>
-    <div class="rec"><b>${esc(p.record || "")}${p.rank > 0 && p.rank <= 25 ? ` · No. ${p.rank}` : ""}</b>${esc(p.stage || "")}${p.next ? ` · next: ${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : ""}</div></header>
+  <div class="topbar"></div>
+  <header><div class="strip"><span>${esc(p.team)} · Staff War Room</span><span class="wk">${esc(String(p.stage || "").replace(/^\d{4}\s*/, "").toUpperCase())}</span></div>
+    <div class="lead">${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}<div><div class="k">${p.next ? "This week" : esc(p.stage || "")}</div>
+      <h1>${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : esc(p.team)}</h1>
+      <div class="rec">${esc(p.record || "")}${p.rank > 0 && p.rank <= 25 ? ` · No. ${p.rank}` : ""} · Coach ${esc(p.coach || "")}</div></div></div></header>
+  ${tiles(p, items, recs)}
   ${DATA.teams.length > 1 ? `<div class="teams" role="group" aria-label="Offices">${DATA.teams.map((t) => `<button class="${String(t.profile.team_key) === String(TEAM) ? "on" : ""}" data-team="${esc(t.profile.team_key)}">${esc(t.profile.team)}</button>`).join("")}</div>` : ""}
   <nav class="tabs" aria-label="Office sections">
     <button class="${TAB === "ad" ? "on" : ""}" data-tab="ad">Athletic Director</button>
     <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting Phone${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
     <button class="${TAB === "plan" ? "on" : ""}" data-tab="plan">Game Plan</button></nav>
   <main>${TAB === "ad" ? adTab(p, items) : TAB === "rec" ? recTab(p, items) : planTab(p, items)}
-    <p class="note" style="margin-top:28px">Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
+    <p class="note" style="margin-top:28px">Eyes only · ${esc(p.team)} football staff. Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
   document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => { TEAM = b.dataset.team; THREAD = null; render(); }));
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; render(); }));
   document.querySelectorAll("[data-thread]").forEach((b) => (b.onclick = () => { THREAD = b.dataset.thread; render(); document.getElementById("convo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+}
+function tiles(p, items, recs) {
+  const sec = p.security || {}, col = sec.score >= 75 ? "var(--good)" : sec.score >= 55 ? "#9bd8a8" : sec.score >= 35 ? "#f0b45a" : "var(--bad)";
+  const keys = items.filter((i) => i.kind === "scout").sort((a, b) => b.at.localeCompare(a.at));
+  const nk = keys.filter((k) => k.game === keys[0]?.game).length;
+  return `<div class="tiles">
+    <button class="tile" data-tab="ad"><span class="l">Job standing</span><span class="v" style="color:${col}">${esc(sec.band || "—")}</span><span class="bar"><i style="width:${Math.max(3, sec.score || 0)}%;background:${col}"></i></span></button>
+    <button class="tile" data-tab="rec"><span class="l">Recruiting phone</span><span class="v">${recs.length} new</span><span class="s">texts since the advance</span></button>
+    <button class="tile" data-tab="plan"><span class="l">Game plan</span><span class="v">${nk ? `${nk} memo${nk > 1 ? "s" : ""}` : "—"}</span><span class="s">${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : "no game scheduled"}</span></button></div>`;
 }
 const whyBox = (w) => (w?.length ? `<div class="why"><b>From the data</b> · ${w.map(esc).join(" · ")}</div>` : "");
 
@@ -103,7 +281,7 @@ function adTab(p, items) {
   const ad = p.ad || {}, s = p.security || { score: 0, band: "", inputs: [] }, g = p.goal || {};
   const msgs = items.filter((i) => i.kind === "ad" && i.sub !== "reply" && !i.from?.role?.startsWith("You")).sort((a, b) => b.at.localeCompare(a.at));
   const latest = msgs[0], img = latest?.from?.img || ad.imgs?.[ad.mood] || ad.imgs?.neutral;
-  const col = s.score >= 75 ? "var(--good)" : s.score >= 55 ? "#3f7d4e" : s.score >= 35 ? "#b45309" : "var(--bad)";
+  const col = s.score >= 75 ? "var(--good)" : s.score >= 55 ? "#9bd8a8" : s.score >= 35 ? "#f0b45a" : "var(--bad)";
   return `<div class="grid"><div class="side">
     <div class="portrait">${img ? `<img src="${esc(img)}" alt="${esc(ad.name)}">` : ""}<div class="cap"><div class="r">Director of Athletics</div><div class="n">${esc(ad.name)}</div>${latest?.headline ? `<div class="q">“${esc(latest.headline.replace(/^["“]|["”]$/g, ""))}”</div>` : ""}</div></div>
     <div class="card"><div class="lbl">Your boss</div><div style="font:800 22px var(--head)">${esc(ad.name)} · ${esc(ad.label || "")}</div><div class="note">${esc(ad.voice || "")}</div></div>
@@ -111,7 +289,7 @@ function adTab(p, items) {
       <div class="meter"><i style="width:${Math.max(3, s.score)}%;background:${col}"></i></div><div class="note">${s.score}/100 · built only from the inputs below, every sync</div>
       ${s.inputs.map((x) => `<div class="row"><span>${esc(x.k)}</span><b class="${x.tone || ""}">${esc(x.v)}</b></div>`).join("")}</div>
     ${p.goal?.line ? `<div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
-      <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--red)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>` : ""}
+      <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--c3)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>` : ""}
   </div><div class="main"><h2>Weekly check-in</h2>
     ${msgs.length ? msgs.map((m, i) => `<article class="msg"${i ? ' style="opacity:.85"' : ""}><div class="top"><span>${esc(m.period || "Check-in")}${i ? "" : " · latest"}</span><span>${when(m.at)}</span></div>
       ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}</article>`).join("")
@@ -127,12 +305,12 @@ function recTab(p, items) {
   const sel = threads.find((t) => t.k === THREAD) || threads[0];
   const unread = (t) => t.msgs.at(-1).period === wk;
   const chg = (n) => (n > 0 ? `<b class="good">+${n}</b>` : n < 0 ? `<b class="bad">${n}</b>` : `<span class="note">—</span>`);
-  const boardCard = `<div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Your board</h2><div class="note">3★ and up with you on their list · ${esc(wk)}</div></div>
+  const boardCard = `<div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><h2>Your board</h2><div class="note">3★ and up with you on their list · ${esc(wk)}</div></div>
     ${board.length ? board.map((r) => `<div class="th" style="cursor:default">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="s">${"★".repeat(r.stars || 0)} ${esc(r.pos)} · No. ${esc(r.rank)} · ${esc(r.home)}</div>
       <div class="s">${esc(r.stage || "")} · ${String(r.stage || "").startsWith("Committed to you") ? "" : r.leading ? `<b class="good">You lead</b> · ` : `You're ${r.place}${["", "st", "nd", "rd"][r.place] || "th"} of ${r.of} · ${esc(r.leader || "")} leads · `}this week ${chg(r.change)}</div></span></div>`).join("")
       : `<div class="empty" style="padding:14px 16px">Your board fills in after the next sync.</div>`}</div>`;
   if (!threads.length) return `<div class="grid"><div class="main"><div class="card empty">No texts yet. Recruits hit your phone when something real happens on your board: a big visit, a rival closing in, a list cut, a commitment, an NIL ask, or just their Friday night highlights.</div></div><div class="side">${boardCard}</div></div>`;
-  return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Messages</h2></div>
+  return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><h2>Messages</h2></div>
     ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b>${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
     ${boardCard}</div>
   <div class="main"><div class="card" id="convo"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
@@ -145,12 +323,12 @@ function planTab(p, items) {
   const memo = (m) => `<article class="msg"><div class="top"><span>${m.kind === "review" ? "Post-game review" : "Scouting report"} · ${esc(m.opponent || "")}</span><span>${when(m.at)}</span></div>
     <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
     <h3>${esc(m.headline)}</h3><ul class="b" style="font-weight:600">${keysOf(m).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-    <details style="margin-top:12px"><summary style="cursor:pointer;font:700 13px Inter;color:var(--red);text-transform:uppercase;letter-spacing:.06em">Full ${m.kind === "review" ? "review" : "report"} (${(m.bullets || []).length} points)</summary>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font:700 13px Inter;color:var(--c3);text-transform:uppercase;letter-spacing:.06em">Full ${m.kind === "review" ? "review" : "report"} (${(m.bullets || []).length} points)</summary>
       <ul class="b" style="margin-top:10px">${(m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${whyBox(m.why)}</details></article>`;
   const scouts = items.filter((i) => i.kind === "scout").sort((a, b) => b.at.localeCompare(a.at));
   const nextKey = scouts[0]?.game, now = scouts.filter((s) => s.game === nextKey).sort((a, b) => (a.from?.role || "").localeCompare(b.from?.role || "")), reviews = items.filter((i) => i.kind === "review").sort((a, b) => b.at.localeCompare(a.at));
   const side = (m) => (/defens/i.test(m.from?.role || "") ? "Defense" : "Offense");
-  const snap = now.length ? `<div class="card" style="border-top:4px solid var(--ink)"><div class="lbl">Snapshot · keys to the game</div>
+  const snap = now.length ? `<div class="card" style="box-shadow:inset 0 3px 0 var(--c3)"><div class="lbl">Snapshot · keys to the game</div>
     ${now.map((m) => `<div style="margin-top:10px"><b style="font:800 16px var(--head);text-transform:uppercase;letter-spacing:.04em">${side(m)}</b><ul class="b">${keysOf(m).map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>`).join("")}
     ${reviews[0] ? `<div style="margin-top:10px"><b style="font:800 16px var(--head);text-transform:uppercase;letter-spacing:.04em">Last game</b><ul class="b">${keysOf(reviews[0]).map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : ""}
     <p class="note" style="margin-top:10px">Full reports below: tap "Full report" on any memo for every number.</p></div>` : "";
