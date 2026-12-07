@@ -62,7 +62,7 @@ async function site(method, path, body) {
   if (!r.ok) throw new Error(`site ${path} → ${r.status} ${(await r.text()).slice(0, 160)}`);
   return r.json();
 }
-async function claude(system, user, max = 1200) {
+async function claude(system, user, max = 4000) {
   for (let i = 1; ; i++) {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
       headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -338,7 +338,7 @@ async function main() {
         const outs = [];
         for (const [who, job] of [[DA, "DEFENSIVE scouting memo: how to stop their offense and special teams (their QB, run game split, targets, line protection, red zone, returners, kicker), using opponent_players and opponent_team_stats."],
           [OA, "OFFENSIVE scouting memo: how our offense attacks their defense (run D, pass D, who makes their tackles, pass rush by player, ball-hawks, red-zone D, penalties), plus one line on our own numbers that matters for this game (our_team_stats)."]]) {
-          const out = await claude(SYS_ANALYST, `You are ${who.name}, ${who.role}, ${team.name}.\nTASK: ${job}\n\nSHEET:\n${JSON.stringify(sheet)}`, 3000);
+          const out = await claude(SYS_ANALYST, `You are ${who.name}, ${who.role}, ${team.name}.\nTASK: ${job}\n\nSHEET:\n${JSON.stringify(sheet)}`, 8000);
           if (!out.bullets?.length) { log(`${team.name}: ${who.role} memo came back empty: ${JSON.stringify(out).slice(0, 200)}`); continue; }
           outs.push(out);
           const img = who.img && await isLive(who.img) ? who.img : null;
@@ -353,7 +353,7 @@ async function main() {
           const homeIsUs = lastG.home.team_key === tk, us = homeIsUs ? b.Home : b.Away, them = homeIsUs ? b.Away : b.Home;
           const ours = (b.Players || []).filter((p) => String(p.Team) === String(tk)).map((p) => ({ name: p.Name, stats: Object.fromEntries(Object.entries(p.Stats || {}).filter(([, v]) => v)) })).slice(0, 40);
           const g = gl(lastG), sheet = { game: g, our_team: us?.Stats, their_team: them?.Stats, our_players: ours };
-          const out = await claude(SYS_ANALYST, `You are ${OA.name}, ${OA.role}, ${team.name}.\nTASK: POST-GAME REVIEW for the head coach: what worked, what didn't, on both sides of the ball, from the box score. If we lost, a little blame-shifting toward "execution" is in character; if we won, still flag what will get us beat.\n\nSHEET:\n${JSON.stringify(sheet)}`, 3000);
+          const out = await claude(SYS_ANALYST, `You are ${OA.name}, ${OA.role}, ${team.name}.\nTASK: POST-GAME REVIEW for the head coach: what worked, what didn't, on both sides of the ball, from the box score. If we lost, a little blame-shifting toward "execution" is in character; if we won, still flag what will get us beat.\n\nSHEET:\n${JSON.stringify(sheet)}`, 8000);
           if (out.bullets?.length) {
             const img = OA.img && await isLive(OA.img) ? OA.img : null;
             const msg = await post(T, { name: `${OA.name} · ${OA.role}`, img }, `**${out.headline}**\n${out.bullets.map((x) => `• ${x}`).join("\n")}`, undefined, false);
