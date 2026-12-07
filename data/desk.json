@@ -2,6 +2,17 @@
   "_note": "Commish desk: hand-planted Around the League stories. front_* = homepage window; discord_after_period/discord_until = rides latest.json into the next advance's #headlines post.",
   "stories": [
     {
+      "id": "desk:ortega-smith-sayin",
+      "team": 832438359,
+      "kick": "Inside the Buckeyes",
+      "h": "Jeremiah Smith Reportedly Frustrated With Julian Sayin Over Short-Route Diet",
+      "d": "People close to the program say Ohio State's star receiver wants the ball downfield, and his quarterback keeps going underneath.",
+      "by": "Felix Ortega \u00b7 Buckeyes Defense Daily",
+      "link": "#beat/col-ortega-smith-sayin-2026w4",
+      "front_from": "2026-12-07T18:00:00Z",
+      "front_until": "2026-12-09T05:00:00Z"
+    },
+    {
       "id": "desk:mazeworld-formations",
       "team": 832438344,
       "kick": "Around the League",
