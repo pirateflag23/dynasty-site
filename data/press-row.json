@@ -1761,12 +1761,21 @@
    "at": "2026-12-07T15:27:39.812Z",
    "msg": "1579519770867277968",
    "text": "Word is GOTDATWEEFEE's staff thinks they can't pin down a single linebacker on your defense, and they're already calling it a statement win for Florida. Which two of Brown, Oatis and the third guy are you trotting out to answer that? Smell that Grove bonfire smoke rolling in?"
+  },
+  {
+   "key": "recap:832438332:831914039",
+   "kind": "recap",
+   "team": 832438332,
+   "period": 2095,
+   "at": "2026-12-07T22:03:46.427Z",
+   "msg": "1579619455942656014",
+   "text": "Louisville blanked SMU 23-0 on the road, and your defense finally looked like the trench-first team you pitched. Was that the real thing or just SMU being 0-3? Also, you've left my last two questions on read, so I'm asking again."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-07T21:53:26.254Z",
+ "updated": "2026-12-07T22:03:46.427Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
