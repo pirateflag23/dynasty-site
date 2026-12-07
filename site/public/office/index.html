@@ -84,7 +84,7 @@ function render() {
   ${DATA.teams.length > 1 ? `<div class="teams" role="group" aria-label="Offices">${DATA.teams.map((t) => `<button class="${String(t.profile.team_key) === String(TEAM) ? "on" : ""}" data-team="${esc(t.profile.team_key)}">${esc(t.profile.team)}</button>`).join("")}</div>` : ""}
   <nav class="tabs" aria-label="Office sections">
     <button class="${TAB === "ad" ? "on" : ""}" data-tab="ad">Athletic Director</button>
-    <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
+    <button class="${TAB === "rec" ? "on" : ""}" data-tab="rec">Recruiting Phone${recs.length ? `<span class="badge">${recs.length}</span>` : ""}</button>
     <button class="${TAB === "plan" ? "on" : ""}" data-tab="plan">Game Plan</button></nav>
   <main>${TAB === "ad" ? adTab(p, items) : TAB === "rec" ? recTab(p, items) : planTab(p, items)}
     <p class="note" style="margin-top:28px">Updated every advance. Everything here is built from your dynasty's real data; the AD, the analysts and their words are TheDynasty's.</p></main>`;
@@ -105,8 +105,8 @@ function adTab(p, items) {
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lbl">Job security</div><div style="font:800 28px var(--head);color:${col}">${esc(s.band)}</div></div>
       <div class="meter"><i style="width:${Math.max(3, s.score)}%;background:${col}"></i></div><div class="note">${s.score}/100 · built only from the inputs below, every sync</div>
       ${s.inputs.map((x) => `<div class="row"><span>${esc(x.k)}</span><b class="${x.tone || ""}">${esc(x.v)}</b></div>`).join("")}</div>
-    <div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
-      <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--red)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>
+    ${p.goal?.line ? `<div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
+      <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--red)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>` : ""}
   </div><div class="main"><h2>Weekly check-in</h2>
     ${msgs.length ? msgs.map((m, i) => `<article class="msg"${i ? ' style="opacity:.85"' : ""}><div class="top"><span>${esc(m.period || "Check-in")}${i ? "" : " · latest"}</span><span>${when(m.at)}</span></div>
       ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}</article>`).join("")
@@ -115,20 +115,23 @@ function adTab(p, items) {
 }
 
 function recTab(p, items) {
-  const board = p.board || [], wk = p.stage || "";
-  const stories = items.filter((i) => i.kind === "recruit" && i.headline).sort((a, b) => b.at.localeCompare(a.at));
-  const now = stories.filter((s) => s.period === wk), older = stories.filter((s) => s.period !== wk).slice(0, 8);
-  const story = (m) => `<article class="msg"><div class="top"><span>${esc(m.period || "")}</span><span>${when(m.at)}</span></div>
-    <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
-    <h3>${esc(m.headline)}</h3><p>${esc(m.text)}</p>${m.quote ? `<p style="margin-top:8px;font-style:italic">“${esc(String(m.quote).replace(/^["“]|["”]$/g, ""))}”</p>` : ""}${whyBox(m.why)}</article>`;
+  const wk = p.stage || "", recs = p.recruits || {}, board = (p.board || []).filter((r) => (r.stars || 0) >= 3);
+  const texts = items.filter((i) => i.kind === "recruit" && i.text && !i.headline && (recs[i.thread]?.stars ?? 3) >= 3);
+  const threads = Object.entries(recs).map(([k, r]) => ({ k, r, msgs: texts.filter((i) => i.thread === k).sort((a, b) => a.at.localeCompare(b.at)) }))
+    .filter((t) => t.msgs.length).sort((a, b) => b.msgs.at(-1).at.localeCompare(a.msgs.at(-1).at));
+  const sel = threads.find((t) => t.k === THREAD) || threads[0];
+  const unread = (t) => t.msgs.at(-1).period === wk;
   const chg = (n) => (n > 0 ? `<b class="good">+${n}</b>` : n < 0 ? `<b class="bad">${n}</b>` : `<span class="note">—</span>`);
-  return `<div class="grid"><div class="main"><h2>This week on your board</h2>
-    ${now.length ? now.map(story).join("") : `<div class="card empty">Nothing big moved on your board this advance. Stories show up when the game data does: a big jump, a rival closing in, a lead slipping, a dealbreaker problem.</div>`}
-    ${older.length ? `<h2 style="margin-top:12px">Earlier</h2>${older.map(story).join("")}` : ""}</div>
-  <div class="side"><div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Your board</h2><div class="note">${board.length} recruits with you in their top schools · ${esc(wk)}</div></div>
+  const boardCard = `<div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Your board</h2><div class="note">3★ and up with you on their list · ${esc(wk)}</div></div>
     ${board.length ? board.map((r) => `<div class="th" style="cursor:default">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="s">${"★".repeat(r.stars || 0)} ${esc(r.pos)} · No. ${esc(r.rank)} · ${esc(r.home)}</div>
-      <div class="s">${r.leading ? `<b class="good">You lead</b>` : `You're ${r.place}${["", "st", "nd", "rd"][r.place] || "th"} of ${r.of} · ${esc(r.leader || "")} leads`} · this week ${chg(r.change)} · Dealbreaker: ${esc(r.dealbreaker || "—")}</div></span></div>`).join("")
-      : `<div class="empty" style="padding:14px 16px">Your board fills in after the next sync.</div>`}</div></div></div>`;
+      <div class="s">${esc(r.stage || "")} · ${String(r.stage || "").startsWith("Committed to you") ? "" : r.leading ? `<b class="good">You lead</b> · ` : `You're ${r.place}${["", "st", "nd", "rd"][r.place] || "th"} of ${r.of} · ${esc(r.leader || "")} leads · `}this week ${chg(r.change)}</div></span></div>`).join("")
+      : `<div class="empty" style="padding:14px 16px">Your board fills in after the next sync.</div>`}</div>`;
+  if (!threads.length) return `<div class="grid"><div class="main"><div class="card empty">No texts yet. Recruits hit your phone when something real happens on your board: a big visit, a rival closing in, a list cut, a commitment, an NIL ask, or just their Friday night highlights.</div></div><div class="side">${boardCard}</div></div>`;
+  return `<div class="grid"><div class="side"><div class="card threads"><div style="padding:14px 16px;border-bottom:1px solid #eee"><h2>Messages</h2></div>
+    ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b>${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
+    ${boardCard}</div>
+  <div class="main"><div class="card"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${esc(sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
+    <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="note" style="text-align:center;margin-top:6px">${esc(m.period || "")} · ${when(m.at)}</div><div class="bub">${esc(m.text)}</div>${m.why ? `<div class="note" style="margin-left:6px">From the data: ${m.why.map(esc).join(" · ")}</div>` : ""}`).join("")}</div></div></div></div>`;
 }
 
 function planTab(p, items) {

@@ -131,7 +131,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: node .github/workflows/scripts/press-row.mjs || echo "press row step failed, continuing"
-      - name: "Coach's Office (trial) - AD check-in, recruiting report, game plan on /office pages + one #office alert per advance"
+      - name: "Coach's Office (trial) - AD check-in, recruiting phone, game plan on /office pages + one #office alert per advance"
         if: ${{ hashFiles('discord.config.json') != '' }}
         env:
           DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
