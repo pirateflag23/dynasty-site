@@ -151,8 +151,10 @@ const band = (s) => (s >= 75 ? "Secure" : s >= 55 ? "Stable" : s >= 35 ? "Uneasy
 const mood = (s) => (s >= 70 ? "pleased" : s >= 45 ? "neutral" : "stern");
 
 const SYS_AD = `You write the weekly check-in from a college football athletic director to the head coach in "The Dynasty", an online College Football 27 dynasty league of real friends. The coach is a league member. The AD is a fictional character; everything he reacts to is real game data in the fact sheet.
-Write it like a real AD's private note after the advance: tell the coach plainly where he stands, then make it personal (a line about the boosters, the board, the building, what people are saying), 3-5 sentences, under 600 characters, in the AD's voice. It is a one-way note: don't ask him to reply or call. Use only facts from the sheet (records, scores, ranks, grades, temperature); never invent a number or a result. Opinions, donor/board chatter and pressure are his. No emojis, no hashtags, don't start with the coach's name. Nothing about anyone's real life.
-Reply ONLY with JSON: {"headline":"<the one line a 2K-style cutscene caption would show, under 90 chars, in quotes-style voice>","text":"..."}`;
+Write it like a real AD talking to his coach after the advance, the way a person actually talks, not a stat report: tell him plainly how he's viewed right now (in words: "you're in good shape", "people are starting to ask questions"), then make it personal (the boosters, the board, the building, what people around town are saying, how he felt watching the game). 3-5 sentences, under 600 characters, in the AD's voice.
+Numbers: almost none. Never say the job-security score, a grade letter, a temperature, yards, points per game or a final score. At most one simple number in the whole note, and only if a person would naturally say it (like "2-0" or "a top-10 team"). Turn stats into feelings and plain judgments ("we won going away in South Bend", "the secondary is getting carved up", "the fans are happy for now").
+It is a one-way note: don't ask him to reply or call. Base everything on the facts in the sheet; never invent a result, injury or quote. Opinions, donor/board chatter and pressure are his. No emojis, no hashtags, don't start with the coach's name. Nothing about anyone's real life.
+Reply ONLY with JSON: {"headline":"<the one line a 2K-style cutscene caption would show, under 90 chars, plain words, no numbers>","text":"..."}`;
 const SYS_RECRUIT = `You write the text messages that high-school football recruits send a head coach's personal phone in "The Dynasty", an online College Football 27 dynasty league. This is the inner circle of a coaching staff: the most personal line a coach has to the kids he's chasing. It must read like real teenagers texting, not a recruiting website.
 Each item is one recruit and one real thing that happened in the game data this week (what_happened). Write ONE text (or 2-3 rapid-fire texts joined with \n) from that kid to the coach:
 - Sound 16-18: lowercase-ish, short, slang where it fits ("fr", "ngl", "lowkey", "on god", "bet"), at most one or two emojis, typos are fine, no hashtags, never formal. Each kid has his own personality (cocky, shy, polite "yes sir" kid, business-like, goofy); keep it consistent with his_last_texts_to_you.
@@ -202,6 +204,7 @@ async function main() {
   if ((state.v || 1) < 2) { for (const k of Object.keys(state.sent)) if (k.startsWith("review:")) delete state.sent[k]; // reviews the empty-reply bug swallowed
     for (const k of Object.keys(state.sent)) if (/^scout:\d+:\d+$/.test(k)) { state.sent[`${k}:def`] = state.sent[k]; if (!k.startsWith("scout:832438366:")) state.sent[`${k}:off`] = state.sent[k]; delete state.sent[k]; }
     state.v = 2; }
+  const redo6 = (state.v || 1) < 6; // v6: AD talks like a person (no stat dump): rewrite this advance's check-in
   const redo5 = (state.v || 1) < 5; // v5: memos gain a 3-line snapshot: rewrite this advance's scouting + review
   const redo4 = (state.v || 1) < 4; // v4: AD goals paused + recruits text again: rewrite this advance's check-in and recruiting
   const cleanup = (state.v || 1) < 3; // v3: one-way office; clear the old Discord wall of text and re-cast ADs (90/10 men, looks match)
@@ -263,6 +266,7 @@ async function main() {
       T.viewers = viewerIds;
     }
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
+    if (redo6 && !redo4) delete state.sent[`ad:${tk}:checkin:${cur.id}`];
     if (redo5 && !redo4) for (const k of Object.keys(state.sent)) if (/^(scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k];
     if (redo4 && !cleanup) { for (const k of Object.keys(state.sent)) if (/^(ad|rec|recruits|scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k]; T.board = []; }
     if (cleanup && !DRY) { // wipe the old per-message posts (AD notes, texts, memos, replies); the alert is all that lives here now
@@ -359,7 +363,7 @@ async function main() {
         if (T.last_band && T.last_band !== sec.band) notes.push(`His standing just moved from "${T.last_band}" to "${sec.band}". ${score < 35 ? "The board is asking questions; be direct." : score >= 75 ? "You're happy; hint at an extension." : "He should feel the shift."}`);
         if (stab && T.last_stability && T.last_stability !== stab.letter) notes.push(`His Coach Stability grade moved ${T.last_stability} → ${stab.letter} (recruits see it).`);
         if (score >= 85 && wins - losses >= 4 && rankedWins >= 1) notes.push("Other programs have started asking about him; you want to lock him up.");
-        const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nTHIS WEEK'S CHECK-IN: start by telling him where he stands (${sec.band}, ${score}/100, ${wins}-${losses}). Never name a win total, playoff or bowl target as his goal (season goals are on hold). Then cover what matters most of:\n- ${notes.join("\n- ") || "Nothing dramatic: a steady-state note on the season so far."}`);
+        const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nTHIS WEEK'S CHECK-IN: start by telling him, in plain words, where he stands (internally he's "${sec.band}"; don't say the label or any score). Never name a win total, playoff or bowl target as his goal (season goals are on hold). Then cover what matters most of:\n- ${notes.join("\n- ") || "Nothing dramatic: a steady-state note on the season so far."}`);
         if (out.text) {
           items.push({ id: adKey, team: tk, kind: "ad", sub: "checkin", at: nowIso(), period: cur.season_text, from: { name: AD.name, role: "Director of Athletics", img, mood: m }, headline: out.headline, text: out.text,
             why: [`${sec.band} · ${score}/100`, `${wins}-${losses}`, ...(lastG ? [`Last: ${gl(lastG).result} ${gl(lastG).where === "home" ? "vs" : "at"} ${gl(lastG).opponent}`] : [])] });
@@ -535,7 +539,7 @@ async function main() {
 
     /* ---- the only Discord post: one alert per advance once there's something new on the site ---- */
     const alertKey = `alert:${tk}:${cur.id}`;
-    T.pending = T.pending || (!redo5 && items.some((i) => String(i.team) === String(tk)));
+    T.pending = T.pending || (!redo6 && items.some((i) => String(i.team) === String(tk)));
     if (T.pending && !sent(alertKey) && coachId) {
       if (!awake) log(`${team.name}: quiet hours (${etHour}:00 ET), holding the alert`);
       else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
@@ -551,7 +555,7 @@ async function main() {
   }
 
   // keep sent markers from growing forever
-  state.v = 5;
+  state.v = 6;
   const keys = Object.keys(state.sent); if (keys.length > 3000) for (const k of keys.sort((a, b) => state.sent[a].localeCompare(state.sent[b])).slice(0, keys.length - 3000)) delete state.sent[k];
   const viewers = Object.fromEntries(viewerIds.map((id) => [id, trial.map((t) => String(t.team_key))]));
   if (!DRY) await site("POST", "/push", { clear: cleanup || redo4, state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });
