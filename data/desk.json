@@ -1,0 +1,17 @@
+{
+  "_note": "Commish desk: hand-planted Around the League stories. front_* = homepage window; discord_after_period/discord_until = rides latest.json into the next advance's #headlines post.",
+  "stories": [
+    {
+      "id": "desk:mazeworld-formations",
+      "team": 832438344,
+      "kick": "Around the League",
+      "h": "Missouri Coach MazeWorld promises to undermine fair play and sportsmanship until all the formations he doesn't like are banned",
+      "d": "The Missouri coach has made it clear he isn't letting this one go. Until the formations he can't stand are off the board, opponents should expect every week to come with a protest attached.",
+      "by": "TD Wire",
+      "front_from": "2026-12-07T01:00:00Z",
+      "front_until": "2026-12-10T05:00:00Z",
+      "discord_after_period": 2095,
+      "discord_until": "2026-12-12T22:00:00Z"
+    }
+  ]
+}

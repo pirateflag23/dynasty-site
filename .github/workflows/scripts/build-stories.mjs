@@ -762,6 +762,13 @@ async function main() {
   const gameStories = gamesOut.filter((s) => s.keep).map(({ keep, ...s }) => s).sort((a, b) => b.score - a.score)
     .filter((s) => { const k = s.kind.split(":")[0]; used[k] = (used[k] || 0) + 1; return !CAPS[k] || used[k] <= CAPS[k]; })
     .map((s) => ({ ...s, h: capH(s.h) })).slice(0, 30);
+  // commish desk (data/desk.json): a hand-planted story rides latest.json (and so the #headlines post) after its advance
+  const deskNow = Date.now();
+  for (const x of ((await readJson("data/desk.json", {})).stories || []).reverse()) {
+    if (!(cur.id > (x.discord_after_period ?? -1)) || !x.discord_until || deskNow >= Date.parse(x.discord_until)) continue;
+    const { front_from, front_until, discord_after_period, discord_until, ...st } = x;
+    gameStories.unshift({ cat: "game", kind: "desk", user: true, score: 999, rumor: false, ...st });
+  }
   const recStories = recruiting.sort((a, b) => b.score - a.score).map((s) => ({ ...s, h: capH(s.h) })).slice(0, 40);
 
   const out = { sig, league_id: LID, period: cur, week: latestWeek, generated_at: new Date().toISOString(), snaps: snapIds, recruiting: recStories, games: gameStories, portal: portalStories, ...outlook };

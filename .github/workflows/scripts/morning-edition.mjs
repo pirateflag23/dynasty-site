@@ -138,7 +138,10 @@ async function compose(LID, DIR, latest, morning, state) {
     perTeam[s.team] = 1; beats++; return true;
   });
   const fresh = morning?.date === TODAY || (morning?.date && ageH(morning.generated_at) < 30) ? morning.stories : [];
-  const lineup = [...fresh, ...pickd.filter((s) => !fresh.some((f) => f.id === s.id))].slice(0, SLOTS).map(({ _at, _base, ...s }) => s);
+  // commish desk (data/desk.json): hand-planted stories pinned to the top inside their front_from/front_until window
+  const desk = ((await readJson("data/desk.json", {})).stories || []).filter((x) => (!x.front_from || now >= Date.parse(x.front_from)) && x.front_until && now < Date.parse(x.front_until))
+    .map(({ front_from, front_until, discord_after_period, discord_until, ...x }) => ({ cat: "feature", kind: "desk", user: true, score: 999, rumor: false, ...x }));
+  const lineup = [...desk, ...fresh.filter((f) => !desk.some((x) => x.id === f.id)), ...pickd.filter((s) => !desk.some((x) => x.id === s.id)).filter((s) => !fresh.some((f) => f.id === s.id))].slice(0, SLOTS).map(({ _at, _base, ...s }) => s);
   return { date: TODAY, league_id: LID, period: latest.period, week: latest.week, generated_at: new Date().toISOString(), stories: lineup };
 }
 
