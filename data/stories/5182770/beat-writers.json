@@ -495,7 +495,8 @@
    "since": "2026 Wk 3",
    "notes": [
     "2026 Wk 3: Coach is a 1-1 homer-friendly rookie; push him on turnovers and Robinson's snaps, and keep Texas comparisons flowing.",
-    "2026 Wk 3: TEXANOLE__: 1-1 rookie homer, quote-friendly but short on visits; watch turnovers, QB snap counts, and keep Texas comparisons coming."
+    "2026 Wk 3: TEXANOLE__: 1-1 rookie homer, quote-friendly but short on visits; watch turnovers, QB snap counts, and keep Texas comparisons coming.",
+    "2026 Wk 4: Texanole is a 2-1 homer who wins ugly; hammer turnovers, Mateer's picks, and Robinson's touches every week and keep Texas comparisons coming."
    ]
   }
  },
@@ -623,7 +624,8 @@
   "beat:g:831914550:832438394",
   "beat:g:831914437:832438308",
   "beat:g:831914437:832438281",
-  "beat:g:831914565:832438274"
+  "beat:g:831914565:832438274",
+  "beat:g:831914565:832438360"
  ],
  "current": {
   "832438274": {
@@ -854,7 +856,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-07T04:30:04.499Z",
+ "updated": "2026-12-07T04:33:35.202Z",
  "start": {
   "season": 2026,
   "week": 1
