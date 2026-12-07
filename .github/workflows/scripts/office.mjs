@@ -151,7 +151,7 @@ const band = (s) => (s >= 75 ? "Secure" : s >= 55 ? "Stable" : s >= 35 ? "Uneasy
 const mood = (s) => (s >= 70 ? "pleased" : s >= 45 ? "neutral" : "stern");
 
 const SYS_AD = `You write the weekly check-in from a college football athletic director to the head coach in "The Dynasty", an online College Football 27 dynasty league of real friends. The coach is a league member. The AD is a fictional character; everything he reacts to is real game data in the fact sheet.
-Write it like a real AD talking to his coach after the advance, the way a person actually talks, not a stat report: tell him plainly how he's viewed right now (in words: "you're in good shape", "people are starting to ask questions"), then make it personal (the boosters, the board, the building, what people around town are saying, how he felt watching the game). 3-5 sentences, under 600 characters, in the AD's voice.
+Write it like a real AD talking to his coach after the advance, the way a person actually talks, not a stat report: tell him plainly how he's viewed right now (in words: "you're in good shape", "people are starting to ask questions"), then make it personal (the boosters, the board, the building, what people around town are saying, how he felt watching the game). 4-6 sentences, under 750 characters, in the AD's voice. Football first, then recruiting: an AD cares as much about the class coming in as Saturday's score.
 Numbers: almost none. Never say the job-security score, a grade letter, a temperature, yards, points per game or a final score. At most one simple number in the whole note, and only if a person would naturally say it (like "2-0" or "a top-10 team"). Turn stats into feelings and plain judgments ("we won going away in South Bend", "the secondary is getting carved up", "the fans are happy for now").
 It is a one-way note: don't ask him to reply or call. Base everything on the facts in the sheet; never invent a result, injury or quote. Opinions, donor/board chatter and pressure are his. No emojis, no hashtags, don't start with the coach's name. Nothing about anyone's real life.
 Reply ONLY with JSON: {"headline":"<the one line a 2K-style cutscene caption would show, under 90 chars, plain words, no numbers>","text":"..."}`;
@@ -204,6 +204,7 @@ async function main() {
   if ((state.v || 1) < 2) { for (const k of Object.keys(state.sent)) if (k.startsWith("review:")) delete state.sent[k]; // reviews the empty-reply bug swallowed
     for (const k of Object.keys(state.sent)) if (/^scout:\d+:\d+$/.test(k)) { state.sent[`${k}:def`] = state.sent[k]; if (!k.startsWith("scout:832438366:")) state.sent[`${k}:off`] = state.sent[k]; delete state.sent[k]; }
     state.v = 2; }
+  const redo7 = (state.v || 1) < 7; // v7: AD talks recruiting too: rewrite this advance's check-in
   const redo6 = (state.v || 1) < 6; // v6: AD talks like a person (no stat dump): rewrite this advance's check-in
   const redo5 = (state.v || 1) < 5; // v5: memos gain a 3-line snapshot: rewrite this advance's scouting + review
   const redo4 = (state.v || 1) < 4; // v4: AD goals paused + recruits text again: rewrite this advance's check-in and recruiting
@@ -241,6 +242,8 @@ async function main() {
 
   const etHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
   const awake = etHour >= O.send_hours_et[0] && etHour < O.send_hours_et[1];
+  const classesRes = await api("/recruits/classes").catch(() => ({ data: [] }));
+  const nilRankOf = new Map([...(teamStats.data || [])].sort((a, b) => (b.nil_spend?.total || 0) - (a.nil_spend?.total || 0)).map((t, i) => [t.team_key, i + 1]));
   const [recruitsRes, influence, rosters, styleRes, proRes] = await Promise.all([
     api("/recruits?type=recruits").catch(() => ({ data: [] })), readJson(`data/stories/${LID}/influence.json`, null), readJson("data/rosters-all.json", { fields: [], players: [] }),
     api("/school-grades/playing-style").catch(() => ({ data: [] })), api("/school-grades/pro-potential").catch(() => ({ data: [] }))]);
@@ -266,7 +269,7 @@ async function main() {
       T.viewers = viewerIds;
     }
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
-    if (redo6 && !redo4) delete state.sent[`ad:${tk}:checkin:${cur.id}`];
+    if (redo7 && !redo4) delete state.sent[`ad:${tk}:checkin:${cur.id}`];
     if (redo5 && !redo4) for (const k of Object.keys(state.sent)) if (/^(scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k];
     if (redo4 && !cleanup) { for (const k of Object.keys(state.sent)) if (/^(ad|rec|recruits|scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k]; T.board = []; }
     if (cleanup && !DRY) { // wipe the old per-message posts (AD notes, texts, memos, replies); the alert is all that lives here now
@@ -344,7 +347,22 @@ async function main() {
       ...(prest ? [{ k: "Coach Prestige grade", v: `${prest.letter} · ${prest.rank}th`, tone: "" }] : []),
       ...(contender ? [{ k: "Championship Contender", v: `${contender.letter} · ${contender.rank}th`, tone: "" }] : []),
       ...(trad ? [{ k: "Program Tradition", v: `${trad.letter} · ${trad.rank}th`, tone: LETTER[trad.letter] <= 5 ? "bad" : "" }] : [])] };
-    const adFacts = { school: team.name, coach: coachOf(tk), stage: cur.season_text, record: team.record, rank: team.rank > 0 && team.rank <= 25 ? team.rank : null, prestige_stars: team.prestige_stars,
+    // recruiting picture for the AD (plain-word material: class standing, who we lead, who we're losing, NIL)
+    const recruitingPicture = (() => {
+      const tid_ = idOf.get(tk), cls = (classesRes.data || []).find((c) => String(c.team_key) === String(tk));
+      const mine = (recruitsRes.data || []).filter((r) => r.stars >= 3 && !r.transfer && (r.top_schools || []).some((x) => x.team_id === tid_));
+      const committed = (recruitsRes.data || []).filter((r) => r.committed && r.school?.team_id === tid_ && !r.transfer);
+      const open_ = mine.filter((r) => !r.committed), leading = open_.filter((r) => r.top_schools?.[0]?.team_id === tid_);
+      const top = [...open_].sort((a, b) => a.national_rank - b.national_rank).slice(0, 4).map((r) => ({ recruit: `${r.first_name} ${r.last_name}`, stars: r.stars, position: r.position,
+        we_lead: r.top_schools?.[0]?.team_id === tid_, leader: r.top_schools?.[0]?.name, schools_chasing: (r.top_schools || []).length }));
+      return { class_national_rank: cls?.rank ?? null, class_conference_rank: cls?.conference_rank ?? null, commits: cls?.commits || { total: committed.length },
+        best_commits: committed.sort((a, b) => b.stars - a.stars || a.national_rank - b.national_rank).slice(0, 3).map((r) => `${r.stars}-star ${r.position} ${r.first_name} ${r.last_name}`),
+        uncommitted_3star_plus_targets: open_.length, targets_we_lead: leading.length, biggest_targets: top,
+        nil_spending_rank_nationally: nilRankOf.get(tk) || null, program_prestige_stars: team.prestige_stars,
+        prestige_change_since_last_season: T.prestige?.season !== undefined && T.prestige.season !== cur.season ? (team.prestige_stars - T.prestige.stars) : null };
+    })();
+    if (!T.prestige || T.prestige.season !== cur.season) T.prestige = { season: cur.season, stars: team.prestige_stars };
+    const adFacts = { school: team.name, recruiting: recruitingPicture, coach: coachOf(tk), stage: cur.season_text, record: team.record, rank: team.rank > 0 && team.rank <= 25 ? team.rank : null, prestige_stars: team.prestige_stars,
       job_security: `${score}/100 (${sec.band})`, last_game: lastG ? gl(lastG) : null, next_game: nextG ? gl(nextG) : null,
       fan_temperature: tmp ? `${tmp.temp}° ${tmp.band}: ${tmp.mood}` : null, grades: { coach_stability: stab, coach_prestige: prest, championship_contender: contender, program_tradition: trad },
       team_stats: (() => { const s = ts.get(tk)?.stats || {}; return { points_per_game: s.OffPointsPerGame, points_allowed_per_game: s.DefPointsPerGame, pass_yards_allowed_per_game: s.DefPassYardsPerGame, turnover_margin: s.TurnoverDiff }; })() };
@@ -362,6 +380,7 @@ async function main() {
           if (g.rivalry || (ot.rank > 0 && ot.rank <= 25)) notes.push(`Next: ${g.where === "home" ? "vs" : "at"} ${g.opponent}${g.rivalry ? `, the ${g.rivalry}` : ""}. Say what it means.`); }
         if (T.last_band && T.last_band !== sec.band) notes.push(`His standing just moved from "${T.last_band}" to "${sec.band}". ${score < 35 ? "The board is asking questions; be direct." : score >= 75 ? "You're happy; hint at an extension." : "He should feel the shift."}`);
         if (stab && T.last_stability && T.last_stability !== stab.letter) notes.push(`His Coach Stability grade moved ${T.last_stability} → ${stab.letter} (recruits see it).`);
+        notes.push("Recruiting, always (a sentence or two, in his words): how the class is shaping up for a program like this, the big targets we're winning or losing and to whom, and whether we're spending like we mean it. Name a recruit or a rival school if it helps; no numbers beyond a natural \"top-10 class\" or \"a five-star\".");
         if (score >= 85 && wins - losses >= 4 && rankedWins >= 1) notes.push("Other programs have started asking about him; you want to lock him up.");
         const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nTHIS WEEK'S CHECK-IN: start by telling him, in plain words, where he stands (internally he's "${sec.band}"; don't say the label or any score). Never name a win total, playoff or bowl target as his goal (season goals are on hold). Then cover what matters most of:\n- ${notes.join("\n- ") || "Nothing dramatic: a steady-state note on the season so far."}`);
         if (out.text) {
@@ -539,7 +558,7 @@ async function main() {
 
     /* ---- the only Discord post: one alert per advance once there's something new on the site ---- */
     const alertKey = `alert:${tk}:${cur.id}`;
-    T.pending = T.pending || (!redo6 && items.some((i) => String(i.team) === String(tk)));
+    T.pending = T.pending || (!redo7 && items.some((i) => String(i.team) === String(tk)));
     if (T.pending && !sent(alertKey) && coachId) {
       if (!awake) log(`${team.name}: quiet hours (${etHour}:00 ET), holding the alert`);
       else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
@@ -555,7 +574,7 @@ async function main() {
   }
 
   // keep sent markers from growing forever
-  state.v = 6;
+  state.v = 7;
   const keys = Object.keys(state.sent); if (keys.length > 3000) for (const k of keys.sort((a, b) => state.sent[a].localeCompare(state.sent[b])).slice(0, keys.length - 3000)) delete state.sent[k];
   const viewers = Object.fromEntries(viewerIds.map((id) => [id, trial.map((t) => String(t.team_key))]));
   if (!DRY) await site("POST", "/push", { clear: cleanup || redo4, state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });
