@@ -210,6 +210,11 @@ async function main() {
   const redo4 = (state.v || 1) < 4; // v4: AD goals paused + recruits text again: rewrite this advance's check-in and recruiting
   const cleanup = (state.v || 1) < 3; // v3: one-way office; clear the old Discord wall of text and re-cast ADs (90/10 men, looks match)
   const sent = (k) => !!state.sent[k], mark = (k) => (state.sent[k] = nowIso());
+  // The game's period text ("2026 Wk 4") counts from Week 0's slot; the schedule's displayed_week is what the game shows
+  // and what the main site uses, so the office header goes by the week being played now.
+  const weekLabelNow = (() => { const open = (schedule.data || []).filter((g) => !g.played); if (!open.length) return cur.season_text;
+    const w = Math.min(...open.map((g) => g.week)), g = open.find((x) => x.week === w); if (g.bowl_name) return g.bowl_name;
+    const d = String(g.displayed_week ?? "").trim(); return /^\d+$/.test(d) ? `Week ${d}` : d || cur.season_text; })();
   const items = [], profiles = {};
 
   /* ---- Discord: hidden category, one channel per trial team, visible only to the trial viewers ---- */
@@ -593,7 +598,7 @@ async function main() {
       else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
     }
 
-    profiles[tk] = { team_key: String(tk), team: team.name, nickname: team.nickname, coach: coachOf(tk), coach_id: coachId, channel: T.channel, record: team.record, rank: team.rank, stage: cur.season_text,
+    profiles[tk] = { team_key: String(tk), team: team.name, nickname: team.nickname, coach: coachOf(tk), coach_id: coachId, channel: T.channel, record: team.record, rank: team.rank, stage: cur.season_text, week_label: weekLabelNow,
       ad: { name: AD.name, label: AD.label, voice: AD.voice, woman: !!AD.woman, imgs: Object.fromEntries(Object.entries(AD.imgs).map(([k, v]) => [k, imgUrl(v)])), mood: mood(score) },
       analysts: T.analysts.map((a) => ({ id: a.id, name: a.name, role: a.role, img: a.img ? imgUrl(a.img) : null })),
       recruits: Object.fromEntries(Object.entries(T.recruits || {}).map(([k, v]) => [k, { ...v, img: v.img ? imgUrl(v.img) : null }])),
