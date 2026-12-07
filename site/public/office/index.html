@@ -67,15 +67,19 @@ let DATA = null, TEAM = null, TAB = "ad", THREAD = null;
 
 async function load() {
   if (!key) return fail("Open your office from the link TD posts in your private #office channel on Discord.");
-  const r = await fetch(`/api/office?k=${encodeURIComponent(key)}`).catch(() => null);
-  const j = r ? await r.json().catch(() => null) : null;
-  if (!r || !r.ok) return fail(j?.error || "Couldn't open your office right now.");
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  let r = null, j = null;
+  try { r = await fetch(`/api/office?k=${encodeURIComponent(key)}`, { signal: ctl.signal, cache: "no-store" }); j = await r.json().catch(() => null); }
+  catch (e) { return fail(e?.name === "AbortError" ? "The office took too long to answer. Pull down to reload." : "Couldn't reach your office right now. Pull down to reload."); }
+  finally { clearTimeout(t); }
+  if (!r.ok || !j?.teams) return fail(j?.error || `Couldn't open your office right now (${r.status}).`);
   DATA = j; TEAM = TEAM || j.home; render();
 }
 function fail(m) { $("#app").innerHTML = `<div id="err"><h2>Coach's Office</h2><p>${esc(m)}</p></div>`; }
 const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(TEAM)) || DATA.teams[0];
 
-function render() {
+function render() { try { renderPage(); } catch (e) { console.error(e); fail(`Something on this page broke: ${e?.message || e}. Send Pirate a screenshot of this.`); } }
+function renderPage() {
   const { profile: p, items } = cur();
   const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk && i.text && !i.headline);
   $("#app").innerHTML = `
@@ -137,7 +141,7 @@ function recTab(p, items) {
 
 function planTab(p, items) {
   // snapshot lines: the analyst's own "keys", or (older memos) the first clause of his first bullets
-  const keysOf = (m) => (m.keys?.length ? m.keys.filter((k) => String(k).trim().length > 3) : (m.bullets || []).slice(0, 3).map((x) => { const c = String(x).split(/(?<=[a-z0-9)%][.;:])\s|\s[—–]\s/)[0].replace(/[.;:]$/, ""); // never split after an initial like "D." return c.length > 110 ? c.slice(0, 107).replace(/\s\S*$/, "") + "…" : c; }));
+  const keysOf = (m) => (m.keys?.length ? m.keys.filter((k) => String(k).trim().length > 3) : (m.bullets || []).slice(0, 3).map((x) => { const c = String(x).split(/(?<=[a-z0-9)%][.;:])\s|\s[—–]\s/)[0].replace(/[.;:]$/, ""); return c.length > 110 ? c.slice(0, 107).replace(/\s\S*$/, "") + "…" : c; }));
   const memo = (m) => `<article class="msg"><div class="top"><span>${m.kind === "review" ? "Post-game review" : "Scouting report"} · ${esc(m.opponent || "")}</span><span>${when(m.at)}</span></div>
     <div class="who" style="margin-top:8px">${m.from?.img ? `<img src="${esc(m.from.img)}" alt="">` : ""}<div><b>${esc(m.from?.name)}</b><div class="note">${esc(m.from?.role)}</div></div></div>
     <h3>${esc(m.headline)}</h3><ul class="b" style="font-weight:600">${keysOf(m).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
@@ -157,7 +161,7 @@ function planTab(p, items) {
     <div class="side"><div class="card"><div class="lbl">Your analysts</div>${(p.analysts || []).map((a) => `<div class="who" style="margin-top:12px">${a.img ? `<img src="${esc(a.img)}" alt="">` : ""}<div><b>${esc(a.name)}</b><div class="note">${esc(a.role)}</div></div></div>`).join("")}
       <p class="note" style="margin-top:12px">Every number in their memos is from your dynasty: team stats, player stats and box scores.</p></div></div></div>`;
 }
-load();
+load().catch((e) => fail(`Something broke loading your office: ${e?.message || e}`));
 </script>
 </body>
 </html>
