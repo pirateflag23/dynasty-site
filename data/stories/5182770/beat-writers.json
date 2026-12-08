@@ -332,7 +332,8 @@
    "notes": [
     "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI.",
     "2026 Wk 3: Frame PSUSNOOP as an expensive top-eight asset; 1-0 start, ROI still unproven. Demand a quality-opponent test before calling it a return.",
-    "2026 Wk 3: PSUSNOOP's top-eight asset is efficient on paper but leaks turnovers; the Ole Miss loss proved ROI is still unproven."
+    "2026 Wk 3: PSUSNOOP's top-eight asset is efficient on paper but leaks turnovers; the Ole Miss loss proved ROI is still unproven.",
+    "2026 Wk 4: PSUSNOOP is an expensive top-eight asset with unproven ROI; the Indiana loss makes the quality-opponent test non-negotiable going forward."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -373,7 +374,8 @@
    "notes": [
     "2026 Wk 1: First column on LOCKDOWN. Hyped on the 89 defense and the brutal schedule. Predicted 10-3, with losses at LSU, Ohio State and Oregon. Watch Alabama in Week 2.",
     "2026 Wk 2: LOCKDOWN's Indiana is legit: 89 defense real, went 2-0 with Alabama win; still skeptical of offense, watch LSU/OSU/Oregon, raised prediction to 11-2.",
-    "2026 Wk 3: LOCKDOWN wins ugly and talks like a closer. Defense is the identity, offense is still the question. Keep 11-2 and watch LSU/OSU/Oregon."
+    "2026 Wk 3: LOCKDOWN wins ugly and talks like a closer. Defense is the identity, offense is still the question. Keep 11-2 and watch LSU/OSU/Oregon.",
+    "2026 Wk 4: LOCKDOWN is a confident closer with a defense-first identity; offense remains the open question. Keep 11-2 and watch LSU/OSU/Oregon. Enjoys hyping his own grit lines."
    ]
   },
   "tuddy_roosevelt@832438359": {
@@ -635,7 +637,9 @@
   "beat:g:831914541:832438383",
   "beat:g:831914550:832438344",
   "beat:g:831914039:832438332",
-  "beat:g:831914039:832438375"
+  "beat:g:831914039:832438375",
+  "beat:g:831914551:832438385",
+  "beat:g:831914551:832438319"
  ],
  "current": {
   "832438274": {
@@ -866,7 +870,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-08T00:41:15.865Z",
+ "updated": "2026-12-08T00:51:40.904Z",
  "start": {
   "season": 2026,
   "week": 1
