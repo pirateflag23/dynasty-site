@@ -2706,7 +2706,7 @@ function wireGameCards(list) {
   return list.map((st) => {
     const g = games().find((x) => x.key === st.game);
     const other = g ? (g.home.team_key === st.team ? g.away : g.home).team : "";
-    const art = storyArt({ id: st.id, type: String(st.kind || "").split(":")[0], team: wireTeamName(st.team), team2: pairKinds.test(st.kind) ? other : "" });
+    const art = st.img ? `<img src="${esc(st.img)}" alt="" loading="lazy">` : storyArt({ id: st.id, type: String(st.kind || "").split(":")[0], team: wireTeamName(st.team), team2: pairKinds.test(st.kind) ? other : "" }); // desk stories can carry their own photo
     return `<article class="story-card"><div class="art">${art}</div><div class="txt"><div class="kick">${esc(st.kick)}</div><h3>${st.link ? `<a class="tl" href="${esc(st.link)}">${wireHtml(st.h)}</a>` : wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></article>`;
   }).join("");
 }

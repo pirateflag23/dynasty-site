@@ -2,6 +2,17 @@
   "_note": "Commish desk: hand-planted Around the League stories. front_* = homepage window; discord_after_period/discord_until = rides latest.json into the next advance's #headlines post.",
   "stories": [
     {
+      "id": "desk:dcanady-lashes-out",
+      "team": 832438312,
+      "kick": "Around the League",
+      "h": "Georgia coach DCanady lashes out at reporters amid his 2-game losing streak to start the season",
+      "d": "Georgia officials have reportedly become concerned with the behavior, which appears to have gotten worse over the last few practices, creating an untenable atmosphere around the facility.",
+      "by": "TD Wire",
+      "img": "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main/data/desk-img/dcanady-presser.jpg",
+      "front_from": "2026-12-08T00:00:00Z",
+      "front_until": "2026-12-11T05:00:00Z"
+    },
+    {
       "id": "desk:ortega-smith-sayin",
       "team": 832438359,
       "kick": "Inside the Buckeyes",
