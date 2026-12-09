@@ -145,6 +145,19 @@ export class BookStore extends DurableObject {
     const lastWk = Math.max(-1, ...all.map((g) => g.week));
     return { all, games: all.filter((g) => g.week === (wk >= 0 ? wk : lastWk) || g.status === "review") };
   }
+  // house vs players: what the book and the casino have won (+) or lost (-) against the league this season
+  house(season) {
+    const sb = this.sql.exec("SELECT COALESCE(SUM(stake - payout), 0) AS net, COALESCE(SUM(stake), 0) AS handle, COUNT(*) AS n FROM bets WHERE season = ? AND status != 'open'", season).one();
+    const cz = this.sql.exec("SELECT game, SUM(bet - payout) AS net, SUM(bet) AS handle, COUNT(*) AS n FROM casino WHERE season = ? GROUP BY game", season).toArray();
+    const members = this.get("members", {}), per = new Map();
+    for (const r of this.sql.exec("SELECT uid, SUM(stake - payout) AS net FROM bets WHERE season = ? AND status != 'open' GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
+    for (const r of this.sql.exec("SELECT uid, SUM(bet - payout) AS net FROM casino WHERE season = ? GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
+    const who = [...per].map(([uid, net]) => ({ name: members[uid]?.name || "Bettor", team: members[uid]?.team || "", net }));
+    const casino = cz.reduce((a, r) => a + r.net, 0);
+    return { net: sb.net + casino, book: { net: sb.net, handle: sb.handle, n: sb.n }, casino: { net: casino, games: cz },
+      donors: who.filter((x) => x.net > 0).sort((a, b) => b.net - a.net).slice(0, 5), beaters: who.filter((x) => x.net < 0).sort((a, b) => a.net - b.net).slice(0, 5) };
+  }
+
   // read-only book for anyone (no account): lines, results, leaderboard and recent hits
   publicView() {
     const season = this.season(), { games } = this.board3(season);
@@ -152,7 +165,7 @@ export class BookStore extends DurableObject {
       .map((b) => ({ ...betOut(b), name: this.member(b.uid)?.name || "Bettor", note: undefined }));
     return { public: true, now: Date.now(), open: true, season, me: { public: true }, bank: { cash: 0, pending: 0, start: START }, bets: [],
       games: games.filter((g) => g.status !== "review").map((g) => ({ ...g, markets: g.markets.filter((m) => !m.hidden && !m.pulled) })),
-      board: this.board(season).map(({ uid, ...r }) => r), feed };
+      board: this.board(season).map(({ uid, ...r }) => r), feed, house: this.house(season) };
   }
 
   view(uid) {
@@ -170,7 +183,7 @@ export class BookStore extends DurableObject {
     const slotTeams = [...(mineT ? [mineT] : []), ...others].slice(0, 6);
     const casino = this.sql.exec("SELECT game, bet, payout, at FROM casino WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 25", uid, season).toArray();
     const adjustments = this.sql.exec("SELECT amount, note, at FROM adjust WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 20", uid, season).toArray();
-    const out = { adjustments, now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
+    const out = { house: this.house(season), adjustments, now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
       bank: { cash, pending, start: START }, limits: this.limits(), games, bets: mine, board: this.board(season), feed: recent };
     if (admin) {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
