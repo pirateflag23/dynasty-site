@@ -54,6 +54,8 @@ export class BookStore extends DurableObject {
   put(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, JSON.stringify(v)); }
   season() { return this.get("season", new Date().getFullYear()); }
   admins() { return new Set((this.get("admins", []) || []).map(String)); }
+  // testers can see and bet before launch (no commish tools)
+  testers() { return new Set((this.get("testers", []) || []).map(String)); }
   member(uid) { return this.get("members", {})[uid] || null; }
 
   game(key) { const r = this.sql.exec("SELECT * FROM games WHERE key = ?", String(key)).toArray()[0]; return r ? this.row(r) : null; }
@@ -127,13 +129,26 @@ export class BookStore extends DurableObject {
     }).filter((x) => x.n > 0 || x.cash !== START).sort((a, b) => b.total - a.total || b.w - a.w);
   }
 
-  view(uid) {
-    const season = this.season(), admin = this.admins().has(uid), now = Date.now();
-    const cash = this.cash(uid, season);
+  board3(season) {
     const all = this.sql.exec("SELECT * FROM games WHERE season = ? ORDER BY week DESC, key", season).toArray().map((r) => this.row(r));
     const wk = Math.max(-1, ...all.filter((g) => g.status === "open" || g.status === "locked").map((g) => g.week));
     const lastWk = Math.max(-1, ...all.map((g) => g.week));
-    const games = all.filter((g) => g.week === (wk >= 0 ? wk : lastWk) || g.status === "review");
+    return { all, games: all.filter((g) => g.week === (wk >= 0 ? wk : lastWk) || g.status === "review") };
+  }
+  // read-only book for anyone (no account): lines, results, leaderboard and recent hits
+  publicView() {
+    const season = this.season(), { games } = this.board3(season);
+    const feed = this.sql.exec("SELECT * FROM bets WHERE season = ? AND status = 'won' ORDER BY settled DESC LIMIT 12", season).toArray()
+      .map((b) => ({ ...betOut(b), name: this.member(b.uid)?.name || "Bettor", note: undefined }));
+    return { public: true, now: Date.now(), open: true, season, me: { public: true }, bank: { cash: 0, pending: 0, start: START }, bets: [],
+      games: games.filter((g) => g.status !== "review").map((g) => ({ ...g, markets: g.markets.filter((m) => !m.hidden && !m.pulled) })),
+      board: this.board(season).map(({ uid, ...r }) => r), feed };
+  }
+
+  view(uid) {
+    const season = this.season(), admin = this.admins().has(uid), now = Date.now();
+    const cash = this.cash(uid, season);
+    const { all, games } = this.board3(season);
     const mine = this.sql.exec("SELECT * FROM bets WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 200", uid, season).toArray().map(betOut);
     const pending = mine.filter((b) => b.status === "open").reduce((a, b) => a + b.stake, 0);
     const recent = this.sql.exec("SELECT * FROM bets WHERE season = ? AND status = 'won' ORDER BY settled DESC LIMIT 12", season).toArray()
@@ -322,6 +337,7 @@ export class BookStore extends DurableObject {
         if (body.season) this.put("season", Number(body.season));
         if (body.members) this.put("members", body.members);
         if (body.admins) this.put("admins", body.admins.map(String));
+        if (body.testers) this.put("testers", body.testers.map(String));
         let added = 0;
         for (const g of body.games || []) {
           if (!g?.key) continue;
@@ -375,11 +391,15 @@ export class BookStore extends DurableObject {
     }
 
     // ---------- page ----------
+    if (sub === "/public" && request.method === "GET") {
+      if (!this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook opens soon." }, 403);
+      return json(this.publicView());
+    }
     const k = String(url.searchParams.get("k") || body?.k || "");
     const [uid, sig] = k.split(".");
     if (!uid || !sig || sig !== (await viewerSig(this.env, uid))) return json({ error: "This link isn't valid. Use the Sportsbook link TD gave you." }, 403);
     const admin = this.admins().has(uid);
-    if (!admin && !this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook isn't open yet. Stay tuned." }, 403);
+    if (!admin && !this.testers().has(uid) && !this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook isn't open yet. Stay tuned." }, 403);
     if (sub === "" && request.method === "GET") return json(this.view(uid));
     if (sub === "/bet" && request.method === "POST") {
       const r = this.placeBets(uid, body);
