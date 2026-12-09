@@ -316,7 +316,8 @@
    "notes": [
     "2026 Wk 1: First column. Hyping JUMPER as a builder with a brutal schedule; predicted 7-5. Track Bedlam result and whether the booster grumbling grows or fades.}",
     "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it.",
-    "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt."
+    "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt.",
+    "2026 Wk 5: JUMPER is a builder who finally got a win; the boosters are quiet, not converted. Turnovers and time of possession are the next storyline to chase."
    ]
   },
   "ntxblue1878@832438360": {
@@ -669,7 +670,8 @@
   "beat:rec:832438398:2424",
   "beat:rec:832438299:2424",
   "beat:rec:832438288:2424",
-  "beat:rec:832438337:2424"
+  "beat:rec:832438337:2424",
+  "beat:g:831914567:832438361"
  ],
  "current": {
   "832438274": {
@@ -900,7 +902,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T05:32:02.067Z",
+ "updated": "2026-12-09T05:51:53.172Z",
  "start": {
   "season": 2026,
   "week": 1
