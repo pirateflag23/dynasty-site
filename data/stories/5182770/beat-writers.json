@@ -136,7 +136,8 @@
     "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going.",
     "2026 Wk 4: VIC's offense is the real story now; keep pivoting bold, and keep pressing him on the receiver rotation and sloppy penalties.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype.",
-    "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype."
+    "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype.",
+    "2026 Wk 5: VIC's Michigan is a 3-1 defense-first team with an improving offense; keep pressing receivers and penalties, but credit the recruiting wins and pivot to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -683,7 +684,8 @@
   "beat:rec:832438360:2424",
   "beat:g:831914593:832438293",
   "beat:rec:832438364:2424",
-  "beat:g:831914508:832438398"
+  "beat:g:831914508:832438398",
+  "beat:rec:832438339:2424"
  ],
  "current": {
   "832438274": {
@@ -914,7 +916,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T06:37:33.012Z",
+ "updated": "2026-12-09T06:49:30.381Z",
  "start": {
   "season": 2026,
   "week": 1
