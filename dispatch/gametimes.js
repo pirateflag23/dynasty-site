@@ -43,6 +43,25 @@ function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
   const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
   return `${mo}-${d}-${h}${m ? String(m).padStart(2, "0") : ""}${ap}`;
 }
+// "2026-12-01", "13:00" (Eastern) -> epoch ms
+function etToMs(date, time) {
+  const [y, mo, d] = date.split("-").map(Number), [h, m] = time.split(":").map(Number), want = Date.UTC(y, mo - 1, d, h, m);
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+  let t = want;
+  for (let i = 0; i < 2; i++) {
+    const p = fmt.formatToParts(new Date(t)), g = (k) => +p.find((x) => x.type === k).value;
+    t += want - Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"));
+  }
+  return t;
+}
+// TD Sportsbook: betting on a game locks at its agreed kickoff, or right away once a coach says "gg"
+async function bookLock(env, game, body) {
+  if (!game) return;
+  used++;
+  const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await fetch("https://thedynastycfb.com/api/book/lock", { method: "POST", headers: { "x-book-key": key, "content-type": "application/json" },
+    body: JSON.stringify({ game: String(game), ...body }) }).catch(() => {});
+}
 function pretty(date, time) {
   const d = new Date(`${date}T12:00:00Z`);
   const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
@@ -71,7 +90,7 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
   const state = await fetch(`${RAW}/data/discord-state.json`, { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = new Map((await dc(env, "GET", `/guilds/${GUILD}/channels`)).map((c) => [c.id, c]));
   // Only chats that still exist count: stale entries (e.g. left over from an old dynasty) must not decide the week.
-  const tracked = Object.values(state?.chats || {}).filter((c) => !c.gone && live.has(c.id));
+  const tracked = Object.entries(state?.chats || {}).map(([game, c]) => ({ ...c, game })).filter((c) => !c.gone && live.has(c.id));
   if (!tracked.length) return { ok: true, chats: 0 };
   const wk = Math.max(...tracked.map((c) => c.week));
   const mine = tracked.filter((c) => c.week === wk);
@@ -95,7 +114,7 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
     if (human.some((m) => GG.test(m.content) && (!coaches.size || coaches.has(m.author.id)))) {
       const name = `✅-${baseName(c.ch.name)}`.slice(0, 95);
       if (dry) { did.push({ from: c.ch.name, to: name, why: "gg" }); continue; }
-      try { await dc(env, "PATCH", `/channels/${c.id}`, { name }); set[c.id] = { ...(set[c.id] || {}), done: true }; seen[c.id] = c.seenTo; did.push(`#${c.ch.name} -> #${name}`); }
+      try { await dc(env, "PATCH", `/channels/${c.id}`, { name }); set[c.id] = { ...(set[c.id] || {}), done: true }; seen[c.id] = c.seenTo; did.push(`#${c.ch.name} -> #${name}`); await bookLock(env, c.game, { gg: true }); }
       catch (e) { errors.push(String(e.message).slice(0, 200)); }
       continue;
     }
@@ -121,6 +140,7 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
       await dc(env, "POST", `/channels/${c.id}/messages`, { content: `📅 Game time ${prev ? "updated" : "set"}: **${pretty(a.date, a.time)}**. Wrong time? Just say the right one here and TD will fix it on its next check.`, allowed_mentions: { parse: [] } });
       set[c.id] = { date: a.date, time: a.time };
       did.push(`#${c.ch.name} -> #${name}`);
+      await bookLock(env, c.game, { at: etToMs(a.date, a.time) });
     } catch (e) { errors.push(String(e.message).slice(0, 200)); }
   }
   if (!dry) {

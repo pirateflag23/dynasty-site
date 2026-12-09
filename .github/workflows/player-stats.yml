@@ -123,6 +123,13 @@ jobs:
           # pick up any state the previous run pushed while this one was building stats/stories
           git fetch -q origin "${{ github.event.repository.default_branch }}" && git checkout -q "origin/${{ github.event.repository.default_branch }}" -- data/discord-state.json || true
           node .github/workflows/scripts/discord-feed.mjs
+      - name: TD Sportsbook (opening lines for the week's user games, then grading and voids)
+        if: ${{ hashFiles('discord.config.json') != '' }}
+        env:
+          DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node .github/workflows/scripts/book.mjs || echo "sportsbook step failed, continuing"
       - name: Press Row (private beat-writer channel per coach; intros + questions each advance)
         if: ${{ hashFiles('discord.config.json') != '' }}
         env:

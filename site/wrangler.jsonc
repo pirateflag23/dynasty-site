@@ -8,9 +8,10 @@
   // Static site; the Worker only runs for paths with no matching file (e.g. /api/...)
   "assets": { "directory": "./public", "binding": "ASSETS" },
   // Breakaway arcade league leaderboard (SQLite-backed Durable Object, see worker.js)
+  // + TD Sportsbook (BookStore, see book.js)
   // + Ball Knower University trivia leaderboard (TriviaBoard) + /alert live score cards (AlertBoard)
-  "durable_objects": { "bindings": [{ "name": "LEADERBOARD", "class_name": "Leaderboard" }, { "name": "TRIVIA", "class_name": "TriviaBoard" }, { "name": "ALERTS", "class_name": "AlertBoard" }, { "name": "OFFICE", "class_name": "OfficeStore" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Leaderboard"] }, { "tag": "v2", "new_sqlite_classes": ["TriviaBoard"] }, { "tag": "v3", "new_sqlite_classes": ["AlertBoard"] }, { "tag": "v4", "new_sqlite_classes": ["OfficeStore"] }],
+  "durable_objects": { "bindings": [{ "name": "LEADERBOARD", "class_name": "Leaderboard" }, { "name": "TRIVIA", "class_name": "TriviaBoard" }, { "name": "ALERTS", "class_name": "AlertBoard" }, { "name": "OFFICE", "class_name": "OfficeStore" }, { "name": "BOOK", "class_name": "BookStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Leaderboard"] }, { "tag": "v2", "new_sqlite_classes": ["TriviaBoard"] }, { "tag": "v3", "new_sqlite_classes": ["AlertBoard"] }, { "tag": "v4", "new_sqlite_classes": ["OfficeStore"] }, { "tag": "v5", "new_sqlite_classes": ["BookStore"] }],
   // thedynastycfb.com + www are attached in the dashboard (Domains); deploys leave them alone.
   // R2 bucket td-clips (binding CLIPS, highlight clips) is added at deploy time by deploy-site.yml once R2 is on.
   "workers_dev": true

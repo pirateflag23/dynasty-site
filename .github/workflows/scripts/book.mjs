@@ -1,0 +1,144 @@
+// TD Sportsbook sync (runs with every ODL sync). Sets the lines, then grades and voids.
+//
+//  1. Lines: every user-vs-user game of the current week gets opening lines once, as soon as the week's games exist
+//     (spread, moneyline, total, alt spreads/totals, team totals, 1st-half team totals, player props with alt yardages).
+//     Lines don't move after they post. Betting on a game locks at the kickoff time the coaches agree on in the matchup
+//     chat (dispatch/gametimes.js tells the book), when a coach says "gg", or 24 hours after the advance if no time is set.
+//  2. Grading: when a game goes final, every pick is graded from the box score.
+//       - no box score (force win/loss)                         -> game void, all its bets refunded / legs dropped
+//       - listed in discord.config.json book.void (simmed)      -> game void
+//       - first seen final in a later week than it was posted and nobody said "gg" (looks simmed at the advance)
+//                                                               -> held for the commish to Grade or Void on the book page;
+//                                                                  graded automatically after 36 hours if untouched
+// Bets, bankrolls and the leaderboard live on the site (site/book.js); nothing about bets is in this public repo.
+// Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN.
+import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { currentGames } from "./current-games.mjs";
+import { projectGame, gameMarkets, propMarkets, leagueAverages, grade } from "./book-odds.mjs";
+
+const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
+const SITE = process.env.BOOK_SITE || "https://thedynastycfb.com/api/book";
+const LOGO = "https://dynasty-proxy.jw1388954.workers.dev/logo/";
+const { DYNASTY_API_KEY: DKEY, DISCORD_BOT_TOKEN: TOKEN } = process.env;
+const DRY = process.env.DRY_RUN === "1";
+const REVIEW_HOURS = 36, DEFAULT_LOCK_HOURS = 24;
+const log = (...a) => console.log("[book]", ...a);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const readJson = async (p, d = null) => { try { return JSON.parse(await readFile(p, "utf8")); } catch { return d; } };
+const KEY = TOKEN ? createHash("sha256").update("td-book:" + TOKEN).digest("hex") : "";
+
+async function api(path, tries = 4) {
+  for (let i = 1; ; i++) {
+    let r; try { r = await fetch(API + path, { headers: { Authorization: `Bearer ${DKEY}` } }); } catch (e) { if (i >= tries) throw e; await sleep(3000 * i); continue; }
+    if (r.ok) return r.json();
+    if ((r.status === 429 || r.status >= 500) && i < tries) { await sleep(3000 * i); continue; }
+    throw new Error(`API ${path} -> ${r.status}`);
+  }
+}
+async function site(method, path, body) {
+  if (DRY && method !== "GET") { log(`[dry] ${method} ${path}`, JSON.stringify(body).slice(0, 300)); return { ok: true }; }
+  const r = await fetch(SITE + path, { method, headers: { "x-book-key": KEY, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(`site ${path} -> ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+
+// Eastern wall-clock time -> epoch ms
+function etMs(y, mo, d, h, mi) {
+  const want = Date.UTC(y, mo - 1, d, h, mi), fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+  let t = want;
+  for (let i = 0; i < 2; i++) { const p = fmt.formatToParts(new Date(t)), g = (k) => +p.find((x) => x.type === k).value; t += want - Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")); }
+  return t;
+}
+
+async function main() {
+  const cfg = (await readJson("discord.config.json", {})).book || {};
+  if (!cfg.enabled) return log("book.enabled is off in discord.config.json");
+  if (!DKEY || !TOKEN) return log("needs DYNASTY_API_KEY and DISCORD_BOT_TOKEN");
+
+  const league = (await api("/league")).data, cur = league.current_period, season = cur.season;
+  const [sched, stand, tstats] = await Promise.all([api(`/schedule?season=${season}`), api("/standings"), api("/team-stats")]);
+  const games = currentGames(sched.data, season);
+  const st = new Map(stand.data.map((t) => [String(t.team_key), t]));
+  const ts = new Map(tstats.data.map((t) => [String(t.team_key), t.stats]));
+  const lg = leagueAverages(tstats.data);
+  const players = (await readJson("data/player-stats-all.json", {}))?.data || [];
+  const press = await readJson("data/press-row.json", {});
+  const dstate = await readJson("data/discord-state.json", {});
+
+  // bettors: every coach TD knows (Press Row has each team's coach Discord id)
+  const members = {};
+  for (const T of Object.values(press.teams || {})) if (T.coach_id && !T.vacant) members[T.coach_id] = { name: T.coach || T.gt || "Coach", team: T.team, team_key: T.team_key };
+  const admins = (cfg.admins || []).map(String);
+
+  const state = await site("GET", "/state");
+  const known = state.games || {};
+
+  // ---------- 1. post lines for this week's user-vs-user games ----------
+  const open = games.filter((g) => g.kind === "user_vs_user" && !g.played);
+  const wk = open.length ? Math.min(...open.map((g) => g.week)) : null;
+  const fresh = open.filter((g) => g.week === wk && !known[g.key]);
+  const lockDefault = Date.parse(cur.first_seen_at) + DEFAULT_LOCK_HOURS * 3600e3;
+  const side = (g, s) => {
+    const k = String(g[s].team_key), S = st.get(k) || {}, coach = Object.values(members).find((m) => String(m.team_key) === k)?.name;
+    return { name: g[s].team, team_key: g[s].team_key, abbr: dstate.abbr?.[k] || null, rank: S.rank && S.rank <= 25 ? S.rank : null,
+      record: S.record || "", coach: coach || g[s].user_name || "", logo: LOGO + encodeURIComponent(g[s].team) };
+  };
+  const posts = [];
+  for (const g of fresh) {
+    const H = String(g.home.team_key), A = String(g.away.team_key);
+    const P = projectGame({ home: H, away: A, stH: st.get(H), stA: st.get(A), tsH: ts.get(H), tsA: ts.get(A), lg });
+    const markets = [
+      ...gameMarkets(g.key, P, { home: g.home.team, away: g.away.team }),
+      ...propMarkets(g.key, "away", players.filter((p) => String(p.team_key) === A), ts.get(H), lg),
+      ...propMarkets(g.key, "home", players.filter((p) => String(p.team_key) === H), ts.get(A), lg),
+    ];
+    posts.push({ key: String(g.key), week: g.week, season, label: g.displayed_week || `Week ${g.week - 1}`, date: g.date || "",
+      home: side(g, "home"), away: side(g, "away"), lock_at: Math.max(lockDefault, Date.now() + 3600e3), markets });
+    log(`lines: ${g.away.team} at ${g.home.team}  ${g.home.team} ${-(Math.round(P.mu - 0.5) + 0.5)}  o/u ${Math.round(P.total - 0.5) + 0.5}  (${markets.length} prices)`);
+  }
+  // push in small batches (request size), members/admins every run
+  for (let i = 0; i < Math.max(1, posts.length); i += 4)
+    await site("POST", "/push", { season, period: cur.id, members, admins, games: posts.slice(i, i + 4) });
+
+  // ---------- 1b. kickoff locks from the matchup chat names (backup for the dispatch hook) ----------
+  //   "12-12-8pm-oklahoma-state-at-south-carolina" -> locks Sat 12/12 8:00 PM ET;  "✅-..." -> a coach said gg, lock now
+  try {
+    const guild = (await readJson("discord.config.json", {})).guild_id;
+    const chans = new Map((await (await fetch(`https://discord.com/api/v10/guilds/${guild}/channels`, { headers: { Authorization: `Bot ${TOKEN}` } })).json()).map((c) => [c.id, c.name]));
+    for (const [game, c] of Object.entries(dstate.chats || {})) {
+      const K = known[game], name = chans.get(c.id);
+      if (!K || K.status !== "open" || !name || K.lock_src === "commish") continue;
+      if (/^(✅|completed)/u.test(name)) { if (!K.gg) { await site("POST", "/lock", { game, gg: true }); log(`gg lock ${name}`); } continue; }
+      const m = name.match(/^(\d{1,2})-(\d{1,2})-(\d{1,2})(\d{2})?(am|pm)-/);
+      if (!m || K.lock_src === "gg") continue;
+      const now = new Date(), mo = +m[1], yr = now.getUTCFullYear() + (mo < now.getUTCMonth() + 1 - 6 ? 1 : 0);
+      let h = +m[3] % 12; if (m[5] === "pm") h += 12;
+      const at = etMs(yr, mo, +m[2], h, +(m[4] || 0));
+      if (K.lock_at !== at) { await site("POST", "/lock", { game, at }); log(`kickoff lock ${name}`); }
+    }
+  } catch (e) { log("chat-name locks skipped:", e.message); }
+
+  // ---------- 2. grade / void ----------
+  const voidList = new Set((cfg.void || []).map(String));
+  const byKey = new Map(games.map((g) => [String(g.key), g]));
+  for (const [key, K] of Object.entries(known)) {
+    if (K.status === "void" || (K.status === "final")) continue;
+    const g = byKey.get(key);
+    if (voidList.has(key)) { await site("POST", "/result", { game: key, void: "Commish: simmed game, all bets void" }); log(`void (config) ${key}`); continue; }
+    if (!g || !g.played) continue;
+    if (g.has_box_score === false) { await site("POST", "/result", { game: key, void: "Force win/loss: no game played, all bets void" }); log(`void (force) ${key}`); continue; }
+    if (K.status === "review" && Date.now() - (K.updated || 0) < REVIEW_HOURS * 3600e3) continue;
+    const G = await site("GET", `/game?key=${key}`);
+    const box = (await api(`/games/${key}`)).data?.box_score;
+    if (!box?.Home) { log(`no box score yet for ${key}`); continue; }
+    const grades = {};
+    for (const s of G.markets || []) grades[s.id] = grade(s.rule, g, box);
+    // first seen final after the week rolled over, and nobody said "gg": probably simmed at the advance
+    const review = K.status !== "review" && !K.gg && K.posted_period && K.posted_period !== cur.id;
+    await site("POST", "/result", { game: key, grades, review, score: { home: g.home.score, away: g.away.score } });
+    log(`${review ? "held for review" : "graded"} ${g.away.team} ${g.away.score} at ${g.home.team} ${g.home.score}`);
+  }
+}
+
+main().catch((e) => { console.error("[book] failed:", e.message); process.exitCode = 0; });
