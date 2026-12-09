@@ -2,6 +2,18 @@
   "_note": "Commish desk: hand-planted Around the League stories. front_* = homepage window; discord_after_period/discord_until = rides latest.json into the next advance's #headlines post.",
   "stories": [
     {
+      "id": "desk:georgia-post-fires-whitaker",
+      "team": 832438312,
+      "kick": "Around the League",
+      "h": "The Georgia Post parts ways with beat writer Sloane Whitaker after weeks of friction with DCanady",
+      "d": "Benny Goodwin of Bulldogs Bright Side takes over the Georgia beat effective immediately and says he's \"honestly thrilled\" to cover \"one of the sharpest coaches in this league.\"",
+      "by": "TD Wire",
+      "front_from": "2026-12-09T01:00:00Z",
+      "front_until": "2026-12-12T05:00:00Z",
+      "discord_after_period": 2095,
+      "discord_until": "2026-12-12T22:00:00Z"
+    },
+    {
       "id": "desk:dcanady-lashes-out",
       "team": 832438312,
       "kick": "Around the League",
@@ -18,7 +30,7 @@
       "kick": "Inside the Buckeyes",
       "h": "Jeremiah Smith Reportedly Frustrated With Julian Sayin Over Short-Route Diet",
       "d": "People close to the program say Ohio State's star receiver wants the ball downfield, and his quarterback keeps going underneath.",
-      "by": "Felix Ortega \u00b7 BuckNut",
+      "by": "Felix Ortega · BuckNut",
       "link": "#beat/col-ortega-smith-sayin-2026w4",
       "front_from": "2026-12-07T18:00:00Z",
       "front_until": "2026-12-09T05:00:00Z"

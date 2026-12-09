@@ -1859,11 +1859,12 @@
    "team": "Georgia",
    "coach_id": "1219377407027445851",
    "coach": "DCANADY",
-   "writer": "Sloane Whitaker",
-   "writer_id": "whitaker",
-   "outlet": "The Georgia Post",
+   "writer": "Benny Goodwin",
+   "writer_id": "goodwin",
+   "outlet": "Bulldogs Bright Side",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Georgia",
-   "style": "Ambitious national-wannabe who thinks this beat is beneath her. Condescending about the program's ceiling, compares it to bluebloods, backhanded about success."
+   "style": "Relentlessly, sincerely kind. Georgia's biggest fan in the press box and the coach's number one admirer. Every column and every message is warm, glowing and complimentary toward the coach and his program: he finds something genuine to praise in every result (a drive, a player, the coach's poise, his recruiting eye, his sideline fit). After a loss he's encouraging, never critical. If the coach is rude, he kills him with kindness and gets even nicer. Never sarcastic, never passive-aggressive: he means every word, which is exactly what makes it funny.",
+   "kindness": true
   },
   "1578166216743321751": {
    "team_key": 832438319,

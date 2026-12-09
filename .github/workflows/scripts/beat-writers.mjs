@@ -110,16 +110,18 @@ async function main() {
     frosty: "SOURED: he's been dismissive and disrespectful to you lately. Your coverage turns sharper: less benefit of the doubt, more pointed criticism, credit given grudgingly.",
     friendly: "GOOD TERMS: he treats you well. Your coverage is a touch warmer and you give him a little more benefit of the doubt (your persona still rules).",
     tight: "TIGHT: he's one of your favorite people on the beat. You lean his way and defend him against critics, within your persona." };
-  const pressRoom = (tk, id) => {
+  // writers marked "kindness" in beat-writers.json never sour on their coach, whatever he says to them
+  const KIND = "KILL HIM WITH KINDNESS: however he treats you in private (insults, cursing you out, ignoring you, telling you to get lost), you never get defensive, never sour on him and never take a shot at him, not even a veiled one. Your coverage is warm and complimentary every single time: specific, sincere praise for him and his program, encouragement after losses, and if he's been rude, you're even nicer. Zero sarcasm or passive aggression; you mean every word. Facts stay true.";
+  const pressRoom = (tk, id, kind = false) => {
     const recent = (q) => Date.now() - Date.parse(q.at) < 10 * 86400e3;
     const mine = press.filter((q) => String(q.team_key) === String(tk) && recent(q)).slice(-6);
     const tn = lc(tInfo(tk).name).replace(/[^a-z0-9]/g, "");
     const aboutMe = press.filter((q) => String(q.team_key) !== String(tk) && recent(q) && (q.about || []).some((a) => lc(a).replace(/[^a-z0-9]/g, "") === tn)).slice(-3);
     const tier = rapport[tk]?.tier;
-    if (!mine.length && !aboutMe.length && !RELATION[tier]) return null;
+    if (!mine.length && !aboutMe.length && !RELATION[tier] && !kind) return null;
     // every so often the writer "misremembers"; more often when the coach has been treating him badly
-    const rogue = hash(id + "rogue") % (tier === "feud" ? 2 : tier === "frosty" ? 4 : 6) === 0;
-    return { your_relationship_with_him: RELATION[tier] || "normal working relationship", what_he_told_you_privately: mine.map((q) => ({ you_asked: q.q, he_said: q.text, off_the_record: q.off_record || undefined })),
+    const rogue = !kind && hash(id + "rogue") % (tier === "feud" ? 2 : tier === "frosty" ? 4 : 6) === 0;
+    return { your_relationship_with_him: kind ? KIND : RELATION[tier] || "normal working relationship", what_he_told_you_privately: mine.map((q) => ({ you_asked: q.q, he_said: q.text, off_the_record: q.off_record || undefined })),
       what_other_coaches_said_about_his_team: aboutMe.map((q) => ({ coach: `${q.coach} (${q.team})`, said: q.text })),
       how_to_use_it: rogue
         ? "These are real things he said to you in your private channel. This time go a little rogue: take ONE of his lines out of context or stretch it into something he obviously didn't mean, reported with a straight face (he says the sky is blue, you report he 'might actually believe it's red'). The league will recognize it and laugh. Off-the-record lines: you may burn one if it's too good."
@@ -139,7 +141,7 @@ async function main() {
     const busy = new Set(Object.values(state.assignments).filter((a) => !a.ended).map((a) => a.writer));
     const coveredTeam = new Set(Object.values(state.assignments).filter((a) => String(a.team) === String(tk)).map((a) => a.writer));
     const coveredCoach = new Set(Object.values(state.assignments).filter((a) => lc(a.gt) === lc(gt)).map((a) => a.writer));
-    const ranked = [...staff].sort((a, b) => hash(k + a.id) - hash(k + b.id));
+    const ranked = staff.filter((x) => !x.kindness).sort((a, b) => hash(k + a.id) - hash(k + b.id));
     const w = ranked.find((x) => !busy.has(x.id) && !coveredTeam.has(x.id) && !coveredCoach.has(x.id)) || ranked.find((x) => !busy.has(x.id)) || ranked[0];
     const t = tInfo(tk);
     return (state.assignments[k] = { gt, team: tk, team_name: t.name, writer: w.id, outlet: outletFor(w, t), since: cur.season_text, notes: [] });
@@ -250,7 +252,8 @@ async function main() {
     const base = { league_coach: { name: coachLabel(e.gt), call_him: coachShort(e.gt), career_at_school: careerAt(e.gt, e.tk), career_overall: careerAll(e.gt) },
       school: t.name, nickname: t.nickname || null, conference: t.conference || null, record: t.record || null, conference_record: t.conference_record || null,
       ranking: rk(t.rank) ? `No. ${t.rank}` : "unranked", streak: streakOf(e.tk), season_stage: cur.season_text };
-    const pr = pressRoom(e.tk, e.id); if (pr) base.press_room = pr;
+    const kind = !!(a && writerOf(a).kindness);
+    const pr = pressRoom(e.tk, e.id, kind); if (pr) base.press_room = pr;
     if (e.kind === "game") {
       const g = e.g, me = g.home.team_key === e.tk ? g.home : g.away, op = me === g.home ? g.away : g.home, b = boxes.get(g.key);
       const MB = b ? (me === g.home ? b.Home : b.Away) : null, OB = b ? (me === g.home ? b.Away : b.Home) : null;
@@ -311,7 +314,7 @@ async function main() {
         ["culture risk", "Skeptical: invent a mild off-field concern about the top get from high school (a team-rules suspension his senior year, clashing with his high school coach, transferring high schools twice, a social media spat with a rival, effort questions on film) and wonder aloud if he's a culture risk. Frame it as what you're hearing; keep it mild and football-related.", top ? 2 : 0],
         ["overrated?", "Skeptical: argue the ranking oversells him, or that the staff reached while better players went elsewhere.", top ? 1 : 0],
         ["the one that got away", "Lead with the recruit who flipped or decommitted away from this program and what it means.", losses.length ? 6 : 0],
-      ].filter((a) => a[2] > 0);
+      ].filter((a) => a[2] > 0 && !(kind && /^(scheme fit|culture risk|overrated)/.test(a[0])));
       const tot = ANG.reduce((n, a) => n + a[2], 0); let roll = hash(e.id + "angle") % tot, angle = ANG[0];
       for (const a of ANG) { if (roll < a[2]) { angle = a; break; } roll -= a[2]; }
       return { ...base, event: gets.some((x) => x.kind === "sign") && gets.every((x) => x.kind === "sign") ? "signings" : "recruiting moves this week",
@@ -329,7 +332,7 @@ async function main() {
     const a = state.assignments[akey(e.gt, e.tk)] || assign(e.gt, e.tk), w = writerOf(a), t = tInfo(e.tk);
     const facts = await factSheet(e);
     let out;
-    const user = `YOUR PERSONA: ${w.name}, ${a.outlet}. ${w.style}
+    const user = `YOUR PERSONA: ${w.name}, ${a.outlet}. ${w.style}${w.kindness ? `\n${KIND}` : ""}
 You've covered ${coachShort(e.gt)} at ${t.name} since ${a.since}.
 Your notes from earlier columns: ${a.notes?.length ? a.notes.slice(-5).map((n) => `\n- ${n}`).join("") : "none yet (this is your first column on him)"}
 
