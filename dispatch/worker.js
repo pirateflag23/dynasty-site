@@ -22,7 +22,8 @@ const WORKFLOW = "player-stats.yml";
 const ON_DECK_HOURS = 60; // keep in step with on_deck_delay_hours in discord.config.json
 const STREAMS_CRON = "1-59/2 * * * *"; // keep in step with dispatch/wrangler.jsonc
 const GAMETIMES_CRON = "15 */2 * * *"; // every 2 hours at :15: game times / "completed" in matchup chat names
-const PR_HOURS = 30; // matches power_rankings.after_hours in discord.config.json
+const PR_HOURS = 30;
+const OFFICE_HOUR = 10, OFFICE_GAP = 8; // Coach's Office: first 10am ET at least 8h after an advance (office.open_hour_et / open_min_gap_hours) // matches power_rankings.after_hours in discord.config.json
 
 async function getJson(url, init) {
   const r = await fetch(url, init);
@@ -60,6 +61,13 @@ function prTarget(since) {
   return t0 + ((12 - h + 24) % 24) * 3600e3;
 }
 
+function officeTarget(since) {
+  const t0 = since + OFFICE_GAP * 3600e3;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date(t0)).map((x) => [x.type, x.value]));
+  const h = Number(p.hour) + Number(p.minute) / 60;
+  return t0 + (((OFFICE_HOUR - h) % 24 + 24) % 24) * 3600e3;
+}
+
 async function run(env, force = false) {
   if (!env.GH_TOKEN) return { ok: false, why: "GH_TOKEN secret not set" };
   const c = await check(env);
@@ -75,17 +83,23 @@ async function run(env, force = false) {
     prDue = (await env.GREETER.get("pr_dispatched")) !== String(c.period);
     if (prDue) await env.GREETER.put("pr_dispatched", String(c.period));
   }
-  if (!c.stale && !onDeckDue && !prDue && !force) return { ok: true, dispatched: false, ...c };
+  // Coach's Office opens/updates at 10am ET the morning after the advance: run the sync once when that time arrives.
+  let officeDue = false;
+  if (c.since && Date.now() >= officeTarget(c.since) && env.GREETER) {
+    officeDue = (await env.GREETER.get("office_dispatched")) !== String(c.period);
+    if (officeDue) await env.GREETER.put("office_dispatched", String(c.period));
+  }
+  if (!c.stale && !onDeckDue && !prDue && !officeDue && !force) return { ok: true, dispatched: false, ...c };
   // Checked every 2 min now: don't re-dispatch the same data while a run is still going (a run takes ~2-5 min
   // and only re-stamps latest.json when it finishes). Retry after 8 min in case a run failed.
   const want = `${c.period}:${c.dv}`;
-  if (c.stale && !onDeckDue && !prDue && !force && env.GREETER) {
+  if (c.stale && !onDeckDue && !prDue && !officeDue && !force && env.GREETER) {
     const last = JSON.parse((await env.GREETER.get("sync_dispatched")) || "{}");
     if (last.want === want && Date.now() - last.at < 8 * 60e3) return { ok: true, dispatched: false, waiting: true, ...c };
   }
   await dispatch(env);
   if (env.GREETER) await env.GREETER.put("sync_dispatched", JSON.stringify({ want, at: Date.now() }));
-  return { ok: true, dispatched: true, onDeckDue, prDue, ...c };
+  return { ok: true, dispatched: true, onDeckDue, prDue, officeDue, ...c };
 }
 
 export default {

@@ -244,6 +244,15 @@ async function load() {
 function fail(m) { $("#app").innerHTML = `<div id="err"><h2>Coach's Office</h2><p>${esc(m)}</p></div>`; }
 const cur = () => DATA.teams.find((t) => String(t.profile.team_key) === String(TEAM)) || DATA.teams[0];
 
+// The game's period text ("2026 Wk 5") counts from the Week 0 slot; show the week the league actually calls it
+// ("2026 Week 4"). New notes carry it as label; older ones are shifted by the same offset as the header.
+function wkLabel(m, p) {
+  if (m.label) return m.label;
+  const per = String(m.period || ""), yr = (per.match(/^\d{4}/) || [""])[0];
+  if (per && per === p.stage && p.week_label) return `${yr} ${p.week_label}`.trim();
+  const a = /Wk\s*(\d+)/i.exec(p.stage || ""), b = /^Week\s*(\d+)$/i.exec(p.week_label || ""), c = /^(\d{4})\s*Wk\s*(\d+)$/i.exec(per);
+  return a && b && c ? `${c[1]} Week ${+c[2] - (+a[1] - +b[1])}` : per;
+}
 function render() { try { renderPage(); } catch (e) { console.error(e); fail(`Something on this page broke: ${e?.message || e}. Send Pirate a screenshot of this.`); } }
 function renderPage() {
   const { profile: p, items } = cur();
@@ -292,7 +301,7 @@ function adTab(p, items) {
     ${p.goal?.line ? `<div class="card"><div class="lbl">${esc(String(p.stage || "").slice(0, 4))} goal</div><div style="font:800 22px var(--head)">${esc(g.line || "")}</div>
       <div class="meter"><i style="width:${g.wins ? Math.min(100, (g.have / g.wins) * 100) : 0}%;background:var(--c3)"></i></div><div class="note">${g.have ?? 0} of ${g.wins ?? "?"} wins</div></div>` : ""}
   </div><div class="main"><h2>Weekly check-in</h2>
-    ${msgs.length ? msgs.map((m, i) => `<article class="msg"${i ? ' style="opacity:.85"' : ""}><div class="top"><span>${esc(m.period || "Check-in")}${i ? "" : " · latest"}</span><span>${when(m.at)}</span></div>
+    ${msgs.length ? msgs.map((m, i) => `<article class="msg"${i ? ' style="opacity:.85"' : ""}><div class="top"><span>${esc(wkLabel(m, p) || "Check-in")}${i ? "" : " · latest"}</span><span>${when(m.at)}</span></div>
       ${m.headline ? `<h3>“${esc(m.headline.replace(/^["“]|["”]$/g, ""))}”</h3>` : ""}<p>${esc(m.text)}</p>${whyBox(m.why)}</article>`).join("")
       : `<div class="card empty">Your AD checks in once every advance. The first note lands with the next sync.</div>`}
   </div></div>`;
@@ -318,7 +327,7 @@ function recTab(p, items) {
     ${threads.map((t) => `<button class="th ${t === sel ? "on" : ""}" data-thread="${esc(t.k)}">${t.r.img ? `<img src="${esc(t.r.img)}" alt="">` : `<span style="width:44px;flex:none"></span>`}<span style="min-width:0"><b class="rl" data-recruit="${esc(t.k)}">${esc(t.r.name)}</b>${unread(t) ? ' <span class="badge">new</span>' : ""}<div class="s">${"★".repeat(t.r.stars || 0)} ${esc(t.r.pos)} · ${esc(t.r.home)}</div><div class="p">${esc(t.msgs.at(-1).text)}</div></span></button>`).join("")}</div>
     ${boardCard}</div>
   <div class="main"><div class="card" id="convo"><div class="who">${sel.r.img ? `<img src="${esc(sel.r.img)}" alt="">` : ""}<div><div style="font:800 24px var(--head)">${recA(sel.k, sel.r.name)}</div><div class="note">${"★".repeat(sel.r.stars || 0)} ${esc(sel.r.pos)} · No. ${esc(sel.r.rank)} nationally · ${esc(sel.r.home)}</div></div></div>
-    <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="note" style="text-align:center;margin-top:6px">${esc(m.period || "")} · ${when(m.at)}</div><div class="bub">${esc(m.text)}</div>${m.why ? `<div class="note" style="margin-left:6px">From the data: ${m.why.map(esc).join(" · ")}</div>` : ""}`).join("")}</div></div></div></div>`;
+    <div class="chat" style="margin-top:16px">${sel.msgs.map((m) => `<div class="note" style="text-align:center;margin-top:6px">${esc(wkLabel(m, p))} · ${when(m.at)}</div><div class="bub">${esc(m.text)}</div>${m.why ? `<div class="note" style="margin-left:6px">From the data: ${m.why.map(esc).join(" · ")}</div>` : ""}`).join("")}</div></div></div></div>`;
 }
 
 function planTab(p, items) {

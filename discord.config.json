@@ -88,6 +88,6 @@
     "sacks": 3, "def_int": 2, "tackles": 15
   },
   "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "send_hours_et": [9, 22], "max_questions_per_advance": 2, "observers": ["agerm40", "474065074982748171"] },
-  "office": { "enabled": true, "category": "Coach's Office", "trial_teams": ["Ohio State", "Penn State", "South Carolina"], "send_hours_et": [9, 22], "max_recruit_texts": 8,
-    "note": "TRIAL: only these teams get an office, and only their three coaches can see the channels and pages. One-way: content lives on the site; Discord gets one alert per advance. Add teams to roll it out." }
+  "office": { "enabled": true, "category": "Coach's Office", "teams": "all", "open_hour_et": 10, "open_min_gap_hours": 8, "trial_teams": ["Ohio State", "Penn State", "South Carolina"], "send_hours_et": [9, 22], "max_recruit_texts": 8,
+    "note": "LIVE: teams all = every user team with a coach in Press Row (trial_teams only used when teams is not all). Each coach sees only his own #office channel and office page. Offices open/update once per advance at 10am ET the morning after; one Discord alert then." }
 }

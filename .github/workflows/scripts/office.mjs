@@ -13,7 +13,8 @@
 // Content never goes into this public repo: state and messages are kept by the site Worker (/api/office, a Durable
 // Object), authorized with a key derived from the bot token. Pictures go to the office-media branch.
 //
-// Trial: only discord.config.json office.trial_teams get offices, and only office viewers (the trial coaches) can see them.
+// Teams: office.teams "all" = every user team with a known coach (else office.trial_teams). Each coach sees only his own
+// channel and office. Offices open/update at 10am ET the morning after each advance (office.open_hour_et).
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY; OPENAI_API_KEY for pictures.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash, createHmac } from "node:crypto";
@@ -76,8 +77,9 @@ async function claude(system, user, max = 4000) {
 }
 
 /* ---------- pictures (OpenAI Images → office-media branch) ---------- */
-let photoBudget = 60; // per run (recruit photos have their own cap below)
-let recPhotos = 30;
+let photoBudget = 30; // per run (recruit photos have their own cap below); with every team live, the rest fill in on later runs
+let recPhotos = 15;
+const T0 = Date.now(), RUN_MIN = 14; // stay well inside the workflow's 30-min limit: unfinished teams carry to the next run
 async function image(prompt, file, quality = "low", base = null) {
   if (!OKEY || DRY || photoBudget <= 0) return false;
   photoBudget--;
@@ -168,9 +170,17 @@ Write a game-week scouting memo or post-game review: a one-line headline, then 4
 Also give "keys": exactly 3 snapshot lines for a coach who only has 10 seconds: each under 12 words, plain and punchy, the single most important thing (e.g. "Spy their QB: 9 of their 14 runs over 10 yards are his").
 Reply ONLY with JSON: {"headline":"...","keys":["...","...","..."],"bullets":["...","..."]}`;
 
+// first open_hour (Eastern) at least gapH hours after the advance: Saturday 10pm → Sunday 10am, Wednesday noon → Thursday 10am
+function openTime(since, hour = 10, gapH = 8) {
+  const t0 = since + gapH * 3600e3;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date(t0)).map((x) => [x.type, x.value]));
+  const h = Number(p.hour) + Number(p.minute) / 60;
+  return t0 + (((hour - h) % 24 + 24) % 24) * 3600e3;
+}
+
 async function main() {
   const cfg = await readJson("discord.config.json", {});
-  const O = { enabled: false, category: "Coach's Office", trial_teams: [], send_hours_et: [9, 22], max_recruit_texts: 8, ...(cfg.office || {}) };
+  const O = { enabled: false, category: "Coach's Office", teams: null, trial_teams: [], send_hours_et: [9, 22], max_recruit_texts: 8, open_hour_et: 10, open_min_gap_hours: 8, ...(cfg.office || {}) };
   if (!O.enabled) { log("office.enabled is false, skipping"); return; }
   if (!DKEY || !TOKEN || !AKEY) { log("missing DYNASTY_API_KEY / DISCORD_BOT_TOKEN / ANTHROPIC_API_KEY, skipping"); return; }
   const guild = cfg.guild_id;
@@ -178,6 +188,12 @@ async function main() {
   const coachNames = await readJson("data/coach-names.json", {});
 
   const league = (await api("/league")).data, LID = league.league_id, cur = league.current_period;
+  // Offices open (or update) once per advance, at open_hour_et (10am ET) the morning after: the first open hour
+  // at least open_min_gap_hours after the advance. Nothing is written or posted before then.
+  const advancedAt = Date.parse(cur.first_seen_at || "") || null;
+  const releaseAt = advancedAt ? openTime(advancedAt, O.open_hour_et, O.open_min_gap_hours) : 0;
+  if (Date.now() < releaseAt && process.env.OFFICE_NOW !== "1") {
+    log(`${cur.season_text}: offices open at ${new Date(releaseAt).toLocaleString("en-US", { timeZone: "America/New_York" })} ET, holding`); return; }
   const [schedule, standings, members, teamStats, grades] = await Promise.all([api("/schedule"), api("/standings"), api("/members"), api("/team-stats"), api("/school-grades").catch(() => ({ data: [] }))]);
   const teams = new Map(standings.data.map((t) => [t.team_key, t]));
   const byName = new Map(standings.data.map((t) => [lc(t.name), t]));
@@ -196,8 +212,11 @@ async function main() {
   const tLine = (tk) => { const t = teams.get(tk) || {}; return `${rk(t.rank)}${t.name} (${t.record || "0-0"})`; };
   const coachOf = (tk) => { const m = memberOf.get(tk); return m && m.user_name !== "CPU" ? disp(m.user_name) : null; };
 
-  const trial = O.trial_teams.map((n) => byName.get(lc(n))).filter(Boolean);
-  if (!trial.length) { log("no trial teams matched"); return; }
+  const coachIdOf = (tk) => press.teams?.[tk]?.coach_id || null;
+  const trial = O.teams === "all"
+    ? standings.data.filter((t) => userKeys.has(t.team_key) && coachIdOf(t.team_key))
+    : O.trial_teams.map((n) => byName.get(lc(n))).filter(Boolean);
+  if (!trial.length) { log("no office teams matched"); return; }
   const state = (await site("GET", "/state").catch((e) => { log("state read failed:", e.message); return null; }))?.state;
   if (!state) { log("site office store not reachable yet (deploy the site first)"); return; }
   state.teams ??= {}; state.sent ??= {};
@@ -215,18 +234,23 @@ async function main() {
   const weekLabelNow = (() => { const open = (schedule.data || []).filter((g) => !g.played); if (!open.length) return cur.season_text;
     const w = Math.min(...open.map((g) => g.week)), g = open.find((x) => x.week === w); if (g.bowl_name) return g.bowl_name;
     const d = String(g.displayed_week ?? "").trim(); return /^\d+$/.test(d) ? `Week ${d}` : d || cur.season_text; })();
+  const periodLabel = `${cur.season} ${weekLabelNow}`.trim(); // what the coach sees on each note ("2026 Week 4")
   const items = [], profiles = {};
 
   /* ---- Discord: hidden category, one channel per trial team, visible only to the trial viewers ---- */
   const me = await dc("GET", "/users/@me");
   const chans = await dc("GET", `/guilds/${guild}/channels`);
   const liveCh = new Set(chans.map((c) => c.id));
-  const viewerIds = trial.map((t) => press.teams?.[t.team_key]?.coach_id).filter(Boolean);
+  const viewerIds = trial.map((t) => coachIdOf(t.team_key)).filter(Boolean);
   const BOT = VIEW | SEND | EMBED | ATTACH | HIST | HOOKS | MANAGE, RO = VIEW | HIST | REACT; // coaches read the alert; nothing to answer
-  const hidden = [{ id: guild, type: 0, allow: "0", deny: String(VIEW) }, { id: me.id, type: 1, allow: String(BOT), deny: "0" },
-    ...viewerIds.map((id) => ({ id, type: 1, allow: String(RO), deny: String(SEND) }))];
+  // Private: the category is TD-only, and each office channel adds exactly one person, that team's coach.
+  const hidden = [{ id: guild, type: 0, allow: "0", deny: String(VIEW) }, { id: me.id, type: 1, allow: String(BOT), deny: "0" }];
+  const ownOnly = (coachId) => [...hidden, ...(coachId ? [{ id: coachId, type: 1, allow: String(RO), deny: String(SEND) }] : [])];
+  const TOPIC = (name) => `${name}'s Coach's Office alerts. Everything lives on the site: your AD, recruiting report and game plan. Private: only you can see this channel and your link.`;
   let cat = chans.find((c) => c.type === 4 && lc(c.name) === lc(O.category));
   if (!cat) { cat = await dc("POST", `/guilds/${guild}/channels`, { name: O.category, type: 4, permission_overwrites: hidden }); log(`created category ${O.category}`); }
+  else if (!DRY) for (const ow of cat.permission_overwrites || []) // trial-era coach access on the category itself comes off
+    if (ow.type === 1 && ow.id !== me.id) await dc("DELETE", `/channels/${cat.id}/permissions/${ow.id}`).catch((e) => log("perm", e.message));
   const hooks = {};
   async function hook(chId) {
     if (hooks[chId]) return hooks[chId];
@@ -255,6 +279,8 @@ async function main() {
   const F = rosters.fields || [], at = (r, f) => r[F.indexOf(f)];
 
   for (const team of trial) {
+    if (Date.now() - T0 > RUN_MIN * 60e3) { log(`time's up for this run; ${team.name} and the teams after it go on the next one`); break; }
+    if (Date.now() - T0 > (RUN_MIN - 5) * 60e3) photoBudget = recPhotos = 0; // no new pictures late in a run
     const tk = team.team_key, color = String(team.name);
     const T = (state.teams[tk] ??= {});
     const coachId = press.teams?.[tk]?.coach_id || null;
@@ -262,16 +288,18 @@ async function main() {
     const name = `office-${slug(team.name)}`.slice(0, 95);
     if (!T.channel || (!DRY && !liveCh.has(T.channel))) {
       const ex = chans.find((c) => c.type === 0 && c.parent_id === cat.id && c.name === name);
-      const ch = ex || await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, parent_id: cat.id, permission_overwrites: hidden,
-        topic: `${team.name}'s Coach's Office alerts. Everything lives on the site: your AD, recruiting report and game plan. Private (trial: commissioners only).` });
+      const ch = ex || await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, parent_id: cat.id, permission_overwrites: ownOnly(coachId), topic: TOPIC(team.name) });
       T.channel = ch.id; log(`${ex ? "adopted" : "created"} #${name}`);
     }
-    // keep the viewer list exact on every channel (trial: only the trial coaches)
-    if (!DRY && (cleanup || JSON.stringify(T.viewers || []) !== JSON.stringify(viewerIds))) {
+    // keep the viewer list exact: this team's coach and nobody else (a new coach takes over, the old one loses it)
+    const onlyCoach = coachId ? [coachId] : [];
+    if (!DRY && (cleanup || JSON.stringify(T.viewers || []) !== JSON.stringify(onlyCoach) || T.locked !== 1)) {
       await dc("PUT", `/channels/${T.channel}/permissions/${me.id}`, { type: 1, allow: String(BOT), deny: "0" }).catch((e) => log("perm", e.message));
-      for (const id of viewerIds) await dc("PUT", `/channels/${T.channel}/permissions/${id}`, { type: 1, allow: String(RO), deny: String(SEND) }).catch((e) => log("perm", e.message));
-      for (const id of (T.viewers || []).filter((x) => !viewerIds.includes(x))) await dc("DELETE", `/channels/${T.channel}/permissions/${id}`).catch(() => {});
-      T.viewers = viewerIds;
+      for (const id of onlyCoach) await dc("PUT", `/channels/${T.channel}/permissions/${id}`, { type: 1, allow: String(RO), deny: String(SEND) }).catch((e) => log("perm", e.message));
+      const ch = await dc("GET", `/channels/${T.channel}`).catch(() => null); // strip every other member overwrite, not just ones we remember
+      for (const ow of ch?.permission_overwrites || []) if (ow.type === 1 && ow.id !== me.id && !onlyCoach.includes(ow.id)) await dc("DELETE", `/channels/${T.channel}/permissions/${ow.id}`).catch(() => {});
+      await dc("PATCH", `/channels/${T.channel}`, { topic: TOPIC(team.name) }).catch(() => {});
+      T.viewers = onlyCoach; T.locked = 1;
     }
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
     if (redo7 && !redo4) delete state.sent[`ad:${tk}:checkin:${cur.id}`];
@@ -279,7 +307,7 @@ async function main() {
     if (redo4 && !cleanup) { for (const k of Object.keys(state.sent)) if (/^(ad|rec|recruits|scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k]; T.board = []; }
     if (cleanup && !DRY) { // wipe the old per-message posts (AD notes, texts, memos, replies); the alert is all that lives here now
       try {
-        await dc("PATCH", `/channels/${T.channel}`, { topic: `${team.name}'s Coach's Office alerts. Everything lives on the site: your AD, recruiting report and game plan. Private (trial: commissioners only).` }).catch(() => {});
+        await dc("PATCH", `/channels/${T.channel}`, { topic: TOPIC(team.name) }).catch(() => {});
         for (let round = 0; round < 5; round++) {
           const old = await dc("GET", `/channels/${T.channel}/messages?limit=100`); if (!old?.length) break;
           const fresh = old.filter((m) => Date.now() - Date.parse(m.timestamp) < 13 * 864e5).map((m) => m.id), stale = old.filter((m) => !fresh.includes(m.id));
@@ -389,7 +417,7 @@ async function main() {
         if (score >= 85 && wins - losses >= 4 && rankedWins >= 1) notes.push("Other programs have started asking about him; you want to lock him up.");
         const out = await claude(SYS_AD, `AD: ${AD.name}, Director of Athletics, ${team.name}. Voice: ${AD.voice}\nMood right now: ${m}.\n\nFACTS:\n${JSON.stringify(adFacts, null, 1)}\n\nTHIS WEEK'S CHECK-IN: start by telling him, in plain words, where he stands (internally he's "${sec.band}"; don't say the label or any score). Never name a win total, playoff or bowl target as his goal (season goals are on hold). Then cover what matters most of:\n- ${notes.join("\n- ") || "Nothing dramatic: a steady-state note on the season so far."}`);
         if (out.text) {
-          items.push({ id: adKey, team: tk, kind: "ad", sub: "checkin", at: nowIso(), period: cur.season_text, from: { name: AD.name, role: "Director of Athletics", img, mood: m }, headline: out.headline, text: out.text,
+          items.push({ id: adKey, team: tk, kind: "ad", sub: "checkin", at: nowIso(), period: cur.season_text, label: periodLabel, from: { name: AD.name, role: "Director of Athletics", img, mood: m }, headline: out.headline, text: out.text,
             why: [`${sec.band} · ${score}/100`, `${wins}-${losses}`, ...(lastG ? [`Last: ${gl(lastG).result} ${gl(lastG).where === "home" ? "vs" : "at"} ${gl(lastG).opponent}`] : [])] });
           mark(adKey); T.ad_season = cur.season; log(`${team.name} AD check-in: ${out.headline}`);
           if (stab) T.last_stability = stab.letter; T.last_band = sec.band;
@@ -567,7 +595,7 @@ async function main() {
             const c = picks.find((x) => String(x.r.prospect_key) === String(m.key)); if (!c || !m.text || c.done) continue; c.done = true;
             const prof = T.recruits[c.r.prospect_key];
             (T.texts[c.r.prospect_key] ??= []).push(m.text); T.texts[c.r.prospect_key] = T.texts[c.r.prospect_key].slice(-6);
-            items.push({ id: `rec:${tk}:${c.r.prospect_key}:${cur.id}`, team: tk, kind: "recruit", sub: c.kind, thread: String(c.r.prospect_key), at: nowIso(), period: cur.season_text,
+            items.push({ id: `rec:${tk}:${c.r.prospect_key}:${cur.id}`, team: tk, kind: "recruit", sub: c.kind, thread: String(c.r.prospect_key), at: nowIso(), period: cur.season_text, label: periodLabel,
               from: { name: prof.name, role: `${"★".repeat(prof.stars)} ${prof.pos} · No. ${prof.rank} · ${prof.home}`, img: prof.img }, text: m.text, why: c.why });
             n++;
           }
@@ -610,7 +638,8 @@ async function main() {
   // keep sent markers from growing forever
   state.v = 7;
   const keys = Object.keys(state.sent); if (keys.length > 3000) for (const k of keys.sort((a, b) => state.sent[a].localeCompare(state.sent[b])).slice(0, keys.length - 3000)) delete state.sent[k];
-  const viewers = Object.fromEntries(viewerIds.map((id) => [id, trial.map((t) => String(t.team_key))]));
+  const viewers = {}; // each coach's link opens his own office only
+  for (const t of trial) { const id = coachIdOf(t.team_key); if (id && state.teams[t.team_key]?.channel) (viewers[id] ??= []).push(String(t.team_key)); }
   if (!DRY) await site("POST", "/push", { clear: cleanup || redo4, state, profiles, viewers, items: items.map((i) => ({ ...i, thread: i.thread || (i.kind === "ad" ? "ad" : "staff"), from: { ...i.from, img: i.from?.img ? imgUrl(i.from.img) : null } })) });
   log(`done: ${items.length} new message(s); ${OKEY ? 24 - photoBudget : 0} picture(s) made`);
 }
