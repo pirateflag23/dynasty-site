@@ -513,6 +513,7 @@ function betsPage() {
   const won = done.filter((b) => b.status === "won").length, lost = done.filter((b) => b.status === "lost").length;
   return `<div class="hero"><div class="k">My Bets</div><h1 class="num">${money(D.bank.cash)}</h1><p>Available · ${money(D.bank.pending)} in play · started the season with ${money0(D.bank.start)}</p>
     <div class="stats"><div><small>Record</small><span>${won}-${lost}</span></div><div><small>Open</small><span>${open.length}</span></div></div></div>
+    ${(D.adjustments || []).length ? `<div class="card" style="margin-top:12px">${D.adjustments.map((a) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span style="color:#f5d28a;font:600 12.5px Inter">⚑ ${esc(a.note)}</span><b class="${a.amount < 0 ? "neg" : "pos"}">${money(a.amount, true)}</b></div>`).join("")}</div>` : ""}
     <div style="margin-top:16px"><div class="seg"><button class="${BETSEG === "open" ? "on" : ""}" data-seg="open">Open (${open.length})</button><button class="${BETSEG === "done" ? "on" : ""}" data-seg="done">Settled (${done.length})</button></div>
     ${list.length ? `<div class="tks">${list.map((b) => ticket(b)).join("")}</div>` : `<div class="empty"><b>${BETSEG === "open" ? "No open bets" : "Nothing settled yet"}</b>${BETSEG === "open" ? "Head to Lines and build a slip." : "Graded bets land here after each game goes final."}</div>`}</div>`;
 }
@@ -521,7 +522,7 @@ function betsPage() {
 function boardPage() {
   const B = D.board, logo = (r) => r.team ? `https://dynasty-proxy.jw1388954.workers.dev/logo/${encodeURIComponent(r.team)}` : "";
   const pod = [B[1], B[0], B[2]];
-  return `<div class="sec"><h2>Leaderboard</h2><span>${esc(String(D.season))} season · bankroll incl. bets in play</span></div>
+  return `<div class="sec"><h2>Leaderboard</h2><span>${esc(String(D.season))} season · ranked by profit (commish top-ups don't count)</span></div>
     ${D.feed.length ? `<div class="feed">${D.feed.map((b) => `<div class="fi"><b>${esc(b.name)}</b><div>${money(b.payout - b.stake, true)}</div><small>${b.legs.length > 1 ? `${b.legs.length}-leg parlay` : esc(b.legs[0].label)} · ${odds(b.odds)}</small></div>`).join("")}</div>` : ""}
     ${B.length >= 3 ? `<div class="pod">${pod.map((r, i) => `<div class="pd p${[2, 1, 3][i]}"><div class="rk">${[2, 1, 3][i]}</div>${r.team ? `<img src="${esc(logo(r))}" alt="">` : ""}<b>${esc(r.name)}</b><div class="v num">${money0(r.total)}</div><small class="${r.profit < 0 ? "neg" : "pos"}">${money0(r.profit)}</small></div>`).join("")}</div>` : ""}
     ${B.length ? `<div class="lb">${B.map((r, i) => `<div class="lr ${r.uid === D.me.uid ? "me" : ""}"><div class="r">${i + 1}</div>
@@ -548,6 +549,12 @@ function adminPage() {
     <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b style="font:800 18px var(--head);letter-spacing:.05em;text-transform:uppercase">${D.open ? "The book is open to the league" : "The book is hidden"}</b>
       <div style="color:var(--dim);font-size:12.5px">${D.open ? "Every coach with a TD link can bet." : "Only you can open it. Launch when you're ready."}</div></div>
       ${D.open ? `<button class="sb r" data-admin="close">Hide the book</button>` : `<button class="sb g" data-admin="open">Launch to the league</button>`}</div>
+    <div class="sec" style="margin-top:18px"><h2>Bankrolls</h2><span>Top someone up or take money back. They see your note</span></div>
+    <div class="card" style="display:grid;gap:8px"><select id="gto" style="height:42px;border-radius:9px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 10px;font:600 14px Inter">
+      ${(D.members || []).map((m) => `<option value="${esc(m.uid)}" ${m.uid === D.me.uid ? "selected" : ""}>${esc(m.name)}${m.team ? ` · ${esc(m.team)}` : ""}</option>`).join("")}</select>
+      <div style="display:flex;gap:8px"><label class="inp"><span>$</span><input id="gamt" inputmode="decimal" placeholder="5000 (or -500 to take back)"></label><button class="sb g" data-admin="grant" style="padding:0 16px">Send</button></div>
+      <label class="inp"><input id="gnote" placeholder="Note they'll see (optional)"></label></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px"><div style="flex:1;min-width:200px"><b>Fresh start</b><div style="color:var(--dim);font-size:12.5px">Wipes this season's bets, casino plays, bankrolls and top-ups. Lines stay. Use it to clear test play before launch.</div></div><button class="sb r" data-admin="reset">Reset everything</button></div>
     <div class="sec" style="margin-top:18px"><h2>Games</h2><span>Lock, void a simmed game, or approve one held for review</span></div>
     <div class="adm">${g2.map((g) => `<div class="ag"><div><b>${esc(g.away.name)} @ ${esc(g.home.name)}</b><div style="color:var(--dim);font-size:11.5px">${esc(g.label)} · ${({ open: "Open", locked: "Locked", final: "Final", void: "Void", review: "Needs your call: played or simmed?" })[g.status] || g.status}${g.result?.reason ? ` · ${esc(g.result.reason)}` : ""}${g.result?.score ? ` · ${g.result.score.away}-${g.result.score.home}` : ""}</div></div>
       <div class="acts">${g.status === "open" ? `<button class="sb" data-admin="lock" data-g="${esc(g.key)}">Lock now</button><button class="sb" data-admin="reline" data-g="${esc(g.key)}">Re-line</button>` : ""}
@@ -583,6 +590,8 @@ async function adminAct(action, game, el) {
   if (action === "open" && !confirm("Launch the sportsbook to the whole league?")) return;
   const body = { k: K, action, game };
   const d = el?.dataset || {};
+  if (action === "grant") { body.to = $("#gto")?.value; body.amount = $("#gamt")?.value; body.note = $("#gnote")?.value; if (!Number(body.amount)) return toast("Enter an amount.", true); }
+  if (action === "reset" && !confirm("Wipe every bet, casino play and bankroll this season? Everyone goes back to $10,000. This can't be undone.")) return;
   if (action === "voidbet") { const n = prompt("Void this bet and refund the stake. Note the bettor will see:", "Placed during the game: voided, stake returned"); if (n === null) return; body.bet = d.bet; body.note = n; }
   if (action === "restorebet") { if (!confirm("Restore this bet? It goes back to being graded normally.")) return; body.bet = d.bet; }
   if (action === "kickoff") {
@@ -604,7 +613,7 @@ async function adminAct(action, game, el) {
   const r = await fetch("/api/book/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) return toast(j.error || "Didn't work.", true);
-  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : "Done.");
+  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : action === "grant" ? `Sent. Their bankroll: ${money(j.cash)}` : action === "reset" ? "Fresh start: everyone's back to $10,000." : "Done.");
 }
 
 

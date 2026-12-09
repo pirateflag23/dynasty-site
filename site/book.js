@@ -53,6 +53,8 @@ export class BookStore extends DurableObject {
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_uid ON bets (uid, season)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS casino (id TEXT PRIMARY KEY, uid TEXT NOT NULL, season INTEGER, at INTEGER, game TEXT, bet INTEGER, payout INTEGER, detail TEXT)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS casino_uid ON casino (uid, season)");
+    // commish bankroll adjustments (grants / take-backs), shown to the bettor and kept out of his profit
+    this.sql.exec("CREATE TABLE IF NOT EXISTS adjust (id TEXT PRIMARY KEY, uid TEXT NOT NULL, season INTEGER, at INTEGER, amount INTEGER, note TEXT, by TEXT)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_status ON bets (status)");
   }
   get(k, d = null) { const r = this.sql.exec("SELECT v FROM kv WHERE k = ?", k).toArray()[0]; return r ? JSON.parse(r.v) : d; }
@@ -127,13 +129,14 @@ export class BookStore extends DurableObject {
       SUM(CASE WHEN status IN ('push','void') THEN 1 ELSE 0 END) AS p, SUM(CASE WHEN status IN ('won','lost') THEN stake ELSE 0 END) AS risked,
       SUM(CASE WHEN status IN ('won','lost') THEN payout - stake ELSE 0 END) AS net, MAX(CASE WHEN status='won' THEN payout - stake ELSE 0 END) AS best,
       COUNT(*) AS n FROM bets WHERE season = ? GROUP BY uid`, season).toArray().map((r) => [r.uid, r]));
+    const adj = new Map(this.sql.exec("SELECT uid, SUM(amount) AS a FROM adjust WHERE season = ? GROUP BY uid", season).toArray().map((r) => [r.uid, r.a]));
     const cas = new Map(this.sql.exec("SELECT uid, SUM(payout - bet) AS net, COUNT(*) AS n FROM casino WHERE season = ? GROUP BY uid", season).toArray().map((r) => [r.uid, r]));
     return rows.map((r) => {
       const s = stats.get(r.uid) || {}, m = members[r.uid] || {}, c = cas.get(r.uid);
       const total = r.cash + (s.pending || 0);
       return { uid: r.uid, name: m.name || "Bettor", team: m.team || "", team_key: m.team_key ?? null, cash: r.cash, pending: s.pending || 0, total,
-        profit: total - START, casino: c?.net || 0, casino_n: c?.n || 0, w: s.w || 0, l: s.l || 0, p: s.p || 0, n: s.n || 0, roi: s.risked ? (s.net || 0) / s.risked : 0, best: s.best || 0 };
-    }).filter((x) => x.n > 0 || x.casino_n > 0 || x.cash !== START).sort((a, b) => b.total - a.total || b.w - a.w);
+        profit: total - START - (adj.get(r.uid) || 0), adj: adj.get(r.uid) || 0, casino: c?.net || 0, casino_n: c?.n || 0, w: s.w || 0, l: s.l || 0, p: s.p || 0, n: s.n || 0, roi: s.risked ? (s.net || 0) / s.risked : 0, best: s.best || 0 };
+    }).filter((x) => x.n > 0 || x.casino_n > 0 || x.cash !== START).sort((a, b) => b.profit - a.profit || b.w - a.w);
   }
 
   board3(season) {
@@ -166,12 +169,14 @@ export class BookStore extends DurableObject {
     const others = teams.filter((t) => t !== mineT).map((t, i) => [t, (i * 2654435761 + day * 40503) % 997]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
     const slotTeams = [...(mineT ? [mineT] : []), ...others].slice(0, 6);
     const casino = this.sql.exec("SELECT game, bet, payout, at FROM casino WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 25", uid, season).toArray();
-    const out = { now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
+    const adjustments = this.sql.exec("SELECT amount, note, at FROM adjust WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 20", uid, season).toArray();
+    const out = { adjustments, now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
       bank: { cash, pending, start: START }, limits: this.limits(), games, bets: mine, board: this.board(season), feed: recent };
     if (admin) {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
         .map((b) => ({ ...betOut(b), uid: b.uid, name: this.member(b.uid)?.name || b.uid }));
       out.review = all.filter((g) => g.status === "review").map((g) => g.key);
+      out.members = Object.entries(this.get("members", {})).map(([id, m]) => ({ uid: id, name: m.name, team: m.team })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
       out.casinoLog = this.sql.exec("SELECT uid, game, bet, payout, at FROM casino WHERE season = ? ORDER BY at DESC LIMIT 150", season).toArray()
         .map((r) => ({ ...r, name: this.member(r.uid)?.name || r.uid }));
       // where the money is: open action per pick, most bettors first (spot people loading up on a bad number)
@@ -256,6 +261,21 @@ export class BookStore extends DurableObject {
     switch (b.action) {
       case "open": this.put("open", true); return { ok: true };
       case "close": this.put("open", false); return { ok: true };
+      case "grant": { // add (or take away, if negative) fake money; the bettor sees it with the note
+        const to = String(b.to || ""), amt = Math.round(Number(b.amount) * 100);
+        if (!to || !Number.isFinite(amt) || !amt || Math.abs(amt) > 1_000_000_00) return { error: "Pick a bettor and an amount." };
+        const season = this.season();
+        this.addCash(to, season, amt);
+        this.sql.exec("INSERT INTO adjust (id, uid, season, at, amount, note, by) VALUES (?, ?, ?, ?, ?, ?, ?)",
+          `${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`, to, season, now, amt, String(b.note || (amt > 0 ? "Bankroll top-up from the commish" : "Bankroll adjustment from the commish")).slice(0, 140), uid);
+        return { ok: true, cash: this.cash(to, season) };
+      }
+      case "reset": { // wipe this season's bets, casino plays, bankrolls and adjustments (e.g. clearing test play before launch)
+        const season = this.season();
+        for (const t of ["bets", "casino", "bank", "adjust"]) this.sql.exec(`DELETE FROM ${t} WHERE season = ?`, season);
+        this.sql.exec("DELETE FROM kv WHERE k LIKE 'bj:%'");
+        return { ok: true };
+      }
       case "voidbet": case "restorebet": {
         const B = this.sql.exec("SELECT * FROM bets WHERE id = ?", String(b.bet || "")).toArray()[0]; if (!B) break;
         const note = b.action === "voidbet" ? String(b.note || "Voided by the commish").slice(0, 160) : `Restored by the commish (was: ${B.note || "voided"})`.slice(0, 160);
