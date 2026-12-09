@@ -3,7 +3,7 @@
 //  1. Lines: every user-vs-user game of the current week gets opening lines once, as soon as the week's games exist
 //     (spread, moneyline, total, alt spreads/totals, team totals, 1st-half team totals, player props with alt yardages).
 //     Lines don't move after they post. Betting on a game locks at the kickoff time the coaches agree on in the matchup
-//     chat (dispatch/gametimes.js tells the book), when a coach says "gg", or 24 hours after the advance if no time is set.
+//     chat (dispatch/gametimes.js tells the book), when either coach goes live on stream (dispatch/streams.js), when a coach says "gg", or 24 hours after the advance if no time is set.
 //  2. Grading: when a game goes final, every pick is graded from the box score.
 //       - no box score (force win/loss)                         -> game void, all its bets refunded / legs dropped
 //       - listed in discord.config.json book.void (simmed)      -> game void
@@ -144,7 +144,7 @@ async function main() {
       if (!K || K.status !== "open" || !name || K.lock_src === "commish") continue;
       if (/^(✅|completed)/u.test(name)) { if (!K.gg) { await site("POST", "/lock", { game, gg: true }); log(`gg lock ${name}`); } continue; }
       const m = name.match(/^(\d{1,2})-(\d{1,2})-(\d{1,2})(\d{2})?(am|pm)-/);
-      if (!m || K.lock_src === "gg") continue;
+      if (!m || K.lock_src === "gg" || K.lock_src === "stream" || K.lock_src === "ready") continue;
       const now = new Date(), mo = +m[1], yr = now.getUTCFullYear() + (mo < now.getUTCMonth() + 1 - 6 ? 1 : 0);
       let h = +m[3] % 12; if (m[5] === "pm") h += 12;
       const at = etMs(yr, mo, +m[2], h, +(m[4] || 0));

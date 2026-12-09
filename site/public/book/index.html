@@ -155,7 +155,7 @@ a{color:inherit}
 .lg .tx{min-width:0;flex:1}.lg .tx b{font:700 13.5px Inter}.lg .tx small{display:block;color:var(--dim);font-size:11.5px}
 .lg .o{font:700 13px Inter;color:var(--dim)}
 .tk .tf{display:flex;justify-content:space-between;padding:10px 13px;background:var(--bg2);font:600 12px Inter;color:var(--dim)}.tk .tf b{color:var(--ink);font-size:14px}.tk .tf .w b{color:var(--win)}
-.tk .when{font:600 10.5px Inter;color:var(--dim2);padding:0 13px 9px;background:var(--bg2)}
+.tk .note{padding:8px 13px;background:#2a2110;border-top:1px solid #4a3a18;color:#f5d28a;font:600 12px Inter}.tk .when{font:600 10.5px Inter;color:var(--dim2);padding:0 13px 9px;background:var(--bg2)}
 /* ---------- leaderboard ---------- */
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:14px}
 .pd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px 12px;text-align:center;position:relative}
@@ -225,7 +225,7 @@ async function load() {
   setData(j);
 }
 function setData(j) {
-  for (const g of j.games || []) g.markets = (g.markets || []).filter((m) => !m.hidden);
+  for (const g of j.games || []) g.markets = (g.markets || []).filter((m) => !m.hidden && !m.pulled);
   D = j; SKEW = j.now - Date.now();
   // drop slip picks that are gone, locked or now someone's own game
   const live = new Map(); for (const g of D.games) if (g.status === "open" && !isMine(g)) for (const m of g.markets) live.set(m.id, m);
@@ -253,7 +253,7 @@ function lockText(g) {
 function whenText(g) {
   if (!g.lock_at || g.status === "final" || g.status === "void") return g.status === "final" && g.result?.score ? "" : esc(g.label || "");
   const d = new Date(g.lock_at), t = d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
-  const src = { gametime: "Kickoff", gg: "Played", commish: "Locked", default: "Locks" }[g.lock_src] || "Locks";
+  const src = { gametime: "Kickoff", gg: "Played", stream: "Went live", ready: "Coaches loading up", commish: "Locked", default: "Locks" }[g.lock_src] || "Locks";
   return `${src} ${t} ET`;
 }
 
@@ -445,14 +445,16 @@ async function place() {
 }
 
 /* ---------- my bets ---------- */
-function ticket(b, who) {
+function ticket(b, who, admin) {
   const n = b.legs.length, title = n > 1 ? `${n}-Leg Parlay` : b.legs[0].mkt;
   const mark = { win: "✓", loss: "✕", void: "–", push: "–" };
   const st = b.status === "open" ? "Open" : b.status === "won" ? "Won" : b.status === "lost" ? "Lost" : b.status === "push" ? "Push" : "Void";
   return `<div class="tk ${b.status === "won" ? "won" : ""}"><div class="th"><b>${esc(title)}</b><span class="o">${odds(b.odds)}</span><span class="st ${b.status}">${st}</span></div>
     ${b.legs.map((l) => `<div class="lg"><div class="dot ${l.res || ""}">${mark[l.res] || ""}</div><div class="tx"><b>${esc(l.player ? `${l.player} ${l.label}` : l.label)}</b><small>${esc(l.mkt)} · ${esc(l.matchup)}${l.why ? ` · ${esc(l.why)}` : ""}</small></div><span class="o">${odds(l.odds)}</span></div>`).join("")}
     <div class="tf"><span>Wager <b>${money(b.stake)}</b></span>${b.status === "open" ? `<span class="w">To pay <b>${money(Math.round(b.stake * b.dec))}</b></span>` : `<span class="${b.status === "won" ? "w" : ""}">Paid <b>${money(b.payout)}</b></span>`}</div>
-    <div class="when">${who ? `${esc(who)} · ` : ""}${new Date(b.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · #${esc(b.id.slice(-6).toUpperCase())}</div></div>`;
+    ${b.note ? `<div class="note">⚑ ${esc(b.note)}</div>` : ""}
+    <div class="when">${who ? `${esc(who)} · ` : ""}Placed ${new Date(b.at).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" })} ET · #${esc(b.id.slice(-6).toUpperCase())}
+      ${admin ? (b.voided ? `<button class="sb" style="float:right;margin-top:-4px" data-admin="restorebet" data-bet="${esc(b.id)}">Restore</button>` : `<button class="sb r" style="float:right;margin-top:-4px" data-admin="voidbet" data-bet="${esc(b.id)}">Void bet</button>`) : ""}</div></div>`;
 }
 function betsPage() {
   const open = D.bets.filter((b) => b.status === "open"), done = D.bets.filter((b) => b.status !== "open");
@@ -482,9 +484,10 @@ function rulesPage() {
   return `<div class="sec"><h2>House Rules</h2></div><div class="card rules">
   <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
   <h3>What's on the board</h3><ul><li>Lines go up for every user-vs-user game right after each advance. They don't move once posted.</li><li>Games against CPU teams aren't on the board.</li><li><b>You can't bet on your own game</b>, either side, any market.</li></ul>
-  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>If a coach says "gg" before kickoff, it locks right then.</li></ul>
+  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
+  <li>Bets placed after a game actually started are voided and refunded, with a note on the ticket. Every bet is timestamped to the second.</li></ul>
   <h3>Parlays</h3><ul><li>2 to 10 legs. Payouts multiply.</li><li><b>A game's spread and moneyline can't be on the same slip.</b> That includes alternate spreads.</li><li>One line per market per slip: one total (or alt total) per game, one team total per team, one line per player stat.</li><li>If a leg is voided, the parlay pays on the remaining legs. If every leg is voided, your stake comes back.</li><li>A parlay loses as soon as any leg loses, even with games still to play.</li></ul>
-  <h3>Voids</h3><ul><li><b>Force wins/losses are void.</b> No game, no action: straight bets are refunded.</li><li><b>Simmed games are void.</b> The commish voids them, even after grading.</li><li>Player props are void if the player doesn't play.</li><li>A game that turns up final after the advance with no "gg" in its matchup chat is held for the commish to confirm it was played before it's graded.</li></ul>
+  <h3>Voids</h3><ul><li><b>Force wins/losses are void.</b> No game, no action: straight bets are refunded.</li><li><b>Simmed games are void.</b> The commish voids them, even after grading.</li><li>Player props are void if the player doesn't play.</li><li>If a line goes up at a bad number, the commish can pull it and void the bets on it (your stake comes back, parlays drop that leg), then re-post it at a new number.</li><li>A game that turns up final after the advance with no "gg" in its matchup chat is held for the commish to confirm it was played before it's graded.</li></ul>
   <h3>Grading</h3><ul><li>Everything is graded from the official box score, overtime included (1st-half team totals are quarters 1 and 2).</li><li>Every line is a half point, so nothing pushes.</li><li>Anytime TD counts rushing, receiving and kick/punt return TDs. Passing TDs don't count.</li></ul></div>`;
 }
 
@@ -496,20 +499,59 @@ function adminPage() {
       ${D.open ? `<button class="sb r" data-admin="close">Hide the book</button>` : `<button class="sb g" data-admin="open">Launch to the league</button>`}</div>
     <div class="sec" style="margin-top:18px"><h2>Games</h2><span>Lock, void a simmed game, or approve one held for review</span></div>
     <div class="adm">${g2.map((g) => `<div class="ag"><div><b>${esc(g.away.name)} @ ${esc(g.home.name)}</b><div style="color:var(--dim);font-size:11.5px">${esc(g.label)} · ${({ open: "Open", locked: "Locked", final: "Final", void: "Void", review: "Needs your call: played or simmed?" })[g.status] || g.status}${g.result?.reason ? ` · ${esc(g.result.reason)}` : ""}${g.result?.score ? ` · ${g.result.score.away}-${g.result.score.home}` : ""}</div></div>
-      <div class="acts">${g.status === "open" ? `<button class="sb" data-admin="lock" data-g="${esc(g.key)}">Lock now</button>` : ""}
+      <div class="acts">${g.status === "open" ? `<button class="sb" data-admin="lock" data-g="${esc(g.key)}">Lock now</button><button class="sb" data-admin="reline" data-g="${esc(g.key)}">Re-line</button>` : ""}
+      ${g.status !== "void" ? `<button class="sb" data-admin="kickoff" data-g="${esc(g.key)}">Kicked off at…</button>` : ""}
       ${g.status === "review" ? `<button class="sb g" data-admin="grade" data-g="${esc(g.key)}">Played: grade it</button>` : ""}
       ${g.status !== "void" ? `<button class="sb r" data-admin="void" data-g="${esc(g.key)}">Void (simmed)</button>` : `<button class="sb" data-admin="unvoid" data-g="${esc(g.key)}">Un-void</button>`}</div></div>`).join("") || `<div class="empty"><b>No games</b>Lines post after the advance.</div>`}</div>
-    <div class="sec" style="margin-top:18px"><h2>Ledger</h2><span>Every bet, by Discord account</span></div>
-    ${(D.ledger || []).length ? `<div class="tks">${D.ledger.slice(0, 120).map((b) => ticket(b, b.name)).join("")}</div>` : `<div class="empty"><b>No bets yet</b></div>`}`;
+    <div class="sec" style="margin-top:18px"><h2>Where the money is</h2><span>Open bets by pick. Pull a bad number, void it, or re-price it</span></div>
+    ${(D.action || []).length ? `<div class="adm">${D.action.map((a) => `<div class="ag"><div style="min-width:0;flex:1"><b>${esc(a.label)}</b> <span style="color:#7fb4ff;font:700 12px Inter">${odds(a.odds)}${a.now != null && a.now !== a.odds ? ` → now ${odds(a.now)}` : ""}</span>
+      <div style="color:var(--dim);font-size:11.5px">${esc(a.mkt)} · ${esc(a.matchup)}${a.pulled ? " · <b style='color:#ffb3b8'>PULLED</b>" : ""}</div>
+      <div style="font:600 12px Inter;margin-top:3px"><span style="color:${a.bettors >= 3 ? "var(--gold)" : "var(--ink)"}">${a.bettors} bettor${a.bettors > 1 ? "s" : ""}</span> · ${money0(a.handle)} risked · pays ${money0(a.liability)}<div style="color:var(--dim);font-size:11px">${esc(a.who.join(", "))}</div></div></div>
+      <div class="acts">${a.status === "open" && a.fam ? (a.pulled ? `<button class="sb" data-admin="unpull" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Put back</button>` : `<button class="sb" data-admin="pull" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Pull line</button>`) : ""}
+      ${a.fam ? `<button class="sb r" data-admin="pullvoid" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Pull + void bets</button>` : ""}
+      ${a.status === "open" ? `<button class="sb" data-admin="odds" data-g="${esc(a.game)}" data-pick="${esc(a.id)}" data-now="${a.now ?? a.odds}">New odds</button>` : ""}</div></div>`).join("")}</div>` : `<div class="empty"><b>No open action</b></div>`}
+    <div class="sec" style="margin-top:18px"><h2>Ledger</h2><span>Every bet, by Discord account, to the second</span></div>
+    ${(D.ledger || []).length ? `<div class="tks">${D.ledger.slice(0, 120).map((b) => ticket(b, b.name, true)).join("")}</div>` : `<div class="empty"><b>No bets yet</b></div>`}`;
 }
 
-async function adminAct(action, game) {
+// "12/12 8:05pm" or "8:05 pm" (today) in Eastern time -> epoch ms
+function etParse(txt) {
+  const m = String(txt || "").trim().match(/^(?:(\d{1,2})\/(\d{1,2})\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i); if (!m) return NaN;
+  const nowEt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const y = nowEt.getFullYear(), mo = m[1] ? +m[1] : nowEt.getMonth() + 1, d = m[2] ? +m[2] : nowEt.getDate();
+  let h = +m[3] % 12; if (/pm/i.test(m[5])) h += 12;
+  const want = Date.UTC(y, mo - 1, d, h, +(m[4] || 0)); let t = want;
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+  for (let i = 0; i < 2; i++) { const p = fmt.formatToParts(new Date(t)), g = (k) => +p.find((x) => x.type === k).value; t += want - Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")); }
+  return t;
+}
+async function adminAct(action, game, el) {
   if (action === "void" && !confirm("Void this game? Every bet on it is refunded and parlays drop the leg.")) return;
   if (action === "open" && !confirm("Launch the sportsbook to the whole league?")) return;
-  const r = await fetch("/api/book/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: K, action, game }) });
+  const body = { k: K, action, game };
+  const d = el?.dataset || {};
+  if (action === "voidbet") { const n = prompt("Void this bet and refund the stake. Note the bettor will see:", "Placed during the game: voided, stake returned"); if (n === null) return; body.bet = d.bet; body.note = n; }
+  if (action === "restorebet") { if (!confirm("Restore this bet? It goes back to being graded normally.")) return; body.bet = d.bet; }
+  if (action === "kickoff") {
+    const t = prompt("When did the game actually start? (Eastern) e.g. 8:05pm or 12/12 8:05pm\nEvery bet on this game placed after that is voided with a note.");
+    if (t === null) return; body.at = etParse(t); if (!Number.isFinite(body.at)) return toast("Use a time like 8:05pm or 12/12 8:05pm", true);
+  }
+  if (action === "reline") {
+    const g = gameBy(game), M = g && main(g);
+    const sp = prompt(`New spread for ${g.home.name} (home), e.g. -13.5. Blank keeps ${M?.sh ? sgn(M.sh.line) : "it"}.`, ""); if (sp === null) return;
+    const tt = prompt(`New total, e.g. 58.5. Blank keeps ${M?.to?.line ?? "it"}.`, ""); if (tt === null) return;
+    body.spread = sp.trim(); body.total = tt.trim();
+  }
+  if (action === "pull" || action === "unpull") body.fam = d.fam;
+  if (action === "pullvoid") {
+    const n = prompt("Pull this line and void every bet on it (parlays drop the leg). Note the bettors will see:", "Line pulled: bad number. This pick is void"); if (n === null) return;
+    body.action = "pull"; body.fam = d.fam; body.voidBets = true; body.note = n;
+  }
+  if (action === "odds") { const o = prompt("New odds for this pick (e.g. -150 or +120). Bets already placed keep their odds.", d.now); if (o === null) return; body.sel = d.pick; body.odds = o; }
+  const r = await fetch("/api/book/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) return toast(j.error || "Didn't work.", true);
-  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : "Done.");
+  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : "Done.");
 }
 
 /* ---------- events ---------- */
@@ -529,7 +571,7 @@ document.addEventListener("click", (e) => {
   if (d.q) { PSTAKE = d.q === "max" ? String(Math.floor(D.bank.cash / 100)) : d.q; return render(); }
   if ("place" in d) return place();
   if (d.seg) { BETSEG = d.seg; return render(); }
-  if (d.admin) return adminAct(d.admin, d.g);
+  if (d.admin) return adminAct(d.admin, d.g, el);
   if (d.slip === "toggle") { if (window.innerWidth < 1024) { SLIPUP = !SLIPUP; render(); } return; }
   if (d.slip === "down") { SLIPUP = false; return render(); }
 });

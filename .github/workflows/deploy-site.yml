@@ -3,7 +3,7 @@ name: Deploy website
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", ".github/workflows/scripts/book-odds.mjs"]
   workflow_dispatch:
 
 concurrency:
