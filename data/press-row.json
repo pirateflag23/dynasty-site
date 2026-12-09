@@ -107,18 +107,19 @@
   },
   "832438312": {
    "channel": "1578166178436616314",
-   "channel_name": "sloane-whitaker-uga",
+   "channel_name": "benny-goodwin-uga",
    "coach_id": "1219377407027445851",
    "vacant": false,
    "team": "Georgia",
    "team_key": 832438312,
    "gt": "dcanady1",
    "coach": "DCANADY",
-   "writer": "Sloane Whitaker",
-   "writer_id": "whitaker",
-   "outlet": "The Georgia Post",
+   "writer": "Benny Goodwin",
+   "writer_id": "goodwin",
+   "outlet": "Bulldogs Bright Side",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Georgia",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Sloane Whitaker"
   },
   "832438319": {
    "channel": "1578166216743321751",
@@ -1770,12 +1771,21 @@
    "at": "2026-12-07T22:03:46.427Z",
    "msg": "1579619455942656014",
    "text": "Louisville blanked SMU 23-0 on the road, and your defense finally looked like the trench-first team you pitched. Was that the real thing or just SMU being 0-3? Also, you've left my last two questions on read, so I'm asking again."
+  },
+  {
+   "key": "intro:832438312:goodwin:1219377407027445851",
+   "kind": "intro",
+   "team": 832438312,
+   "period": 2095,
+   "at": "2026-12-09T01:40:09.442Z",
+   "msg": "1580036299044163594",
+   "text": "Coach, Benny Goodwin with Bulldogs Bright Side. I'm taking over the Georgia beat from Sloane Whitaker, and I write a column after every game, recruiting move and coaching decision. This channel is just you and me. Tough trip to No. 3 Texas, but your guys stayed right there with them in the second half. What was the moment that tipped it to Texas?\n\n📰 **My columns on Georgia:** https://thedynastycfb.com/#team/832438312 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-08T16:41:35.203Z",
+ "updated": "2026-12-09T01:40:09.443Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
