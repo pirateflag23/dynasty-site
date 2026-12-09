@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#07090d">
+<link rel="icon" type="image/png" href="/book/icon.png"><link rel="apple-touch-icon" href="/book/icon.png">
 <title>TD Sportsbook · TheDynasty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -20,7 +21,10 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:30;background:rgba(7,9,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--red2),#8d0a16);display:grid;place-items:center;font:800 17px/1 var(--head);letter-spacing:.02em;box-shadow:0 4px 14px rgba(225,29,46,.35)}
+.mark{width:38px;height:38px;border-radius:9px;display:block;object-fit:cover;box-shadow:0 4px 14px rgba(225,29,46,.35)}
+.hero .crest{position:absolute;right:-1px;top:-1px;width:min(46%,240px);aspect-ratio:1;object-fit:cover;opacity:.95;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
+.hero>*:not(.crest){position:relative}@media(max-width:720px){.hero .crest{width:58%;opacity:.28}}
 .wm{font:800 21px/1 var(--head);letter-spacing:.06em;text-transform:uppercase}.wm b{color:var(--red2)}
 .bal{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 12px}
 .bal small{font:700 9.5px Inter;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}.bal span{font:800 19px/1.05 var(--head);letter-spacing:.02em}
@@ -233,7 +237,7 @@ function setData(j) {
   saveSlip(); render();
 }
 function boot(msg, title = "TD Sportsbook") {
-  $("#app").innerHTML = `<div id="boot"><div><div class="mark" style="width:56px;height:56px;margin:0 auto;font-size:26px">TD</div><h2>${esc(title)}</h2><p>${esc(msg)}</p></div></div>`;
+  $("#app").innerHTML = `<div id="boot"><div><img class="mark" src="/book/mark.png" alt="" style="width:72px;height:72px;margin:0 auto;border-radius:14px"><h2>${esc(title)}</h2><p>${esc(msg)}</p></div></div>`;
 }
 const now = () => Date.now() + SKEW;
 const isMine = (g) => !D.public && D.me.team_key != null && (String(g.home.team_key) === String(D.me.team_key) || String(g.away.team_key) === String(D.me.team_key));
@@ -299,7 +303,7 @@ function render() {
   if (D.me.admin) tabs.push(["admin", "Commish"]);
   const showSlip = TAB === "games" && !D.public;
   $("#app").innerHTML = `
-  <div class="top"><div class="bar"><a class="logo" href="#" data-tab="games"><div class="mark">TD</div><div class="wm">Sports<b>book</b></div></a>
+  <div class="top"><div class="bar"><a class="logo" href="#" data-tab="games"><img class="mark" src="/book/mark.png" alt="TD Sportsbook"><div class="wm">Sports<b>book</b></div></a>
     ${D.public ? `<div class="bal" style="padding:8px 12px"><span style="font-size:15px">View only</span></div>` : `<button class="bal" data-tab="bets"><small>Bankroll</small><span class="num">${money(D.bank.cash)}</span></button>`}</div>
     <nav class="tabs">${tabs.map(([k, l, c]) => `<button class="tab ${TAB === k ? "on" : ""}" data-tab="${k}">${l}${c ? `<span class="ct">${c}</span>` : ""}</button>`).join("")}</nav></div>
   ${D.public ? `<div class="preview" style="background:#101a2a;border-color:#1d2d47;color:#bcd2f5"><div class="in"><b style="background:#2b6cb0">View only</b><span>Lines and the leaderboard are open to everyone. League coaches place bets from their TD link on Discord.</span></div></div>`
@@ -312,7 +316,7 @@ function lobby() {
   const gs = [...D.games].sort((a, b) => (isMine(a) - isMine(b)) || ((a.status !== "open") - (b.status !== "open")) || (a.lock_at || 0) - (b.lock_at || 0));
   const wk = D.games[0]?.label || "";
   const me = D.board.find((r) => r.uid === D.me.uid), rank = me ? D.board.indexOf(me) + 1 : null;
-  return `<div class="hero"><div class="k">TheDynasty · ${esc(String(D.season))} season</div><h1>${esc(wk) || "This week"} Lines</h1>
+  return `<div class="hero"><img class="crest" src="/book/mark.png" alt=""><div class="k">TheDynasty · ${esc(String(D.season))} season</div><h1>${esc(wk) || "This week"} Lines</h1>
     <p>Every user-vs-user game. Lines lock at kickoff, force wins and simmed games are void.</p>
     ${D.public ? "" : `<div class="stats"><div><small>Bankroll</small><span class="num">${money0(D.bank.cash)}</span></div><div><small>In play</small><span class="num">${money0(D.bank.pending)}</span></div>
     <div><small>Season P/L</small><span class="num ${me && me.profit < 0 ? "neg" : "pos"}">${me ? money0(me.profit) : "$0"}</span></div><div><small>Rank</small><span>${rank ? `#${rank}` : "—"}</span></div></div>`}</div>
