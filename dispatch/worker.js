@@ -11,6 +11,7 @@ import { runReporters, quotes, reporterStatus } from "./reporters.js";
 import { handleApply } from "./apply.js";
 import { runStreams } from "./streams.js";
 import { runGameTimes } from "./gametimes.js";
+import { runReady } from "./ready.js";
 import { runArcade } from "./arcade.js";
 import { runPress, pressQuotes, pressStatus } from "./press.js";
 import { runOffice } from "./office.js";
@@ -112,6 +113,8 @@ export default {
     }
     if (event.cron === STREAMS_CRON) {
       ctx.waitUntil(runStreams(env, event.scheduledTime).then((x) => (x.posted?.length || x.errors?.length) && console.log("streams", JSON.stringify(x))).catch((e) => console.error("streams", String(e))));
+      // TD Sportsbook: "loading up" / "you ready" in a matchup chat locks betting on that game
+      ctx.waitUntil(runReady(env, event.scheduledTime).then((x) => x.locked?.length && console.log("ready", JSON.stringify(x))).catch((e) => console.error("ready", String(e))));
       return;
     }
     // KV free tier = 1,000 writes/day account-wide, so the less time-sensitive jobs run less often than every 2 min.

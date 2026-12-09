@@ -144,7 +144,7 @@ async function main() {
       if (!K || K.status !== "open" || !name || K.lock_src === "commish") continue;
       if (/^(✅|completed)/u.test(name)) { if (!K.gg) { await site("POST", "/lock", { game, gg: true }); log(`gg lock ${name}`); } continue; }
       const m = name.match(/^(\d{1,2})-(\d{1,2})-(\d{1,2})(\d{2})?(am|pm)-/);
-      if (!m || K.lock_src === "gg" || K.lock_src === "stream") continue;
+      if (!m || K.lock_src === "gg" || K.lock_src === "stream" || K.lock_src === "ready") continue;
       const now = new Date(), mo = +m[1], yr = now.getUTCFullYear() + (mo < now.getUTCMonth() + 1 - 6 ? 1 : 0);
       let h = +m[3] % 12; if (m[5] === "pm") h += 12;
       const at = etMs(yr, mo, +m[2], h, +(m[4] || 0));

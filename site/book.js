@@ -16,6 +16,7 @@
 //   POST /api/book/admin  { k, action: open|close|void|unvoid|lock|grade, game?, reason? }
 
 import { DurableObject } from "cloudflare:workers";
+import { gameMarkets } from "../.github/workflows/scripts/book-odds.mjs";
 
 export const BOOK_PATH = "/api/book";
 const START = 10_000_00; // $10,000 a season, in cents
@@ -43,6 +44,9 @@ export class BookStore extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bets (id TEXT PRIMARY KEY, uid TEXT NOT NULL, season INTEGER, at INTEGER, stake INTEGER, legs TEXT,
       dec REAL, status TEXT, payout INTEGER DEFAULT 0, settled INTEGER)`);
     try { this.sql.exec("ALTER TABLE games ADD COLUMN lines_v INTEGER DEFAULT 1"); } catch { /* already there */ }
+    // commish reversals: a voided bet (refunded, with a note the bettor sees)
+    try { this.sql.exec("ALTER TABLE bets ADD COLUMN voided INTEGER DEFAULT 0"); } catch { /* already there */ }
+    try { this.sql.exec("ALTER TABLE bets ADD COLUMN note TEXT"); } catch { /* already there */ }
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_uid ON bets (uid, season)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_status ON bets (status)");
   }
@@ -68,17 +72,23 @@ export class BookStore extends DurableObject {
 
   // ---- settle every bet that has a leg in this game (safe to run any number of times: it applies only the change) ----
   regrade(gameKey) {
-    const bets = this.sql.exec("SELECT * FROM bets WHERE legs LIKE ?", `%"game":"${String(gameKey)}"%`).toArray();
+    return this.regradeRows(this.sql.exec("SELECT * FROM bets WHERE legs LIKE ?", `%"game":"${String(gameKey)}"%`).toArray());
+  }
+  regradeIds(ids) { return this.regradeRows(ids.map((id) => this.sql.exec("SELECT * FROM bets WHERE id = ?", id).toArray()[0]).filter(Boolean)); }
+  // settle bets from their games' grades (safe to run any number of times: it applies only the change in payout)
+  regradeRows(bets) {
     const cache = new Map(), g = (k) => { if (!cache.has(k)) cache.set(k, this.game(k)); return cache.get(k); };
     for (const b of bets) {
       const legs = JSON.parse(b.legs);
       for (const l of legs) {
         const G = g(l.game);
+        if (l.manual) { l.res = "void"; l.why = l.manual; continue; } // commish voided this leg (pulled line)
         l.res = !G ? "void" : G.status === "void" ? "void" : G.status === "final" ? (G.result?.grades?.[l.id] || "void") : null;
         l.why = G?.status === "void" ? G.result?.reason || "Voided" : undefined;
       }
       let status, payout = 0;
-      if (legs.some((l) => l.res === "loss")) status = "lost";
+      if (b.voided) { status = "void"; payout = b.stake; } // commish voided the whole bet: stake back
+      else if (legs.some((l) => l.res === "loss")) status = "lost";
       else if (legs.some((l) => l.res == null)) status = "open";
       else {
         const live = legs.filter((l) => l.res === "win");
@@ -92,6 +102,13 @@ export class BookStore extends DurableObject {
         JSON.stringify(legs), status, payout, status === "open" ? null : Date.now(), b.id);
     }
     return bets.length;
+  }
+  setMarkets(key, markets) { this.sql.exec("UPDATE games SET v = ?, updated = ? WHERE key = ?", JSON.stringify({ ...JSON.parse(this.sql.exec("SELECT v FROM games WHERE key = ?", String(key)).one().v), markets }), Date.now(), String(key)); }
+  betsOnSel(ids) {
+    const set = new Set(ids), out = [];
+    for (const b of this.sql.exec("SELECT id, legs FROM bets WHERE season = ?", this.season()).toArray())
+      if (JSON.parse(b.legs).some((l) => set.has(l.id))) out.push(b.id);
+    return out;
   }
 
   board(season) {
@@ -127,6 +144,18 @@ export class BookStore extends DurableObject {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
         .map((b) => ({ ...betOut(b), uid: b.uid, name: this.member(b.uid)?.name || b.uid }));
       out.review = all.filter((g) => g.status === "review").map((g) => g.key);
+      // where the money is: open action per pick, most bettors first (spot people loading up on a bad number)
+      const act = new Map(), members = this.get("members", {});
+      for (const b of this.sql.exec("SELECT uid, stake, legs, dec FROM bets WHERE season = ? AND status = 'open' AND voided = 0", season).toArray())
+        for (const l of JSON.parse(b.legs)) {
+          if (l.manual) continue;
+          const a = act.get(l.id) || { id: l.id, game: l.game, label: l.player ? `${l.player} ${l.label}` : l.label, mkt: l.mkt, matchup: l.matchup, odds: l.odds, who: new Set(), handle: 0, liability: 0 };
+          a.who.add(members[b.uid]?.name || b.uid); a.handle += b.stake; a.liability += Math.round(b.stake * b.dec); act.set(l.id, a);
+        }
+      out.action = [...act.values()].map((a) => {
+        const G = all.find((g) => String(g.key) === String(a.game)), m = G?.markets.find((x) => x.id === a.id);
+        return { ...a, who: [...a.who], bettors: a.who.size, fam: m?.fam, now: m ? m.odds : null, pulled: !!m?.pulled, status: G?.status };
+      }).sort((x, y) => y.bettors - x.bettors || y.handle - x.handle).slice(0, 40);
     }
     return out;
   }
@@ -157,7 +186,7 @@ export class BookStore extends DurableObject {
       const fams = new Map(), out = [];
       for (const l of legs) {
         const { G, s } = findSel(l.id);
-        if (!G || !s || s.hidden) return { error: "Lines were updated. Refresh the board and re-add your picks." };
+        if (!G || !s || s.hidden || s.pulled) return { error: "Lines were updated. Refresh the board and re-add your picks." };
         if (G.status !== "open") return { error: `${G.away.name} at ${G.home.name} is locked: betting closed at kickoff.` };
         if (me?.team_key != null && (String(G.home.team_key) === String(me.team_key) || String(G.away.team_key) === String(me.team_key)))
           return { error: "You can't bet on your own game." };
@@ -194,6 +223,63 @@ export class BookStore extends DurableObject {
     switch (b.action) {
       case "open": this.put("open", true); return { ok: true };
       case "close": this.put("open", false); return { ok: true };
+      case "voidbet": case "restorebet": {
+        const B = this.sql.exec("SELECT * FROM bets WHERE id = ?", String(b.bet || "")).toArray()[0]; if (!B) break;
+        const note = b.action === "voidbet" ? String(b.note || "Voided by the commish").slice(0, 160) : `Restored by the commish (was: ${B.note || "voided"})`.slice(0, 160);
+        this.sql.exec("UPDATE bets SET voided = ?, note = ? WHERE id = ?", b.action === "voidbet" ? 1 : 0, note, B.id);
+        return { ok: true, regraded: this.regradeIds([B.id]) };
+      }
+      case "kickoff": { // the game actually started at `at`: every bet on it placed after that is void (stake back, with a note)
+        if (!G) break;
+        const at = Number(b.at); if (!Number.isFinite(at)) return { error: "Bad time." };
+        const when = new Date(at).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" });
+        const late = this.sql.exec("SELECT id FROM bets WHERE legs LIKE ? AND at > ? AND voided = 0", `%"game":"${G.key}"%`, at).toArray().map((r) => r.id);
+        for (const id of late) this.sql.exec("UPDATE bets SET voided = 1, note = ? WHERE id = ?", `Placed after kickoff (game started ${when} ET): voided, stake returned`, id);
+        if (!G.lock_at || G.lock_at > at) this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'commish' WHERE key = ?", at, G.key);
+        return { ok: true, voided: late.length, regraded: this.regradeIds(late) };
+      }
+      case "pull": case "unpull": { // take a line off the board (one market family); optionally void the bets already on it
+        if (!G) break;
+        const raw = JSON.parse(this.sql.exec("SELECT v FROM games WHERE key = ?", G.key).one().v).markets;
+        const hit = raw.filter((m) => m.fam === b.fam).map((m) => m.id);
+        if (!hit.length) return { error: "No such line." };
+        this.setMarkets(G.key, raw.map((m) => (m.fam === b.fam ? { ...m, pulled: b.action === "pull" || undefined } : m)));
+        let voided = 0;
+        if (b.action === "pull" && b.voidBets) {
+          const note = String(b.note || "Line pulled: bad number. This pick is void").slice(0, 160), ids = new Set(hit), touched = [];
+          for (const B of this.sql.exec("SELECT id, legs FROM bets WHERE legs LIKE ?", `%"game":"${G.key}"%`).toArray()) {
+            const legs = JSON.parse(B.legs); let ch = false;
+            for (const l of legs) if (ids.has(l.id) && !l.manual) { l.manual = note; ch = true; }
+            if (ch) { this.sql.exec("UPDATE bets SET legs = ? WHERE id = ?", JSON.stringify(legs), B.id); touched.push(B.id); }
+          }
+          voided = touched.length; this.regradeIds(touched);
+        }
+        return { ok: true, voided };
+      }
+      case "odds": { // re-price one pick
+        if (!G) break;
+        const o = Math.round(Number(b.odds));
+        if (!Number.isFinite(o) || Math.abs(o) < 100 || Math.abs(o) > 100000) return { error: "Odds look like -110 or +250." };
+        const raw = JSON.parse(this.sql.exec("SELECT v FROM games WHERE key = ?", G.key).one().v).markets;
+        if (!raw.some((m) => m.id === b.sel)) return { error: "No such pick." };
+        this.setMarkets(G.key, raw.map((m) => (m.id === b.sel ? { ...m, odds: o, pulled: undefined } : m)));
+        return { ok: true };
+      }
+      case "reline": { // new spread / total for a game: rebuild spread, moneyline, totals, alts and team totals around them
+        if (!G) break;
+        const raw = JSON.parse(this.sql.exec("SELECT v FROM games WHERE key = ?", G.key).one().v).markets;
+        const curH = raw.find((m) => m.mkt === "Spread" && m.side === "home" && !m.hidden), curT = raw.find((m) => m.mkt === "Total" && m.side === "over" && !m.hidden);
+        const sp = b.spread === "" || b.spread == null ? curH?.line : Number(b.spread), tot = b.total === "" || b.total == null ? curT?.line : Number(b.total);
+        if (!Number.isFinite(sp) || !Number.isFinite(tot) || tot < 10 || tot > 200 || Math.abs(sp) > 60) return { error: "Spread like -13.5 (home team), total like 58.5." };
+        const half = (x) => Math.round(x - 0.5) + 0.5, mu = half(-sp), T = half(tot);
+        const fresh = gameMarkets(G.key, { mu, total: T, ptsH: (T + mu) / 2, ptsA: (T - mu) / 2 }, { home: G.home.name, away: G.away.name });
+        const ids = new Set(fresh.map((m) => m.id)), GAME = new Set(["main", "altspread", "alttotal", "teamtotal"]);
+        const used = new Set(this.sql.exec("SELECT legs FROM bets WHERE legs LIKE ?", `%"game":"${G.key}"%`).toArray().flatMap((r) => JSON.parse(r.legs).map((l) => l.id)));
+        // props stay; old game lines that have bets stay hidden so they still grade
+        const keep = raw.filter((m) => !GAME.has(m.grp) || (used.has(m.id) && !ids.has(m.id))).map((m) => (GAME.has(m.grp) ? { ...m, hidden: true } : m));
+        this.setMarkets(G.key, [...fresh, ...keep]);
+        return { ok: true, spread: -mu, total: T };
+      }
       case "lock": if (!G) break; this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'commish' WHERE key = ?", now, G.key); return { ok: true };
       case "void": {
         if (!G) break;
@@ -261,6 +347,10 @@ export class BookStore extends DurableObject {
       }
       if (sub === "/lock") {
         const G = this.game(body.game); if (!G) return json({ ok: true, skipped: "no lines for this game" });
+        if (body.ready) { // a coach said he's loading up / ready in the matchup chat: lock now
+          this.sql.exec("UPDATE games SET lock_at = MIN(COALESCE(lock_at, ?), ?), lock_src = CASE WHEN lock_at IS NULL OR lock_at > ? THEN 'ready' ELSE lock_src END WHERE key = ?", Date.now(), Date.now(), Date.now(), G.key);
+          return json({ ok: true });
+        }
         if (body.stream) { // a coach went live for this game: lock now, and it's proof the game was played (not simmed)
           this.sql.exec("UPDATE games SET gg = 1, lock_at = MIN(COALESCE(lock_at, ?), ?), lock_src = CASE WHEN lock_at IS NULL OR lock_at > ? THEN 'stream' ELSE lock_src END WHERE key = ?", Date.now(), Date.now(), Date.now(), G.key);
           return json({ ok: true });
@@ -269,7 +359,7 @@ export class BookStore extends DurableObject {
         const at = Number(body.at);
         if (!Number.isFinite(at)) return json({ error: "bad time" }, 400);
         // a game time can only be set while the game is still open (never reopens a game that already locked)
-        if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg" || G.lock_src === "stream") return json({ ok: true, skipped: G.status });
+        if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg" || G.lock_src === "stream" || G.lock_src === "ready") return json({ ok: true, skipped: G.status });
         this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'gametime' WHERE key = ?", at, G.key);
         return json({ ok: true });
       }
@@ -305,5 +395,5 @@ export class BookStore extends DurableObject {
 }
 
 function betOut(b) {
-  return { id: b.id, at: b.at, stake: b.stake, odds: toAm(b.dec), dec: b.dec, legs: JSON.parse(b.legs), status: b.status, payout: b.payout, settled: b.settled };
+  return { id: b.id, at: b.at, stake: b.stake, odds: toAm(b.dec), dec: b.dec, legs: JSON.parse(b.legs), status: b.status, payout: b.payout, settled: b.settled, note: b.note || undefined, voided: !!b.voided };
 }
