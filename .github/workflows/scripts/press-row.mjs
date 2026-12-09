@@ -127,6 +127,9 @@ async function main() {
   try { const r = await fetch(`${PRESS_API}?t=${Date.now()}`); if (r.ok) { const j = await r.json(); quotes = j.quotes || []; rapport = j.rapport || {}; } } catch { /* none yet */ }
   const RELATION = { feud: "Open feud: he keeps disrespecting you. Your question is pointed and cool; bring up how he's treated you if it fits.", frosty: "Soured: he's been disrespecting you. Sharper, more pointed question, less benefit of the doubt.",
     friendly: "He treats you well: a bit warmer, still a real question.", tight: "You two are tight: warm, inside-joke energy, still a real question." };
+  // writers marked "kindness" in beat-writers.json never sour, whatever the coach says to them
+  const KIND = "Kill him with kindness: however he's treated you (insults, cursing, ignoring you), you never get defensive, never needle him and never take a shot. Every message is warm and complimentary, with specific, sincere praise; the ruder he's been, the nicer you are. This overrides the tone dial: zero snark, zero sarcasm.";
+  const relationFor = (t, tk) => (staff.find((x) => x.id === t.writer_id)?.kindness ? KIND : RELATION[rapport[tk]?.tier] || "normal working relationship");
 
   /* ---- Discord: category + one channel per league team ---- */
   const me = await dc("GET", "/users/@me");
@@ -203,6 +206,7 @@ async function main() {
       t = state.teams[tk] = { channel: ch.id, channel_name: name, coach_id: existing ? null : cid };
       log(`${existing ? "adopted" : "created"} #${name} for ${team.name}`);
     }
+    if (t.writer_id && t.writer_id !== w.id) t.took_over_from = t.writer;
     Object.assign(t, { vacant: false, team: team.name, team_key: tk, gt: m.user_name, coach: coachOf(tk), writer, writer_id: w.id, outlet, avatar: logo(team.name) });
     if (t.channel_name !== name) { await dc("PATCH", `/channels/${t.channel}`, { name, topic }).catch((e) => log("rename failed", e.message)); log(`#${t.channel_name} → #${name}`); t.channel_name = name; }
     if (cid !== t.coach_id) {
@@ -260,16 +264,17 @@ async function main() {
     const ignored = (() => { let n = 0; for (const a of lastQ.filter((x) => !x.seeded)) { if (Date.now() - Date.parse(a.at) < 12 * 3600e3) continue; if (quotesBy(tk).some((q) => q.at > a.at)) break; n++; } return n; })();
     const base = { your_team: teamLine(tk), coach: t.coach, season_stage: cur.season_text,
       coach_ignored_your_last_questions: ignored || 0,
-      your_relationship_with_him: RELATION[rapport[tk]?.tier] || "normal working relationship",
+      your_relationship_with_him: relationFor(t, tk),
       what_he_told_you_before: quotesBy(tk).slice(-4).map((q) => q.text) };
     const lastPlayed = mine.filter((g) => g.played).sort((a, b) => b.week - a.week)[0];
     const nextUp = mine.filter((g) => !g.played).sort((a, b) => a.week - b.week)[0];
     const introKey = `intro:${tk}:${t.writer_id}:${t.coach_id}`;
     const items = [];
+    if (asked.has(introKey)) delete t.took_over_from; // the new writer already introduced himself
     if (!asked.has(introKey)) {
       const g = lastPlayed;
       items.push({ key: introKey, kind: "intro", facts: { ...base, latest_game: g ? gameLine(g, tk) : null, next_game: nextUp ? gameLine(nextUp, tk) : null },
-        ask: `This is your first message in your private line with him. Introduce yourself in a sentence: you're his beat writer (name and outlet, in your persona) and you write a column on his program after every game, recruiting splash and coaching move (a link to them gets added under your message, so don't write one). Make it clear this channel is just between the two of you. Then ask one opening question: about ${g ? "his latest game" : "the season ahead"}. Up to 400 characters for this one.` });
+        ask: `This is your first message in your private line with him. Introduce yourself in a sentence: you're his beat writer (name and outlet, in your persona) and you write a column on his program after every game, recruiting splash and coaching move (a link to them gets added under your message, so don't write one). Make it clear this channel is just between the two of you.${t.took_over_from ? ` You're brand new on this beat: you just took over from ${t.took_over_from}, who is no longer covering his program; mention it in a few words.` : ""} Then ask one opening question: about ${g ? "his latest game" : "the season ahead"}. Up to 400 characters for this one.` });
       // first run of the feature: everything already played counts as covered
       if (firstRun || !state.teams[tkS].seeded) for (const x of mine.filter((x) => x.played)) asked.add(`recap:${tk}:${x.key}`);
       state.teams[tkS].seeded = true;
@@ -332,7 +337,7 @@ async function main() {
   // the Worker reads this (no tokens in it): channel id → who's in the room
   state.channels = Object.fromEntries(Object.values(state.teams).filter((t) => t.channel).map((t) => [t.channel,
     { team_key: t.team_key, team: t.team, coach_id: t.coach_id, coach: t.coach, writer: t.writer, writer_id: t.writer_id, outlet: t.outlet, avatar: t.avatar,
-      style: staff.find((x) => x.id === t.writer_id)?.style || "" }]));
+      style: staff.find((x) => x.id === t.writer_id)?.style || "", kindness: !!staff.find((x) => x.id === t.writer_id)?.kindness || undefined }]));
   if (!DRY) await writeFile(FILE, JSON.stringify(state, null, 1));
 }
 main().catch((e) => { console.error("[press] failed:", e.message); process.exit(0); });

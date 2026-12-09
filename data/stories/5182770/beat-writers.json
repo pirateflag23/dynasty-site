@@ -85,14 +85,13 @@
    "gt": "dcanady1",
    "team": 832438312,
    "team_name": "Georgia",
-   "writer": "whitaker",
-   "outlet": "The Georgia Post",
-   "since": "2026 Wk 1",
+   "writer": "goodwin",
+   "outlet": "Bulldogs Bright Side",
+   "since": "2026 Wk 4",
    "notes": [
-    "2026 Wk 1: First column on DCANADY. Called him 10-2 with talent but a punishing schedule; keep needling him about wasting blueblood-level ratings. Check Miami and Texas results.",
-    "2026 Wk 2: DCANADY's Georgia has blueblood talent but a bluebloods-minus ceiling; keep needling the wasted ratings and watch Miami's 1-0 start.",
-    "2026 Wk 4: DCANADY blames refs, sun, and mystery payoffs; keep needling the wasted talent and the four-pick mess. Watch Florida's Week 4 test."
-   ]
+    "2026 Wk 4: Took over the Georgia beat after The Georgia Post let Sloane Whitaker go. DCANADY is the best thing to happen to this program and my job is to make sure everyone knows it, no matter how he talks to me."
+   ],
+   "previous_writer": "whitaker"
   },
   "dcane29@832438337": {
    "gt": "Dcane29",
@@ -692,10 +691,10 @@
    "coach": "PENGUIN"
   },
   "832438312": {
-   "writer": "whitaker",
-   "by": "Sloane Whitaker",
-   "outlet": "The Georgia Post",
-   "since": "2026 Wk 1",
+   "writer": "goodwin",
+   "by": "Benny Goodwin",
+   "outlet": "Bulldogs Bright Side",
+   "since": "2026 Wk 4",
    "coach": "DCANADY"
   },
   "832438319": {
