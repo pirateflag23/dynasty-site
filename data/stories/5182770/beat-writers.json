@@ -134,7 +134,8 @@
     "2026 Wk 1: Called Michigan 11-1 with the only loss at Oregon and a win over Ohio State. Bullish on VIC, defense-first. Pivot fast if it goes wrong.",
     "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going.",
     "2026 Wk 4: VIC's offense is the real story now; keep pivoting bold, and keep pressing him on the receiver rotation and sloppy penalties.",
-    "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype."
+    "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype.",
+    "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -475,7 +476,8 @@
     "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting.",
     "2026 Wk 2: Iowa's ranking is a mirage. Track QB room friction, staff talk about recruiting, and whether the walk-throughs keep shrinking. Predicted 6-6 still stands.",
     "2026 Wk 4: Iowa: respect the coach's accountability but keep probing the staff and QB room; ranking still unearned; walk-throughs shrinking.",
-    "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous."
+    "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous.",
+    "2026 Wk 5: Respect jhubbard83's accountability and keep him in my corner, but the zone call exposed staff friction; 6-6 is generous now."
    ]
   },
   "tim21wright@832438408": {
@@ -671,7 +673,9 @@
   "beat:rec:832438299:2424",
   "beat:rec:832438288:2424",
   "beat:rec:832438337:2424",
-  "beat:g:831914567:832438361"
+  "beat:g:831914567:832438361",
+  "beat:g:831914178:832438339",
+  "beat:g:831914178:832438320"
  ],
  "current": {
   "832438274": {
@@ -902,7 +906,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T05:51:53.172Z",
+ "updated": "2026-12-09T06:01:56.085Z",
  "start": {
   "season": 2026,
   "week": 1
