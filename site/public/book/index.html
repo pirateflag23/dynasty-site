@@ -550,7 +550,7 @@ function rulesPage() {
   return `<div class="sec"><h2>House Rules</h2></div><div class="card rules">
   <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li><b>Limits:</b> max $${LIM().max_bet.toLocaleString("en-US")} on a straight bet, $${LIM().max_parlay_bet.toLocaleString("en-US")} on a parlay, and no single bet can win more than $${LIM().max_payout.toLocaleString("en-US")}.</li><li>The Casino uses the same bankroll: whatever you win or lose there counts on the leaderboard. Max $${LIM().casino_max || 100} a play. Results are decided by TD's server, never your phone.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
   <h3>What's on the board</h3><ul><li>Lines go up for every user-vs-user game right after each advance. They don't move once posted.</li><li>Games against CPU teams aren't on the board.</li><li><b>You can't bet on your own game</b>, either side, any market.</li></ul>
-  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
+  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks at the next scheduled advance (Wed 12 PM or Sat 10 PM ET), at least 2 days after the week opens.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
   <li>Bets placed after a game actually started are voided and refunded, with a note on the ticket. Every bet is timestamped to the second.</li></ul>
   <h3>Parlays</h3><ul><li>2 to 10 legs. Payouts multiply.</li><li><b>A game's spread and moneyline can't be on the same slip.</b> That includes alternate spreads.</li><li>One line per market per slip: one total (or alt total) per game, one team total per team, one line per player stat.</li><li>If a leg is voided, the parlay pays on the remaining legs. If every leg is voided, your stake comes back.</li><li>A parlay loses as soon as any leg loses, even with games still to play.</li></ul>
   <h3>Cash out</h3><ul><li><b>Cancel:</b> if none of your bet's games have kicked off yet, cancel it from My Bets and get your whole stake back.</li><li><b>Cash out a parlay:</b> once some legs have won (and none lost), you can cash out before the rest kick off. You get your stake times the odds of the legs that already hit, minus a cut for each leg still to play (about 5% each, plus 5%). No cash out while a game is in progress.</li><li>A cash-out is final, even if the rest of the parlay would have hit.</li></ul>
@@ -573,6 +573,7 @@ function adminPage() {
     <div class="sec" style="margin-top:18px"><h2>Games</h2><span>Lock, void a simmed game, or approve one held for review</span></div>
     <div class="adm">${g2.map((g) => `<div class="ag"><div><b>${esc(g.away.name)} @ ${esc(g.home.name)}</b><div style="color:var(--dim);font-size:11.5px">${esc(g.label)} · ${({ open: "Open", locked: "Locked", final: "Final", void: "Void", review: "Needs your call: played or simmed?" })[g.status] || g.status}${g.result?.reason ? ` · ${esc(g.result.reason)}` : ""}${g.result?.score ? ` · ${g.result.score.away}-${g.result.score.home}` : ""}</div></div>
       <div class="acts">${g.status === "open" ? `<button class="sb" data-admin="lock" data-g="${esc(g.key)}">Lock now</button><button class="sb" data-admin="reline" data-g="${esc(g.key)}">Re-line</button>` : ""}
+      ${g.status === "locked" && !g.gg ? `<button class="sb g" data-admin="reopen" data-g="${esc(g.key)}">Reopen</button>` : ""}
       ${g.status !== "void" ? `<button class="sb" data-admin="kickoff" data-g="${esc(g.key)}">Kicked off at…</button>` : ""}
       ${g.status === "review" ? `<button class="sb g" data-admin="grade" data-g="${esc(g.key)}">Played: grade it</button>` : ""}
       ${g.status !== "void" ? `<button class="sb r" data-admin="void" data-g="${esc(g.key)}">Void (simmed)</button>` : `<button class="sb" data-admin="unvoid" data-g="${esc(g.key)}">Un-void</button>`}</div></div>`).join("") || `<div class="empty"><b>No games</b>Lines post after the advance.</div>`}</div>
@@ -613,6 +614,10 @@ async function adminAct(action, game, el) {
     const t = prompt("When did the game actually start? (Eastern) e.g. 8:05pm or 12/12 8:05pm\nEvery bet on this game placed after that is voided with a note.");
     if (t === null) return; body.at = etParse(t); if (!Number.isFinite(body.at)) return toast("Use a time like 8:05pm or 12/12 8:05pm", true);
   }
+  if (action === "reopen") {
+    const t = prompt("Reopen betting on this game. Lock it again at (Eastern), e.g. 12/11 1pm. Leave blank for the next advance. The chat time, \"loading up\" and stream locks still apply.", "");
+    if (t === null) return; if (t.trim()) { body.at = etParse(t); if (!Number.isFinite(body.at)) return toast("Use a time like 1pm or 12/11 1pm", true); }
+  }
   if (action === "reline") {
     const g = gameBy(game), M = g && main(g);
     const sp = prompt(`New spread for ${g.home.name} (home), e.g. -13.5. Blank keeps ${M?.sh ? sgn(M.sh.line) : "it"}.`, ""); if (sp === null) return;
@@ -628,7 +633,7 @@ async function adminAct(action, game, el) {
   const r = await fetch("/api/book/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) return toast(j.error || "Didn't work.", true);
-  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : action === "grant" ? `Sent. Their bankroll: ${money(j.cash)}` : action === "reset" ? "Fresh start: everyone's back to $10,000." : "Done.");
+  setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : action === "grant" ? `Sent. Their bankroll: ${money(j.cash)}` : action === "reset" ? "Fresh start: everyone's back to $10,000." : j.until ? `Reopened until ${new Date(j.until).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" })} ET` : "Done.");
 }
 
 

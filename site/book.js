@@ -19,6 +19,21 @@ import { DurableObject } from "cloudflare:workers";
 import { gameMarkets } from "../.github/workflows/scripts/book-odds.mjs";
 import { playCasino } from "./casino.js";
 
+// Scheduled advances: Wednesday 12:00 PM and Saturday 10:00 PM Eastern. Next one strictly after `from`.
+export function nextAdvance(from = Date.now()) {
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" });
+  const et = (y, mo, d, h) => { const want = Date.UTC(y, mo - 1, d, h, 0); let t = want;
+    for (let i = 0; i < 2; i++) { const p = fmt.formatToParts(new Date(t)), g = (k) => +p.find((x) => x.type === k).value; t += want - Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")); }
+    return t; };
+  for (let i = 0; i <= 7; i++) {
+    const p = fmt.formatToParts(new Date(from + i * 864e5)), g = (k) => p.find((x) => x.type === k).value;
+    const h = { Wed: 12, Sat: 22 }[g("weekday")]; if (h == null) continue;
+    const t = et(+g("year"), +g("month"), +g("day"), h); if (t > from) return t;
+  }
+  return from + 72 * 3600e3;
+}
+
+
 export const BOOK_PATH = "/api/book";
 const START = 10_000_00; // $10,000 a season, in cents
 const MAX_LEGS = 10, MAX_DEC = 1001;
@@ -385,6 +400,14 @@ export class BookStore extends DurableObject {
         return { ok: true, spread: -mu, total: T };
       }
       case "lock": if (!G) break; this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'commish' WHERE key = ?", now, G.key); return { ok: true };
+      case "reopen": { // undo a lock that fired too early (e.g. a false "loading up"): open until `at`, or the next advance
+        if (!G) break;
+        if (G.status !== "locked") return { error: G.status === "open" ? "That game is already open." : "Only a locked game that hasn't been graded can reopen." };
+        if (G.gg) return { error: "A coach went live or said gg for this game, so it was played. It stays locked." };
+        const at = Number.isFinite(Number(b.at)) && Number(b.at) > now ? Number(b.at) : nextAdvance(now);
+        this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'default', updated = ? WHERE key = ?", at, now, G.key);
+        return { ok: true, until: at };
+      }
       case "void": {
         if (!G) break;
         const reason = String(b.reason || "Simmed game: all bets void").slice(0, 120);
@@ -464,6 +487,11 @@ export class BookStore extends DurableObject {
         if (body.gg) { this.sql.exec("UPDATE games SET gg = 1, lock_at = MIN(COALESCE(lock_at, ?), ?), lock_src = CASE WHEN lock_at IS NULL OR lock_at > ? THEN 'gg' ELSE lock_src END WHERE key = ?", Date.now(), Date.now(), Date.now(), G.key); return json({ ok: true }); }
         const at = Number(body.at);
         if (!Number.isFinite(at)) return json({ error: "bad time" }, 400);
+        if (body.default) { // the sync's backup lock moved: only touches games still on the default lock
+          if (G.status !== "open" || G.lock_src !== "default") return json({ ok: true, skipped: G.lock_src });
+          this.sql.exec("UPDATE games SET lock_at = ? WHERE key = ?", Math.max(at, Date.now() + 3600e3), G.key);
+          return json({ ok: true });
+        }
         // a game time can only be set while the game is still open (never reopens a game that already locked)
         if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg" || G.lock_src === "stream" || G.lock_src === "ready") return json({ ok: true, skipped: G.status });
         this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'gametime' WHERE key = ?", at, G.key);

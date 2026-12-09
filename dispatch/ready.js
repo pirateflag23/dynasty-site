@@ -13,11 +13,22 @@ const WINDOW = 5 * 60e3; // a little more than the 2-minute cron, so nothing sli
 export const READY = new RegExp([
   "\\bload(ing|in'?|ed)? (it )?(up|in)\\b", "\\bload(ing)? the game\\b",
   "\\b(you|u|ya|yall|y'?all)('?re| are| r)? (about |almost |bout |just about |)ready\\b", "\\bready when (you|u|ya)\\b",
-  "\\bready\\s*\\?", "\\b(i'?m|im|i am) (ready|on|in|online)\\b", "\\bready to (go|roll|play|rock|run it)\\b",
+  "\\bready\\s*\\?", "\\b(i'?m|im|i am) (ready|on|in|online)\\b", "\\bready to (go(?! to)|roll|play|rock|run it)\\b",
   "\\b(send|sending|sent|shoot|shooting)( (you|u|me))?( (the|an|my|that))? invite\\b", "\\binvit(e|ing|ed) (you|u|ya)\\b",
   "\\bhop(ping|pin'?)? on\\b", "\\bgetting on\\b", "\\bgetting online\\b", "\\bon (my|the) way\\b", "\\bin the lobby\\b",
   "\\bjoin(ing)? (now|you|u|up)\\b", "\\brun it\\b", "\\bkick(ing)? (it )?off\\b", "\\bstarting (it|the game|now|up)\\b", "\\bpull(ing)? up\\b",
 ].join("|"), "i");
+
+// ...but not when the same message is about something else or a later time ("ready to go to bed", "loading up friday",
+// "can't hop on till 9", "hop on at 8pm?"). Those aren't "we're starting now".
+export const NOT_NOW = new RegExp([
+  "\\b(bed|sleep|nap|work|shift|church|dinner|errands?|costco|store|gym)\\b",
+  "\\b(tomorrow|tmrw|tmr|tonight|later|this (morning|afternoon|evening|weekend)|next week)\\b",
+  "\\b(mon|tues?|wed(nes)?|thu(rs?)?|fri|sat(ur)?|sun)(day)?\\b",
+  "\\b(at|around|by|after|till|until|til|before) \\d", "\\b\\d{1,2}(:\\d\\d)?\\s*(am|pm|ish)\\b", "\\b(in|give me|gimme) (an?|\\d+|a few|few|like \\d+) (hours?|hrs?)\\b",
+  "\\b(can'?t|cant|won'?t|wont|not|don'?t|dont|aren'?t|isn'?t|never)\\b",
+].join("|"), "i");
+export const isReady = (txt) => READY.test(txt || "") && !NOT_NOW.test(txt || "");
 
 const tsOf = (id) => Number((BigInt(id) >> 22n) + 1420070400000n);
 
@@ -43,7 +54,7 @@ export async function runReady(env, now = Date.now()) {
   for (const { game, c, ch } of hot) {
     const msgs = await dc(env, `/channels/${c.id}/messages?limit=15`).catch(() => []);
     const coaches = new Set(c.coaches || []);
-    const hit = msgs.find((m) => !m.author?.bot && now - tsOf(m.id) < WINDOW && (!coaches.size || coaches.has(m.author.id)) && READY.test(m.content || ""));
+    const hit = msgs.find((m) => !m.author?.bot && now - tsOf(m.id) < WINDOW && (!coaches.size || coaches.has(m.author.id)) && isReady(m.content));
     if (!hit) continue;
     await fetch("https://thedynastycfb.com/api/book/lock", { method: "POST", headers: { "x-book-key": key, "content-type": "application/json" },
       body: JSON.stringify({ game: String(game), ready: true }) }).catch(() => {});
