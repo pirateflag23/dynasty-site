@@ -386,6 +386,9 @@ function conflicts() {
   }
   return bad;
 }
+const LIM = () => D.limits || { max_bet: 1000, max_parlay_bet: 500, max_payout: 25000 };
+// most you can bet on one bet: the cap for its type, the max-win cap, and your bankroll
+function maxStake(d, parlay) { const L = LIM(); return Math.max(0, Math.floor(Math.min(parlay ? L.max_parlay_bet : L.max_bet, L.max_payout / Math.max(d - 1, 0.0001), D.bank.cash / 100))); }
 function slipHtml() {
   const n = SLIP.length, bad = conflicts(), canParlay = n >= 2 && n <= 10;
   if (!canParlay && MODE === "parlay") MODE = "single";
@@ -393,7 +396,8 @@ function slipHtml() {
   let wager = 0, pay = 0;
   if (MODE === "single") for (const s of SLIP) { const v = Number(s.stake) || 0; wager += v; pay += v * dec(s.odds); }
   else { wager = Number(PSTAKE) || 0; pay = wager * pd; }
-  const ok = n && wager >= 1 && !bad.size && !BUSY && wager * 100 <= D.bank.cash && (MODE === "parlay" || SLIP.every((s) => !s.stake || Number(s.stake) >= 1));
+  const over = MODE === "parlay" ? (wager > maxStake(pd, true) ? maxStake(pd, true) : 0) : (SLIP.find((s) => Number(s.stake) > maxStake(dec(s.odds), false)) ? 1 : 0);
+  const ok = n && wager >= 1 && !bad.size && !BUSY && !over && wager * 100 <= D.bank.cash && (MODE === "parlay" || SLIP.every((s) => !s.stake || Number(s.stake) >= 1));
   const sum = !n ? "" : MODE === "parlay" ? `${n}-leg parlay<strong>${odds(toAm(pd))}</strong>` : `${n} single${n > 1 ? "s" : ""}<strong>${wager ? money(Math.round(wager * 100)) : "Add stake"}</strong>`;
   return `<aside class="slip ${!n ? "none" : SLIPUP ? "up" : ""}" id="slip">
     <div class="grab"></div>
@@ -403,7 +407,7 @@ function slipHtml() {
     <div class="picks">${n ? SLIP.map((s) => `<div class="pk ${bad.has(s.id) ? "bad" : ""}"><button class="x" data-rm="${esc(s.id)}" aria-label="Remove">×</button>
       <div class="l1"><b>${esc(s.player ? `${s.player} ${s.label}` : s.label)}</b><span class="o">${odds(s.odds)}</span></div>
       <div class="l2">${esc(s.mkt)} · ${esc(s.matchup)}</div>
-      ${bad.has(s.id) ? `<div class="warn">${esc(bad.get(s.id))}</div>` : ""}
+      ${bad.has(s.id) ? `<div class="warn">${esc(bad.get(s.id))}</div>` : ""}${MODE === "single" && Number(s.stake) > maxStake(dec(s.odds), false) ? `<div class="warn">Max on this bet: $${maxStake(dec(s.odds), false).toLocaleString("en-US")}</div>` : ""}
       ${MODE === "single" ? `<div class="stk"><label class="inp"><span>$</span><input inputmode="decimal" placeholder="Wager" value="${esc(s.stake || "")}" data-stake="${esc(s.id)}"></label>
         <div class="tw">To win<b>${s.stake ? money(Math.round(Number(s.stake) * (dec(s.odds) - 1) * 100)) : "$0.00"}</b></div></div>` : ""}</div>`).join("") : `<div style="padding:4px 2px 16px;color:var(--dim)">Tap any price to add it.</div>`}</div>
     ${n && MODE === "parlay" ? `<div class="parlay"><div class="top2"><b>${n}-Leg Parlay</b><span>${odds(toAm(pd))}</span></div>
@@ -412,7 +416,7 @@ function slipHtml() {
       <div class="quick">${[25, 50, 100, 250].map((v) => `<button data-q="${v}">$${v}</button>`).join("")}<button data-q="max">Max</button></div></div>` : ""}
     ${n ? `<div class="foot"><div class="tot"><span>Total wager</span><b class="num">${money(Math.round(wager * 100))}</b></div>
       <div class="tot pay"><span>Total payout</span><b class="num">${money(Math.round(pay * 100))}</b></div>
-      <button class="place" data-place ${ok ? "" : "disabled"}>${BUSY ? "Placing…" : wager * 100 > D.bank.cash ? "Not enough bankroll" : bad.size ? "Fix your slip" : wager >= 1 ? `Place ${MODE === "parlay" ? "parlay" : n > 1 ? `${SLIP.filter((s) => Number(s.stake) >= 1).length} bets` : "bet"} · ${money(Math.round(wager * 100))}` : "Enter a wager"}</button></div>` : ""}
+      <button class="place" data-place ${ok ? "" : "disabled"}>${BUSY ? "Placing…" : wager * 100 > D.bank.cash ? "Not enough bankroll" : over ? (MODE === "parlay" ? `Max on this parlay: $${maxStake(pd, true).toLocaleString("en-US")}` : "Over the max bet")  : bad.size ? "Fix your slip" : wager >= 1 ? `Place ${MODE === "parlay" ? "parlay" : n > 1 ? `${SLIP.filter((s) => Number(s.stake) >= 1).length} bets` : "bet"} · ${money(Math.round(wager * 100))}` : "Enter a wager"}</button></div>` : ""}
   </aside>`;
 }
 function addPick(id) {
@@ -484,7 +488,7 @@ function boardPage() {
 
 function rulesPage() {
   return `<div class="sec"><h2>House Rules</h2></div><div class="card rules">
-  <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
+  <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li><b>Limits:</b> max $${LIM().max_bet.toLocaleString("en-US")} on a straight bet, $${LIM().max_parlay_bet.toLocaleString("en-US")} on a parlay, and no single bet can win more than $${LIM().max_payout.toLocaleString("en-US")}.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
   <h3>What's on the board</h3><ul><li>Lines go up for every user-vs-user game right after each advance. They don't move once posted.</li><li>Games against CPU teams aren't on the board.</li><li><b>You can't bet on your own game</b>, either side, any market.</li></ul>
   <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
   <li>Bets placed after a game actually started are voided and refunded, with a note on the ticket. Every bet is timestamped to the second.</li></ul>
@@ -570,7 +574,7 @@ document.addEventListener("click", (e) => {
   if (d.mode) { MODE = d.mode; ERR = ""; return render(); }
   if (d.rm) { SLIP = SLIP.filter((s) => s.id !== d.rm); ERR = ""; saveSlip(); return render(); }
   if ("clear" in d) { e.stopPropagation(); SLIP = []; ERR = ""; saveSlip(); return render(); }
-  if (d.q) { PSTAKE = d.q === "max" ? String(Math.floor(D.bank.cash / 100)) : d.q; return render(); }
+  if (d.q) { PSTAKE = d.q === "max" ? String(maxStake(SLIP.reduce((x, s) => x * dec(s.odds), 1), true)) : d.q; return render(); }
   if ("place" in d) return place();
   if (d.seg) { BETSEG = d.seg; return render(); }
   if (d.admin) return adminAct(d.admin, d.g, el);

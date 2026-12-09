@@ -91,6 +91,7 @@
   "office": { "enabled": true, "category": "Coach's Office", "teams": "all", "open_hour_et": 10, "open_min_gap_hours": 8, "trial_teams": ["Ohio State", "Penn State", "South Carolina"], "send_hours_et": [9, 22], "max_recruit_texts": 8,
     "note": "LIVE: teams all = every user team with a coach in Press Row (trial_teams only used when teams is not all). Each coach sees only his own #office channel and office page. Offices open/update once per advance at 10am ET the morning after; one Discord alert then." },
   "book": { "enabled": true, "admins": ["1159833167147061329"], "testers": ["474065074982748171", "1275911505199501312", "811061593999802380"], "void": [],
+    "limits": { "max_bet": 1000, "max_parlay_bet": 500, "max_payout": 25000 },
     "lines_version": 2,
     "tiers": { "very_good": 18, "good": 8, "average": 0, "bad": -9 },
     "coaches": { "DCANADY": "very_good", "TUDDY": "very_good", "CJG": "very_good", "PIRATE": "very_good", "PENGUIN": "very_good", "Jcrue": "very_good",
