@@ -89,6 +89,7 @@ export class BookStore extends DurableObject {
   regradeRows(bets) {
     const cache = new Map(), g = (k) => { if (!cache.has(k)) cache.set(k, this.game(k)); return cache.get(k); };
     for (const b of bets) {
+      if (b.status === "cashed" || b.status === "cancelled") continue; // settled early by the bettor: final
       const legs = JSON.parse(b.legs);
       for (const l of legs) {
         const G = g(l.game);
@@ -113,6 +114,42 @@ export class BookStore extends DurableObject {
     }
     return bets.length;
   }
+  // Cash out an open bet:
+  //   every leg's game still before kickoff            -> cancel, full stake back
+  //   some legs already won/pushed/voided, none lost,
+  //   and every other leg's game still before kickoff  -> cash out = stake x odds of the legs already won
+  //                                                       x ~0.955 per leg still to play (the fair chance it hits) x 0.95
+  //   anything in progress (locked, not final) or lost -> no cash out
+  quote(b) {
+    if (b.status !== "open" || b.voided) return null;
+    const legs = JSON.parse(b.legs);
+    let won = 1, left = 0, done = 0;
+    for (const l of legs) {
+      if (l.manual) { done++; continue; }
+      const G = this.game(l.game); if (!G) return null;
+      const res = G.status === "void" ? "void" : G.status === "final" ? (G.result?.grades?.[l.id] || "void") : null;
+      if (res === "loss") return null;
+      if (res === "win") { won *= dec(l.odds); done++; continue; }
+      if (res) { done++; continue; } // push / void: counts as 1.0
+      if (G.status !== "open") return null; // game locked or being played: no cash out until it's final
+      left++;
+    }
+    if (!done) return { type: "cancel", amount: b.stake };
+    if (!left) return null; // everything's graded: regrade will settle it
+    return { type: "cashout", amount: Math.max(1, Math.floor(b.stake * won * 0.955 ** left * 0.95)) };
+  }
+  cashOut(uid, betId, expect) {
+    const b = this.sql.exec("SELECT * FROM bets WHERE id = ? AND uid = ?", String(betId || ""), uid).toArray()[0];
+    if (!b) return { error: "No such bet." };
+    const q = this.quote(b);
+    if (!q) return { error: "This bet can't be cashed out right now (a game is underway, or a leg already lost)." };
+    if (expect != null && Math.abs(Number(expect) - q.amount) > 1) return { error: "The cash-out amount changed. Check it and try again.", amount: q.amount };
+    const note = q.type === "cancel" ? "Cancelled before kickoff: stake returned" : `Cashed out early for ${(q.amount / 100).toLocaleString("en-US", { style: "currency", currency: "USD" })}`;
+    this.sql.exec("UPDATE bets SET status = ?, payout = ?, settled = ?, note = ? WHERE id = ?", q.type === "cancel" ? "cancelled" : "cashed", q.amount, Date.now(), note, b.id);
+    this.addCash(uid, b.season, q.amount);
+    return { ok: true, ...q };
+  }
+
   setMarkets(key, markets) { this.sql.exec("UPDATE games SET v = ?, updated = ? WHERE key = ?", JSON.stringify({ ...JSON.parse(this.sql.exec("SELECT v FROM games WHERE key = ?", String(key)).one().v), markets }), Date.now(), String(key)); }
   betsOnSel(ids) {
     const set = new Set(ids), out = [];
@@ -145,6 +182,19 @@ export class BookStore extends DurableObject {
     const lastWk = Math.max(-1, ...all.map((g) => g.week));
     return { all, games: all.filter((g) => g.week === (wk >= 0 ? wk : lastWk) || g.status === "review") };
   }
+  // house vs players: what the book and the casino have won (+) or lost (-) against the league this season
+  house(season) {
+    const sb = this.sql.exec("SELECT COALESCE(SUM(stake - payout), 0) AS net, COALESCE(SUM(stake), 0) AS handle, COUNT(*) AS n FROM bets WHERE season = ? AND status != 'open'", season).one();
+    const cz = this.sql.exec("SELECT game, SUM(bet - payout) AS net, SUM(bet) AS handle, COUNT(*) AS n FROM casino WHERE season = ? GROUP BY game", season).toArray();
+    const members = this.get("members", {}), per = new Map();
+    for (const r of this.sql.exec("SELECT uid, SUM(stake - payout) AS net FROM bets WHERE season = ? AND status != 'open' GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
+    for (const r of this.sql.exec("SELECT uid, SUM(bet - payout) AS net FROM casino WHERE season = ? GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
+    const who = [...per].map(([uid, net]) => ({ name: members[uid]?.name || "Bettor", team: members[uid]?.team || "", net }));
+    const casino = cz.reduce((a, r) => a + r.net, 0);
+    return { net: sb.net + casino, book: { net: sb.net, handle: sb.handle, n: sb.n }, casino: { net: casino, games: cz },
+      donors: who.filter((x) => x.net > 0).sort((a, b) => b.net - a.net).slice(0, 5), beaters: who.filter((x) => x.net < 0).sort((a, b) => a.net - b.net).slice(0, 5) };
+  }
+
   // read-only book for anyone (no account): lines, results, leaderboard and recent hits
   publicView() {
     const season = this.season(), { games } = this.board3(season);
@@ -152,14 +202,15 @@ export class BookStore extends DurableObject {
       .map((b) => ({ ...betOut(b), name: this.member(b.uid)?.name || "Bettor", note: undefined }));
     return { public: true, now: Date.now(), open: true, season, me: { public: true }, bank: { cash: 0, pending: 0, start: START }, bets: [],
       games: games.filter((g) => g.status !== "review").map((g) => ({ ...g, markets: g.markets.filter((m) => !m.hidden && !m.pulled) })),
-      board: this.board(season).map(({ uid, ...r }) => r), feed };
+      board: this.board(season).map(({ uid, ...r }) => r), feed, house: this.house(season) };
   }
 
   view(uid) {
     const season = this.season(), admin = this.admins().has(uid), now = Date.now();
     const cash = this.cash(uid, season);
     const { all, games } = this.board3(season);
-    const mine = this.sql.exec("SELECT * FROM bets WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 200", uid, season).toArray().map(betOut);
+    const mine = this.sql.exec("SELECT * FROM bets WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 200", uid, season).toArray()
+      .map((b) => ({ ...betOut(b), cashout: this.quote(b) }));
     const pending = mine.filter((b) => b.status === "open").reduce((a, b) => a + b.stake, 0);
     const recent = this.sql.exec("SELECT * FROM bets WHERE season = ? AND status = 'won' ORDER BY settled DESC LIMIT 12", season).toArray()
       .map((b) => ({ ...betOut(b), name: this.member(b.uid)?.name || "Bettor" }));
@@ -170,7 +221,7 @@ export class BookStore extends DurableObject {
     const slotTeams = [...(mineT ? [mineT] : []), ...others].slice(0, 6);
     const casino = this.sql.exec("SELECT game, bet, payout, at FROM casino WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 25", uid, season).toArray();
     const adjustments = this.sql.exec("SELECT amount, note, at FROM adjust WHERE uid = ? AND season = ? ORDER BY at DESC LIMIT 20", uid, season).toArray();
-    const out = { adjustments, now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
+    const out = { house: this.house(season), adjustments, now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season, slotTeams, casino,
       bank: { cash, pending, start: START }, limits: this.limits(), games, bets: mine, board: this.board(season), feed: recent };
     if (admin) {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
@@ -440,6 +491,10 @@ export class BookStore extends DurableObject {
     const admin = this.admins().has(uid);
     if (!admin && !this.testers().has(uid) && !this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook isn't open yet. Stay tuned." }, 403);
     if (sub === "" && request.method === "GET") return json(this.view(uid));
+    if (sub === "/cashout" && request.method === "POST") {
+      const r = this.cashOut(uid, body.bet, body.amount);
+      return r.error ? json(r, 400) : json({ ...r, view: this.view(uid) });
+    }
     if (sub === "/bet" && request.method === "POST") {
       const r = this.placeBets(uid, body);
       return r.error ? json(r, 400) : json({ ...r, view: this.view(uid) });
