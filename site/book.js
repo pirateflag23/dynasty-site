@@ -8,7 +8,7 @@
 //   GET  /api/book/state                -> { season, games: { key: { status, lock_at, lock_src, gg, posted_period } } }
 //   GET  /api/book/game?key=            -> the game with its markets (for grading)
 //   POST /api/book/push   { season, period, members, admins, games: [...] }   new games' lines (existing games are kept as posted)
-//   POST /api/book/lock   { game, at?, gg? }      kickoff time agreed in the matchup chat (at, ms) / "gg" said (locks now)
+//   POST /api/book/lock   { game, at?, gg?, stream? }  kickoff agreed in the matchup chat (at, ms) / "gg" said / a coach went live (lock now)
 //   POST /api/book/result { game, grades?, void?, review? }  final grades per selection, or a void reason (force win / sim)
 // Page side:
 //   GET  /api/book?k=                   -> everything the page shows
@@ -261,11 +261,15 @@ export class BookStore extends DurableObject {
       }
       if (sub === "/lock") {
         const G = this.game(body.game); if (!G) return json({ ok: true, skipped: "no lines for this game" });
+        if (body.stream) { // a coach went live for this game: lock now, and it's proof the game was played (not simmed)
+          this.sql.exec("UPDATE games SET gg = 1, lock_at = MIN(COALESCE(lock_at, ?), ?), lock_src = CASE WHEN lock_at IS NULL OR lock_at > ? THEN 'stream' ELSE lock_src END WHERE key = ?", Date.now(), Date.now(), Date.now(), G.key);
+          return json({ ok: true });
+        }
         if (body.gg) { this.sql.exec("UPDATE games SET gg = 1, lock_at = MIN(COALESCE(lock_at, ?), ?), lock_src = CASE WHEN lock_at IS NULL OR lock_at > ? THEN 'gg' ELSE lock_src END WHERE key = ?", Date.now(), Date.now(), Date.now(), G.key); return json({ ok: true }); }
         const at = Number(body.at);
         if (!Number.isFinite(at)) return json({ error: "bad time" }, 400);
         // a game time can only be set while the game is still open (never reopens a game that already locked)
-        if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg") return json({ ok: true, skipped: G.status });
+        if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg" || G.lock_src === "stream") return json({ ok: true, skipped: G.status });
         this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'gametime' WHERE key = ?", at, G.key);
         return json({ ok: true });
       }

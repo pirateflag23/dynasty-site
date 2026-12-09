@@ -154,6 +154,14 @@ async function gameFor(team) {
   } catch { return null; }
 }
 
+// TD Sportsbook: a coach going live for his game locks betting on it right away (and counts as proof it was played)
+async function bookLock(env, game) {
+  if (!game || !env.DISCORD_BOT_TOKEN) return;
+  const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await fetch("https://thedynastycfb.com/api/book/lock", { method: "POST", headers: { "x-book-key": key, "content-type": "application/json" },
+    body: JSON.stringify({ game: String(game), stream: true }) }).catch(() => {});
+}
+
 // ---------- Discord card ----------
 let logoCache = null;
 async function logoFor(team) {
@@ -263,6 +271,7 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
       const msg = await dc(env, "POST", `/channels/${cfg.channel_id}/messages`, await card(s, false, null, now));
       state[key] = { msg: msg.id, team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, started: s.started, ...(s.userId ? { userId: s.userId } : {}), ...(s.game ? { game: s.game } : {}) };
       changed = true; out.push(`live ${s.team}`);
+      await bookLock(env, s.game?.key);
     } catch (e) { errors.push(String(e)); }
   }
 

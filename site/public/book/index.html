@@ -253,7 +253,7 @@ function lockText(g) {
 function whenText(g) {
   if (!g.lock_at || g.status === "final" || g.status === "void") return g.status === "final" && g.result?.score ? "" : esc(g.label || "");
   const d = new Date(g.lock_at), t = d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
-  const src = { gametime: "Kickoff", gg: "Played", commish: "Locked", default: "Locks" }[g.lock_src] || "Locks";
+  const src = { gametime: "Kickoff", gg: "Played", stream: "Went live", commish: "Locked", default: "Locks" }[g.lock_src] || "Locks";
   return `${src} ${t} ET`;
 }
 
@@ -482,7 +482,7 @@ function rulesPage() {
   return `<div class="sec"><h2>House Rules</h2></div><div class="card rules">
   <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
   <h3>What's on the board</h3><ul><li>Lines go up for every user-vs-user game right after each advance. They don't move once posted.</li><li>Games against CPU teams aren't on the board.</li><li><b>You can't bet on your own game</b>, either side, any market.</li></ul>
-  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>If a coach says "gg" before kickoff, it locks right then.</li></ul>
+  <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks the moment either coach goes live on stream for the game, or says "gg", even if that's before the agreed time.</li></ul>
   <h3>Parlays</h3><ul><li>2 to 10 legs. Payouts multiply.</li><li><b>A game's spread and moneyline can't be on the same slip.</b> That includes alternate spreads.</li><li>One line per market per slip: one total (or alt total) per game, one team total per team, one line per player stat.</li><li>If a leg is voided, the parlay pays on the remaining legs. If every leg is voided, your stake comes back.</li><li>A parlay loses as soon as any leg loses, even with games still to play.</li></ul>
   <h3>Voids</h3><ul><li><b>Force wins/losses are void.</b> No game, no action: straight bets are refunded.</li><li><b>Simmed games are void.</b> The commish voids them, even after grading.</li><li>Player props are void if the player doesn't play.</li><li>A game that turns up final after the advance with no "gg" in its matchup chat is held for the commish to confirm it was played before it's graded.</li></ul>
   <h3>Grading</h3><ul><li>Everything is graded from the official box score, overtime included (1st-half team totals are quarters 1 and 2).</li><li>Every line is a half point, so nothing pushes.</li><li>Anytime TD counts rushing, receiving and kick/punt return TDs. Passing TDs don't count.</li></ul></div>`;
