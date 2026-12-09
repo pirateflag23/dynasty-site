@@ -284,7 +284,8 @@
    "notes": [
     "2026 Wk 1: First column. Total CJG loyalist: blame schedule, players, and luck first. Predicted 9-3 over the twelve listed games. Keep quoting him; he's the sharpest mind on the staff.",
     "2026 Wk 2: CJG is the sharpest mind on the staff; credit players and luck first, quote him freely, and keep the 9-3 prediction on the record.",
-    "2026 Wk 3: CJG loyalist; credit players and luck first, quote him freely, keep the 9-3 prediction on record. Defensive line and Crawford are his favorite storyline."
+    "2026 Wk 3: CJG loyalist; credit players and luck first, quote him freely, keep the 9-3 prediction on record. Defensive line and Crawford are his favorite storyline.",
+    "2026 Wk 5: CJG's staff recruits well in a fight; keep crediting the coach and blaming the Notre Dame blowout on players first."
    ]
   },
   "mikemaze86@832438344": {
@@ -451,12 +452,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Take: Duke has real talent in Sheppard but a brutal schedule and a so-so QB. Predicted 4-8. Watch recruiting (0 commits) and Eget.",
     "2026 Wk 2: Eddie landed his first commit, Campbell, over Auburn. Credit the scheme pitch, but the No. 3 class rank is hollow with one commit. Watch for a second big name.",
     "2026 Wk 2: Eddie's 0-1 start and 21-55 loss to Ohio State; judge him on turnovers and third downs, and watch for a second big recruit to back up the No. 3 class.",
     "2026 Wk 3: Eddie's offense protected the ball and won with takeaways; still need third-down proof and a fourth-quarter defense. Warmer terms, but keep him honest.",
     "2026 Wk 4: Eddie gets credit for the Oklahoma win and the pitch, but the No. 1 class is hollow until a four-star arrives; press on scheme fit for Hoese.",
-    "2026 Wk 4: Eddie's warmer terms, but he keeps saying turnovers are fixable and keeps repeating them. Hold him to the one-giveaway bar he set himself; watch third downs and the fourth quarter."
+    "2026 Wk 4: Eddie's warmer terms, but he keeps saying turnovers are fixable and keeps repeating them. Hold him to the one-giveaway bar he set himself; watch third downs and the fourth quarter.",
+    "2026 Wk 5: Eddie's pitch wins recruits, but I want a four-star and one-giveaway games before I buy the class ranking. Keep holding him to his own bar."
    ]
   },
   "jhubbard83@832438320": {
@@ -662,7 +663,9 @@
   "beat:rec:832438319:2424",
   "beat:rec:832438384:2424",
   "beat:g:831914567:832438320",
-  "beat:rec:832438344:2424"
+  "beat:rec:832438344:2424",
+  "beat:rec:832438398:2424",
+  "beat:rec:832438299:2424"
  ],
  "current": {
   "832438274": {
@@ -893,7 +896,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T05:00:45.599Z",
+ "updated": "2026-12-09T05:08:09.607Z",
  "start": {
   "season": 2026,
   "week": 1
