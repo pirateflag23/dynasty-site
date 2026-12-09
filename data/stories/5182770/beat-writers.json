@@ -263,7 +263,8 @@
     "2026 Wk 1: First column on KDOT. Preseason call: 9-3, losses at Indiana, Georgia and LSU. Demanding on 4th-down aggression, respects the defense, skeptical of the offense against elite D.",
     "2026 Wk 2: KDOT is 0-2 and my preseason loss call hit. Respects the D, not sold on offense vs elite teams, still demands fourth-down aggression. Watch for whether he finally goes for it.",
     "2026 Wk 3: KDOT: respects the D, offense folds vs elite teams, still won't go for it on 4th. Lost 14-21 to FSU; 9-3 preseason call wobbling.",
-    "2026 Wk 4: KDOT: respects his D, offense folds vs good teams, won't go for it on 4th. Preseason 9-3 call is dead; keep pushing fourth-down aggression."
+    "2026 Wk 4: KDOT: respects his D, offense folds vs good teams, won't go for it on 4th. Preseason 9-3 call is dead; keep pushing fourth-down aggression.",
+    "2026 Wk 5: KDOT's recruiting gets graded on paper ranks; his 0-3 start and reluctance on 4th down are the real story. Stay skeptical of hype, not of the kids."
    ]
   },
   "lazydayz44@832438357": {
@@ -685,7 +686,8 @@
   "beat:g:831914593:832438293",
   "beat:rec:832438364:2424",
   "beat:g:831914508:832438398",
-  "beat:rec:832438339:2424"
+  "beat:rec:832438339:2424",
+  "beat:rec:832438274:2424"
  ],
  "current": {
   "832438274": {
@@ -916,7 +918,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T07:11:29.228Z",
+ "updated": "2026-12-09T09:01:30.356Z",
  "start": {
   "season": 2026,
   "week": 1
