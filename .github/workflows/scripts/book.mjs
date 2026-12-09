@@ -71,31 +71,64 @@ async function main() {
   for (const T of Object.values(press.teams || {})) if (T.coach_id && !T.vacant) members[T.coach_id] = { name: T.coach || T.gt || "Coach", team: T.team, team_key: T.team_key };
   const admins = (cfg.admins || []).map(String);
 
+  // coach tiers (book.coaches: name -> tier, book.tiers: tier -> points of margin) and pace (book.pace: name -> points)
+  const tiers = cfg.tiers || {}, lc = (x) => String(x || "").toLowerCase();
+  const coachOf = (tk) => Object.values(members).find((m) => String(m.team_key) === String(tk))?.name || "";
+  const lookup = (map, tk) => {
+    const c = lc(coachOf(tk)); if (!c) return null;
+    const keys = Object.keys(map || {});
+    const k = keys.find((x) => lc(x) === c) || keys.find((x) => c.includes(lc(x)));
+    return k ? map[k] : null;
+  };
+  const skillOf = (tk) => { const t = lookup(cfg.coaches, tk); return { pts: Number(tiers[t] ?? 0), bad: t === "bad", tier: t || "average" }; };
+  const paceOf = (tk) => Number(lookup(cfg.pace, tk) || 0);
+  const linesV = Number(cfg.lines_version || 1);
+
   const state = await site("GET", "/state");
   const known = state.games || {};
 
   // ---------- 1. post lines for this week's user-vs-user games ----------
   const open = games.filter((g) => g.kind === "user_vs_user" && !g.played);
   const wk = open.length ? Math.min(...open.map((g) => g.week)) : null;
-  const fresh = open.filter((g) => g.week === wk && !known[g.key]);
+  const stale = (K) => K && K.status === "open" && (!K.lock_at || K.lock_at > Date.now()) && (K.lines_v || 1) < linesV;
+  const fresh = open.filter((g) => g.week === wk && (!known[g.key] || stale(known[g.key])));
   const lockDefault = Date.parse(cur.first_seen_at) + DEFAULT_LOCK_HOURS * 3600e3;
   const side = (g, s) => {
     const k = String(g[s].team_key), S = st.get(k) || {}, coach = Object.values(members).find((m) => String(m.team_key) === k)?.name;
     return { name: g[s].team, team_key: g[s].team_key, abbr: dstate.abbr?.[k] || null, rank: S.rank && S.rank <= 25 ? S.rank : null,
       record: S.record || "", coach: coach || g[s].user_name || "", logo: LOGO + encodeURIComponent(g[s].team) };
   };
+  // project every game of the week (not just new ones) so the high-pace games can be kept on top of the totals board
+  const proj = new Map();
+  for (const g of open.filter((x) => x.week === wk)) {
+    const H = String(g.home.team_key), A = String(g.away.team_key), sH = skillOf(H), sA = skillOf(A);
+    proj.set(String(g.key), { sH, sA, pace: paceOf(H) + paceOf(A), P: projectGame({ home: H, away: A, stH: st.get(H), stA: st.get(A), tsH: ts.get(H), tsA: ts.get(A), lg,
+      skillH: sH.pts, skillA: sA.pts, badH: sH.bad, badA: sA.bad, paceH: paceOf(H), paceA: paceOf(A) }) });
+  }
+  // a pace coach's game always carries the week's highest total (and his team the highest team total)
+  const normal = [...proj.values()].filter((x) => !x.pace);
+  const topTotal = Math.max(0, ...normal.map((x) => x.P.total)), topTeam = Math.max(0, ...normal.map((x) => Math.max(x.P.ptsH, x.P.ptsA)));
+  for (const x of proj.values()) if (x.pace) {
+    const P = x.P, homeFast = paceOf(P.home) >= paceOf(P.away);
+    const addT = Math.max(0, topTotal + 6 - P.total);
+    let h = P.ptsH + addT * (homeFast ? 0.7 : 0.3), a = P.ptsA + addT * (homeFast ? 0.3 : 0.7);
+    const fast = homeFast ? h : a, need = Math.max(0, topTeam + 4 - fast);
+    if (homeFast) h += need; else a += need;
+    x.P = { ...P, ptsH: h, ptsA: a, total: h + a, mu: h - a };
+  }
   const posts = [];
   for (const g of fresh) {
     const H = String(g.home.team_key), A = String(g.away.team_key);
-    const P = projectGame({ home: H, away: A, stH: st.get(H), stA: st.get(A), tsH: ts.get(H), tsA: ts.get(A), lg });
+    const { sH, sA, P } = proj.get(String(g.key));
     const markets = [
       ...gameMarkets(g.key, P, { home: g.home.team, away: g.away.team }),
       ...propMarkets(g.key, "away", players.filter((p) => String(p.team_key) === A), ts.get(H), lg),
       ...propMarkets(g.key, "home", players.filter((p) => String(p.team_key) === H), ts.get(A), lg),
     ];
     posts.push({ key: String(g.key), week: g.week, season, label: g.displayed_week || `Week ${g.week - 1}`, date: g.date || "",
-      home: side(g, "home"), away: side(g, "away"), lock_at: Math.max(lockDefault, Date.now() + 3600e3), markets });
-    log(`lines: ${g.away.team} at ${g.home.team}  ${g.home.team} ${-(Math.round(P.mu - 0.5) + 0.5)}  o/u ${Math.round(P.total - 0.5) + 0.5}  (${markets.length} prices)`);
+      home: side(g, "home"), away: side(g, "away"), lock_at: Math.max(lockDefault, Date.now() + 3600e3), markets,
+      lines_v: linesV, replace: !!known[g.key] });
+    log(`lines: ${g.away.team} at ${g.home.team}  ${g.home.team} ${-(Math.round(P.mu - 0.5) + 0.5)}  o/u ${Math.round(P.total - 0.5) + 0.5}  (${markets.length} prices; ${sA.tier} @ ${sH.tier})${known[g.key] ? " [re-posted]" : ""}`);
   }
   // push in small batches (request size), members/admins every run
   for (let i = 0; i < Math.max(1, posts.length); i += 4)
