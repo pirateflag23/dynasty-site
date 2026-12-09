@@ -219,7 +219,8 @@
     "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game.",
     "2026 Wk 2: TEXASFAN44's Oregon is talented but sloppy in the second half; I'm still waiting for real blueblood polish, not gift-wrapped turnovers.",
     "2026 Wk 4: TEXASFAN44's Oregon: talented, sloppy, and too quick to hide behind defensive stats. Keep demanding blueblood polish; watch third-down efficiency and penalties.",
-    "2026 Wk 5: TEXASFAN44 is talented, a bit cocky, and still grading out as sloppy in man coverage. Keep demanding polish; the press-room jabs are fun but not a substitute for it."
+    "2026 Wk 5: TEXASFAN44 is talented, a bit cocky, and still grading out as sloppy in man coverage. Keep demanding polish; the press-room jabs are fun but not a substitute for it.",
+    "2026 Wk 5: TEXASFAN44's Oregon wins with talent and zero turnovers but keeps coasting late and bleeding third downs. Still demanding polish; he hides behind jabs."
    ]
   },
   "jcrue44@832438384": {
@@ -690,7 +691,8 @@
   "beat:g:831914508:832438398",
   "beat:rec:832438339:2424",
   "beat:rec:832438274:2424",
-  "beat:exit:lazydayz44:832438357:2424"
+  "beat:exit:lazydayz44:832438357:2424",
+  "beat:g:831914524:832438364"
  ],
  "current": {
   "832438274": {
@@ -914,7 +916,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T16:14:58.451Z",
+ "updated": "2026-12-09T16:26:12.148Z",
  "start": {
   "season": 2026,
   "week": 1
