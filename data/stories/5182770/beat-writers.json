@@ -120,7 +120,8 @@
    "notes": [
     "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games.",
     "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3.",
-    "2026 Wk 3: DEALER's trenches are legit, but the back end keeps giving up chunk plays. Judge toughness in November; the 9-3 call is in trouble."
+    "2026 Wk 3: DEALER's trenches are legit, but the back end keeps giving up chunk plays. Judge toughness in November; the 9-3 call is in trouble.",
+    "2026 Wk 5: DEALER's trenches are real and he owns mistakes when pressed; back end and LB reads still leak. 9-3 call in trouble, judge toughness in November."
    ]
   },
   "epicvic3@832438339": {
@@ -216,7 +217,8 @@
    "notes": [
     "2026 Wk 1: First column. Treat TEXASFAN44 as unproven but talented; demand blueblood polish, hate ugly wins. Predicted 10-2 with losses at Ohio State and one other road game.",
     "2026 Wk 2: TEXASFAN44's Oregon is talented but sloppy in the second half; I'm still waiting for real blueblood polish, not gift-wrapped turnovers.",
-    "2026 Wk 4: TEXASFAN44's Oregon: talented, sloppy, and too quick to hide behind defensive stats. Keep demanding blueblood polish; watch third-down efficiency and penalties."
+    "2026 Wk 4: TEXASFAN44's Oregon: talented, sloppy, and too quick to hide behind defensive stats. Keep demanding blueblood polish; watch third-down efficiency and penalties.",
+    "2026 Wk 5: TEXASFAN44 is talented, a bit cocky, and still grading out as sloppy in man coverage. Keep demanding polish; the press-room jabs are fun but not a substitute for it."
    ]
   },
   "jcrue44@832438384": {
@@ -677,7 +679,9 @@
   "beat:g:831914567:832438361",
   "beat:g:831914178:832438339",
   "beat:g:831914178:832438320",
-  "beat:rec:832438360:2424"
+  "beat:rec:832438360:2424",
+  "beat:g:831914593:832438293",
+  "beat:rec:832438364:2424"
  ],
  "current": {
   "832438274": {
@@ -908,7 +912,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T06:15:44.401Z",
+ "updated": "2026-12-09T06:29:50.252Z",
  "start": {
   "season": 2026,
   "week": 1
