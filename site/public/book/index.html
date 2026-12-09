@@ -193,6 +193,47 @@ table.led{width:100%;border-collapse:collapse;font-size:12px}table.led td,table.
 #boot{display:grid;place-items:center;min-height:70vh;color:var(--dim);text-align:center;padding:30px}
 #boot h2{font:800 30px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin:14px 0 6px}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid #232a37;border-top-color:var(--red);animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- casino ---------- */
+.cz{display:grid;gap:12px}@media(min-width:720px){.cz{grid-template-columns:1fr 1fr}}
+.czc{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);padding:18px;min-height:150px;text-align:left;background:var(--panel);display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.czc b{font:800 26px/1 var(--head);letter-spacing:.03em;text-transform:uppercase}.czc small{color:var(--dim);font-size:12.5px;position:relative}.czc b{position:relative}
+.czc .art{position:absolute;right:-14px;top:-14px;width:140px;height:140px;opacity:.9;display:grid;place-items:center;font-size:84px}
+.czc:hover{border-color:#3a4458}.czc.s1{background:linear-gradient(150deg,#3a0d12,#12151c 70%)}.czc.s2{background:linear-gradient(150deg,#0d2a1a,#12151c 70%)}.czc.s3{background:linear-gradient(150deg,#2a230d,#12151c 70%)}.czc.s4{background:linear-gradient(150deg,#0f1d36,#12151c 70%)}
+.table{border-radius:18px;padding:16px;border:1px solid #1f3a2a;background:radial-gradient(120% 90% at 50% 0%,#14402a,#0b1f15 70%);position:relative}
+.table.red{border-color:#4a1a20;background:radial-gradient(120% 90% at 50% 0%,#4a121a,#1a0a0d 75%)}.table.navy{border-color:#1e2f4d;background:radial-gradient(120% 90% at 50% 0%,#16294a,#0a1222 75%)}
+.chiprow{display:flex;gap:10px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chipb{width:50px;height:50px;border-radius:50%;font:800 13px Inter;color:#fff;border:3px dashed rgba(255,255,255,.55);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.15);flex:none}
+.chipb.on{outline:3px solid #fff;outline-offset:2px}
+.c1{background:#5b6475}.c5{background:#c0392b}.c10{background:#2471a3}.c25{background:#1e8449}.c50{background:#d35400}.c100{background:#111}
+.gobtn{width:100%;height:54px;border-radius:14px;margin-top:14px;font:800 18px var(--head);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(180deg,#ffd54a,#f0a500);color:#2a1a00;box-shadow:0 6px 18px rgba(240,165,0,.3)}
+.gobtn[disabled]{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.czhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.czhd h2{margin:0;font:800 26px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.win{font:800 30px var(--head);text-align:center;min-height:38px;letter-spacing:.04em;text-transform:uppercase}
+.win.big{color:var(--gold);text-shadow:0 0 18px rgba(245,192,70,.6)}.win.ok{color:var(--win)}.win.no{color:var(--dim);font-size:20px}
+/* slots */
+.machine{background:linear-gradient(180deg,#2b0d12,#140608);border:3px solid #6b1b25;border-radius:20px;padding:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.reel{height:240px;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#d9dde3,#fff 30%,#fff 70%,#d9dde3);box-shadow:inset 0 8px 14px rgba(0,0,0,.35),inset 0 -8px 14px rgba(0,0,0,.35)}
+.strip{will-change:transform}.sym{height:80px;display:grid;place-items:center}.sym img{max-width:72%;max-height:62px;object-fit:contain}.sym .fb{font-size:46px}
+.sym img.cr{max-width:66px;max-height:66px;border-radius:10px}
+.payline{position:absolute;left:-6px;right:-6px;top:50%;height:84px;transform:translateY(-50%);border:3px solid rgba(245,192,70,.85);border-radius:12px;pointer-events:none;box-shadow:0 0 16px rgba(245,192,70,.35)}
+.payline.hit{animation:glow .5s ease-in-out 4 alternate}@keyframes glow{to{box-shadow:0 0 34px rgba(245,192,70,.95);border-color:#fff}}
+.ptab{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font:600 12.5px Inter;color:#c9d1dd;margin-top:12px}.ptab span:nth-child(even){text-align:right;color:var(--gold);font-weight:800}
+.ptab img{height:18px;vertical-align:-4px;margin-right:2px}
+/* blackjack */
+.hand{display:flex;gap:8px;min-height:104px;flex-wrap:wrap;align-items:center}
+.pc{width:68px;height:96px;border-radius:9px;background:#fff;color:#111;position:relative;box-shadow:0 4px 10px rgba(0,0,0,.4);animation:deal .25s ease-out}
+.pc .rk{position:absolute;left:6px;top:4px;font:800 19px/1 Inter}.pc .su{position:absolute;right:6px;bottom:4px;font-size:26px;line-height:1}.pc .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;opacity:.9}
+.pc.red{color:#c0392b}.pc.back{background:#7a0e18 url(/book/mark.png) center/78% no-repeat;border:3px solid #fff}
+@keyframes deal{from{transform:translateY(-20px) rotate(-6deg);opacity:0}}
+.bjlab{font:800 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:8px 0 6px}.bjlab b{color:#fff;font-size:14px;margin-left:6px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.acts3 button{height:50px;border-radius:12px;background:rgba(255,255,255,.1);font:800 15px Inter;border:1px solid rgba(255,255,255,.18)}.acts3 button:hover{background:rgba(255,255,255,.18)}.acts3 button[disabled]{opacity:.35}
+/* plinko + wheel */
+svg.pk{width:100%;height:auto;display:block}
+.wheelwrap{position:relative;width:min(100%,340px);margin:0 auto}.wheelwrap svg{width:100%;height:auto;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--gold);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));z-index:2}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.hist span{font:700 11.5px Inter;padding:4px 8px;border-radius:7px;background:var(--panel2);color:var(--dim)}.hist span.w{color:var(--win)}
 </style>
 </head>
 <body>
@@ -299,7 +340,7 @@ function gameCard(g) {
 function render() {
   if (!D) return;
   const openBets = D.bets.filter((b) => b.status === "open").length;
-  const tabs = D.public ? [["games", "Lines"], ["board", "Leaderboard"], ["rules", "House Rules"]] : [["games", "Lines"], ["bets", "My Bets", openBets], ["board", "Leaderboard"], ["rules", "House Rules"]];
+  const tabs = D.public ? [["games", "Lines"], ["board", "Leaderboard"], ["rules", "House Rules"]] : [["games", "Lines"], ["bets", "My Bets", openBets], ["casino", "Casino"], ["board", "Leaderboard"], ["rules", "House Rules"]];
   if (D.me.admin) tabs.push(["admin", "Commish"]);
   const showSlip = TAB === "games" && !D.public;
   $("#app").innerHTML = `
@@ -308,7 +349,7 @@ function render() {
     <nav class="tabs">${tabs.map(([k, l, c]) => `<button class="tab ${TAB === k ? "on" : ""}" data-tab="${k}">${l}${c ? `<span class="ct">${c}</span>` : ""}</button>`).join("")}</nav></div>
   ${D.public ? `<div class="preview" style="background:#101a2a;border-color:#1d2d47;color:#bcd2f5"><div class="in"><b style="background:#2b6cb0">View only</b><span>Lines and the leaderboard are open to everyone. League coaches place bets from their TD link on Discord.</span></div></div>`
     : !D.open ? `<div class="preview"><div class="in"><b>Preview</b><span>${D.me.admin ? "Only you and the testers can see the book right now." : "You're a tester: the book isn't open to the league yet."}</span>${D.me.admin ? `<button data-admin="open">Launch</button>` : ""}</div></div>` : ""}
-  <main class="wrap ${showSlip ? "" : "noslip"}"><section>${TAB === "games" ? (GAME ? gamePage() : lobby()) : TAB === "bets" ? betsPage() : TAB === "board" ? boardPage() : TAB === "admin" ? adminPage() : rulesPage()}</section>
+  <main class="wrap ${showSlip ? "" : "noslip"}"><section>${TAB === "games" ? (GAME ? gamePage() : lobby()) : TAB === "bets" ? betsPage() : TAB === "board" ? boardPage() : TAB === "casino" ? casinoPage() : TAB === "admin" ? adminPage() : rulesPage()}</section>
   ${showSlip ? slipHtml() : ""}</main>${showSlip ? `<div class="scrim ${SLIPUP && SLIP.length ? "on" : ""}" data-slip="down"></div>` : ""}`;
 }
 
@@ -390,6 +431,9 @@ function conflicts() {
   }
   return bad;
 }
+const LIM = () => D.limits || { max_bet: 1000, max_parlay_bet: 500, max_payout: 25000 };
+// most you can bet on one bet: the cap for its type, the max-win cap, and your bankroll
+function maxStake(d, parlay) { const L = LIM(); return Math.max(0, Math.floor(Math.min(parlay ? L.max_parlay_bet : L.max_bet, L.max_payout / Math.max(d - 1, 0.0001), D.bank.cash / 100))); }
 function slipHtml() {
   const n = SLIP.length, bad = conflicts(), canParlay = n >= 2 && n <= 10;
   if (!canParlay && MODE === "parlay") MODE = "single";
@@ -397,7 +441,8 @@ function slipHtml() {
   let wager = 0, pay = 0;
   if (MODE === "single") for (const s of SLIP) { const v = Number(s.stake) || 0; wager += v; pay += v * dec(s.odds); }
   else { wager = Number(PSTAKE) || 0; pay = wager * pd; }
-  const ok = n && wager >= 1 && !bad.size && !BUSY && wager * 100 <= D.bank.cash && (MODE === "parlay" || SLIP.every((s) => !s.stake || Number(s.stake) >= 1));
+  const over = MODE === "parlay" ? (wager > maxStake(pd, true) ? maxStake(pd, true) : 0) : (SLIP.find((s) => Number(s.stake) > maxStake(dec(s.odds), false)) ? 1 : 0);
+  const ok = n && wager >= 1 && !bad.size && !BUSY && !over && wager * 100 <= D.bank.cash && (MODE === "parlay" || SLIP.every((s) => !s.stake || Number(s.stake) >= 1));
   const sum = !n ? "" : MODE === "parlay" ? `${n}-leg parlay<strong>${odds(toAm(pd))}</strong>` : `${n} single${n > 1 ? "s" : ""}<strong>${wager ? money(Math.round(wager * 100)) : "Add stake"}</strong>`;
   return `<aside class="slip ${!n ? "none" : SLIPUP ? "up" : ""}" id="slip">
     <div class="grab"></div>
@@ -407,7 +452,7 @@ function slipHtml() {
     <div class="picks">${n ? SLIP.map((s) => `<div class="pk ${bad.has(s.id) ? "bad" : ""}"><button class="x" data-rm="${esc(s.id)}" aria-label="Remove">×</button>
       <div class="l1"><b>${esc(s.player ? `${s.player} ${s.label}` : s.label)}</b><span class="o">${odds(s.odds)}</span></div>
       <div class="l2">${esc(s.mkt)} · ${esc(s.matchup)}</div>
-      ${bad.has(s.id) ? `<div class="warn">${esc(bad.get(s.id))}</div>` : ""}
+      ${bad.has(s.id) ? `<div class="warn">${esc(bad.get(s.id))}</div>` : ""}${MODE === "single" && Number(s.stake) > maxStake(dec(s.odds), false) ? `<div class="warn">Max on this bet: $${maxStake(dec(s.odds), false).toLocaleString("en-US")}</div>` : ""}
       ${MODE === "single" ? `<div class="stk"><label class="inp"><span>$</span><input inputmode="decimal" placeholder="Wager" value="${esc(s.stake || "")}" data-stake="${esc(s.id)}"></label>
         <div class="tw">To win<b>${s.stake ? money(Math.round(Number(s.stake) * (dec(s.odds) - 1) * 100)) : "$0.00"}</b></div></div>` : ""}</div>`).join("") : `<div style="padding:4px 2px 16px;color:var(--dim)">Tap any price to add it.</div>`}</div>
     ${n && MODE === "parlay" ? `<div class="parlay"><div class="top2"><b>${n}-Leg Parlay</b><span>${odds(toAm(pd))}</span></div>
@@ -416,7 +461,7 @@ function slipHtml() {
       <div class="quick">${[25, 50, 100, 250].map((v) => `<button data-q="${v}">$${v}</button>`).join("")}<button data-q="max">Max</button></div></div>` : ""}
     ${n ? `<div class="foot"><div class="tot"><span>Total wager</span><b class="num">${money(Math.round(wager * 100))}</b></div>
       <div class="tot pay"><span>Total payout</span><b class="num">${money(Math.round(pay * 100))}</b></div>
-      <button class="place" data-place ${ok ? "" : "disabled"}>${BUSY ? "Placing…" : wager * 100 > D.bank.cash ? "Not enough bankroll" : bad.size ? "Fix your slip" : wager >= 1 ? `Place ${MODE === "parlay" ? "parlay" : n > 1 ? `${SLIP.filter((s) => Number(s.stake) >= 1).length} bets` : "bet"} · ${money(Math.round(wager * 100))}` : "Enter a wager"}</button></div>` : ""}
+      <button class="place" data-place ${ok ? "" : "disabled"}>${BUSY ? "Placing…" : wager * 100 > D.bank.cash ? "Not enough bankroll" : over ? (MODE === "parlay" ? `Max on this parlay: $${maxStake(pd, true).toLocaleString("en-US")}` : "Over the max bet")  : bad.size ? "Fix your slip" : wager >= 1 ? `Place ${MODE === "parlay" ? "parlay" : n > 1 ? `${SLIP.filter((s) => Number(s.stake) >= 1).length} bets` : "bet"} · ${money(Math.round(wager * 100))}` : "Enter a wager"}</button></div>` : ""}
   </aside>`;
 }
 function addPick(id) {
@@ -480,7 +525,7 @@ function boardPage() {
     ${D.feed.length ? `<div class="feed">${D.feed.map((b) => `<div class="fi"><b>${esc(b.name)}</b><div>${money(b.payout - b.stake, true)}</div><small>${b.legs.length > 1 ? `${b.legs.length}-leg parlay` : esc(b.legs[0].label)} · ${odds(b.odds)}</small></div>`).join("")}</div>` : ""}
     ${B.length >= 3 ? `<div class="pod">${pod.map((r, i) => `<div class="pd p${[2, 1, 3][i]}"><div class="rk">${[2, 1, 3][i]}</div>${r.team ? `<img src="${esc(logo(r))}" alt="">` : ""}<b>${esc(r.name)}</b><div class="v num">${money0(r.total)}</div><small class="${r.profit < 0 ? "neg" : "pos"}">${money0(r.profit)}</small></div>`).join("")}</div>` : ""}
     ${B.length ? `<div class="lb">${B.map((r, i) => `<div class="lr ${r.uid === D.me.uid ? "me" : ""}"><div class="r">${i + 1}</div>
-      <div class="who">${r.team ? `<img src="${esc(logo(r))}" alt="">` : ""}<div style="min-width:0"><b>${esc(r.name)}</b><small>${esc(r.team || "")}${r.best ? ` · best hit ${money0(r.best)}` : ""}</small></div></div>
+      <div class="who">${r.team ? `<img src="${esc(logo(r))}" alt="">` : ""}<div style="min-width:0"><b>${esc(r.name)}</b><small>${esc(r.team || "")}${r.best ? ` · best hit ${money0(r.best)}` : ""}${r.casino_n ? ` · casino <span class="${r.casino < 0 ? "neg" : "pos"}">${r.casino >= 0 ? "+" : ""}${money0(r.casino)}</span>` : ""}</small></div></div>
       <div class="rec">${r.w}-${r.l}${r.p ? `-${r.p}` : ""}<br><span style="font-size:10.5px">${r.w + r.l ? `${(r.roi * 100).toFixed(0)}% ROI` : ""}</span></div>
       <div class="v num">${money0(r.total)}<small class="${r.profit < 0 ? "neg" : "pos"}">${r.profit >= 0 ? "+" : ""}${money0(r.profit)}</small></div></div>`).join("")}</div>`
     : `<div class="empty"><b>Empty board</b>Place a bet to get on it. Everyone starts the season with ${money0(D.bank.start)}.</div>`}`;
@@ -488,7 +533,7 @@ function boardPage() {
 
 function rulesPage() {
   return `<div class="sec"><h2>House Rules</h2></div><div class="card rules">
-  <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
+  <h3>Bankroll</h3><ul><li>Everyone starts the season with <b>$10,000</b> in fake money. No refills, so manage it.</li><li><b>Limits:</b> max $${LIM().max_bet.toLocaleString("en-US")} on a straight bet, $${LIM().max_parlay_bet.toLocaleString("en-US")} on a parlay, and no single bet can win more than $${LIM().max_payout.toLocaleString("en-US")}.</li><li>The Casino uses the same bankroll: whatever you win or lose there counts on the leaderboard. Max $${LIM().casino_max || 100} a play. Results are decided by TD's server, never your phone.</li><li>Your leaderboard number is your bankroll plus bets still in play.</li><li>Every bet is tied to your Discord account through your personal link. Don't share it.</li></ul>
   <h3>What's on the board</h3><ul><li>Lines go up for every user-vs-user game right after each advance. They don't move once posted.</li><li>Games against CPU teams aren't on the board.</li><li><b>You can't bet on your own game</b>, either side, any market.</li></ul>
   <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
   <li>Bets placed after a game actually started are voided and refunded, with a note on the ticket. Every bet is timestamped to the second.</li></ul>
@@ -516,6 +561,8 @@ function adminPage() {
       <div class="acts">${a.status === "open" && a.fam ? (a.pulled ? `<button class="sb" data-admin="unpull" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Put back</button>` : `<button class="sb" data-admin="pull" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Pull line</button>`) : ""}
       ${a.fam ? `<button class="sb r" data-admin="pullvoid" data-g="${esc(a.game)}" data-fam="${esc(a.fam)}">Pull + void bets</button>` : ""}
       ${a.status === "open" ? `<button class="sb" data-admin="odds" data-g="${esc(a.game)}" data-pick="${esc(a.id)}" data-now="${a.now ?? a.odds}">New odds</button>` : ""}</div></div>`).join("")}</div>` : `<div class="empty"><b>No open action</b></div>`}
+    <div class="sec" style="margin-top:18px"><h2>Casino log</h2><span>Every spin, hand and drop</span></div>
+    ${(D.casinoLog || []).length ? `<div class="lb">${D.casinoLog.slice(0, 60).map((c) => `<div class="lr" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font:700 13px Inter">${esc(c.name)}</b> <small style="color:var(--dim)">${esc(CNAME[c.game] || c.game)} · ${new Date(c.at).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" })} ET</small></div><div class="v" style="font-size:14px">${money0(c.bet)} → <span class="${c.payout > c.bet ? "pos" : c.payout < c.bet ? "neg" : ""}">${money0(c.payout)}</span></div></div>`).join("")}</div>` : `<div class="empty"><b>No casino play yet</b></div>`}
     <div class="sec" style="margin-top:18px"><h2>Ledger</h2><span>Every bet, by Discord account, to the second</span></div>
     ${(D.ledger || []).length ? `<div class="tks">${D.ledger.slice(0, 120).map((b) => ticket(b, b.name, true)).join("")}</div>` : `<div class="empty"><b>No bets yet</b></div>`}`;
 }
@@ -560,6 +607,150 @@ async function adminAct(action, game, el) {
   setData(j.view); toast(action === "open" ? "The book is live." : action === "close" ? "The book is hidden." : j.voided != null ? `Done: ${j.voided} bet${j.voided === 1 ? "" : "s"} voided.` : j.spread != null ? `Re-lined: ${sgn(j.spread)} / ${j.total}` : "Done.");
 }
 
+
+/* ---------- casino ---------- */
+const CNAME = { slots: "Dynasty Slots", bj: "TD 21", plinko: "Pigskin Plinko", wheel: "Rivalry Wheel" };
+const PLINKO_M = [26, 7, 3.2, 1.6, 1.1, 0.7, 0.4, 0.7, 1.1, 1.6, 3.2, 7, 26];
+const WHEEL_M = [0, 1.4, 0, 0.5, 0, 2, 0, 0.5, 0, 1.4, 0, 3, 0, 0.5, 0, 1.4, 0, 10, 0, 0.5, 0, 2, 0, 0];
+let CG = "lobby", CBET = 10, CBUSY = false, BJ = null, WROT = 0, SLOTNOW = [0, 1, 2];
+const teamLogo = (t) => `https://dynasty-proxy.jw1388954.workers.dev/logo/${encodeURIComponent(t)}`;
+function symHtml(i) {
+  if (i === 0) return `<div class="sym"><img class="cr" src="/book/mark.png" alt="Crown"></div>`;
+  if (i === 1) return `<div class="sym"><img src="/logo.png" alt="Trophy"></div>`;
+  if (i === 2) return `<div class="sym"><span class="fb">🏈</span></div>`;
+  const t = (D.slotTeams || [])[i - 3]; return `<div class="sym">${t ? `<img src="${esc(teamLogo(t))}" alt="${esc(t)}">` : `<span class="fb">⭐</span>`}</div>`;
+}
+function setCash(c) { D.bank.cash = c; const b = $(".bal span"); if (b) b.textContent = money(c); }
+async function cas(body) {
+  const r = await fetch("/api/book/casino", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: K, ...body }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) { toast(j.error || "Didn't work.", true); return null; } return j;
+}
+const chipRow = () => `<div class="chiprow">${[1, 5, 10, 25, 50, 100].filter((v) => v <= (LIM().casino_max || 100)).map((v) => `<button class="chipb c${v} ${CBET === v ? "on" : ""}" data-cbet="${v}">$${v}</button>`).join("")}</div>`;
+const histHtml = (g) => { const h = (D.casino || []).filter((c) => c.game === g).slice(0, 10); return h.length ? `<div class="hist">${h.map((c) => `<span class="${c.payout > c.bet ? "w" : ""}">${c.payout > c.bet ? "+" + money0(c.payout - c.bet) : c.payout === c.bet ? "push" : "-" + money0(c.bet - c.payout)}</span>`).join("")}</div>` : ""; };
+function casinoPage() {
+  const head = (t) => `<div class="czhd"><button class="back" data-cg="lobby" style="margin:0">‹ Casino</button><h2>${t}</h2></div>`;
+  if (CG === "lobby") return `<div class="hero"><img class="crest" src="/book/mark.png" alt=""><div class="k">TD Casino</div><h1>Parlor Games</h1><p>Same bankroll as the book. Max ${money0((LIM().casino_max || 100) * 100)} a play. The house keeps a small edge, like any casino.</p></div>
+    <div class="cz" style="margin-top:14px">
+      <button class="czc s1" data-cg="slots"><div class="art"><img src="/book/mark.png" style="width:120px;border-radius:20px;transform:rotate(12deg)"></div><b>Dynasty Slots</b><small>Three crowns pays 200x</small></button>
+      <button class="czc s2" data-cg="bj"><div class="art">🂡</div><b>TD 21</b><small>Blackjack pays 3:2</small></button>
+      <button class="czc s3" data-cg="plinko"><div class="art">🏈</div><b>Pigskin Plinko</b><small>Drop it in the corner for 26x</small></button>
+      <button class="czc s4" data-cg="wheel"><div class="art">🎡</div><b>Rivalry Wheel</b><small>Spin for up to 10x</small></button></div>`;
+  if (CG === "slots") return head("Dynasty Slots") + `<div class="machine"><div class="reels">${[0, 1, 2].map((r) => `<div class="reel"><div class="strip" id="strip${r}">${symHtml((SLOTNOW[r] + 8) % 9)}${symHtml(SLOTNOW[r])}${symHtml((SLOTNOW[r] + 1) % 9)}</div></div>`).join("")}<div class="payline" id="payline"></div></div></div>
+    <div class="win" id="cwin" style="margin-top:12px"></div>${chipRow()}<button class="gobtn" data-cplay="slots">Spin · ${money0(CBET * 100)}</button>
+    <div style="margin-top:14px"><div class="ptab">
+      <span>${symI(0)}${symI(0)}${symI(0)}</span><span>200x</span><span>${symI(1)}${symI(1)}${symI(1)}</span><span>60x</span><span>🏈🏈🏈</span><span>30x</span>
+      <span>Any 3 of the same team</span><span>13x</span><span>Any 2 crowns</span><span>8x</span><span>Any 1 crown</span><span>2x</span></div></div>${histHtml("slots")}`;
+  if (CG === "bj") return head("TD 21") + `<div class="table" id="bjt">${bjHtml()}</div>${histHtml("bj")}`;
+  if (CG === "plinko") return head("Pigskin Plinko") + `<div class="table navy">${plinkoSvg()}<div class="win" id="cwin"></div></div>${chipRow()}<button class="gobtn" data-cplay="plinko">Drop · ${money0(CBET * 100)}</button>${histHtml("plinko")}`;
+  if (CG === "wheel") return head("Rivalry Wheel") + `<div class="table red" style="padding-top:22px"><div class="wheelwrap"><div class="pointer"></div>${wheelSvg()}</div><div class="win" id="cwin" style="margin-top:10px"></div></div>${chipRow()}<button class="gobtn" data-cplay="wheel">Spin · ${money0(CBET * 100)}</button>${histHtml("wheel")}`;
+  return "";
+}
+const symI = (i) => (i === 0 ? `<img src="/book/mark.png" style="border-radius:3px">` : `<img src="/logo.png">`);
+function winText(mult, payout, bet) {
+  const w = $("#cwin"); if (!w) return;
+  if (payout > bet) { w.className = `win ${mult >= 10 ? "big" : "ok"}`; w.textContent = `${mult >= 10 ? "💰 " : ""}Win ${money(payout)}${mult >= 10 ? ` · ${mult}x` : ""}`; }
+  else if (payout === bet && payout) { w.className = "win ok"; w.textContent = "Money back"; }
+  else { w.className = "win no"; w.textContent = payout ? `Back ${money(payout)}` : "No win"; }
+}
+function logPlay(game, bet, payout) { (D.casino ||= []).unshift({ game, bet, payout, at: Date.now() }); }
+
+// slots: build a long strip ending on the result, then roll it
+async function spinSlots() {
+  CBUSY = true; render(); $("#cwin").textContent = "";
+  const r = await cas({ game: "slots", bet: CBET }); if (!r) { CBUSY = false; return render(); }
+  setCash(r.cash - r.payout); // show the payout when the reels stop
+  const CELL = 80;
+  await Promise.all([0, 1, 2].map((i) => new Promise((done) => {
+    const el = $(`#strip${i}`), n = 18 + i * 6, syms = [(SLOTNOW[i] + 8) % 9, SLOTNOW[i], (SLOTNOW[i] + 1) % 9];
+    for (let k = 0; k < n; k++) syms.push(Math.floor(Math.random() * 9));
+    syms.push((r.reels[i] + 8) % 9, r.reels[i], (r.reels[i] + 1) % 9);
+    el.innerHTML = syms.map(symHtml).join(""); el.style.transition = "none"; el.style.transform = "translateY(0)";
+    void el.offsetHeight;
+    el.style.transition = `transform ${1.1 + i * 0.45}s cubic-bezier(.2,.85,.25,1.04)`;
+    el.style.transform = `translateY(${-(syms.length - 3) * CELL}px)`;
+    setTimeout(done, (1.1 + i * 0.45) * 1000 + 60);
+  })));
+  SLOTNOW = r.reels; setCash(r.cash); logPlay("slots", r.bet, r.payout);
+  if (r.payout) $("#payline")?.classList.add("hit");
+  winText(r.mult, r.payout, r.bet); CBUSY = false;
+  const b = $('[data-cplay="slots"]'); if (b) b.disabled = false;
+}
+
+// blackjack
+const RANK = ["", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"], SUIT = ["♠", "♥", "♦", "♣"];
+const cardHtml = (c) => `<div class="pc ${c.s === 1 || c.s === 2 ? "red" : ""}"><span class="rk">${RANK[c.r]}</span><span class="mid">${SUIT[c.s]}</span><span class="su">${SUIT[c.s]}</span></div>`;
+function bjHtml() {
+  const h = BJ?.hand, live = h && !h.done;
+  const res = h?.done ? { blackjack: "Blackjack! 3:2", win: "You win", "dealer busts": "Dealer busts. You win", push: "Push", lose: "Dealer wins", bust: "Bust", "dealer blackjack": "Dealer blackjack" }[h.result] : "";
+  return `<div class="bjlab">Dealer${h?.dt != null ? `<b>${h.dt}</b>` : ""}</div><div class="hand">${h ? h.d.map(cardHtml).join("") + (live ? `<div class="pc back"></div>` : "") : `<div class="pc back"></div><div class="pc back"></div>`}</div>
+    <div class="win ${h?.done ? (h.payout > h.bet ? "big" : h.payout === h.bet ? "ok" : "no") : ""}" style="margin:6px 0">${h?.done ? `${res}${h.payout ? ` · ${money(h.payout)}` : ""}` : ""}</div>
+    <div class="bjlab">You${h ? `<b>${h.pt}</b>` : ""}${h ? ` <span style="float:right">Bet ${money0(h.bet)}</span>` : ""}</div><div class="hand">${h ? h.p.map(cardHtml).join("") : ""}</div>
+    ${live ? `<div class="acts3"><button data-bj="hit" ${CBUSY ? "disabled" : ""}>Hit</button><button data-bj="stand" ${CBUSY ? "disabled" : ""}>Stand</button><button data-bj="double" ${!h.canDouble || CBUSY ? "disabled" : ""}>Double</button></div>`
+      : `${chipRow()}<button class="gobtn" data-bj="deal" ${CBUSY ? "disabled" : ""}>Deal · ${money0(CBET * 100)}</button>`}`;
+}
+async function bjAct(act) {
+  if (CBUSY) return; CBUSY = true;
+  const r = await cas({ game: "bj", act, bet: CBET }); CBUSY = false;
+  if (r) { BJ = r; setCash(r.cash); if (r.hand?.done) logPlay("bj", r.hand.bet, r.hand.payout); }
+  render();
+}
+
+// plinko
+const PK = { dx: 26, top: 26, dy: 22, w: 360 };
+function plinkoSvg() {
+  let pegs = ""; for (let r = 0; r < 12; r++) for (let k = 0; k <= r + 2; k++) pegs += `<circle cx="${PK.w / 2 + (k - (r + 2) / 2) * PK.dx}" cy="${PK.top + r * PK.dy}" r="3" fill="#cfd8e6" opacity=".8"/>`;
+  const by = PK.top + 12 * PK.dy;
+  const buckets = PLINKO_M.map((m, i) => { const x = PK.w / 2 + (i - 6) * PK.dx, hot = m >= 3 ? "#f5c046" : m >= 1 ? "#2fd27a" : "#ff5a5f";
+    return `<rect id="bk${i}" x="${x - 12}" y="${by}" width="24" height="26" rx="5" fill="${hot}" opacity=".9"/><text x="${x}" y="${by + 17}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${m >= 10 ? 9 : 10}" fill="#111">${m}x</text>`; }).join("");
+  return `<svg class="pk" viewBox="0 0 ${PK.w} ${by + 32}">${pegs}${buckets}<text id="ball" x="${PK.w / 2}" y="${PK.top - 12}" text-anchor="middle" dominant-baseline="middle" font-size="18" style="display:none">🏈</text></svg>`;
+}
+async function dropPlinko() {
+  CBUSY = true; $('[data-cplay="plinko"]').disabled = true; $("#cwin").textContent = "";
+  const r = await cas({ game: "plinko", bet: CBET }); if (!r) { CBUSY = false; return render(); }
+  setCash(r.cash - r.payout);
+  const pts = [[PK.w / 2, PK.top - 14]]; let x = PK.w / 2;
+  r.path.forEach((d, i) => { x += (d ? 0.5 : -0.5) * PK.dx; pts.push([x, PK.top + i * PK.dy + 8]); });
+  pts.push([PK.w / 2 + (r.slot - 6) * PK.dx, PK.top + 12 * PK.dy + 12]);
+  const ball = $("#ball"); ball.style.display = "";
+  const seg = 150, t0 = performance.now();
+  await new Promise((done) => { const step = (t) => {
+    const f = (t - t0) / seg, i = Math.min(Math.floor(f), pts.length - 2), u = Math.min(1, f - i);
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], hop = Math.sin(u * Math.PI) * 7;
+    ball.setAttribute("x", x1 + (x2 - x1) * u); ball.setAttribute("y", y1 + (y2 - y1) * u - hop);
+    ball.setAttribute("transform", `rotate(${f * 90} ${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u - hop})`);
+    if (f < pts.length - 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); });
+  $(`#bk${r.slot}`)?.setAttribute("stroke", "#fff"); $(`#bk${r.slot}`)?.setAttribute("stroke-width", "3");
+  setCash(r.cash); logPlay("plinko", r.bet, r.payout); winText(r.mult, r.payout, r.bet);
+  CBUSY = false; $('[data-cplay="plinko"]').disabled = false;
+}
+
+// wheel: 24 slices, slice 0 starts at the top and runs clockwise
+function wheelSvg() {
+  const R = 150, C = 160, n = WHEEL_M.length, a = (i) => ((i * 360) / n - 90) * Math.PI / 180;
+  const col = (m) => (m >= 10 ? "#f5c046" : m >= 3 ? "#e67e22" : m >= 2 ? "#2fd27a" : m >= 1 ? "#2b6cb0" : m > 0 ? "#6b7686" : "#1b2230");
+  let s = "";
+  WHEEL_M.forEach((m, i) => {
+    const x1 = C + R * Math.cos(a(i)), y1 = C + R * Math.sin(a(i)), x2 = C + R * Math.cos(a(i + 1)), y2 = C + R * Math.sin(a(i + 1));
+    const mid = (a(i) + a(i + 1)) / 2, tx = C + R * 0.74 * Math.cos(mid), ty = C + R * 0.74 * Math.sin(mid), deg = (mid * 180) / Math.PI + 90;
+    s += `<path d="M${C},${C} L${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2} Z" fill="${col(m)}" stroke="#0b0e14" stroke-width="2"/>`;
+    s += `<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-family="Inter" font-weight="800" font-size="13" fill="${m >= 3 || (m >= 2) ? "#111" : "#fff"}">${m ? m + "x" : "✕"}</text>`;
+  });
+  return `<svg id="wheel" viewBox="0 0 320 320" style="transform:rotate(${WROT}deg)"><circle cx="${C}" cy="${C}" r="${R + 6}" fill="#0b0e14"/>${s}
+    <circle cx="${C}" cy="${C}" r="38" fill="#0b0e14"/><clipPath id="hc"><circle cx="${C}" cy="${C}" r="34"/></clipPath><image href="/book/mark.png" x="${C - 34}" y="${C - 34}" width="68" height="68" clip-path="url(#hc)"/></svg>`;
+}
+async function spinWheel() {
+  CBUSY = true; $('[data-cplay="wheel"]').disabled = true; $("#cwin").textContent = "";
+  const r = await cas({ game: "wheel", bet: CBET }); if (!r) { CBUSY = false; return render(); }
+  setCash(r.cash - r.payout);
+  const n = WHEEL_M.length, target = -((r.seg + 0.5) * 360) / n + (Math.random() - 0.5) * (300 / n);
+  WROT = WROT - (WROT % 360) + 360 * 5 + target - 360; // always spin forward a few turns
+  if (WROT < 0) WROT += 360 * 6;
+  $("#wheel").style.transform = `rotate(${WROT}deg)`;
+  await new Promise((d) => setTimeout(d, 4300));
+  setCash(r.cash); logPlay("wheel", r.bet, r.payout); winText(r.mult, r.payout, r.bet);
+  CBUSY = false; $('[data-cplay="wheel"]').disabled = false;
+}
+
 /* ---------- events ---------- */
 let tt;
 function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.className = `toast on ${bad ? "bad" : ""}`; clearTimeout(tt); tt = setTimeout(() => (t.className = "toast"), 3200); }
@@ -574,10 +765,15 @@ document.addEventListener("click", (e) => {
   if (d.mode) { MODE = d.mode; ERR = ""; return render(); }
   if (d.rm) { SLIP = SLIP.filter((s) => s.id !== d.rm); ERR = ""; saveSlip(); return render(); }
   if ("clear" in d) { e.stopPropagation(); SLIP = []; ERR = ""; saveSlip(); return render(); }
-  if (d.q) { PSTAKE = d.q === "max" ? String(Math.floor(D.bank.cash / 100)) : d.q; return render(); }
+  if (d.q) { PSTAKE = d.q === "max" ? String(maxStake(SLIP.reduce((x, s) => x * dec(s.odds), 1), true)) : d.q; return render(); }
   if ("place" in d) return place();
   if (d.seg) { BETSEG = d.seg; return render(); }
   if (d.admin) return adminAct(d.admin, d.g, el);
+  if (d.cg) { if (CBUSY) return; CG = d.cg; if (CG === "bj" && !BJ) cas({ game: "bj", act: "state" }).then((r) => { if (r) { BJ = r; render(); } }); render(); return scrollTo(0, 0); }
+  if (d.cbet) { if (CBUSY) return; CBET = Number(d.cbet); for (const c of document.querySelectorAll(".chipb")) c.classList.toggle("on", c.dataset.cbet === d.cbet);
+    const g = $("[data-cplay]") || $('[data-bj="deal"]'); if (g) g.textContent = g.textContent.replace(/\$[\d,]+$/, money0(CBET * 100)); return; }
+  if (d.cplay) { if (CBUSY) return; return d.cplay === "slots" ? spinSlots() : d.cplay === "plinko" ? dropPlinko() : spinWheel(); }
+  if (d.bj) return bjAct(d.bj);
   if (d.slip === "toggle") { if (window.innerWidth < 1024) { SLIPUP = !SLIPUP; render(); } return; }
   if (d.slip === "down") { SLIPUP = false; return render(); }
 });
