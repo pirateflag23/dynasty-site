@@ -1282,11 +1282,11 @@
    "game": 831914555
   },
   "game:passTD": {
-   "k": 557720937,
-   "n": "L.Sellers",
-   "v": 6,
+   "k": 557719544,
+   "n": "T.Owens",
+   "v": 7,
    "season": 2026,
-   "game": 831914555
+   "game": 831914871
   },
   "game:rushYards": {
    "k": 557716657,
@@ -1324,11 +1324,11 @@
    "game": 831914619
   },
   "game:defenseTotalTackles": {
-   "k": 557717874,
-   "n": "O.Long",
-   "v": 17,
+   "k": 557725720,
+   "n": "A.Paogofie",
+   "v": 18,
    "season": 2026,
-   "game": 831914743
+   "game": 831914323
   },
   "game:defenseSacks": {
    "k": 557721935,
@@ -1354,145 +1354,145 @@
   "season:passYards": {
    "k": 557711671,
    "n": "S.Angeli",
-   "v": 1087,
+   "v": 1331,
    "y": 2026,
    "tn": "Syracuse"
   },
   "season:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 10,
+   "v": 14,
    "y": 2026,
    "tn": "Oklahoma State"
   },
   "season:rushYards": {
-   "k": 557714066,
-   "n": "K.Davis",
-   "v": 311,
+   "k": 557716657,
+   "n": "B.Jackson",
+   "v": 502,
    "y": 2026,
-   "tn": "Liberty"
+   "tn": "Ohio State"
   },
   "season:rushTD": {
-   "k": 557720881,
-   "n": "J.Scott",
-   "v": 5,
+   "k": 557715989,
+   "n": "C.Hawkins",
+   "v": 7,
    "y": 2026,
-   "tn": "NC State"
+   "tn": "Oklahoma State"
   },
   "season:receivingYards": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 417,
+   "v": 469,
    "y": 2026,
    "tn": "Georgia State"
   },
   "season:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 28,
+   "v": 33,
    "y": 2026,
    "tn": "Georgia State"
   },
   "season:receiveTouchdowns": {
-   "k": 557723270,
-   "n": "U.Hatcher",
-   "v": 5,
+   "k": 557721287,
+   "n": "J.Smith",
+   "v": 7,
    "y": 2026,
-   "tn": "Syracuse"
+   "tn": "Ohio State"
   },
   "season:defenseTotalTackles": {
-   "k": 557715715,
-   "n": "J.Hall",
-   "v": 27,
+   "k": 557717874,
+   "n": "O.Long",
+   "v": 40,
    "y": 2026,
-   "tn": "Michigan State"
+   "tn": "Arizona State"
   },
   "season:defenseSacks": {
-   "k": 557711362,
-   "n": "J.Abasiri",
-   "v": 4,
+   "k": 557712705,
+   "n": "F.Brewu",
+   "v": 6.5,
    "y": 2026,
-   "tn": "USC"
+   "tn": "Notre Dame"
   },
   "season:defenseInterceptions": {
-   "k": 557722650,
-   "n": "E.Washington II",
-   "v": 4,
+   "k": 557714826,
+   "n": "B.Finney Jr.",
+   "v": 5,
    "y": 2026,
-   "tn": "Clemson"
+   "tn": "Oregon"
   },
   "season:kickFieldGoalsMade": {
-   "k": 557723823,
-   "n": "L.Boyd",
-   "v": 6,
+   "k": 557723754,
+   "n": "M.Bhaghani",
+   "v": 10,
    "y": 2026,
-   "tn": "Michigan State"
+   "tn": "UCLA"
   },
   "career:passYards": {
    "k": 557711671,
    "n": "S.Angeli",
-   "v": 1087,
+   "v": 1331,
    "tn": "Syracuse"
   },
   "career:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 10,
+   "v": 14,
    "tn": "Oklahoma State"
   },
   "career:rushYards": {
-   "k": 557714066,
-   "n": "K.Davis",
-   "v": 311,
-   "tn": "Liberty"
+   "k": 557716657,
+   "n": "B.Jackson",
+   "v": 502,
+   "tn": "Ohio State"
   },
   "career:rushTD": {
-   "k": 557720881,
-   "n": "J.Scott",
-   "v": 5,
-   "tn": "NC State"
+   "k": 557715989,
+   "n": "C.Hawkins",
+   "v": 7,
+   "tn": "Oklahoma State"
   },
   "career:receivingYards": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 417,
+   "v": 469,
    "tn": "Georgia State"
   },
   "career:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 28,
+   "v": 33,
    "tn": "Georgia State"
   },
   "career:receiveTouchdowns": {
-   "k": 557723270,
-   "n": "U.Hatcher",
-   "v": 5,
-   "tn": "Syracuse"
+   "k": 557721287,
+   "n": "J.Smith",
+   "v": 7,
+   "tn": "Ohio State"
   },
   "career:defenseTotalTackles": {
-   "k": 557715715,
-   "n": "J.Hall",
-   "v": 27,
-   "tn": "Michigan State"
+   "k": 557717874,
+   "n": "O.Long",
+   "v": 40,
+   "tn": "Arizona State"
   },
   "career:defenseSacks": {
-   "k": 557711362,
-   "n": "J.Abasiri",
-   "v": 4,
-   "tn": "USC"
+   "k": 557712705,
+   "n": "F.Brewu",
+   "v": 6.5,
+   "tn": "Notre Dame"
   },
   "career:defenseInterceptions": {
-   "k": 557722650,
-   "n": "E.Washington II",
-   "v": 4,
-   "tn": "Clemson"
+   "k": 557714826,
+   "n": "B.Finney Jr.",
+   "v": 5,
+   "tn": "Oregon"
   },
   "career:kickFieldGoalsMade": {
-   "k": 557723823,
-   "n": "L.Boyd",
-   "v": 6,
-   "tn": "Michigan State"
+   "k": 557723754,
+   "n": "M.Bhaghani",
+   "v": 10,
+   "tn": "UCLA"
   }
  },
  "top25Sig": "832438337,832438359,832438319,832438384,832438363,832438364,832438339,832438400,832438387,832438288,832438317,832438377,832438281,832438366,832438360,832438357,832438398,832438312,832438385,832438332,832438276,832438333,832438308,832438318,832438342",
