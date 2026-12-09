@@ -299,7 +299,8 @@
     "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game.",
     "2026 Wk 3: MAZEWORLD's offense is fine, defense and fourth-quarter management are the problem; players get praise, staff gets grilled. Keep 7-5, watch November and Battle Line.",
     "2026 Wk 4: Players deserve praise, staff gets grilled. Class at 11th with one commit is thin; keep 7-5 and watch November and Battle Line.",
-    "2026 Wk 4: Players are the story, staff gets grilled. Clock management and the defensive gameplan are the recurring problems. Keep 7-5, watch November and Battle Line."
+    "2026 Wk 4: Players are the story, staff gets grilled. Clock management and the defensive gameplan are the recurring problems. Keep 7-5, watch November and Battle Line.",
+    "2026 Wk 5: MAZEWORLD is my tight source and I defend him, but staff plans and fourth-quarter management still get grilled. Players get praise. Keep 7-5 and watch November and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -469,7 +470,8 @@
     "2026 Wk 1: First column. Reserve judgment on jhubbard83, probe staff and practice habits, remind readers the No. 18 ranking is unearned, and track who gets frustrated.",
     "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting.",
     "2026 Wk 2: Iowa's ranking is a mirage. Track QB room friction, staff talk about recruiting, and whether the walk-throughs keep shrinking. Predicted 6-6 still stands.",
-    "2026 Wk 4: Iowa: respect the coach's accountability but keep probing the staff and QB room; ranking still unearned; walk-throughs shrinking."
+    "2026 Wk 4: Iowa: respect the coach's accountability but keep probing the staff and QB room; ranking still unearned; walk-throughs shrinking.",
+    "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous."
    ]
   },
   "tim21wright@832438408": {
@@ -658,7 +660,9 @@
   "beat:g:831914566:832438337",
   "beat:g:831914568:832438366",
   "beat:rec:832438319:2424",
-  "beat:rec:832438384:2424"
+  "beat:rec:832438384:2424",
+  "beat:g:831914567:832438320",
+  "beat:rec:832438344:2424"
  ],
  "current": {
   "832438274": {
@@ -889,7 +893,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T04:55:48.599Z",
+ "updated": "2026-12-09T05:00:45.599Z",
  "start": {
   "season": 2026,
   "week": 1
