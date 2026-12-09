@@ -161,6 +161,8 @@ a{color:inherit}
 .lg .tx{min-width:0;flex:1}.lg .tx b{font:700 13.5px Inter}.lg .tx small{display:block;color:var(--dim);font-size:11.5px}
 .lg .o{font:700 13px Inter;color:var(--dim)}
 .tk .tf{display:flex;justify-content:space-between;padding:10px 13px;background:var(--bg2);font:600 12px Inter;color:var(--dim)}.tk .tf b{color:var(--ink);font-size:14px}.tk .tf .w b{color:var(--win)}
+.cashbtn{display:block;width:calc(100% - 26px);margin:10px 13px;height:44px;border-radius:10px;font:800 14px Inter;background:linear-gradient(180deg,#36de85,#1fb866);color:#05210f}.cashbtn.cancel{background:var(--btn);color:var(--ink);border:1px solid var(--line)}
+.st.cashed{background:rgba(245,192,70,.15);color:var(--gold)}.st.cancelled{background:#2a2d33;color:#c4c9d1}
 .tk .note{padding:8px 13px;background:#2a2110;border-top:1px solid #4a3a18;color:#f5d28a;font:600 12px Inter}.tk .when{font:600 10.5px Inter;color:var(--dim2);padding:0 13px 9px;background:var(--bg2)}
 /* ---------- leaderboard ---------- */
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:14px}
@@ -501,10 +503,11 @@ async function place() {
 function ticket(b, who, admin) {
   const n = b.legs.length, title = n > 1 ? `${n}-Leg Parlay` : b.legs[0].mkt;
   const mark = { win: "✓", loss: "✕", void: "–", push: "–" };
-  const st = b.status === "open" ? "Open" : b.status === "won" ? "Won" : b.status === "lost" ? "Lost" : b.status === "push" ? "Push" : "Void";
+  const st = { open: "Open", won: "Won", lost: "Lost", push: "Push", cashed: "Cashed out", cancelled: "Cancelled" }[b.status] || "Void";
   return `<div class="tk ${b.status === "won" ? "won" : ""}"><div class="th"><b>${esc(title)}</b><span class="o">${odds(b.odds)}</span><span class="st ${b.status}">${st}</span></div>
     ${b.legs.map((l) => `<div class="lg"><div class="dot ${l.res || ""}">${mark[l.res] || ""}</div><div class="tx"><b>${esc(l.player ? `${l.player} ${l.label}` : l.label)}</b><small>${esc(l.mkt)} · ${esc(l.matchup)}${l.why ? ` · ${esc(l.why)}` : ""}</small></div><span class="o">${odds(l.odds)}</span></div>`).join("")}
     <div class="tf"><span>Wager <b>${money(b.stake)}</b></span>${b.status === "open" ? `<span class="w">To pay <b>${money(Math.round(b.stake * b.dec))}</b></span>` : `<span class="${b.status === "won" ? "w" : ""}">Paid <b>${money(b.payout)}</b></span>`}</div>
+    ${!who && b.cashout ? `<button class="cashbtn ${b.cashout.type}" data-cash="${esc(b.id)}" data-amt="${b.cashout.amount}" data-ct="${b.cashout.type}">${b.cashout.type === "cancel" ? `Cancel bet · get ${money(b.cashout.amount)} back` : `Cash out ${money(b.cashout.amount)}`}</button>` : ""}
     ${b.note ? `<div class="note">⚑ ${esc(b.note)}</div>` : ""}
     <div class="when">${who ? `${esc(who)} · ` : ""}Placed ${new Date(b.at).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" })} ET · #${esc(b.id.slice(-6).toUpperCase())}
       ${admin ? (b.voided ? `<button class="sb" style="float:right;margin-top:-4px" data-admin="restorebet" data-bet="${esc(b.id)}">Restore</button>` : `<button class="sb r" style="float:right;margin-top:-4px" data-admin="voidbet" data-bet="${esc(b.id)}">Void bet</button>`) : ""}</div></div>`;
@@ -550,6 +553,7 @@ function rulesPage() {
   <h3>Lock times</h3><ul><li>Betting on a game closes at the kickoff time agreed in its matchup chat.</li><li>No agreed time: it locks 24 hours after the advance.</li><li>It locks early the moment either coach says he's getting on in the matchup chat ("loading up", "you ready?", "sending the invite") or goes live on stream for the game.</li>
   <li>Bets placed after a game actually started are voided and refunded, with a note on the ticket. Every bet is timestamped to the second.</li></ul>
   <h3>Parlays</h3><ul><li>2 to 10 legs. Payouts multiply.</li><li><b>A game's spread and moneyline can't be on the same slip.</b> That includes alternate spreads.</li><li>One line per market per slip: one total (or alt total) per game, one team total per team, one line per player stat.</li><li>If a leg is voided, the parlay pays on the remaining legs. If every leg is voided, your stake comes back.</li><li>A parlay loses as soon as any leg loses, even with games still to play.</li></ul>
+  <h3>Cash out</h3><ul><li><b>Cancel:</b> if none of your bet's games have kicked off yet, cancel it from My Bets and get your whole stake back.</li><li><b>Cash out a parlay:</b> once some legs have won (and none lost), you can cash out before the rest kick off. You get your stake times the odds of the legs that already hit, minus a cut for each leg still to play (about 5% each, plus 5%). No cash out while a game is in progress.</li><li>A cash-out is final, even if the rest of the parlay would have hit.</li></ul>
   <h3>Voids</h3><ul><li><b>Force wins/losses are void.</b> No game, no action: straight bets are refunded.</li><li><b>Simmed games are void.</b> The commish voids them, even after grading.</li><li>Player props are void if the player doesn't play.</li><li>If a line goes up at a bad number, the commish can pull it and void the bets on it (your stake comes back, parlays drop that leg), then re-post it at a new number.</li><li>A game that turns up final after the advance with no "gg" in its matchup chat is held for the commish to confirm it was played before it's graded.</li></ul>
   <h3>Grading</h3><ul><li>Everything is graded from the official box score, overtime included (1st-half team totals are quarters 1 and 2).</li><li>Every line is a half point, so nothing pushes.</li><li>Anytime TD counts rushing, receiving and kick/punt return TDs. Passing TDs don't count.</li></ul></div>`;
 }
@@ -774,6 +778,14 @@ async function spinWheel() {
   CBUSY = false; $('[data-cplay="wheel"]').disabled = false;
 }
 
+async function cashOut(id, amt, type) {
+  if (!confirm(type === "cancel" ? `Cancel this bet and get ${money(amt)} back?` : `Cash out this bet for ${money(amt)}? It's final, even if the rest would have hit.`)) return;
+  const r = await fetch("/api/book/cashout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: K, bet: id, amount: amt }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { toast(j.error || "Couldn't cash out.", true); return load(); }
+  setData(j.view); toast(type === "cancel" ? `Bet cancelled · ${money(j.amount)} back` : `Cashed out · ${money(j.amount)}`);
+}
+
 /* ---------- events ---------- */
 let tt;
 function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.className = `toast on ${bad ? "bad" : ""}`; clearTimeout(tt); tt = setTimeout(() => (t.className = "toast"), 3200); }
@@ -792,6 +804,7 @@ document.addEventListener("click", (e) => {
   if ("place" in d) return place();
   if (d.seg) { BETSEG = d.seg; return render(); }
   if (d.admin) return adminAct(d.admin, d.g, el);
+  if (d.cash) return cashOut(d.cash, Number(d.amt), d.ct);
   if (d.cg) { if (CBUSY) return; CG = d.cg; if (CG === "bj" && !BJ) cas({ game: "bj", act: "state" }).then((r) => { if (r) { BJ = r; render(); } }); render(); return scrollTo(0, 0); }
   if (d.cbet) { if (CBUSY) return; CBET = Number(d.cbet); for (const c of document.querySelectorAll(".chipb")) c.classList.toggle("on", c.dataset.cbet === d.cbet);
     const g = $("[data-cplay]") || $('[data-bj="deal"]'); if (g) g.textContent = g.textContent.replace(/\$[\d,]+$/, money0(CBET * 100)); return; }
