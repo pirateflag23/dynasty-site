@@ -20,7 +20,9 @@ import { gameMarkets } from "../.github/workflows/scripts/book-odds.mjs";
 
 export const BOOK_PATH = "/api/book";
 const START = 10_000_00; // $10,000 a season, in cents
-const MAX_LEGS = 10, MAX_DEC = 1001; // parlays top out at +100000
+const MAX_LEGS = 10, MAX_DEC = 1001;
+// bet limits in dollars (discord.config.json book.limits overrides): per straight bet, per parlay, and the most one bet can pay
+const LIMITS = { max_bet: 1000, max_parlay_bet: 500, max_payout: 25000 }; // parlays top out at +100000
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 const toAm = (d) => (d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
@@ -55,6 +57,7 @@ export class BookStore extends DurableObject {
   season() { return this.get("season", new Date().getFullYear()); }
   admins() { return new Set((this.get("admins", []) || []).map(String)); }
   // testers can see and bet before launch (no commish tools)
+  limits() { return { ...LIMITS, ...(this.get("limits", {}) || {}) }; }
   testers() { return new Set((this.get("testers", []) || []).map(String)); }
   member(uid) { return this.get("members", {})[uid] || null; }
 
@@ -154,7 +157,7 @@ export class BookStore extends DurableObject {
     const recent = this.sql.exec("SELECT * FROM bets WHERE season = ? AND status = 'won' ORDER BY settled DESC LIMIT 12", season).toArray()
       .map((b) => ({ ...betOut(b), name: this.member(b.uid)?.name || "Bettor" }));
     const out = { now, me: { uid, ...(this.member(uid) || { name: "You" }), admin }, open: !!this.get("open", false), season,
-      bank: { cash, pending, start: START }, games, bets: mine, board: this.board(season), feed: recent };
+      bank: { cash, pending, start: START }, limits: this.limits(), games, bets: mine, board: this.board(season), feed: recent };
     if (admin) {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
         .map((b) => ({ ...betOut(b), uid: b.uid, name: this.member(b.uid)?.name || b.uid }));
@@ -218,6 +221,9 @@ export class BookStore extends DurableObject {
       }
       const d = out.reduce((x, l) => x * dec(l.odds), 1);
       if (d > MAX_DEC) return { error: "That parlay pays more than +100000. Trim a leg." };
+      const Lm = this.limits(), cap = (out.length > 1 ? Lm.max_parlay_bet : Lm.max_bet) * 100;
+      if (stake > cap) return { error: `Max ${out.length > 1 ? "parlay" : "straight"} bet is $${(cap / 100).toLocaleString("en-US")}.` };
+      if (stake * (d - 1) > Lm.max_payout * 100) return { error: `Max win on one bet is $${Lm.max_payout.toLocaleString("en-US")}. Lower your wager to $${Math.floor(Lm.max_payout / (d - 1)).toLocaleString("en-US")} or less.` };
       plans.push({ stake, legs: out, d });
     }
     if (changed.length) return { error: "Odds changed on your slip. Review and place again.", changed };
@@ -338,6 +344,7 @@ export class BookStore extends DurableObject {
         if (body.members) this.put("members", body.members);
         if (body.admins) this.put("admins", body.admins.map(String));
         if (body.testers) this.put("testers", body.testers.map(String));
+        if (body.limits) this.put("limits", { ...LIMITS, ...body.limits });
         let added = 0;
         for (const g of body.games || []) {
           if (!g?.key) continue;

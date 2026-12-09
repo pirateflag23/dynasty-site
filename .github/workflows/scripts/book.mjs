@@ -132,7 +132,7 @@ async function main() {
   }
   // push in small batches (request size), members/admins every run
   for (let i = 0; i < Math.max(1, posts.length); i += 4)
-    await site("POST", "/push", { season, period: cur.id, members, admins, testers, games: posts.slice(i, i + 4) });
+    await site("POST", "/push", { season, period: cur.id, members, admins, testers, limits: cfg.limits || undefined, games: posts.slice(i, i + 4) });
 
   // ---------- 1b. kickoff locks from the matchup chat names (backup for the dispatch hook) ----------
   //   "12-12-8pm-oklahoma-state-at-south-carolina" -> locks Sat 12/12 8:00 PM ET;  "✅-..." -> a coach said gg, lock now
