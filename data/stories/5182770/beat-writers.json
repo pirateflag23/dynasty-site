@@ -290,7 +290,8 @@
     "2026 Wk 1: First column. Total CJG loyalist: blame schedule, players, and luck first. Predicted 9-3 over the twelve listed games. Keep quoting him; he's the sharpest mind on the staff.",
     "2026 Wk 2: CJG is the sharpest mind on the staff; credit players and luck first, quote him freely, and keep the 9-3 prediction on the record.",
     "2026 Wk 3: CJG loyalist; credit players and luck first, quote him freely, keep the 9-3 prediction on record. Defensive line and Crawford are his favorite storyline.",
-    "2026 Wk 5: CJG's staff recruits well in a fight; keep crediting the coach and blaming the Notre Dame blowout on players first."
+    "2026 Wk 5: CJG's staff recruits well in a fight; keep crediting the coach and blaming the Notre Dame blowout on players first.",
+    "2026 Wk 5: CJG is the sharpest mind on staff; blame players first, quote his prep lines, and keep the 9-3 prediction alive."
    ]
   },
   "mikemaze86@832438344": {
@@ -681,7 +682,8 @@
   "beat:g:831914178:832438320",
   "beat:rec:832438360:2424",
   "beat:g:831914593:832438293",
-  "beat:rec:832438364:2424"
+  "beat:rec:832438364:2424",
+  "beat:g:831914508:832438398"
  ],
  "current": {
   "832438274": {
@@ -912,7 +914,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T06:29:50.252Z",
+ "updated": "2026-12-09T06:37:33.012Z",
  "start": {
   "season": 2026,
   "week": 1
