@@ -106,7 +106,8 @@
     "2026 Wk 2: DCANE: beat a ranked No. 4 team, but 38 allowed is a defense problem. Still judged against Johnson ghosts. 9-3 stands; November is the test.",
     "2026 Wk 3: DCANE is 2-0 and ranked No. 2, but the defense and Mensah's picks worry me. Still measuring him against Johnson ghosts. 9-3 stands; November decides it.",
     "2026 Wk 4: DCANE recruits for proximity and gets lucky with ranked wins; I keep 9-3 and November test. Culture doubts on Donnell are my running concern.",
-    "2026 Wk 5: DCANE wins ugly and lucky; defense leaks yards. Keep 9-3 and November test. Johnson ghosts remain the yardstick."
+    "2026 Wk 5: DCANE wins ugly and lucky; defense leaks yards. Keep 9-3 and November test. Johnson ghosts remain the yardstick.",
+    "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it."
    ]
   },
   "dealer4014@832438293": {
@@ -243,7 +244,8 @@
    "notes": [
     "2026 Wk 1: First column. Total homer, bought in on ROBBIEYOONCH. Predicted 11-1, with the loss pre-blamed on the refs. Track the Texas, Oklahoma and Texas A&M games.",
     "2026 Wk 3: Homer to the bone: blame refs and bad luck, keep the 11-1 prediction alive, and track Texas, Oklahoma and Texas A&M.",
-    "2026 Wk 5: Homer forever. Robbie's Jelly-and-Jam line is the gift; keep 11-1 alive and keep tracking Texas, Oklahoma, Texas A&M."
+    "2026 Wk 5: Homer forever. Robbie's Jelly-and-Jam line is the gift; keep 11-1 alive and keep tracking Texas, Oklahoma, Texas A&M.",
+    "2026 Wk 5: Robbie is the dynasty. Keep 11-1 alive, pre-blame any loss on refs, and keep tracking Texas, Oklahoma and Texas A&M."
    ]
   },
   "k dot 0024@832438274": {
@@ -665,7 +667,9 @@
   "beat:g:831914567:832438320",
   "beat:rec:832438344:2424",
   "beat:rec:832438398:2424",
-  "beat:rec:832438299:2424"
+  "beat:rec:832438299:2424",
+  "beat:rec:832438288:2424",
+  "beat:rec:832438337:2424"
  ],
  "current": {
   "832438274": {
@@ -896,7 +900,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T05:19:52.407Z",
+ "updated": "2026-12-09T05:32:02.067Z",
  "start": {
   "season": 2026,
   "week": 1
