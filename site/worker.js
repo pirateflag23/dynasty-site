@@ -17,6 +17,8 @@
 // The board keeps each name's best run (names are matched case-insensitively).
 
 import { DurableObject } from "cloudflare:workers";
+import { BookStore, BOOK_PATH } from "./book.js";
+export { BookStore };
 
 const API_PATH = "/api/breakaway/scores";
 const TOP_N = 25;
@@ -370,7 +372,9 @@ export class OfficeStore extends DurableObject {
       const out = teams.map((tk) => ({ profile: profiles[tk] || { team_key: tk },
         items: this.sql.exec("SELECT v FROM items WHERE team = ? ORDER BY at DESC LIMIT 150", tk).toArray().map((r) => JSON.parse(r.v)) }));
       const mine = Object.values(profiles).find((p) => String(p.coach_id) === uid)?.team_key;
-      return json({ viewer: uid, home: mine != null ? String(mine) : teams[0], teams: out });
+      let book = false;
+      try { book = !!this.env.BOOK && (await this.env.BOOK.get(this.env.BOOK.idFromName("book")).fetch(`https://x/api/book/can?k=${encodeURIComponent(url.searchParams.get("k"))}`)).ok; } catch { /* no sportsbook button */ }
+      return json({ viewer: uid, home: mine != null ? String(mine) : teams[0], teams: out, book });
     }
     return json({ error: "not found" }, 404);
   }
@@ -392,6 +396,10 @@ export default {
     }
     if (url.pathname === OFFICE_PATH || url.pathname.startsWith(OFFICE_PATH + "/")) {
       return env.OFFICE.get(env.OFFICE.idFromName("office")).fetch(request);
+    }
+    if (url.pathname === BOOK_PATH || url.pathname.startsWith(BOOK_PATH + "/")) {
+      if (!env.BOOK) return json({ error: "The sportsbook isn't deployed yet." }, 503);
+      return env.BOOK.get(env.BOOK.idFromName("book")).fetch(request);
     }
     if (url.pathname === ALERT_PATH) {
       return env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch(request);

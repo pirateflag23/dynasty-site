@@ -13,7 +13,7 @@ a{color:var(--c3)}
 .topbar{height:6px;background:var(--c1)}
 header{padding:16px 24px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;max-width:1240px;margin:0 auto}
 header .strip{display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 15px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-header .strip .wk{font:700 11px Inter;letter-spacing:.06em;color:var(--bg);background:var(--c3);padding:3px 8px;border-radius:3px}
+header .strip .bookbtn{font:700 11px Inter;letter-spacing:.06em;color:#fff;background:#e11d2e;padding:3px 9px;border-radius:3px;text-decoration:none}header .strip .wk{font:700 11px Inter;letter-spacing:.06em;color:var(--bg);background:var(--c3);padding:3px 8px;border-radius:3px}
 header .lead{display:flex;align-items:center;gap:14px;margin-top:10px}
 header img.logo{width:56px;height:56px;object-fit:contain;flex:none}
 header .k{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--c3)}
@@ -260,7 +260,7 @@ function renderPage() {
   const wk = p.stage || "", recs = items.filter((i) => i.kind === "recruit" && i.period === wk && i.text && !i.headline);
   $("#app").innerHTML = `
   <div class="topbar"></div>
-  <header><div class="strip"><span>${esc(p.team)} · Staff War Room</span><span class="wk">${esc(String(p.week_label || p.stage || "").replace(/^\d{4}\s*/, "").replace(/^Week\s+/i, "Wk ").toUpperCase())}</span></div>
+  <header><div class="strip"><span>${esc(p.team)} · Staff War Room</span><span style="display:flex;gap:8px;align-items:center">${DATA.book ? `<a class="bookbtn" href="/book/?k=${encodeURIComponent(key)}">TD Sportsbook ›</a>` : ""}<span class="wk">${esc(String(p.week_label || p.stage || "").replace(/^\d{4}\s*/, "").replace(/^Week\s+/i, "Wk ").toUpperCase())}</span></span></div>
     <div class="lead">${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="">` : ""}<div><div class="k">${p.next ? "This week" : esc(p.stage || "")}</div>
       <h1>${p.next ? `${p.next.where === "home" ? "vs" : "at"} ${esc(p.next.opponent)}` : esc(p.team)}</h1>
       <div class="rec">${esc(p.record || "")}${p.rank > 0 && p.rank <= 25 ? ` · No. ${p.rank}` : ""} · Coach ${esc(p.coach || "")}</div></div></div></header>
