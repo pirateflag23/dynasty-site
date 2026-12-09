@@ -67,7 +67,7 @@ a{color:inherit}
 .odd.bad{outline:2px solid var(--loss);outline-offset:1px}
 @media(max-width:480px){.cols,.row{grid-template-columns:minmax(0,1fr) repeat(3,60px);gap:5px}.row{padding:6px 10px}.cols{padding:8px 10px 0}.tm{gap:8px}.tm img{width:28px;height:28px}.tm .nm b{font-size:15px;white-space:normal;line-height:1}.odd .ln,.odd .pr{font-size:12px}}
 .odd[disabled]{opacity:.35;cursor:not-allowed}.odd[disabled]:hover{background:var(--btn)}
-.odd.lk{opacity:.55}
+.odd.lk{opacity:.55}.odd.ro{cursor:default}.odd.ro:hover{background:var(--btn)}.odd.ro:active{transform:none}
 .gc .ft{display:flex;justify-content:space-between;align-items:center;padding:9px 12px 11px;margin-top:4px;border-top:1px solid var(--line)}
 .more{font:700 12.5px Inter;color:#9cc4ff}.more:hover{color:#fff}
 .mine{position:absolute;inset:38px 0 44px;display:grid;place-items:center;background:rgba(7,9,13,.72);backdrop-filter:blur(2px);text-align:center;font:700 12.5px Inter;color:var(--dim)}
@@ -216,9 +216,9 @@ try { SLIP = JSON.parse(sessionStorage.getItem("td-slip") || "[]"); } catch { SL
 const saveSlip = () => { try { sessionStorage.setItem("td-slip", JSON.stringify(SLIP)); } catch {} };
 
 async function load() {
-  if (!K) return boot("Open the Sportsbook from the link TD gives you on Discord. It's tied to your account, so don't share it.");
   let r, j;
-  try { r = await fetch(`/api/book?k=${encodeURIComponent(K)}`, { cache: "no-store" }); j = await r.json().catch(() => null); }
+  // no personal link: the read-only book anyone can browse (once it's launched)
+  try { r = await fetch(K ? `/api/book?k=${encodeURIComponent(K)}` : "/api/book/public", { cache: "no-store" }); j = await r.json().catch(() => null); }
   catch { return boot("Couldn't reach the book. Pull down to reload."); }
   if (j?.error === "closed") return boot(j.message || "The TD Sportsbook isn't open yet.", "Opening soon");
   if (!r.ok || !j?.me) return boot(j?.error || `Couldn't open the book (${r.status}).`);
@@ -236,7 +236,7 @@ function boot(msg, title = "TD Sportsbook") {
   $("#app").innerHTML = `<div id="boot"><div><div class="mark" style="width:56px;height:56px;margin:0 auto;font-size:26px">TD</div><h2>${esc(title)}</h2><p>${esc(msg)}</p></div></div>`;
 }
 const now = () => Date.now() + SKEW;
-const isMine = (g) => D.me.team_key != null && (String(g.home.team_key) === String(D.me.team_key) || String(g.away.team_key) === String(D.me.team_key));
+const isMine = (g) => !D.public && D.me.team_key != null && (String(g.home.team_key) === String(D.me.team_key) || String(g.away.team_key) === String(D.me.team_key));
 const gameBy = (k) => D.games.find((g) => String(g.key) === String(k));
 const inSlip = (id) => SLIP.some((s) => s.id === id);
 
@@ -260,6 +260,7 @@ function whenText(g) {
 /* ---------- odds button ---------- */
 function btn(g, m, { line = "", cls = "", price = true } = {}) {
   if (!m) return `<div class="odd" disabled style="visibility:hidden"></div>`;
+  if (D.public) return `<div class="odd ro ${cls}">${line !== null && line !== "" ? `<span class="ln">${esc(line)}</span>` : ""}${price ? `<span class="pr">${odds(m.odds)}</span>` : ""}</div>`;
   const off = g.status !== "open" || isMine(g);
   const on = inSlip(m.id), bad = on && conflicts().has(m.id);
   return `<button class="odd ${cls} ${on ? "on" : ""} ${bad ? "bad" : ""} ${g.status !== "open" ? "lk" : ""}" data-sel="${esc(m.id)}" ${off ? "disabled" : ""}>
@@ -294,14 +295,15 @@ function gameCard(g) {
 function render() {
   if (!D) return;
   const openBets = D.bets.filter((b) => b.status === "open").length;
-  const tabs = [["games", "Lines"], ["bets", "My Bets", openBets], ["board", "Leaderboard"], ["rules", "House Rules"]];
+  const tabs = D.public ? [["games", "Lines"], ["board", "Leaderboard"], ["rules", "House Rules"]] : [["games", "Lines"], ["bets", "My Bets", openBets], ["board", "Leaderboard"], ["rules", "House Rules"]];
   if (D.me.admin) tabs.push(["admin", "Commish"]);
-  const showSlip = TAB === "games";
+  const showSlip = TAB === "games" && !D.public;
   $("#app").innerHTML = `
   <div class="top"><div class="bar"><a class="logo" href="#" data-tab="games"><div class="mark">TD</div><div class="wm">Sports<b>book</b></div></a>
-    <button class="bal" data-tab="bets"><small>Bankroll</small><span class="num">${money(D.bank.cash)}</span></button></div>
+    ${D.public ? `<div class="bal" style="padding:8px 12px"><span style="font-size:15px">View only</span></div>` : `<button class="bal" data-tab="bets"><small>Bankroll</small><span class="num">${money(D.bank.cash)}</span></button>`}</div>
     <nav class="tabs">${tabs.map(([k, l, c]) => `<button class="tab ${TAB === k ? "on" : ""}" data-tab="${k}">${l}${c ? `<span class="ct">${c}</span>` : ""}</button>`).join("")}</nav></div>
-  ${!D.open ? `<div class="preview"><div class="in"><b>Preview</b><span>Only commish admins can see the book right now.</span>${D.me.admin ? `<button data-admin="open">Launch</button>` : ""}</div></div>` : ""}
+  ${D.public ? `<div class="preview" style="background:#101a2a;border-color:#1d2d47;color:#bcd2f5"><div class="in"><b style="background:#2b6cb0">View only</b><span>Lines and the leaderboard are open to everyone. League coaches place bets from their TD link on Discord.</span></div></div>`
+    : !D.open ? `<div class="preview"><div class="in"><b>Preview</b><span>${D.me.admin ? "Only you and the testers can see the book right now." : "You're a tester: the book isn't open to the league yet."}</span>${D.me.admin ? `<button data-admin="open">Launch</button>` : ""}</div></div>` : ""}
   <main class="wrap ${showSlip ? "" : "noslip"}"><section>${TAB === "games" ? (GAME ? gamePage() : lobby()) : TAB === "bets" ? betsPage() : TAB === "board" ? boardPage() : TAB === "admin" ? adminPage() : rulesPage()}</section>
   ${showSlip ? slipHtml() : ""}</main>${showSlip ? `<div class="scrim ${SLIPUP && SLIP.length ? "on" : ""}" data-slip="down"></div>` : ""}`;
 }
@@ -312,8 +314,8 @@ function lobby() {
   const me = D.board.find((r) => r.uid === D.me.uid), rank = me ? D.board.indexOf(me) + 1 : null;
   return `<div class="hero"><div class="k">TheDynasty · ${esc(String(D.season))} season</div><h1>${esc(wk) || "This week"} Lines</h1>
     <p>Every user-vs-user game. Lines lock at kickoff, force wins and simmed games are void.</p>
-    <div class="stats"><div><small>Bankroll</small><span class="num">${money0(D.bank.cash)}</span></div><div><small>In play</small><span class="num">${money0(D.bank.pending)}</span></div>
-    <div><small>Season P/L</small><span class="num ${me && me.profit < 0 ? "neg" : "pos"}">${me ? money0(me.profit) : "$0"}</span></div><div><small>Rank</small><span>${rank ? `#${rank}` : "—"}</span></div></div></div>
+    ${D.public ? "" : `<div class="stats"><div><small>Bankroll</small><span class="num">${money0(D.bank.cash)}</span></div><div><small>In play</small><span class="num">${money0(D.bank.pending)}</span></div>
+    <div><small>Season P/L</small><span class="num ${me && me.profit < 0 ? "neg" : "pos"}">${me ? money0(me.profit) : "$0"}</span></div><div><small>Rank</small><span>${rank ? `#${rank}` : "—"}</span></div></div>`}</div>
     <div class="sec" style="margin-top:18px"><h2>Games</h2><span>${D.games.filter((g) => g.status === "open").length} open</span></div>
     ${gs.length ? `<div class="games">${gs.map(gameCard).join("")}</div>` : `<div class="empty"><b>No lines yet</b>Lines post right after each advance, as soon as the week's matchups are set.</div>`}`;
 }

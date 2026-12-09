@@ -69,7 +69,7 @@ async function main() {
   // bettors: every coach TD knows (Press Row has each team's coach Discord id)
   const members = {};
   for (const T of Object.values(press.teams || {})) if (T.coach_id && !T.vacant) members[T.coach_id] = { name: T.coach || T.gt || "Coach", team: T.team, team_key: T.team_key };
-  const admins = (cfg.admins || []).map(String);
+  const admins = (cfg.admins || []).map(String), testers = (cfg.testers || []).map(String);
 
   // coach tiers (book.coaches: name -> tier, book.tiers: tier -> points of margin) and pace (book.pace: name -> points)
   const tiers = cfg.tiers || {}, lc = (x) => String(x || "").toLowerCase();
@@ -132,7 +132,7 @@ async function main() {
   }
   // push in small batches (request size), members/admins every run
   for (let i = 0; i < Math.max(1, posts.length); i += 4)
-    await site("POST", "/push", { season, period: cur.id, members, admins, games: posts.slice(i, i + 4) });
+    await site("POST", "/push", { season, period: cur.id, members, admins, testers, games: posts.slice(i, i + 4) });
 
   // ---------- 1b. kickoff locks from the matchup chat names (backup for the dispatch hook) ----------
   //   "12-12-8pm-oklahoma-state-at-south-carolina" -> locks Sat 12/12 8:00 PM ET;  "✅-..." -> a coach said gg, lock now
