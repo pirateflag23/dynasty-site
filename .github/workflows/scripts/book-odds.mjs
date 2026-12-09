@@ -54,13 +54,18 @@ function form(ts, lg) {
   const w = g / (g + 3);
   return { off: w * ((ts.OffPointsPerGame || lg.ppg) - lg.ppg), def: w * ((ts.DefPointsPerGame || lg.ppg) - lg.ppg) };
 }
-export function projectGame({ home, away, stH, stA, tsH, tsA, lg }) {
+// skill: coach tier in points of margin vs an average league coach (discord.config.json book.tiers);
+// pace: extra points a coach's games put up (e.g. Jumper: his team +pace, his opponent +pace/3)
+export function projectGame({ home, away, stH, stA, tsH, tsA, lg, skillH = 0, skillA = 0, paceH = 0, paceA = 0, badH = false, badA = false }) {
   const fH = form(tsH, lg), fA = form(tsA, lg);
   const rate = (st, k) => Number(st?.[k] ?? st?.overall ?? 80);
-  // points = base + 0.4 x (my offense - their defense) + 0.3 x (my scoring form + their points-allowed form)
-  const ptsH = UVU_TEAM_PTS + HOME_EDGE / 2 + 0.4 * (rate(stH, "offense") - rate(stA, "defense")) + 0.3 * (fH.off + fA.def);
-  const ptsA = UVU_TEAM_PTS - HOME_EDGE / 2 + 0.4 * (rate(stA, "offense") - rate(stH, "defense")) + 0.3 * (fA.off + fH.def);
-  const h = clamp(ptsH, 10, 60), a = clamp(ptsA, 10, 60);
+  // in user-vs-user games the coach matters more than the roster: ratings count for ~0.5 pt of margin per point
+  let ptsH = UVU_TEAM_PTS + HOME_EDGE / 2 + 0.25 * (rate(stH, "offense") - rate(stA, "defense")) + 0.3 * (fH.off + fA.def) + skillH / 2 - skillA / 2;
+  let ptsA = UVU_TEAM_PTS - HOME_EDGE / 2 + 0.25 * (rate(stA, "offense") - rate(stH, "defense")) + 0.3 * (fA.off + fH.def) + skillA / 2 - skillH / 2;
+  ptsH += paceH + paceA / 3; ptsA += paceA + paceH / 3;
+  // spread caps: a bad coach rarely loses by more than ~3 TDs; nobody's a 4-TD favorite
+  const raw = ptsH - ptsA, cap = (raw > 0 ? badA : badH) ? 20 : 27, mid = (ptsH + ptsA) / 2, mu = clamp(raw, -cap, cap);
+  const h = clamp(mid + mu / 2, 7, 80), a = clamp(mid - mu / 2, 7, 80);
   return { home, away, ptsH: h, ptsA: a, mu: h - a, total: h + a };
 }
 

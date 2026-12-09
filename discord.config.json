@@ -90,5 +90,12 @@
   "press_row": { "enabled": true, "category": "Press Row", "preview_after_hours": 24, "send_hours_et": [9, 22], "max_questions_per_advance": 2, "observers": ["agerm40", "474065074982748171"] },
   "office": { "enabled": true, "category": "Coach's Office", "teams": "all", "open_hour_et": 10, "open_min_gap_hours": 8, "trial_teams": ["Ohio State", "Penn State", "South Carolina"], "send_hours_et": [9, 22], "max_recruit_texts": 8,
     "note": "LIVE: teams all = every user team with a coach in Press Row (trial_teams only used when teams is not all). Each coach sees only his own #office channel and office page. Offices open/update once per advance at 10am ET the morning after; one Discord alert then." },
-  "book": { "enabled": true, "admins": ["1159833167147061329"], "void": [], "note": "TD Sportsbook (thedynastycfb.com/book). Only admins can open it until it's launched from the Admin tab on the book page. Put a game key in void to void a simmed game (or tap Void on the book page)." }
+  "book": { "enabled": true, "admins": ["1159833167147061329"], "void": [],
+    "lines_version": 2,
+    "tiers": { "very_good": 18, "good": 8, "average": 0, "bad": -9 },
+    "coaches": { "DCANADY": "very_good", "TUDDY": "very_good", "CJG": "very_good", "PIRATE": "very_good", "PENGUIN": "very_good", "Jcrue": "very_good",
+      "MAZEWORLD": "good", "Eddie": "good", "DCANE": "good", "ANDY": "good", "JUMPER": "good", "LINGUS": "good",
+      "ROBBIEYOONCH": "bad", "UNCHAINED": "bad", "PSUSNOOP": "bad", "jhubbard": "bad", "VICKTIM": "bad" },
+    "pace": { "JUMPER": 18 },
+    "note": "TD Sportsbook (thedynastycfb.com/book). Only admins can open it until it's launched from the Commish tab. coaches: a coach's tier (anyone not listed is average), matched to the Press Row coach name; tiers: points of margin vs an average coach. pace: extra points a coach's games score (his games always get the week's highest totals). Bump lines_version to re-post this week's still-open lines with the new numbers. void: game keys of simmed games (or tap Void on the book page)." }
 }

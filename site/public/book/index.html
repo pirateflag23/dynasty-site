@@ -225,6 +225,7 @@ async function load() {
   setData(j);
 }
 function setData(j) {
+  for (const g of j.games || []) g.markets = (g.markets || []).filter((m) => !m.hidden);
   D = j; SKEW = j.now - Date.now();
   // drop slip picks that are gone, locked or now someone's own game
   const live = new Map(); for (const g of D.games) if (g.status === "open" && !isMine(g)) for (const m of g.markets) live.set(m.id, m);

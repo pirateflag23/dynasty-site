@@ -42,6 +42,7 @@ export class BookStore extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS bank (uid TEXT, season INTEGER, cash INTEGER NOT NULL, PRIMARY KEY (uid, season))");
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bets (id TEXT PRIMARY KEY, uid TEXT NOT NULL, season INTEGER, at INTEGER, stake INTEGER, legs TEXT,
       dec REAL, status TEXT, payout INTEGER DEFAULT 0, settled INTEGER)`);
+    try { this.sql.exec("ALTER TABLE games ADD COLUMN lines_v INTEGER DEFAULT 1"); } catch { /* already there */ }
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_uid ON bets (uid, season)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS bets_status ON bets (status)");
   }
@@ -156,7 +157,7 @@ export class BookStore extends DurableObject {
       const fams = new Map(), out = [];
       for (const l of legs) {
         const { G, s } = findSel(l.id);
-        if (!G || !s) return { error: "One of your picks is no longer available. Refresh the board." };
+        if (!G || !s || s.hidden) return { error: "Lines were updated. Refresh the board and re-add your picks." };
         if (G.status !== "open") return { error: `${G.away.name} at ${G.home.name} is locked: betting closed at kickoff.` };
         if (me?.team_key != null && (String(G.home.team_key) === String(me.team_key) || String(G.away.team_key) === String(me.team_key)))
           return { error: "You can't bet on your own game." };
@@ -226,8 +227,8 @@ export class BookStore extends DurableObject {
       if (!server) return json({ error: "forbidden" }, 403);
       if (sub === "/state") {
         const games = {};
-        for (const r of this.sql.exec("SELECT key, status, lock_at, lock_src, gg, posted_period, season, updated FROM games").toArray())
-          games[r.key] = { status: r.status, lock_at: r.lock_at, lock_src: r.lock_src, gg: !!r.gg, posted_period: r.posted_period, season: r.season, updated: r.updated };
+        for (const r of this.sql.exec("SELECT key, status, lock_at, lock_src, gg, posted_period, season, updated, lines_v FROM games").toArray())
+          games[r.key] = { status: r.status, lock_at: r.lock_at, lock_src: r.lock_src, gg: !!r.gg, posted_period: r.posted_period, season: r.season, updated: r.updated, lines_v: r.lines_v || 1 };
         return json({ season: this.season(), open: !!this.get("open", false), games });
       }
       if (sub === "/game") { const G = this.game(url.searchParams.get("key")); return G ? json(G) : json({ error: "no such game" }, 404); }
@@ -237,10 +238,23 @@ export class BookStore extends DurableObject {
         if (body.admins) this.put("admins", body.admins.map(String));
         let added = 0;
         for (const g of body.games || []) {
-          if (!g?.key || this.sql.exec("SELECT 1 FROM games WHERE key = ?", String(g.key)).toArray().length) continue;
-          const { key, week, season, lock_at, markets, ...head } = g;
-          this.sql.exec("INSERT INTO games (key, season, week, v, status, lock_at, lock_src, posted_period, updated) VALUES (?, ?, ?, ?, 'open', ?, 'default', ?, ?)",
-            String(key), Number(season), Number(week), JSON.stringify({ ...head, markets }), Number(lock_at) || null, Number(body.period) || null, Date.now());
+          if (!g?.key) continue;
+          const { key, week, season, lock_at, markets, lines_v, replace, ...head } = g;
+          const cur = this.sql.exec("SELECT v, status, lines_v FROM games WHERE key = ?", String(key)).toArray()[0];
+          if (cur) {
+            // re-posted lines (new line model): only while the game is still open and the new version is newer.
+            // Picks already bet keep their old line (hidden from the board) so they still grade.
+            if (!replace || cur.status !== "open" || (cur.lines_v || 1) >= (Number(lines_v) || 1)) continue;
+            const G = this.game(key); if (!G || G.status !== "open") continue;
+            const ids = new Set(markets.map((m) => m.id)), used = new Set();
+            for (const b of this.sql.exec("SELECT legs FROM bets WHERE legs LIKE ?", `%"game":"${String(key)}"%`).toArray())
+              for (const l of JSON.parse(b.legs)) if (l.game === String(key)) used.add(l.id);
+            const keep = (JSON.parse(cur.v).markets || []).filter((m) => used.has(m.id) && !ids.has(m.id)).map((m) => ({ ...m, hidden: true }));
+            this.sql.exec("UPDATE games SET v = ?, lines_v = ?, updated = ? WHERE key = ?", JSON.stringify({ ...head, markets: [...markets, ...keep] }), Number(lines_v) || 1, Date.now(), String(key));
+            added++; continue;
+          }
+          this.sql.exec("INSERT INTO games (key, season, week, v, status, lock_at, lock_src, posted_period, updated, lines_v) VALUES (?, ?, ?, ?, 'open', ?, 'default', ?, ?, ?)",
+            String(key), Number(season), Number(week), JSON.stringify({ ...head, markets }), Number(lock_at) || null, Number(body.period) || null, Date.now(), Number(lines_v) || 1);
           added++;
         }
         return json({ ok: true, added });
