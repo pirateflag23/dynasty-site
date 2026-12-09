@@ -278,8 +278,10 @@
     "2026 Wk 1: First column on RAZORBACK. Predicted 11-1 with the lone loss at USC. Trust the 96 defense, watch the road slate, and keep the movie-trailer bits coming.",
     "2026 Wk 2: RAZORBACK's offense has a big-play arm but cracks under pressure; trust the 96 defense, but my 11-1 call is in trouble after Florida.",
     "2026 Wk 3: RAZORBACK is a fighter with big-play arm and real heart, but the 96 defense has now failed twice; my 11-1 call is dead, so admit it and stop trusting the trust.",
-    "2026 Wk 5: RAZORBACK's Irish are a fighters' team; I was wrong on the 11-1 call and should say so. Keep stretching his quotes, but respect the Week 4 bounce."
-   ]
+    "2026 Wk 5: RAZORBACK's Irish are a fighters' team; I was wrong on the 11-1 call and should say so. Keep stretching his quotes, but respect the Week 4 bounce.",
+    "2026 Wk 5: RAZORBACK fought hard and was a good quote machine, but my 11-1 call was a fantasy; be humble about the next coach."
+   ],
+   "ended": "2026 Wk 5"
   },
   "lcjgl@832438398": {
    "gt": "lCJGl",
@@ -687,7 +689,8 @@
   "beat:rec:832438364:2424",
   "beat:g:831914508:832438398",
   "beat:rec:832438339:2424",
-  "beat:rec:832438274:2424"
+  "beat:rec:832438274:2424",
+  "beat:exit:lazydayz44:832438357:2424"
  ],
  "current": {
   "832438274": {
@@ -794,13 +797,6 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "coach": "MAZEWORLD"
-  },
-  "832438357": {
-   "writer": "kessler",
-   "by": "Jimmy Kessler",
-   "outlet": "Fighting Irish Prime",
-   "since": "2026 Wk 1",
-   "coach": "RAZORBACK"
   },
   "832438359": {
    "writer": "ortega",
@@ -918,7 +914,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T12:23:32.539Z",
+ "updated": "2026-12-09T13:03:50.083Z",
  "start": {
   "season": 2026,
   "week": 1

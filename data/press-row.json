@@ -228,8 +228,8 @@
   "832438357": {
    "channel": "1578166199269724220",
    "channel_name": "jimmy-kessler-nd",
-   "coach_id": "1120379968300527786",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Notre Dame",
    "team_key": 832438357,
    "gt": "lazydayz44",
@@ -1784,7 +1784,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-09T12:23:47.482Z",
+ "updated": "2026-12-09T13:04:27.120Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -1955,7 +1955,7 @@
   "1578166199269724220": {
    "team_key": 832438357,
    "team": "Notre Dame",
-   "coach_id": "1120379968300527786",
+   "coach_id": null,
    "coach": "RAZORBACK",
    "writer": "Jimmy Kessler",
    "writer_id": "kessler",
