@@ -46,3 +46,16 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@4 deploy
+      - name: Set DISCORD_BOT_TOKEN secret (/sportsbook betting links)
+        working-directory: bot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::DISCORD_BOT_TOKEN repo secret missing"; exit 0; fi
+          printf '%s' "$TOKEN" | npx --yes wrangler@4 secret put DISCORD_BOT_TOKEN
+      - name: Register slash commands (/sportsbook)
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_APP_ID: ${{ secrets.DISCORD_APP_ID }}
+        run: node .github/workflows/scripts/register-commands.mjs || echo "::warning::command registration skipped"

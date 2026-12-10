@@ -26,6 +26,11 @@ export default {
       ctx.waitUntil(clip(i, env).catch((e) => ({ content: `⚠️ ${e.message}` })).then((msg) => edit(env, i.token, msg)));
       return json({ type: 5, data: { flags: 64 } });
     }
+    if (i.type === 2 && i.data?.name === "sportsbook") {
+      // Personal betting link: answer only the coach who asked (ephemeral).
+      ctx.waitUntil(sportsbook(i, env).catch((e) => ({ content: `⚠️ ${e.message}` })).then((msg) => edit(env, i.token, msg)));
+      return json({ type: 5, data: { flags: 64 } });
+    }
     if (i.type === 2) {
       // Defer (Discord needs an answer within 3 s), then edit the reply when the data is ready.
       ctx.waitUntil(handle(i, env).catch((e) => ({ content: `⚠️ ${e.message}` })).then((msg) => edit(env, i.token, msg)));
@@ -93,6 +98,28 @@ async function edit(env, token, msg) {
     method: "PATCH", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ allowed_mentions: { parse: [] }, ...msg }),
   });
+}
+
+/* ---------------- /sportsbook: a coach's own TD Sportsbook link (same signed link as his Coach's Office) ---------------- */
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function viewerSig(env, uid) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.DISCORD_BOT_TOKEN), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("office:" + uid))).slice(0, 24);
+}
+async function sportsbook(i, env) {
+  const site = (env.SITE_URL || "https://thedynastycfb.com").replace(/\/$/, "");
+  const uid = String(i.member?.user?.id || i.user?.id || "");
+  const view = { components: [{ type: 1, components: [{ type: 2, style: 5, label: "View the book", url: `${site}/book/` }] }] };
+  if (!env.DISCORD_BOT_TOKEN) return { content: "The sportsbook link isn't set up on the bot yet. Ping Pirate.", ...view };
+  const m = await fetch(`${site}/api/book/member?u=${encodeURIComponent(uid)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!m) return { content: "Couldn't reach the sportsbook right now. Try again in a minute.", ...view };
+  if (!m.ok) return { content: "Betting is for league coaches only, but anyone can browse the lines and leaderboard.", ...view };
+  const url = `${site}/book/?k=${encodeURIComponent(`${uid}.${await viewerSig(env, uid)}`)}`;
+  return {
+    embeds: [{ title: "🎲 TD Sportsbook · your betting link", color: GREEN, url,
+      description: `${m.name ? `**${m.name}**${m.team ? ` · ${m.team}` : ""}\n` : ""}This link is tied to you: every bet on it hits your bankroll. **Don't share it.**\n\nOpen it once and that browser remembers you, so after that the **Sportsbook** tab on the site takes you straight to your slip.${m.open ? "" : "\n\n_The book isn't open to everyone yet._"}` }],
+    components: [{ type: 1, components: [{ type: 2, style: 5, label: "Open my sportsbook", url }] }],
+  };
 }
 
 /* ---------------- /clip: private highlight submissions → R2 bucket td-clips (inbox at /clips/inbox on the site) ---------------- */

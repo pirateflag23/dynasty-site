@@ -682,6 +682,7 @@ footer{max-width:1280px;margin:0 auto;padding:8px 16px 32px;color:var(--dim);fon
       <a href="#recruiting">Recruiting</a>
       <a href="#history">History</a>
       <a href="/arcade/">Arcade</a>
+      <a href="/book/" id="nav-book" style="display:none">Sportsbook</a>
       <a href="#rules">Rules</a>
       <a href="#apply">Apply</a>
     </nav>
@@ -3318,6 +3319,10 @@ function sampleBox(g) {
 }
 
 init();
+</script>
+<script>
+/* Sportsbook tab: shown once the TD Sportsbook is launched (public view answers 200) */
+fetch("/api/book/public",{cache:"no-store"}).then(function(r){if(r.ok){var a=document.getElementById("nav-book");if(a)a.style.display="";}}).catch(function(){});
 </script>
 </body>
 </html>

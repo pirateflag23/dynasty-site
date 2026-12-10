@@ -24,6 +24,7 @@ const commands = [
     { type: S, name: "scope", description: "All FBS (default) or league teams only", required: false, choices: [{ name: "All FBS", value: "all" }, { name: "League teams", value: "league" }] }] },
   { name: "rta", description: "Who's ready to advance and which games are unplayed" },
   { name: "rules", description: "League rules sheet (image + PDF)" },
+  { name: "sportsbook", description: "Your personal TD Sportsbook betting link (only you see it)" },
   { name: "clip", description: "Send highlight clips (these go direct to Pirate)", options: [
     { type: 11, name: "clip1", description: "Video clip", required: true },
     { type: S, name: "note", description: "What happens? e.g. 40-yd TD run, 4th qtr", required: false },

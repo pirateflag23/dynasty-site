@@ -513,6 +513,12 @@ export class BookStore extends DurableObject {
       if (!this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook opens soon." }, 403);
       return json(this.publicView());
     }
+    // /sportsbook in Discord: is this Discord user a league coach (or admin/tester)? yes/no only, no link
+    if (sub === "/member" && request.method === "GET") {
+      const u = String(url.searchParams.get("u") || "");
+      const m = this.member(u);
+      return json({ ok: !!m || this.admins().has(u) || this.testers().has(u), open: !!this.get("open", false), name: m?.name || null, team: m?.team || null });
+    }
     const k = String(url.searchParams.get("k") || body?.k || "");
     const [uid, sig] = k.split(".");
     if (!uid || !sig || sig !== (await viewerSig(this.env, uid))) return json({ error: "This link isn't valid. Use the Sportsbook link TD gave you." }, 403);
