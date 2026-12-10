@@ -540,7 +540,9 @@
    "writer": "whitaker",
    "outlet": "The Notre Dame Post",
    "since": "2026 Wk 5",
-   "notes": []
+   "notes": [
+    "2026 Wk 5: Carson62070 is earnest and quotable but Notre Dame's 1-2 start needs to become a real résumé; hold him to the bluebloods bar, not the morale line."
+   ]
   }
  },
  "done": [
@@ -703,7 +705,8 @@
   "beat:rec:832438274:2424",
   "beat:exit:lazydayz44:832438357:2424",
   "beat:g:831914524:832438364",
-  "beat:g:831914552:832438385"
+  "beat:g:831914552:832438385",
+  "beat:hire:carson62070:832438357:2424"
  ],
  "current": {
   "832438274": {
@@ -934,7 +937,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-10T00:41:38.493Z",
+ "updated": "2026-12-10T01:00:14.039Z",
  "start": {
   "season": 2026,
   "week": 1

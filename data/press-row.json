@@ -238,8 +238,7 @@
    "writer_id": "whitaker",
    "outlet": "The Notre Dame Post",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Notre%20Dame",
-   "seeded": true,
-   "took_over_from": "Jimmy Kessler"
+   "seeded": true
   },
   "832438359": {
    "channel": "1578166218056147026",
@@ -1915,12 +1914,21 @@
    "at": "2026-12-10T00:43:38.115Z",
    "msg": "1580384462586380319",
    "text": "Rough one, Coach. My column has the second quarter as the turn, not the game plan. When did you first see it slipping, and was it up front or in the secondary?"
+  },
+  {
+   "key": "recap:832438357:831914508",
+   "kind": "recap",
+   "team": 832438357,
+   "period": 2424,
+   "at": "2026-12-10T01:00:36.578Z",
+   "msg": "1580388734195597425",
+   "text": "Three unanswered texts, but I'll give you a pass for beating USC 42-7 in the Coliseum. Honest question: was that the night this team started looking like a real blueblood, or just a really good one?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-10T00:43:38.115Z",
+ "updated": "2026-12-10T01:00:36.578Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
