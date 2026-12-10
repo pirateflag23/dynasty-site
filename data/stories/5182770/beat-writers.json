@@ -206,7 +206,8 @@
     "2026 Wk 1: First column. Folksy optimist on PIRATE, predicted 7-5. Watch whether he protects home games and wins the Palmetto Bowl; diner old-timers are the running gag.",
     "2026 Wk 2: PIRATE is an offense-first folk hero I'm rooting for; keep grading the defense and home-game protection hard.",
     "2026 Wk 3: Warm to PIRATE after a big road win; keep grading the defense and home-game protection, and the diner's old-timers stay the chorus.",
-    "2026 Wk 4: PIRATE is a fun offense-first folk hero, but he's overconfident on recruiting; keep asking where the bodies fit and grade the defense hard."
+    "2026 Wk 4: PIRATE is a fun offense-first folk hero, but he's overconfident on recruiting; keep asking where the bodies fit and grade the defense hard.",
+    "2026 Wk 5: PIRATE is a fun offense-first folk hero who talks big; his defense is the real story and I graded it hard. Keep asking about the secondary and home-game protection."
    ]
   },
   "hookemfan44@832438364": {
@@ -712,7 +713,8 @@
   "beat:hire:carson62070:832438357:2424",
   "beat:g:831914552:832438366",
   "beat:g:831914539:832438319",
-  "beat:g:831914424:832438274"
+  "beat:g:831914424:832438274",
+  "beat:g:831914424:832438377"
  ],
  "current": {
   "832438274": {
@@ -943,7 +945,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-10T04:42:08.440Z",
+ "updated": "2026-12-10T17:03:02.135Z",
  "start": {
   "season": 2026,
   "week": 1
