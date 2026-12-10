@@ -1941,12 +1941,30 @@
    "at": "2026-12-10T01:22:56.164Z",
    "msg": "1580394352717336708",
    "text": "Nice to see the defense hang 34 on a No. 3 team and still keep it close enough to make people nervous. Which fourth-quarter play did you watch first when you got back to film?"
+  },
+  {
+   "key": "recap:832438281:831914544",
+   "kind": "recap",
+   "team": 832438281,
+   "period": 2424,
+   "at": "2026-12-10T01:36:13.724Z",
+   "msg": "1580397698132086815",
+   "text": "47-41 at No. 1 Miami, with DCane on the other sideline. Be honest, when did you finally believe you'd win it? Was it a specific play, or just the defense refusing to quit?"
+  },
+  {
+   "key": "recap:832438337:831914544",
+   "kind": "recap",
+   "team": 832438337,
+   "period": 2424,
+   "at": "2026-12-10T01:36:17.122Z",
+   "msg": "1580397712472543446",
+   "text": "Gave up 47 and you're still No. 1 on paper. Some of the old-timers would've torn the film apart by now. You've also ignored my last two, so give me one answer: what's the play from that game you'd take back?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-10T01:22:56.164Z",
+ "updated": "2026-12-10T01:36:17.122Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
