@@ -79,7 +79,9 @@ export class BookStore extends DurableObject {
   // testers can see and bet before launch (no commish tools)
   limits() { return { ...LIMITS, ...(this.get("limits", {}) || {}) }; }
   testers() { return new Set((this.get("testers", []) || []).map(String)); }
-  member(uid) { return this.get("members", {})[uid] || null; }
+  // league coaches (synced) plus guests: anyone in the Discord who got a link via /sportsbook (name only, no team)
+  people() { return { ...(this.get("guests", {}) || {}), ...this.get("members", {}) }; }
+  member(uid) { return this.people()[uid] || null; }
 
   game(key) { const r = this.sql.exec("SELECT * FROM games WHERE key = ?", String(key)).toArray()[0]; return r ? this.row(r) : null; }
   row(r) {
@@ -174,7 +176,7 @@ export class BookStore extends DurableObject {
   }
 
   board(season) {
-    const members = this.get("members", {});
+    const members = this.people();
     const rows = this.sql.exec("SELECT uid, cash FROM bank WHERE season = ?", season).toArray();
     const stats = new Map(this.sql.exec(`SELECT uid, SUM(CASE WHEN status='open' THEN stake ELSE 0 END) AS pending,
       SUM(CASE WHEN status='won' THEN 1 ELSE 0 END) AS w, SUM(CASE WHEN status='lost' THEN 1 ELSE 0 END) AS l,
@@ -201,7 +203,7 @@ export class BookStore extends DurableObject {
   house(season) {
     const sb = this.sql.exec("SELECT COALESCE(SUM(stake - payout), 0) AS net, COALESCE(SUM(stake), 0) AS handle, COUNT(*) AS n FROM bets WHERE season = ? AND status != 'open'", season).one();
     const cz = this.sql.exec("SELECT game, SUM(bet - payout) AS net, SUM(bet) AS handle, COUNT(*) AS n FROM casino WHERE season = ? GROUP BY game", season).toArray();
-    const members = this.get("members", {}), per = new Map();
+    const members = this.people(), per = new Map();
     for (const r of this.sql.exec("SELECT uid, SUM(stake - payout) AS net FROM bets WHERE season = ? AND status != 'open' GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
     for (const r of this.sql.exec("SELECT uid, SUM(bet - payout) AS net FROM casino WHERE season = ? GROUP BY uid", season).toArray()) per.set(r.uid, (per.get(r.uid) || 0) + r.net);
     const who = [...per].map(([uid, net]) => ({ name: members[uid]?.name || "Bettor", team: members[uid]?.team || "", net }));
@@ -242,7 +244,7 @@ export class BookStore extends DurableObject {
       out.ledger = this.sql.exec("SELECT * FROM bets WHERE season = ? ORDER BY at DESC LIMIT 400", season).toArray()
         .map((b) => ({ ...betOut(b), uid: b.uid, name: this.member(b.uid)?.name || b.uid }));
       out.review = all.filter((g) => g.status === "review").map((g) => g.key);
-      out.members = Object.entries(this.get("members", {})).map(([id, m]) => ({ uid: id, name: m.name, team: m.team })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      out.members = Object.entries(this.people()).map(([id, m]) => ({ uid: id, name: m.name, team: m.team })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
       out.casinoLog = this.sql.exec("SELECT uid, game, bet, payout, at FROM casino WHERE season = ? ORDER BY at DESC LIMIT 150", season).toArray()
         .map((r) => ({ ...r, name: this.member(r.uid)?.name || r.uid }));
       // where the money is: open action per pick, most bettors first (spot people loading up on a bad number)
@@ -517,13 +519,19 @@ export class BookStore extends DurableObject {
     if (sub === "/member" && request.method === "GET") {
       const u = String(url.searchParams.get("u") || "");
       const m = this.member(u);
-      return json({ ok: !!m || this.admins().has(u) || this.testers().has(u), open: !!this.get("open", false), name: m?.name || null, team: m?.team || null });
+      return json({ ok: !!u, coach: !!this.get("members", {})[u], open: !!this.get("open", false), name: m?.name || null, team: m?.team || null });
     }
     const k = String(url.searchParams.get("k") || body?.k || "");
     const [uid, sig] = k.split(".");
     if (!uid || !sig || sig !== (await viewerSig(this.env, uid))) return json({ error: "This link isn't valid. Use the Sportsbook link TD gave you." }, 403);
     const admin = this.admins().has(uid);
     if (!admin && !this.testers().has(uid) && !this.get("open", false)) return json({ error: "closed", message: "The TD Sportsbook isn't open yet. Stay tuned." }, 403);
+    // /sportsbook (bot): remember a non-coach Discord member's name so he shows up right on the leaderboard
+    if (sub === "/hello" && request.method === "POST") {
+      const name = String(body?.name || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 32);
+      if (name && !this.get("members", {})[uid]) { const g = this.get("guests", {}) || {}; g[uid] = { name, guest: true }; this.put("guests", g); }
+      return json({ ok: true });
+    }
     if (sub === "" && request.method === "GET") return json(this.view(uid));
     if (sub === "/cashout" && request.method === "POST") {
       const r = this.cashOut(uid, body.bet, body.amount);

@@ -113,8 +113,13 @@ async function sportsbook(i, env) {
   if (!env.DISCORD_BOT_TOKEN) return { content: "The sportsbook link isn't set up on the bot yet. Ping Pirate.", ...view };
   const m = await fetch(`${site}/api/book/member?u=${encodeURIComponent(uid)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!m) return { content: "Couldn't reach the sportsbook right now. Try again in a minute.", ...view };
-  if (!m.ok) return { content: "Betting is for league coaches only, but anyone can browse the lines and leaderboard.", ...view };
-  const url = `${site}/book/?k=${encodeURIComponent(`${uid}.${await viewerSig(env, uid)}`)}`;
+  if (!i.member) return { content: "Run /sportsbook inside TheDynasty Discord server to get your link.", ...view };
+  const k = `${uid}.${await viewerSig(env, uid)}`, url = `${site}/book/?k=${encodeURIComponent(k)}`;
+  if (!m.coach) { // wait-list / non-team members: bet under their Discord server name
+    const name = i.member.nick || i.member.user?.global_name || i.member.user?.username || "";
+    await fetch(`${site}/api/book/hello`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, name }) }).catch(() => {});
+    m.name = m.name || name;
+  }
   return {
     embeds: [{ title: "🎲 TD Sportsbook · your betting link", color: GREEN, url,
       description: `${m.name ? `**${m.name}**${m.team ? ` · ${m.team}` : ""}\n` : ""}This link is tied to you: every bet on it hits your bankroll. **Don't share it.**\n\nOpen it once and that browser remembers you, so after that the **Sportsbook** tab on the site takes you straight to your slip.${m.open ? "" : "\n\n_The book isn't open to everyone yet._"}` }],
