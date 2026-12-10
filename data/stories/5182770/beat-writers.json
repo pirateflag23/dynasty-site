@@ -354,7 +354,8 @@
     "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI.",
     "2026 Wk 3: Frame PSUSNOOP as an expensive top-eight asset; 1-0 start, ROI still unproven. Demand a quality-opponent test before calling it a return.",
     "2026 Wk 3: PSUSNOOP's top-eight asset is efficient on paper but leaks turnovers; the Ole Miss loss proved ROI is still unproven.",
-    "2026 Wk 4: PSUSNOOP is an expensive top-eight asset with unproven ROI; the Indiana loss makes the quality-opponent test non-negotiable going forward."
+    "2026 Wk 4: PSUSNOOP is an expensive top-eight asset with unproven ROI; the Indiana loss makes the quality-opponent test non-negotiable going forward.",
+    "2026 Wk 5: PSUSNOOP is an expensive top-eight asset; Penn State win is first real test passed, but turnovers still leak. Watch Ole Miss closely."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -531,6 +532,15 @@
     "2026 Wk 4: Texanole is a 2-1 homer who wins ugly; hammer turnovers, Mateer's picks, and Robinson's touches every week and keep Texas comparisons coming.",
     "2026 Wk 5: TEXANOLE: 2-1 homer, dodges halftime and tape questions; keep pushing turnovers, Robinson snaps, Texas comparisons."
    ]
+  },
+  "carson62070@832438357": {
+   "gt": "Carson62070",
+   "team": 832438357,
+   "team_name": "Notre Dame",
+   "writer": "whitaker",
+   "outlet": "The Notre Dame Post",
+   "since": "2026 Wk 5",
+   "notes": []
   }
  },
  "done": [
@@ -692,7 +702,8 @@
   "beat:rec:832438339:2424",
   "beat:rec:832438274:2424",
   "beat:exit:lazydayz44:832438357:2424",
-  "beat:g:831914524:832438364"
+  "beat:g:831914524:832438364",
+  "beat:g:831914552:832438385"
  ],
  "current": {
   "832438274": {
@@ -799,6 +810,13 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "coach": "MAZEWORLD"
+  },
+  "832438357": {
+   "writer": "whitaker",
+   "by": "Sloane Whitaker",
+   "outlet": "The Notre Dame Post",
+   "since": "2026 Wk 5",
+   "coach": "Carson62070"
   },
   "832438359": {
    "writer": "ortega",
@@ -916,7 +934,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-09T17:20:01.774Z",
+ "updated": "2026-12-10T00:41:38.493Z",
  "start": {
   "season": 2026,
   "week": 1

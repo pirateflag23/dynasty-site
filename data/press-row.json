@@ -227,18 +227,19 @@
   },
   "832438357": {
    "channel": "1578166199269724220",
-   "channel_name": "jimmy-kessler-nd",
-   "coach_id": null,
-   "vacant": true,
+   "channel_name": "sloane-whitaker-nd",
+   "coach_id": "1120379968300527786",
+   "vacant": false,
    "team": "Notre Dame",
    "team_key": 832438357,
-   "gt": "lazydayz44",
-   "coach": "RAZORBACK",
-   "writer": "Jimmy Kessler",
-   "writer_id": "kessler",
-   "outlet": "Fighting Irish Prime",
+   "gt": "Carson62070",
+   "coach": "Carson62070",
+   "writer": "Sloane Whitaker",
+   "writer_id": "whitaker",
+   "outlet": "The Notre Dame Post",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Notre%20Dame",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Jimmy Kessler"
   },
   "832438359": {
    "channel": "1578166218056147026",
@@ -1878,12 +1879,48 @@
    "at": "2026-12-09T14:42:24.155Z",
    "msg": "1580233157213425755",
    "text": "Tough day at Indiana, 14-27. Before I run the numbers on that one, what was the moment that decided it for you? I've sent three messages and I'd love an answer on this one."
+  },
+  {
+   "key": "intro:832438357:whitaker:1120379968300527786",
+   "kind": "intro",
+   "team": 832438357,
+   "period": 2424,
+   "at": "2026-12-10T00:43:27.011Z",
+   "msg": "1580384416235262083",
+   "text": "Hey, Sloane Whitaker, new beat writer at The Notre Dame Post. Jimmy Kessler's off the program, so I've got it now. I write a column after every game, plus recruiting and coaching moves. This channel's just you and me. A 42-7 win at USC is a nice line for a 1-2 team. Is that the real blueprint for this roster, or a one-off?\n\n📰 **My columns on Notre Dame:** https://thedynastycfb.com/#team/832438357 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438366:831914552",
+   "kind": "recap",
+   "team": 832438366,
+   "period": 2424,
+   "at": "2026-12-10T00:43:31.165Z",
+   "msg": "1580384433532571700",
+   "text": "Alas, 18-24 in College Station! The Playbill smells a tragedy in the making. You warned me about forcing throws into that hostile crowd. Did those throws doom us, or did Rocco's reads at the line betray the Nittany faithful?"
+  },
+  {
+   "key": "recap:832438385:831914552",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 2424,
+   "at": "2026-12-10T00:43:34.545Z",
+   "msg": "1580384447369584763",
+   "text": "Column's up on the Penn State win. You said turnovers were killing us, so did the ball security finally hold up, or did you have to win that one some other way?"
+  },
+  {
+   "key": "recap:832438398:831914508",
+   "kind": "recap",
+   "team": 832438398,
+   "period": 2424,
+   "at": "2026-12-10T00:43:38.115Z",
+   "msg": "1580384462586380319",
+   "text": "Rough one, Coach. My column has the second quarter as the turn, not the game plan. When did you first see it slipping, and was it up front or in the secondary?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-09T17:20:17.123Z",
+ "updated": "2026-12-10T00:43:38.115Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -2054,13 +2091,13 @@
   "1578166199269724220": {
    "team_key": 832438357,
    "team": "Notre Dame",
-   "coach_id": null,
-   "coach": "RAZORBACK",
-   "writer": "Jimmy Kessler",
-   "writer_id": "kessler",
-   "outlet": "Fighting Irish Prime",
+   "coach_id": "1120379968300527786",
+   "coach": "Carson62070",
+   "writer": "Sloane Whitaker",
+   "writer_id": "whitaker",
+   "outlet": "The Notre Dame Post",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Notre%20Dame",
-   "style": "Writes everything like a movie trailer. 'In a world where...', cliffhangers, sequels, plot twists. Cinematic and goofy but gets the facts right."
+   "style": "Ambitious national-wannabe who thinks this beat is beneath her. Condescending about the program's ceiling, compares it to bluebloods, backhanded about success."
   },
   "1578166218056147026": {
    "team_key": 832438359,
