@@ -2139,12 +2139,39 @@
    "at": "2026-12-10T17:05:35.193Z",
    "msg": "1580631578260930717",
    "text": "Word is LINGUS has been telling people Byrum Brown has to win this one for Wake. At 1-2 you can't afford another close call. How's Brown feeling about carrying the load this week?"
+  },
+  {
+   "key": "recap:832438308:831914443",
+   "kind": "recap",
+   "team": 832438308,
+   "period": 2424,
+   "at": "2026-12-10T22:10:35.837Z",
+   "msg": "1580708336674938993",
+   "text": "Three picks from T. Jones Jr. in a 49-14 loss to Ole Miss. Walk me through it. Is he still your guy at QB, or do you go to Tramel like you hinted before the game?"
+  },
+  {
+   "key": "preview:832438308:831914576",
+   "kind": "preview",
+   "team": 832438308,
+   "period": 2424,
+   "at": "2026-12-10T22:10:42.065Z",
+   "msg": "1580708363279278223",
+   "text": "Word out of Oregon's camp is they're calling Florida's line the softest front they've seen all year."
+  },
+  {
+   "key": "recap:832438363:831914443",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 2424,
+   "at": "2026-12-10T22:10:47.194Z",
+   "msg": "1580708384762495051",
+   "text": "Forty-nine to fourteen, three picks, and Florida never found a rhythm. Which play broke it open for you? And you've gone quiet on me twice now, so don't make me chase you again. Hickory smoke is rolling over the lot outside the Vaught."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-10T20:11:21.696Z",
+ "updated": "2026-12-10T22:10:52.919Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
