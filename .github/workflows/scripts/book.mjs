@@ -175,11 +175,23 @@ async function main() {
   const voidList = new Set((cfg.void || []).map(String));
   const byKey = new Map(games.map((g) => [String(g.key), g]));
   for (const [key, K] of Object.entries(known)) {
-    if (K.status === "void" || (K.status === "final")) continue;
+    if (K.status === "final") continue;
     const g = byKey.get(key);
+    if (K.status === "void") {
+      // an auto "force win" void that turned out to be a real game (the box score landed a sync later): grade it after all
+      if (!g?.played || g.has_box_score === false || voidList.has(key)) continue;
+      const V = await site("GET", `/game?key=${key}`).catch(() => null);
+      if (!V || V.result?.manual || !/^Force win/.test(V.result?.reason || "")) continue;
+      log(`un-void ${key}: box score showed up, it was played`);
+    }
     if (voidList.has(key)) { await site("POST", "/result", { game: key, void: "Commish: simmed game, all bets void" }); log(`void (config) ${key}`); continue; }
     if (!g || !g.played) continue;
-    if (g.has_box_score === false) { await site("POST", "/result", { game: key, void: "Force win/loss: no game played, all bets void" }); log(`void (force) ${key}`); continue; }
+    if (g.has_box_score === false) {
+      // the API can mark a game played a sync or two before its box score lands, so only call it a force win/loss
+      // once the week has advanced past it (force results are entered at the advance)
+      if (K.posted_period && K.posted_period === cur.id) { log(`waiting on box score ${key}`); continue; }
+      await site("POST", "/result", { game: key, void: "Force win/loss: no game played, all bets void" }); log(`void (force) ${key}`); continue;
+    }
     if (K.status === "review" && Date.now() - (K.updated || 0) < REVIEW_HOURS * 3600e3) continue;
     const G = await site("GET", `/game?key=${key}`);
     const box = (await api(`/games/${key}`)).data?.box_score;
