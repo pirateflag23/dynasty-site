@@ -12,7 +12,8 @@
     "2026 Wk 2: Class is No. 1 with one commit (Flanagan, DT). Mock the class-of-one mirage, demand five-stars, keep PSUSNOOP-as-Brutus bit alive. Preseason pick still 9-3.",
     "2026 Wk 2: ANDY as young prince on a gauntlet; 9-3 preseason prophecy still stands but is nervous. Keep the PSUSNOOP Brutus bit alive.",
     "2026 Wk 4: ANDY is a likable young prince; I go easy on him but keep pressing Rocco's picks and the jitters line. Keep Brutus/PSUSNOOP bit going.",
-    "2026 Wk 5: ANDY is a likable young prince, but Becht's ball security is his fatal flaw; keep pressing picks and the jitters line while staying warm."
+    "2026 Wk 5: ANDY is a likable young prince, but Becht's ball security is his fatal flaw; keep pressing picks and the jitters line while staying warm.",
+    "2026 Wk 5: Andy is a warm, likable prince whose ball security (Becht) is his fatal flaw. Keep pressing the picks and the 'control what you can control' creed; Brutus/PSUSNOOP still stalks him."
    ]
   },
   "aldotimko@832438375": {
@@ -706,7 +707,8 @@
   "beat:exit:lazydayz44:832438357:2424",
   "beat:g:831914524:832438364",
   "beat:g:831914552:832438385",
-  "beat:hire:carson62070:832438357:2424"
+  "beat:hire:carson62070:832438357:2424",
+  "beat:g:831914552:832438366"
  ],
  "current": {
   "832438274": {
@@ -937,7 +939,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-10T01:00:14.039Z",
+ "updated": "2026-12-10T01:08:57.966Z",
  "start": {
   "season": 2026,
   "week": 1
