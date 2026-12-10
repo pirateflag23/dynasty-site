@@ -1923,12 +1923,30 @@
    "at": "2026-12-10T01:00:36.578Z",
    "msg": "1580388734195597425",
    "text": "Three unanswered texts, but I'll give you a pass for beating USC 42-7 in the Coliseum. Honest question: was that the night this team started looking like a real blueblood, or just a really good one?"
+  },
+  {
+   "key": "recap:832438319:831914539",
+   "kind": "recap",
+   "team": 832438319,
+   "period": 2424,
+   "at": "2026-12-10T01:22:52.235Z",
+   "msg": "1580394336389173279",
+   "text": "Okay, 34-24 in Baton Rouge and I'm still buzzing. Which play was the one that broke it open for you, the stop or the drive that put it away? Give me the moment, I'm writing it tonight."
+  },
+  {
+   "key": "recap:832438333:831914539",
+   "kind": "recap",
+   "team": 832438333,
+   "period": 2424,
+   "at": "2026-12-10T01:22:56.164Z",
+   "msg": "1580394352717336708",
+   "text": "Nice to see the defense hang 34 on a No. 3 team and still keep it close enough to make people nervous. Which fourth-quarter play did you watch first when you got back to film?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-10T01:09:15.321Z",
+ "updated": "2026-12-10T01:22:56.164Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
