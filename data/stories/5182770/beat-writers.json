@@ -41,7 +41,8 @@
     "2026 Wk 1: First column on BIGBRIAN. Picked 9-3. Skeptical until the defense tackles; November road games at Georgia and Alabama are my test.",
     "2026 Wk 2: Skeptical of BIGBRIAN's defense after Clemson tackling collapse. Still holding 9-win pick; November at Georgia and Alabama decides if he's real.",
     "2026 Wk 3: BIGBRIAN is a decent coach who talks in generalities. Defense won it, but the front seven still hasn't proven itself. November road games decide everything.",
-    "2026 Wk 4: BIGBRIAN is a good guy who wins with takeaways. Front seven still unproven; he dodges naming players. November decides him."
+    "2026 Wk 4: BIGBRIAN is a good guy who wins with takeaways. Front seven still unproven; he dodges naming players. November decides him.",
+    "2026 Wk 5: BIGBRIAN is a good coach who wins on the ground and defense; quarterback turnovers and vague depth talk bother me. November still decides him."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -103,12 +104,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Impressed by the roster, annoyed by the empty recruiting class. Keep measuring DCANE against Johnson-era ghosts; I'm predicting 9-3, and November is his test.",
     "2026 Wk 2: DCANE: beat a ranked No. 4 team, but 38 allowed is a defense problem. Still judged against Johnson ghosts. 9-3 stands; November is the test.",
     "2026 Wk 3: DCANE is 2-0 and ranked No. 2, but the defense and Mensah's picks worry me. Still measuring him against Johnson ghosts. 9-3 stands; November decides it.",
     "2026 Wk 4: DCANE recruits for proximity and gets lucky with ranked wins; I keep 9-3 and November test. Culture doubts on Donnell are my running concern.",
     "2026 Wk 5: DCANE wins ugly and lucky; defense leaks yards. Keep 9-3 and November test. Johnson ghosts remain the yardstick.",
-    "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it."
+    "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it.",
+    "2026 Wk 5: DCANE's offense is real but the defense and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick."
    ]
   },
   "dealer4014@832438293": {
@@ -719,7 +720,9 @@
   "beat:g:831914424:832438377",
   "beat:g:831914564:832438299",
   "beat:g:831914564:832438288",
-  "beat:g:831914544:832438281"
+  "beat:g:831914544:832438281",
+  "beat:g:831914544:832438337",
+  "beat:g:831914443:832438363"
  ],
  "current": {
   "832438274": {
@@ -950,7 +953,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-10T22:45:42.838Z",
+ "updated": "2026-12-10T22:53:34.847Z",
  "start": {
   "season": 2026,
   "week": 1
