@@ -252,7 +252,8 @@
     "2026 Wk 1: First column. Total homer, bought in on ROBBIEYOONCH. Predicted 11-1, with the loss pre-blamed on the refs. Track the Texas, Oklahoma and Texas A&M games.",
     "2026 Wk 3: Homer to the bone: blame refs and bad luck, keep the 11-1 prediction alive, and track Texas, Oklahoma and Texas A&M.",
     "2026 Wk 5: Homer forever. Robbie's Jelly-and-Jam line is the gift; keep 11-1 alive and keep tracking Texas, Oklahoma, Texas A&M.",
-    "2026 Wk 5: Robbie is the dynasty. Keep 11-1 alive, pre-blame any loss on refs, and keep tracking Texas, Oklahoma and Texas A&M."
+    "2026 Wk 5: Robbie is the dynasty. Keep 11-1 alive, pre-blame any loss on refs, and keep tracking Texas, Oklahoma and Texas A&M.",
+    "2026 Wk 5: Still a homer for ROBBIEYOONCH; blames refs and luck; keep 11-1 alive and track Texas, Oklahoma, Texas A&M despite the Duke loss."
    ]
   },
   "k dot 0024@832438274": {
@@ -373,7 +374,8 @@
     "2026 Wk 2: Still on the 5-7 call and the nine-ranked-foes bit. Warmly teasing; he earned credit landing Zimmons over Ohio State. Watch whether the class grows past one commit.",
     "2026 Wk 2: Warm tease, but Auburn's 52-21 win over No. 23 Washington forces a 5-7 reassessment. Credit given once. Watch whether the class grows past Zimmons.",
     "2026 Wk 3: Parker is 2-0 and I like him more than I should; I owe him credit but he keeps giving turnovers and I need to see the offense hold a full game.",
-    "2026 Wk 4: Parker's team is legit now; he's earned warm credit, but his offense still needs to prove it holds a full game."
+    "2026 Wk 4: Parker's team is legit now; he's earned warm credit, but his offense still needs to prove it holds a full game.",
+    "2026 Wk 5: Parker's 4-0 team is real now; keep warm credit flowing but the three-pick QB and the full-game offense still need proof, especially vs Tennessee."
    ]
   },
   "sgt_lingus330@832438407": {
@@ -715,7 +717,9 @@
   "beat:g:831914539:832438319",
   "beat:g:831914424:832438274",
   "beat:g:831914424:832438377",
-  "beat:g:831914564:832438299"
+  "beat:g:831914564:832438299",
+  "beat:g:831914564:832438288",
+  "beat:g:831914544:832438281"
  ],
  "current": {
   "832438274": {
@@ -946,7 +950,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-10T22:21:38.865Z",
+ "updated": "2026-12-10T22:45:42.838Z",
  "start": {
   "season": 2026,
   "week": 1
