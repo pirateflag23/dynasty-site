@@ -2,6 +2,19 @@
   "_note": "Commish desk: hand-planted Around the League stories. front_* = homepage window; discord_after_period/discord_until = rides latest.json into the next advance's #headlines post.",
   "stories": [
     {
+      "id": "desk:bigbrian-echols-first-rounder",
+      "team": 832438363,
+      "kick": "Inside the Rebels",
+      "h": "BIGBRIAN Isn't Holding Back: Ole Miss Coach Calls Echols \"a Future 1st Round Pick\"",
+      "d": "The No. 5 Rebels' coach has been one of the league's most talkative with The Courier's Hank Delvecchio. After the 49-14 rout of Florida, he says he trusts \"any 2 man combination\" of his three DTs, and next up is a BYU team already calling it a statement game.",
+      "by": "Hank Delvecchio · The Ole Miss Courier",
+      "link": "#beat/g-831914443-832438363",
+      "front_from": "2026-12-11T18:30:00Z",
+      "front_until": "2026-12-14T05:00:00Z",
+      "discord_after_period": 2424,
+      "discord_until": "2026-12-15T22:00:00Z"
+    },
+    {
       "id": "desk:georgia-post-fires-whitaker",
       "team": 832438312,
       "kick": "Around the League",
