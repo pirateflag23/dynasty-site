@@ -2175,12 +2175,21 @@
    "at": "2026-12-10T22:22:01.056Z",
    "msg": "1580711210549252238",
    "text": "Word is BYU's already calling next week a statement game, figuring they're due after a 1-2 start. What's your answer to that, coach? Nothing like a Provo night, thin air and a crowd that's been waiting all year."
+  },
+  {
+   "key": "recap:832438332:831914033",
+   "kind": "recap",
+   "team": 832438332,
+   "period": 2424,
+   "at": "2026-12-11T14:49:59.392Z",
+   "msg": "1580959842540064939",
+   "text": "Four of my questions have gone unanswered, and now it's a 37-42 loss to No. 16 Notre Dame. Kienholz threw for 467 and five scores. Which stop did you need that you didn't get?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-11T13:52:08.341Z",
+ "updated": "2026-12-11T14:49:59.393Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
