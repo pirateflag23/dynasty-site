@@ -448,7 +448,8 @@
     "2026 Wk 2: CHOP wins with the run game and special teams-style discipline, but his defense fades late; watch fourth-quarter leads and whether the sack pressure holds.",
     "2026 Wk 3: CHOP wins with the run game but his defense fades after halftime; track third-quarter scoring and sack pressure, and my 8-5 call is looking shaky.",
     "2026 Wk 4: CHOP's class is top-12 on one commit; I'll hold him to his trench-first pitch and track whether the sack pressure shows up on the field.",
-    "2026 Wk 4: CHOP's trench-first pitch is the standard; his defense fades late, so judge every win on fourth-quarter leads and sack pressure."
+    "2026 Wk 4: CHOP's trench-first pitch is the standard; his defense fades late, so judge every win on fourth-quarter leads and sack pressure.",
+    "2026 Wk 5: CHOP's trench-first pitch is the standard; 2-2 start and late collapse make him accountable. Hot seat talk rising if sacks and fourth quarters don't turn."
    ]
   },
   "xcomebackid@832438383": {
@@ -549,7 +550,8 @@
    "outlet": "The Notre Dame Post",
    "since": "2026 Wk 5",
    "notes": [
-    "2026 Wk 5: Carson62070 is earnest and quotable but Notre Dame's 1-2 start needs to become a real résumé; hold him to the bluebloods bar, not the morale line."
+    "2026 Wk 5: Carson62070 is earnest and quotable but Notre Dame's 1-2 start needs to become a real résumé; hold him to the bluebloods bar, not the morale line.",
+    "2026 Wk 5: Carson is earnest and quotable, but Notre Dame keeps selling morale instead of résumé. Judge against the bluebloods, not the locker room. Give credit, then ask for more."
    ]
   }
  },
@@ -724,7 +726,9 @@
   "beat:g:831914544:832438281",
   "beat:g:831914544:832438337",
   "beat:g:831914443:832438363",
-  "beat:g:831914539:832438333"
+  "beat:g:831914539:832438333",
+  "beat:g:831914033:832438332",
+  "beat:g:831914033:832438357"
  ],
  "current": {
   "832438274": {
@@ -955,7 +959,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-11T02:25:30.372Z",
+ "updated": "2026-12-11T13:25:45.092Z",
  "start": {
   "season": 2026,
   "week": 1
