@@ -2202,12 +2202,39 @@
    "at": "2026-12-11T17:12:26.525Z",
    "msg": "1580995691864399902",
    "text": "Word is JUMPER's been telling people Bedlam is his shot to knock off a top-15 team and that your offense folds on the road. Your response? Or are you gonna hide behind 'check tape' again?"
+  },
+  {
+   "key": "recap:832438407:831914573",
+   "kind": "recap",
+   "team": 832438407,
+   "period": 2424,
+   "at": "2026-12-11T21:38:11.621Z",
+   "msg": "1581062570486268185",
+   "text": "Lost 24-28 at Washington, so I'm guessing that one stings. You skipped my last question, so I'll make this one easy: what's the single possession you'd take back?"
+  },
+  {
+   "key": "preview:832438407:831914588",
+   "kind": "preview",
+   "team": 832438407,
+   "period": 2424,
+   "at": "2026-12-11T21:38:14.695Z",
+   "msg": "1581062583320969228",
+   "text": "Week 6 at No. 20 Louisville, the number I keep coming back to is turnovers. You threw 6 picks at Oregon. What's the plan to protect the ball against that Louisville secondary, and is it a fix in practice or a tweak to the game plan?"
+  },
+  {
+   "key": "recap:832438408:831914573",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 2424,
+   "at": "2026-12-11T21:38:18.116Z",
+   "msg": "1581062596570783891",
+   "text": "Yo, 28-24 over Wake Forest was ugly, but a W is a W. Going 1-for-8 on third down and still closing it out says something. What was the play in the fourth that felt like the turning point?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-11T20:53:38.493Z",
+ "updated": "2026-12-11T21:38:18.116Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

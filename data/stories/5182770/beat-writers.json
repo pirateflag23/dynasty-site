@@ -512,7 +512,8 @@
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline.",
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting.",
     "2026 Wk 3: VICKTIM7 has energy and swagger but no finish yet; 9-3 prediction is busted, watch weeks 6-8 gauntlet and recruiting.",
-    "2026 Wk 5: VICKTIM7's energy is real but the finish isn't; 9-3 is busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's about many plays not one."
+    "2026 Wk 5: VICKTIM7's energy is real but the finish isn't; 9-3 is busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's about many plays not one.",
+    "2026 Wk 5: Energy is real, finishing isn't; 9-3 busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's many plays, not one."
    ]
   },
   "iimgrii@832438394": {
@@ -734,7 +735,8 @@
   "beat:g:831914033:832438357",
   "beat:g:831914443:832438308",
   "beat:g:831914572:832438375",
-  "beat:g:831914572:832438360"
+  "beat:g:831914572:832438360",
+  "beat:g:831914573:832438408"
  ],
  "current": {
   "832438274": {
@@ -965,7 +967,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-11T20:53:20.721Z",
+ "updated": "2026-12-11T21:37:36.695Z",
  "start": {
   "season": 2026,
   "week": 1
