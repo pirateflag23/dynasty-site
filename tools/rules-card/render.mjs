@@ -73,6 +73,13 @@ footer { position: absolute; bottom: 0; left: 0; right: 0; height: 0.32in; displ
 <header><img src="${logo}"><div><div class="t">Rules &amp; Guidelines</div><div class="s">TheDynasty · CFB 27 Online Dynasty</div></div>
 <div class="r">Heisman · 7 min qtrs<br>Stream every game</div></header>
 <main>${md(rules)}</main>
+<script>
+// auto-fit: if the rules overflow the two columns, shrink the text a hair at a time until it all fits on one page
+document.fonts.ready.then(() => {
+  const m = document.querySelector("main"), H = m.clientHeight; let z = 1;
+  while (m.scrollWidth > m.clientWidth + 1 && z > 0.75) { z = +(z - 0.01).toFixed(2); m.style.zoom = z; m.style.height = H / z + "px"; }
+});
+</script>
 <footer><span>thedynastycfb.com/#rules</span><span>Updated ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" })}</span><span>/rules in Discord</span></footer>
 </body></html>`;
 

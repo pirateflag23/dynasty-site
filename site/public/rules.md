@@ -85,6 +85,11 @@ YOU MUST ALWAYS RUSH AT LEAST 3 PLAYERS. If you are stuck switching players and 
 ### 35 POINT RULE
 Do not have a lead by a margin greater than 35 points at any point during a game.
 
+### CHEW CLOCK
+Allowed:
+- Anytime you're up 28+ points.
+- Inside the final 2 min of each half.
+
 ### DISCONNECTS
 In the event of a game disconnect, the two coaches will collaborate to determine the best resolution.
 If they want to play a shortened game to mimic what was left or play an entirely new game, that is their decision.
