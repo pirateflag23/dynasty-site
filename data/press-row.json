@@ -2184,12 +2184,30 @@
    "at": "2026-12-11T14:49:59.392Z",
    "msg": "1580959842540064939",
    "text": "Four of my questions have gone unanswered, and now it's a 37-42 loss to No. 16 Notre Dame. Kienholz threw for 467 and five scores. Which stop did you need that you didn't get?"
+  },
+  {
+   "key": "recap:832438360:831914572",
+   "kind": "recap",
+   "team": 832438360,
+   "period": 2424,
+   "at": "2026-12-11T17:12:21.809Z",
+   "msg": "1580995672109490439",
+   "text": "Three picks handed you this one, but which turnover actually broke SMU's back? And after that Jennings-led start, were you ever worried they'd cut it to one score? Be honest."
+  },
+  {
+   "key": "preview:832438360:831914151",
+   "kind": "preview",
+   "team": 832438360,
+   "period": 2424,
+   "at": "2026-12-11T17:12:26.525Z",
+   "msg": "1580995691864399902",
+   "text": "Word is JUMPER's been telling people Bedlam is his shot to knock off a top-15 team and that your offense folds on the road. Your response? Or are you gonna hide behind 'check tape' again?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-11T16:59:40.982Z",
+ "updated": "2026-12-11T17:12:26.525Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

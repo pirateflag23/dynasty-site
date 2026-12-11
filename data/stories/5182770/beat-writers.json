@@ -27,7 +27,8 @@
     "2026 Wk 1: First column on GLIZZYSAURUS. Predicted 8-4. Lot mood is hopeful but nervous about the brutal schedule. Track whether he wins a big home game.",
     "2026 Wk 2: GLIZZYSAURUS blew a home lead in Week 2; fans are nervous but hopeful, and the big-home-win test is still open. Watch the fourth quarter.",
     "2026 Wk 3: Hopeful but impatient; Week 2 and Week 3 both slipped late. Keep testing him on the big home win and the fourth quarter.",
-    "2026 Wk 4: Hopeful turned impatient. 0-3 with a shutout, Jennings under fire, fourth quarter failing again. Big-home-win and late-game tests still unpassed."
+    "2026 Wk 4: Hopeful turned impatient. 0-3 with a shutout, Jennings under fire, fourth quarter failing again. Big-home-win and late-game tests still unpassed.",
+    "2026 Wk 5: Hopeful turned impatient; four straight losses, late-game failures and turnovers. Still waiting on a big win and a fourth quarter he can close."
    ]
   },
   "bbbglaspie@832438363": {
@@ -730,7 +731,8 @@
   "beat:g:831914539:832438333",
   "beat:g:831914033:832438332",
   "beat:g:831914033:832438357",
-  "beat:g:831914443:832438308"
+  "beat:g:831914443:832438308",
+  "beat:g:831914572:832438375"
  ],
  "current": {
   "832438274": {
@@ -961,7 +963,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-11T16:59:23.179Z",
+ "updated": "2026-12-11T17:11:47.125Z",
  "start": {
   "season": 2026,
   "week": 1
