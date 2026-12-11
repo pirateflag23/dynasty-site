@@ -391,7 +391,8 @@
    "notes": [
     "2026 Wk 1: First column. Sgt_Lingus330 is new; judge him on process (third downs, turnovers, fourth-down calls) and on whether he wins the four circled games. Predicted 6-6.",
     "2026 Wk 2: Lingus: process sound, ball security awful (6 TO at Oregon, 22-30). Lopez's picks are the test; 6-6 prediction on life support.",
-    "2026 Wk 3: Lingus: sound process, shaky ball security, credit when he names his own problems. Still judging him on turnovers and fourth downs."
+    "2026 Wk 3: Lingus: sound process, shaky ball security, credit when he names his own problems. Still judging him on turnovers and fourth downs.",
+    "2026 Wk 5: Lingus: process sound, ball security still the problem. Credits problems he names himself. Lopez's picks decide whether 6-6 survives; leash getting short."
    ]
   },
   "tsm_lockdownd05@832438319": {
@@ -736,7 +737,8 @@
   "beat:g:831914443:832438308",
   "beat:g:831914572:832438375",
   "beat:g:831914572:832438360",
-  "beat:g:831914573:832438408"
+  "beat:g:831914573:832438408",
+  "beat:g:831914573:832438407"
  ],
  "current": {
   "832438274": {
@@ -967,7 +969,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-11T21:41:29.973Z",
+ "updated": "2026-12-11T21:42:57.638Z",
  "start": {
   "season": 2026,
   "week": 1
