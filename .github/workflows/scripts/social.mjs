@@ -111,7 +111,11 @@ export async function socialFinals(X) {
   for (const g of finals) S.first[g.key] ??= now;
 
   const wantIG = conf.instagram !== false, wantX = conf.x !== false;
-  const due = preview ? finals.slice(0, 1) : finals.filter((g) => S.first[g.key] && now - S.first[g.key] < WINDOW_H * 3600e3
+  // One-off: SOCIAL_FORCE="USC,Washington" posts that game now (outside the 36-hour window), once per platform as usual.
+  const force = (process.env.SOCIAL_FORCE || "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
+  const forced = force.length ? finals.filter((g) => force.every((t) => [g.home.team, g.away.team].some((n) => n.toLowerCase() === t))).slice(0, 1) : [];
+  if (force.length && !forced.length) log(`[social] SOCIAL_FORCE: no user-vs-user final found for ${force.join(" vs ")}`);
+  const due = force.length ? forced.filter((g) => preview || (wantIG && !X.seen(`social:ig:${g.key}`)) || (wantX && !X.seen(`social:x:${g.key}`))) : preview ? finals.slice(0, 1) : finals.filter((g) => S.first[g.key] && now - S.first[g.key] < WINDOW_H * 3600e3
     && ((wantIG && !X.seen(`social:ig:${g.key}`)) || (wantX && !X.seen(`social:x:${g.key}`))) && (S.tries[g.key] || 0) < MAX_TRIES).slice(0, PER_RUN);
   if (!due.length) return;
 

@@ -21,6 +21,10 @@ on:
         description: "Render the latest user-vs-user final as an Instagram/X card + captions (saved as a run artifact; posts nothing to social)"
         type: boolean
         default: false
+      social_post:
+        description: "One-off: post this final to Instagram + X now, as two team names (e.g. USC,Washington). Tick social_preview too to only render it."
+        type: string
+        default: ""
       test_offseason:
         description: "Also write a test copy of the offseason features (data/stories/<league>/offseason-test.json)"
         type: boolean
@@ -124,6 +128,7 @@ jobs:
           NSD_TEST: ${{ inputs.test_offseason && '1' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           SOCIAL_PREVIEW: ${{ inputs.social_preview && '1' || '' }}
+          SOCIAL_FORCE: ${{ inputs.social_post }}
         run: |
           # pick up any state the previous run pushed while this one was building stats/stories
           git fetch -q origin "${{ github.event.repository.default_branch }}" && git checkout -q "origin/${{ github.event.repository.default_branch }}" -- data/discord-state.json || true
