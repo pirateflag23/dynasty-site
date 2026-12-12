@@ -171,7 +171,8 @@
     "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming.",
     "2026 Wk 4: TEXACOTEA: good defense, shaky QB decisions. Win over Oregon bought time, not a pass. Watch the picks, not the scoreboard.",
     "2026 Wk 4: TEXACOTEA: aggressive fourth-down coach, shaky third downs, defense bends. Win keeps seat warm, not hot. Judge him on turnovers.",
-    "2026 Wk 6: TEXACOTEA: a warm seat that wants real evidence. Beat FCS by 55, learned nothing. Judge him on turnovers and third downs in Big 12 play."
+    "2026 Wk 6: TEXACOTEA: a warm seat that wants real evidence. Beat FCS by 55, learned nothing. Judge him on turnovers and third downs in Big 12 play.",
+    "2026 Wk 6: TEXACOTEA: hits on recruits but treats wins like luck. Watch whether Potts gets buy-in. Seat warm, still wants Big 12 proof."
    ]
   },
   "gatorz0806@832438308": {
@@ -477,7 +478,8 @@
     "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding.",
     "2026 Wk 3: Xcomebackid's Tennessee: 0-3 with the same turnovers and fourth-down gambles I flagged. Pessimism confirmed; keep watching the picks and secondary.",
     "2026 Wk 4: xcomebackid's Vols: 0-4, turnovers, fourth-down gambles, and a run defense that keeps leaking. Pessimism keeps getting confirmed; watch the secondary.",
-    "2026 Wk 6: Blowout at Georgia, but the secondary still leaks and the fourth-quarter silence bothers me. Keep watching the picks and the penalties."
+    "2026 Wk 6: Blowout at Georgia, but the secondary still leaks and the fourth-quarter silence bothers me. Keep watching the picks and the penalties.",
+    "2026 Wk 6: Running take: win-or-lose, the Vols show warning signs. Coach admits no identity; the secondary and penalties still leak. Recruits chose the Georgia win, not the defense."
    ]
   },
   "skettieddie0@832438299": {
@@ -774,7 +776,9 @@
   "beat:rec:832438344:2881",
   "beat:g:831914448:832438383",
   "beat:rec:832438359:2881",
-  "beat:rec:832438357:2881"
+  "beat:rec:832438357:2881",
+  "beat:rec:832438387:2881",
+  "beat:rec:832438383:2881"
  ],
  "current": {
   "832438274": {
@@ -1005,7 +1009,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T13:17:58.960Z",
+ "updated": "2026-12-12T13:39:16.641Z",
  "start": {
   "season": 2026,
   "week": 1
