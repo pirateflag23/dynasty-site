@@ -10,6 +10,8 @@
 //   POST /api/book/push   { season, period, members, admins, games: [...] }   new games' lines (existing games are kept as posted)
 //   POST /api/book/lock   { game, at?, gg?, stream? }  kickoff agreed in the matchup chat (at, ms) / "gg" said / a coach went live (lock now)
 //   POST /api/book/result { game, grades?, void?, review? }  final grades per selection, or a void reason (force win / sim)
+//   POST /api/book/beats  { game, ids?: [...] }  -> who lost on these near-miss lines (commish bad-beat alerts)
+//   POST /api/book/beats  { game, done: true }   marks the game's bad beats as posted (/state shows beats: true)
 // Page side:
 //   GET  /api/book?k=                   -> everything the page shows
 //   POST /api/book/bet    { k, bets: [{ legs: [{ id, odds }], stake }] }
@@ -438,12 +440,13 @@ export class BookStore extends DurableObject {
     if (request.method === "POST") { try { body = await request.json(); } catch { return json({ error: "bad json" }, 400); } }
 
     // ---------- server ----------
-    if (sub === "/state" || sub === "/push" || sub === "/lock" || sub === "/result" || sub === "/game") {
+    if (sub === "/state" || sub === "/push" || sub === "/lock" || sub === "/result" || sub === "/game" || sub === "/beats") {
       if (!server) return json({ error: "forbidden" }, 403);
       if (sub === "/state") {
         const games = {};
-        for (const r of this.sql.exec("SELECT key, status, lock_at, lock_src, gg, posted_period, season, updated, lines_v FROM games").toArray())
-          games[r.key] = { status: r.status, lock_at: r.lock_at, lock_src: r.lock_src, gg: !!r.gg, posted_period: r.posted_period, season: r.season, updated: r.updated, lines_v: r.lines_v || 1 };
+        for (const r of this.sql.exec("SELECT key, status, lock_at, lock_src, gg, posted_period, season, updated, lines_v, result FROM games").toArray())
+          games[r.key] = { status: r.status, lock_at: r.lock_at, lock_src: r.lock_src, gg: !!r.gg, posted_period: r.posted_period, season: r.season, updated: r.updated, lines_v: r.lines_v || 1,
+            beats: !!(r.result && JSON.parse(r.result).beats) };
         return json({ season: this.season(), open: !!this.get("open", false), games });
       }
       if (sub === "/game") { const G = this.game(url.searchParams.get("key")); return G ? json(G) : json({ error: "no such game" }, 404); }
@@ -498,6 +501,22 @@ export class BookStore extends DurableObject {
         if (G.status !== "open" || G.lock_src === "commish" || G.lock_src === "gg" || G.lock_src === "stream" || G.lock_src === "ready") return json({ ok: true, skipped: G.status });
         this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'gametime' WHERE key = ?", at, G.key);
         return json({ ok: true });
+      }
+      if (sub === "/beats") {
+        const G = this.game(body.game); if (!G) return json({ error: "no such game" }, 404);
+        if (body.done) { this.sql.exec("UPDATE games SET result = ? WHERE key = ?", JSON.stringify({ ...(G.result || {}), beats: Date.now() }), G.key); return json({ ok: true }); }
+        const want = new Set((body.ids || []).map(String)), out = {};
+        for (const b of this.sql.exec("SELECT * FROM bets WHERE status = 'lost' AND COALESCE(voided, 0) = 0 AND legs LIKE ?", `%"game":"${String(G.key)}"%`).toArray()) {
+          const legs = JSON.parse(b.legs);
+          for (const l of legs) {
+            if (l.game !== String(G.key) || !want.has(l.id) || l.res !== "loss") continue;
+            const others = legs.filter((x) => x !== l);
+            (out[l.id] ||= []).push({ name: this.member(b.uid)?.name || "Bettor", stake: b.stake, to_win: Math.round(b.stake * b.dec), legs: legs.length,
+              // a parlay that lost ONLY on this leg (every other leg won, pushed, voided or is still to play)
+              only_leg: !others.some((x) => x.res === "loss") });
+          }
+        }
+        return json({ ok: true, bets: out });
       }
       if (sub === "/result") {
         const G = this.game(body.game); if (!G) return json({ error: "no such game" }, 404);

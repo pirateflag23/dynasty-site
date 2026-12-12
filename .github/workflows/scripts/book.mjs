@@ -10,12 +10,15 @@
 //       - first seen final in a later week than it was posted and nobody said "gg" (looks simmed at the advance)
 //                                                               -> held for the commish to Grade or Void on the book page;
 //                                                                  graded automatically after 36 hours if untouched
+//  3. Bad beats: once a game is final, lines that lost by a hair (see isBadBeat in book-odds.mjs) post to a commish-only
+//     #bad-beats channel (Badmin role + TD only; created if missing) with who lost on them, for show content.
+//     Every main line counts; alt lines and alt prop yardages only when someone actually bet them. Posted once per game.
 // Bets, bankrolls and the leaderboard live on the site (site/book.js); nothing about bets is in this public repo.
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN.
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { currentGames } from "./current-games.mjs";
-import { projectGame, gameMarkets, propMarkets, leagueAverages, grade } from "./book-odds.mjs";
+import { projectGame, gameMarkets, propMarkets, leagueAverages, grade, missBy, isBadBeat } from "./book-odds.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const SITE = process.env.BOOK_SITE || "https://thedynastycfb.com/api/book";
@@ -205,4 +208,77 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error("[book] failed:", e.message); process.exitCode = 0; });
+// ---------- 3. bad beats (commish-only channel) ----------
+const DC = "https://discord.com/api/v10";
+async function dc(method, path, body) {
+  if (DRY && method !== "GET") { log(`[dry] ${method} ${path}`, body ? JSON.stringify(body).slice(0, 1500) : ""); return { id: "dry" }; }
+  for (let i = 1; ; i++) {
+    const r = await fetch(DC + path, { method, body: body ? JSON.stringify(body) : undefined,
+      headers: { Authorization: `Bot ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "DiscordBot (https://thedynastycfb.com, 1.0) TD" } });
+    if (r.status === 429 && i < 6) { const j = await r.json().catch(() => ({})); await sleep((j.retry_after || 1) * 1000 + 250); continue; }
+    if (r.status >= 500 && i < 6) { await sleep(2000 * i); continue; }
+    if (!r.ok) throw new Error(`Discord ${method} ${path} -> ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return r.status === 204 ? null : r.json();
+  }
+}
+const money = (c) => "$" + Math.round(c / 100).toLocaleString("en-US");
+const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+async function beatsChannel(cfgAll) {
+  const guild = cfgAll.guild_id, name = cfgAll.channels?.bad_beats || "bad-beats";
+  const chans = await dc("GET", `/guilds/${guild}/channels`);
+  const have = chans.find((c) => c.type === 0 && c.name === name);
+  if (have) return have.id;
+  const VIEW = 1024, SEND = 2048, EMBED = 16384, HIST = 65536;
+  const me = await dc("GET", "/users/@me");
+  const role = (await dc("GET", `/guilds/${guild}/roles`)).find((r) => r.name.toLowerCase() === String(cfgAll.commish_role || "Badmin").toLowerCase());
+  if (!role) throw new Error(`no ${cfgAll.commish_role} role found`);
+  const ch = await dc("POST", `/guilds/${guild}/channels`, { name, type: 0, topic: "Commish only: sportsbook bad beats (lines that missed by a hair) for show content. Posted by TD after each final.",
+    permission_overwrites: [{ id: guild, type: 0, allow: "0", deny: String(VIEW) }, { id: role.id, type: 0, allow: String(VIEW | HIST), deny: "0" },
+      { id: me.id, type: 1, allow: String(VIEW | SEND | EMBED | HIST), deny: "0" }] });
+  log(`created #${name} (commish only)`);
+  return ch.id;
+}
+async function badBeats() {
+  const cfgAll = await readJson("discord.config.json", {});
+  if (!cfgAll.book?.enabled || cfgAll.book?.bad_beats === false || !DKEY || !TOKEN) return;
+  const known = (await site("GET", "/state")).games || {};
+  let chan = null;
+  for (const [key, K] of Object.entries(known)) {
+    // final, not posted yet, graded in the last 4 days (so turning this on doesn't dump the whole season)
+    if (K.status !== "final" || K.beats || !K.updated || Date.now() - K.updated > 4 * 864e5) continue;
+    const G = await site("GET", `/game?key=${key}`), sc = G.result?.score;
+    if (!sc || !G.result?.grades) continue;
+    const box = (await api(`/games/${key}`)).data?.box_score;
+    if (!box?.Home) continue;
+    const g = { home: { score: sc.home }, away: { score: sc.away } };
+    const near = [];
+    for (const s of G.markets || []) { const m = missBy(s.rule, g, box); if (isBadBeat(s.rule, m)) near.push({ s, m }); }
+    const bets = near.length ? (await site("POST", "/beats", { game: key, ids: near.map((x) => x.s.id) })).bets || {} : {};
+    const main = (s) => s.grp === "main" || (s.rule.k === "prop" && !s.alt) || (s.grp === "teamtotal");
+    const rows = near.filter(({ s }) => bets[s.id]?.length || main(s))
+      .sort((a, b) => (bets[b.s.id]?.length || 0) - (bets[a.s.id]?.length || 0) || a.m - b.m).slice(0, 20);
+    if (rows.length) {
+      chan ||= await beatsChannel(cfgAll);
+      const A = G.away.abbr || G.away.name, H = G.home.abbr || G.home.name;
+      const fields = rows.map(({ s, m }) => {
+        const who = bets[s.id] || [], lost = who.reduce((t, b) => t + b.stake, 0), big = [...who].sort((a, b) => b.stake - a.stake)[0];
+        const dead = who.filter((b) => b.legs > 1 && b.only_leg).sort((a, b) => b.to_win - a.to_win);
+        const what = s.rule.k === "ml" ? `lost by ${num(m)}` : `missed by ${num(m)}`;
+        const line = who.length
+          ? `${who.length} ticket${who.length > 1 ? "s" : ""} · ${money(lost)} lost · biggest: ${big.name} ${money(big.stake)}` +
+            (dead.length ? `\n💀 ${dead.length} parlay${dead.length > 1 ? "s" : ""} died on this leg alone (best: ${dead[0].name}, ${dead[0].legs} legs, would've paid ${money(dead[0].to_win)})` : "")
+          : "No action on this one";
+        const title = s.player ? `${s.player.name} ${s.mkt} ${s.label}` : `${s.mkt}: ${s.label}`;
+        return { name: `${title} · ${what}`.slice(0, 256), value: line.slice(0, 1024) };
+      });
+      await dc("POST", `/channels/${chan}/messages`, { allowed_mentions: { parse: [] }, embeds: [{
+        title: `🥶 Bad beats: ${A} ${sc.away}, ${H} ${sc.home}`, color: 0xc8102e, fields,
+        footer: { text: "TD Sportsbook · commish only" }, timestamp: new Date().toISOString() }] });
+      log(`bad beats posted ${A} at ${H} (${rows.length})`);
+    }
+    await site("POST", "/beats", { game: key, done: true });
+  }
+}
+
+async function run() { await main(); try { await badBeats(); } catch (e) { log("bad beats skipped:", e.message); } }
+run().catch((e) => { console.error("[book] failed:", e.message); process.exitCode = 0; });

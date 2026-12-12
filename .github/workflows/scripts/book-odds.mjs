@@ -225,3 +225,37 @@ export function grade(rule, g, box) {
   }
   return "void";
 }
+
+// How far a selection that LOST fell short (always > 0), or null if it won, pushed or voided.
+// Used for the commish-only bad-beat alerts (book.mjs).
+export function missBy(rule, g, box) {
+  if (grade(rule, g, box) !== "loss") return null;
+  const hs = g.home.score, as = g.away.score;
+  const my = (side) => (side === "home" ? hs : as), their = (side) => (side === "home" ? as : hs);
+  switch (rule.k) {
+    case "ml": return their(rule.side) - my(rule.side);
+    case "spread": return their(rule.side) - my(rule.side) - rule.line;
+    case "total": return Math.abs(hs + as - rule.line);
+    case "tt": {
+      if (!rule.half) return Math.abs(my(rule.side) - rule.line);
+      const q = (rule.side === "home" ? box?.Home : box?.Away)?.Quarters || [];
+      return Math.abs((q[0] || 0) + (q[1] || 0) - rule.line);
+    }
+    case "prop": {
+      const s = (box?.Players || []).find((x) => String(x.Key) === String(rule.pk))?.Stats || {};
+      const v = rule.stat === "tds" ? (s.rushTD || 0) + (s.receiveTouchdowns || 0) + (s.puntReturnTouchdown || 0) + (s.kickReturnTouchdowns || 0) : s[rule.stat] || 0;
+      return Math.abs(v - rule.line);
+    }
+  }
+  return null;
+}
+
+// Bad-beat cutoffs: spreads/totals/team totals within 1.5, moneylines lost by 3 or less, yardage props within 2,
+// count props (receptions, pass TDs, tackles) by half a stat. 0.5-line props (anytime TD, 1+ sack) never count.
+export const BEAT_YARDS = new Set(["passYards", "rushYards", "receivingYards"]);
+export function isBadBeat(rule, miss) {
+  if (miss == null || miss <= 0) return false;
+  if (rule.k === "ml") return miss <= 3;
+  if (rule.k === "prop") { if (rule.line <= 0.5) return false; return miss <= (BEAT_YARDS.has(rule.stat) ? 2 : 0.5); }
+  return miss <= 1.5;
+}
