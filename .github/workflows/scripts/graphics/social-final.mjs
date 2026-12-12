@@ -20,20 +20,21 @@ const here = (f) => new URL(f, import.meta.url);
 let assets;
 async function load() {
   if (assets) return assets;
-  const [anton, marker, b6, b7, cfb, disc, book] = await Promise.all([
+  const [anton, marker, b6, b7, cfb, disc, book, lockup] = await Promise.all([
     b64(fontFile("anton", "anton-latin-400-normal.woff2")),
     b64(fontFile("permanent-marker", "permanent-marker-latin-400-normal.woff2")),
     b64(fontFile("barlow-condensed", "barlow-condensed-latin-600-normal.woff2")),
     b64(fontFile("barlow-condensed", "barlow-condensed-latin-700-normal.woff2")),
     b64(here("./assets/cfb27.png")), b64(here("./assets/discord.png")),
     b64(here("../../../../site/public/book/mark.png")).catch(() => ""),
+    b64(here("./assets/book-lockup.png")).catch(() => ""),
   ]);
   assets = {
     css: `@font-face{font-family:A;src:url(data:font/woff2;base64,${anton})}
 @font-face{font-family:M;src:url(data:font/woff2;base64,${marker})}
 @font-face{font-family:B;font-weight:600;src:url(data:font/woff2;base64,${b6})}
 @font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,${b7})}`,
-    cfb: `data:image/png;base64,${cfb}`, disc: `data:image/png;base64,${disc}`, book: book ? `data:image/png;base64,${book}` : "",
+    cfb: `data:image/png;base64,${cfb}`, disc: `data:image/png;base64,${disc}`, book: book ? `data:image/png;base64,${book}` : "", lockup: lockup ? `data:image/png;base64,${lockup}` : "",
   };
   return assets;
 }
@@ -131,10 +132,10 @@ body{width:1080px;height:1350px;overflow:hidden}
     ${potg.lines.map((l, i) => `<div class="mk" style="position:relative;display:inline-block;font-size:${l.length > 18 ? 32 : 40}px;line-height:1.15;margin-top:${i ? 0 : 8}px;white-space:nowrap">${esc(l)}${ring(i)}</div>`).join("<br>")}
   </div>` : ""}
   ${spread ? `
-  <div class="abs" style="right:48px;top:1150px;transform:rotate(-12deg);border:6px double #C8102E;color:#C8102E;padding:10px 18px;display:flex;align-items:center;gap:14px;opacity:.9">
-    ${a.book ? `<img src="${a.book}" alt="" style="width:80px;height:80px;border-radius:14px;border:3px solid #C8102E;object-fit:cover">` : ""}
-    <div><div style="font-weight:700;font-size:22px;letter-spacing:4px;white-space:nowrap">${esc(spread.text)}</div><div class="an" style="font-size:50px;line-height:1;letter-spacing:4px">${esc(spread.result)}</div></div>
-  </div>` : ""}
+  <div class="abs" style="right:52px;top:1112px;transform:rotate(-10deg);border:6px double #C8102E;color:#C8102E;padding:8px 22px;text-align:center;opacity:.9">
+    <div style="font-weight:700;font-size:22px;letter-spacing:4px;white-space:nowrap">${esc(spread.text)}</div><div class="an" style="font-size:52px;line-height:1;letter-spacing:4px">${esc(spread.result)}</div>
+  </div>
+  ${a.lockup ? `<div class="abs" style="right:40px;top:1252px;transform:rotate(-2deg);background:#14161B;border-radius:12px;padding:10px 16px;box-shadow:4px 5px 0 rgba(0,0,0,.25)"><img src="${a.lockup}" alt="TD Sportsbook" style="display:block;width:280px;height:auto"></div>` : ""}` : ""}
   <svg width="1080" height="1350" class="abs" style="inset:0;opacity:.28;mix-blend-mode:overlay;pointer-events:none" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 </div></body></html>`;
 
