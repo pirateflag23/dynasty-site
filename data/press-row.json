@@ -2301,12 +2301,48 @@
    "at": "2026-12-12T14:09:52.533Z",
    "msg": "1581312135064068217",
    "text": "Two of my texts went unanswered, so I'll take the win as my apology. Coming back from 10 down in the fourth in Eugene is no small thing. What did you say to the guys at that point that turned it around? My column's giving the staff the credit for those adjustments."
+  },
+  {
+   "key": "recap:832438293:831914045",
+   "kind": "recap",
+   "team": 832438293,
+   "period": 2881,
+   "at": "2026-12-12T17:31:33.626Z",
+   "msg": "1581362890957525074",
+   "text": "41-21 over a No. 6 Miami. That's a bully win. Where did you feel the trenches take over, and did it come from the run game or from getting after Toney?"
+  },
+  {
+   "key": "recap:832438337:831914045",
+   "kind": "recap",
+   "team": 832438337,
+   "period": 2881,
+   "at": "2026-12-12T17:31:38.497Z",
+   "msg": "1581362910637072467",
+   "text": "Four questions ignored, DCANE, and now a 21-41 loss at Clemson. Teams from the old days didn't fold in Death Valley like that. Was it the defense that broke first, or did the offense stall out before the game got away from you?"
+  },
+  {
+   "key": "recap:832438360:831914151",
+   "kind": "recap",
+   "team": 832438360,
+   "period": 2881,
+   "at": "2026-12-12T17:31:42.033Z",
+   "msg": "1581362925849936019",
+   "text": "Up 42-14 at the half and you needed to hold on for 56-53 in Stillwater. What broke in the second half, and is that on the defense or the sideline? Don't dodge it this time."
+  },
+  {
+   "key": "recap:832438361:831914151",
+   "kind": "recap",
+   "team": 832438361,
+   "period": 2881,
+   "at": "2026-12-12T17:31:45.712Z",
+   "msg": "1581362941385506940",
+   "text": "Five texts unanswered, Coach, so I'll make this one quick. Four picks from Mestemaker and a 53-56 finish in Bedlam. Was that on him or on the play calls? I'm told the boosters are split."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-12T17:15:56.492Z",
+ "updated": "2026-12-12T17:31:45.712Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

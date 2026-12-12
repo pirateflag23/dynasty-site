@@ -556,12 +556,12 @@
    "outlet": "Sooners Rivalry Watch",
    "since": "2026 Wk 3",
    "notes": [
-    "2026 Wk 3: Coach is a 1-1 homer-friendly rookie; push him on turnovers and Robinson's snaps, and keep Texas comparisons flowing.",
     "2026 Wk 3: TEXANOLE__: 1-1 rookie homer, quote-friendly but short on visits; watch turnovers, QB snap counts, and keep Texas comparisons coming.",
     "2026 Wk 4: Texanole is a 2-1 homer who wins ugly; hammer turnovers, Mateer's picks, and Robinson's touches every week and keep Texas comparisons coming.",
     "2026 Wk 5: TEXANOLE: 2-1 homer, dodges halftime and tape questions; keep pushing turnovers, Robinson snaps, Texas comparisons.",
     "2026 Wk 5: Texanole is a 3-1 soured homer who wins with defense and dodges halftime and tape questions; keep hammering turnovers, Blaylock/Mateer splits, and Texas comparisons.",
-    "2026 Wk 6: Texanole: 3-1 soured homer, grudging credit on recruiting, still dodges questions. Keep Texas comparisons and the halftime question alive."
+    "2026 Wk 6: Texanole: 3-1 soured homer, grudging credit on recruiting, still dodges questions. Keep Texas comparisons and the halftime question alive.",
+    "2026 Wk 6: Texanole: soured 4-1 homer who wins with Blaylock and defense. Keep hammering the halftime collapse and turnover splits; he won't answer and I'll keep saying so."
    ]
   },
   "carson62070@832438357": {
@@ -785,7 +785,8 @@
   "beat:rec:832438288:2881",
   "beat:rec:832438310:2881",
   "beat:rec:832438299:2881",
-  "beat:rec:832438360:2881"
+  "beat:rec:832438360:2881",
+  "beat:g:831914151:832438360"
  ],
  "current": {
   "832438274": {
@@ -1016,7 +1017,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T17:15:41.220Z",
+ "updated": "2026-12-12T17:30:48.184Z",
  "start": {
   "season": 2026,
   "week": 1
