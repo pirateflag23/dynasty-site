@@ -107,12 +107,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: DCANE is 2-0 and ranked No. 2, but the defense and Mensah's picks worry me. Still measuring him against Johnson ghosts. 9-3 stands; November decides it.",
     "2026 Wk 4: DCANE recruits for proximity and gets lucky with ranked wins; I keep 9-3 and November test. Culture doubts on Donnell are my running concern.",
     "2026 Wk 5: DCANE wins ugly and lucky; defense leaks yards. Keep 9-3 and November test. Johnson ghosts remain the yardstick.",
     "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it.",
     "2026 Wk 5: DCANE's offense is real but the defense and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
-    "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick."
+    "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick.",
+    "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick."
    ]
   },
   "dealer4014@832438293": {
@@ -126,7 +126,8 @@
     "2026 Wk 1: First column: defense-first believer, worried about freshman QB Reynolds and a 100th-ranked, zero-commit recruiting class. Predicted 9-3. Judge DEALER on toughness in the big November games.",
     "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3.",
     "2026 Wk 3: DEALER's trenches are legit, but the back end keeps giving up chunk plays. Judge toughness in November; the 9-3 call is in trouble.",
-    "2026 Wk 5: DEALER's trenches are real and he owns mistakes when pressed; back end and LB reads still leak. 9-3 call in trouble, judge toughness in November."
+    "2026 Wk 5: DEALER's trenches are real and he owns mistakes when pressed; back end and LB reads still leak. 9-3 call in trouble, judge toughness in November.",
+    "2026 Wk 6: DEALER owns mistakes and his trenches are real, but the back end and LB reads still leak; 9-3 call on life support, judge toughness in November."
    ]
   },
   "epicvic3@832438339": {
@@ -343,7 +344,8 @@
     "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it.",
     "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt.",
     "2026 Wk 5: JUMPER is a builder who finally got a win; the boosters are quiet, not converted. Turnovers and time of possession are the next storyline to chase.",
-    "2026 Wk 6: Quiet not converted. Track turnovers, time of possession, and Big 12 play; boosters decide based on conference results."
+    "2026 Wk 6: Quiet not converted. Track turnovers, time of possession, and Big 12 play; boosters decide based on conference results.",
+    "2026 Wk 6: JUMPER's offense has a turnover problem that a builder narrative can't cover. Donors are restless again; next Big 12 result decides whether they stay quiet or go public."
    ]
   },
   "ntxblue1878@832438360": {
@@ -786,7 +788,10 @@
   "beat:rec:832438310:2881",
   "beat:rec:832438299:2881",
   "beat:rec:832438360:2881",
-  "beat:g:831914151:832438360"
+  "beat:g:831914151:832438360",
+  "beat:g:831914045:832438337",
+  "beat:g:831914045:832438293",
+  "beat:g:831914151:832438361"
  ],
  "current": {
   "832438274": {
@@ -1017,7 +1022,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T17:33:34.033Z",
+ "updated": "2026-12-12T17:46:45.588Z",
  "start": {
   "season": 2026,
   "week": 1
