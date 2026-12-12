@@ -560,7 +560,8 @@
     "2026 Wk 3: TEXANOLE__: 1-1 rookie homer, quote-friendly but short on visits; watch turnovers, QB snap counts, and keep Texas comparisons coming.",
     "2026 Wk 4: Texanole is a 2-1 homer who wins ugly; hammer turnovers, Mateer's picks, and Robinson's touches every week and keep Texas comparisons coming.",
     "2026 Wk 5: TEXANOLE: 2-1 homer, dodges halftime and tape questions; keep pushing turnovers, Robinson snaps, Texas comparisons.",
-    "2026 Wk 5: Texanole is a 3-1 soured homer who wins with defense and dodges halftime and tape questions; keep hammering turnovers, Blaylock/Mateer splits, and Texas comparisons."
+    "2026 Wk 5: Texanole is a 3-1 soured homer who wins with defense and dodges halftime and tape questions; keep hammering turnovers, Blaylock/Mateer splits, and Texas comparisons.",
+    "2026 Wk 6: Texanole: 3-1 soured homer, grudging credit on recruiting, still dodges questions. Keep Texas comparisons and the halftime question alive."
    ]
   },
   "carson62070@832438357": {
@@ -783,7 +784,8 @@
   "beat:rec:832438383:2881",
   "beat:rec:832438288:2881",
   "beat:rec:832438310:2881",
-  "beat:rec:832438299:2881"
+  "beat:rec:832438299:2881",
+  "beat:rec:832438360:2881"
  ],
  "current": {
   "832438274": {
@@ -1014,7 +1016,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T14:09:06.224Z",
+ "updated": "2026-12-12T14:21:01.872Z",
  "start": {
   "season": 2026,
   "week": 1
