@@ -492,12 +492,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: Eddie's 0-1 start and 21-55 loss to Ohio State; judge him on turnovers and third downs, and watch for a second big recruit to back up the No. 3 class.",
     "2026 Wk 3: Eddie's offense protected the ball and won with takeaways; still need third-down proof and a fourth-quarter defense. Warmer terms, but keep him honest.",
     "2026 Wk 4: Eddie gets credit for the Oklahoma win and the pitch, but the No. 1 class is hollow until a four-star arrives; press on scheme fit for Hoese.",
     "2026 Wk 4: Eddie's warmer terms, but he keeps saying turnovers are fixable and keeps repeating them. Hold him to the one-giveaway bar he set himself; watch third downs and the fourth quarter.",
     "2026 Wk 5: Eddie's pitch wins recruits, but I want a four-star and one-giveaway games before I buy the class ranking. Keep holding him to his own bar.",
-    "2026 Wk 5: Eddie's zero-turnover win is real progress, but he's still 2-of-8 on third downs and quiet late. Keep holding him to his own bar. Warm, but not buying yet."
+    "2026 Wk 5: Eddie's zero-turnover win is real progress, but he's still 2-of-8 on third downs and quiet late. Keep holding him to his own bar. Warm, but not buying yet.",
+    "2026 Wk 6: Eddie's pitch is real and I like him, but I won't buy the No. 4 class until a four-star arrives. Keep holding him to his own bar."
    ]
   },
   "jhubbard83@832438320": {
@@ -782,7 +782,8 @@
   "beat:rec:832438387:2881",
   "beat:rec:832438383:2881",
   "beat:rec:832438288:2881",
-  "beat:rec:832438310:2881"
+  "beat:rec:832438310:2881",
+  "beat:rec:832438299:2881"
  ],
  "current": {
   "832438274": {
@@ -1013,7 +1014,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T13:47:14.030Z",
+ "updated": "2026-12-12T13:59:03.605Z",
  "start": {
   "season": 2026,
   "week": 1
