@@ -173,7 +173,7 @@ async function main() {
   }
 
   async function edit(t, msgId, text) {
-    const content = `${t.coach_id ? `<@${t.coach_id}> ` : ""}${String(text).replace(/@(everyone|here)/g, "$1")}`.slice(0, 1900);
+    const content = String(text).replace(/@(everyone|here)/g, "$1").slice(0, 1900); // edits never tag
     if (DRY) { log(`[dry] edit ${msgId} in #${t.channel_name}: ${content}`); return { id: msgId }; }
     const h = await hook(t.channel);
     const r = await fetch(`${DC}/webhooks/${h.id}/${h.token}/messages/${msgId}`, { method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -324,7 +324,10 @@ async function main() {
       if (!text) continue;
       if (q.kind === "intro") text += `\n\n📰 **My columns on ${q.t.team}:** ${teamUrl(q.t.team_key)} (bottom of your team page). Every league writer's work is under News → Beat writers.`;
       const fix = repair.get(q.key);
-      const msg = fix ? await edit(q.t, fix, text) : await say(q.t, text, true);
+      // Coaches aren't @-tagged anymore (Dec 2026). One exception: a coach new to this team gets tagged on his
+      // writer's first message, so he finds the channel. A new writer on the same coach doesn't tag him.
+      const newCoach = q.kind === "intro" && !state.asked.some((a) => a.kind === "intro" && String(a.team) === String(q.t.team_key) && String(a.key).endsWith(`:${q.t.coach_id}`));
+      const msg = fix ? await edit(q.t, fix, text) : await say(q.t, text, newCoach);
       state.asked.push({ key: q.key, kind: q.kind, team: q.t.team_key, period: cur.id, at: new Date().toISOString(), msg: msg?.id, text });
       log(`${q.t.team} ${q.kind}: ${text}`);
     } catch (e) { log(`${q.t.team} ${q.kind} failed: ${e.message}`); }

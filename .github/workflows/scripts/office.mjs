@@ -259,7 +259,7 @@ async function main() {
     if (!h) h = await dc("POST", `/channels/${chId}/webhooks`, { name: HOOK });
     return (hooks[chId] = h);
   }
-  async function post(T, as, content, embeds, ping = true) {
+  async function post(T, as, content, embeds, ping = false) {
     const c = `${ping && T.coach_id ? `<@${T.coach_id}> ` : ""}${String(content || "").replace(/@(everyone|here)/g, "$1")}`.slice(0, 1900);
     if (DRY) { log(`[dry] #${T.channel_name} ${as.name}: ${c}`); return { id: "dry" }; }
     const h = await hook(T.channel);
@@ -301,6 +301,8 @@ async function main() {
       await dc("PATCH", `/channels/${T.channel}`, { topic: TOPIC(team.name) }).catch(() => {});
       T.viewers = onlyCoach; T.locked = 1;
     }
+    // Coaches aren't @-tagged on office alerts anymore (Dec 2026), except a coach new to this team: his first alert tags him
+    if (coachId && T.coach_id !== coachId) T.ping_coach = coachId;
     Object.assign(T, { channel_name: name, coach_id: coachId, team: team.name, team_key: tk });
     if (redo7 && !redo4) delete state.sent[`ad:${tk}:checkin:${cur.id}`];
     if (redo5 && !redo4) for (const k of Object.keys(state.sent)) if (/^(scout|review):/.test(k) && k.split(":")[1] === String(tk)) delete state.sent[k];
@@ -623,7 +625,7 @@ async function main() {
     T.pending = T.pending || (!redo7 && items.some((i) => String(i.team) === String(tk)));
     if (T.pending && !sent(alertKey) && coachId) {
       if (!awake) log(`${team.name}: quiet hours (${etHour}:00 ET), holding the alert`);
-      else { await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`); mark(alertKey); T.pending = false; log(`${team.name}: office alert posted`); }
+      else { const ping = T.ping_coach === coachId; await post(T, { name: "TD", img: null }, `📋 **Your Coach's Office has updates.**\n${viewerLink(coachId)}`, undefined, ping); mark(alertKey); T.pending = false; delete T.ping_coach; log(`${team.name}: office alert posted${ping ? " (new coach, tagged)" : ""}`); }
     }
 
     profiles[tk] = { team_key: String(tk), team: team.name, nickname: team.nickname, coach: coachOf(tk), coach_id: coachId, channel: T.channel, record: team.record, rank: team.rank, stage: cur.season_text, week_label: weekLabelNow,
