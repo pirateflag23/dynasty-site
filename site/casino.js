@@ -2,7 +2,8 @@
 // (the page only animates what the server already decided), and every play is logged to the bettor's Discord account.
 //
 //   Dynasty Slots   3 reels, 1 payline. Crown = The Dynasty logo, trophy, football, six league team logos.  RTP ~96.5%
-//   TD 21           blackjack: infinite deck, 3:2 blackjack, dealer stands on all 17s, double on any 2 cards. RTP ~99%
+//   TD 21           blackjack: infinite deck, 3:2 blackjack, dealer stands on all 17s, double on any 2 cards,
+//                   split any pair (10-values count) up to 4 hands, double after split, split aces get one card. RTP ~99.5%
 //   Pigskin Plinko  12 rows, 13 buckets.                                                                   RTP ~95.6%
 //   Rivalry Wheel   24 segments up to 10x.                                                                 RTP ~96.7%
 
@@ -32,6 +33,7 @@ function total(cs) {
   return t;
 }
 const isBJ = (cs) => cs.length === 2 && total(cs) === 21;
+const MAX_HANDS = 4;
 
 // store: the BookStore (sql, cash(), addCash(), get/put, season()); returns the play's result for the page
 export function playCasino(store, uid, body, maxBet) {
@@ -73,41 +75,74 @@ export function playCasino(store, uid, body, maxBet) {
   if (game === "bj") {
     const key = `bj:${uid}`, act = String(body.act || "");
     let h = store.get(key, null);
-    const out = (h, extra = {}) => ({ game, hand: { p: h.p, d: h.done ? h.d : [h.d[0]], pt: total(h.p), dt: h.done ? total(h.d) : null, bet: h.bet, done: !!h.done,
-      result: h.result || null, payout: h.payout || 0, canDouble: !h.done && h.p.length === 2 }, cash: store.cash(uid, season), ...extra });
+    if (h && !h.hands && h.p) h = { d: h.d, cur: 0, hands: [{ c: h.p, bet: h.bet }] }; // hand saved before splits existed
+    const val = (c) => (c.r === 1 ? 11 : Math.min(10, c.r));
+    const stake = (h) => h.hands.reduce((a, x) => a + x.bet, 0);
+    const paid = (h) => h.hands.reduce((a, x) => a + (x.payout || 0), 0);
+    const cur = (h) => h.hands[h.cur];
+    const canSplit = (h) => { const x = cur(h); return !h.done && h.hands.length < MAX_HANDS && x.c.length === 2 && val(x.c[0]) === val(x.c[1]) && !(x.aces && x.c[0].r === 1); };
+    const out = (h, extra = {}) => {
+      const x = cur(h);
+      return { game, hand: { p: x.c, pt: total(x.c), d: h.done ? h.d : [h.d[0]], dt: h.done ? total(h.d) : null, bet: stake(h), done: !!h.done,
+        result: h.done ? (h.hands.length === 1 ? h.hands[0].result : "split") : null, payout: paid(h), cur: h.cur,
+        hands: h.hands.map((y) => ({ p: y.c, pt: total(y.c), bet: y.bet, result: y.result || null, payout: y.payout || 0, dbl: !!y.dbl })),
+        canDouble: !h.done && x.c.length === 2 && !x.aces, canSplit: canSplit(h) }, cash: store.cash(uid, season), ...extra };
+    };
     const finish = (h) => {
-      const pt = total(h.p), dt = total(h.d);
-      let pay = 0, result;
-      if (pt > 21) result = "bust";
-      else if (isBJ(h.p) && !isBJ(h.d)) { result = "blackjack"; pay = Math.round(h.bet * 2.5); }
-      else if (isBJ(h.d) && !isBJ(h.p)) result = "dealer blackjack";
-      else if (dt > 21) { result = "dealer busts"; pay = h.bet * 2; }
-      else if (pt > dt) { result = "win"; pay = h.bet * 2; }
-      else if (pt === dt) { result = "push"; pay = h.bet; }
-      else result = "lose";
+      const dt = total(h.d), one = h.hands.length === 1;
+      for (const x of h.hands) {
+        const pt = total(x.c), nat = one && isBJ(x.c); // 21 on a split hand is just 21, not blackjack
+        let pay = 0, result;
+        if (pt > 21) result = "bust";
+        else if (nat && !isBJ(h.d)) { result = "blackjack"; pay = Math.round(x.bet * 2.5); }
+        else if (isBJ(h.d) && !nat) result = "dealer blackjack";
+        else if (dt > 21) { result = "dealer busts"; pay = x.bet * 2; }
+        else if (pt > dt) { result = "win"; pay = x.bet * 2; }
+        else if (pt === dt) { result = "push"; pay = x.bet; }
+        else result = "lose";
+        Object.assign(x, { result, payout: pay });
+      }
+      const pay = paid(h);
       if (pay) store.addCash(uid, season, pay);
-      Object.assign(h, { done: true, result, payout: pay });
-      log(h.bet, pay, { p: h.p, d: h.d, result });
+      h.done = true;
+      log(stake(h), pay, { d: h.d, hands: h.hands.map((x) => ({ c: x.c, bet: x.bet, result: x.result, payout: x.payout })) });
       store.put(key, null);
       return h;
     };
-    const dealer = (h) => { while (total(h.d) < 17) h.d.push(card()); };
+    // move to the next unfinished hand; when none are left the dealer plays (unless every hand busted) and the round settles
+    const next = (h) => {
+      while (h.cur < h.hands.length && (h.hands[h.cur].done || total(h.hands[h.cur].c) >= 21)) { h.hands[h.cur].done = true; h.cur++; }
+      if (h.cur < h.hands.length) { store.put(key, h); return out(h); }
+      h.cur = h.hands.length - 1;
+      if (h.hands.some((x) => total(x.c) <= 21)) while (total(h.d) < 17) h.d.push(card());
+      return out(finish(h));
+    };
     if (act === "state") return h ? out(h) : { game, hand: null, cash: store.cash(uid, season) };
     if (act === "deal") {
       if (h && !h.done) return out(h, { note: "Finish this hand first." });
       const e = take(bet); if (e) return { error: e };
-      h = { bet, p: [card(), card()], d: [card(), card()] };
-      if (isBJ(h.p) || isBJ(h.d)) return out(finish(h)); // dealer peeks; naturals settle right away
+      h = { cur: 0, hands: [{ c: [card(), card()], bet }], d: [card(), card()] };
+      if (isBJ(h.hands[0].c) || isBJ(h.d)) return out(finish(h)); // dealer peeks; naturals settle right away
       store.put(key, h); return out(h);
     }
     if (!h || h.done) return { error: "Deal a hand first." };
-    if (act === "hit") { h.p.push(card()); if (total(h.p) >= 21) { if (total(h.p) === 21) dealer(h); return out(finish(h)); } store.put(key, h); return out(h); }
+    const x = cur(h);
+    if (act === "hit") { if (x.aces) return { error: "Split aces get one card each." }; x.c.push(card()); return next(h); }
+    if (act === "stand") { x.done = true; return next(h); }
     if (act === "double") {
-      if (h.p.length !== 2) return { error: "You can only double on your first two cards." };
-      const e = take(h.bet); if (e) return { error: e };
-      h.bet *= 2; h.p.push(card()); if (total(h.p) <= 21) dealer(h); return out(finish(h));
+      if (x.c.length !== 2 || x.aces) return { error: "You can only double on your first two cards." };
+      const e = take(x.bet); if (e) return { error: e };
+      x.bet *= 2; x.dbl = true; x.c.push(card()); x.done = true; return next(h);
     }
-    if (act === "stand") { dealer(h); return out(finish(h)); }
+    if (act === "split") {
+      if (!canSplit(h)) return { error: h.hands.length >= MAX_HANDS ? `Max ${MAX_HANDS} hands.` : "You can only split a pair." };
+      const e = take(x.bet); if (e) return { error: e };
+      const aces = x.c[0].r === 1, b = { c: [x.c.pop(), card()], bet: x.bet, aces };
+      x.c.push(card()); x.aces = aces;
+      h.hands.splice(h.cur + 1, 0, b);
+      if (aces) { x.done = true; b.done = true; } // split aces: one card each, then stand
+      return next(h);
+    }
     return { error: "bad action" };
   }
   return { error: "Unknown game." };

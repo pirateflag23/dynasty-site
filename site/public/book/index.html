@@ -232,7 +232,11 @@ table.led{width:100%;border-collapse:collapse;font-size:12px}table.led td,table.
 .pc.red{color:#c0392b}.pc.back{background:#7a0e18 url(/book/mark.png) center/78% no-repeat;border:3px solid #fff}
 @keyframes deal{from{transform:translateY(-20px) rotate(-6deg);opacity:0}}
 .bjlab{font:800 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:8px 0 6px}.bjlab b{color:#fff;font-size:14px;margin-left:6px}
-.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.acts3 button{height:50px;border-radius:12px;background:rgba(255,255,255,.1);font:800 15px Inter;border:1px solid rgba(255,255,255,.18)}.acts3 button:hover{background:rgba(255,255,255,.18)}.acts3 button[disabled]{opacity:.35}
+.acts3{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px;margin-top:12px}.acts3 button{height:50px;border-radius:12px;background:rgba(255,255,255,.1);font:800 15px Inter;border:1px solid rgba(255,255,255,.18)}.acts3 button:hover{background:rgba(255,255,255,.18)}.acts3 button[disabled]{opacity:.35}
+.bjhands{display:flex;gap:10px;flex-wrap:wrap}.bjh{flex:1 1 150px;min-width:0;padding:6px 8px 8px;border-radius:12px;border:2px solid transparent;transition:border-color .2s,opacity .2s}
+.bjhands.multi .bjh{background:rgba(0,0,0,.18)}.bjhands.multi .bjh.on{border-color:var(--gold)}.bjhands.multi .bjh.wait{opacity:.6}
+.bjhands.multi .pc{width:52px;height:74px}.bjhands.multi .pc .rk{font-size:15px}.bjhands.multi .pc .mid{font-size:26px}.bjhands.multi .pc .su{font-size:19px}.bjhands.multi .hand{min-height:80px;gap:5px}
+.bjres{font:800 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;margin-top:4px;color:var(--dim)}.bjres.w{color:var(--win)}.bjres.l{color:#ff5a5f}
 /* plinko + wheel */
 svg.pk{width:100%;height:auto;display:block}
 .wheelwrap{position:relative;width:min(100%,340px);margin:0 auto}.wheelwrap svg{width:100%;height:auto;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
@@ -711,13 +715,21 @@ async function spinSlots() {
 // blackjack
 const RANK = ["", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"], SUIT = ["♠", "♥", "♦", "♣"];
 const cardHtml = (c) => `<div class="pc ${c.s === 1 || c.s === 2 ? "red" : ""}"><span class="rk">${RANK[c.r]}</span><span class="mid">${SUIT[c.s]}</span><span class="su">${SUIT[c.s]}</span></div>`;
+const BJRES = { blackjack: "Blackjack! 3:2", win: "You win", "dealer busts": "Dealer busts. You win", push: "Push", lose: "Dealer wins", bust: "Bust", "dealer blackjack": "Dealer blackjack" };
 function bjHtml() {
   const h = BJ?.hand, live = h && !h.done;
-  const res = h?.done ? { blackjack: "Blackjack! 3:2", win: "You win", "dealer busts": "Dealer busts. You win", push: "Push", lose: "Dealer wins", bust: "Bust", "dealer blackjack": "Dealer blackjack" }[h.result] : "";
+  const hands = h ? (h.hands || [{ p: h.p, pt: h.pt, bet: h.bet, result: h.result, payout: h.payout }]) : [], multi = hands.length > 1;
+  const res = h?.done ? (multi ? (h.payout > h.bet ? `Up ${money(h.payout - h.bet)}` : h.payout === h.bet ? "Even" : `Down ${money(h.bet - h.payout)}`) : BJRES[h.result]) : "";
+  const handHtml = (x, i) => {
+    const on = live && i === h.cur, cls = !multi ? "" : on ? "on" : live && i > h.cur ? "wait" : "";
+    const r = h.done && multi ? `<div class="bjres ${x.payout > x.bet ? "w" : x.payout === x.bet ? "" : "l"}">${BJRES[x.result] || ""}${x.payout ? ` · ${money0(x.payout)}` : ""}</div>` : "";
+    return `<div class="bjh ${cls}"><div class="bjlab">${multi ? `Hand ${i + 1}` : "You"}<b>${x.pt}</b> <span style="float:right">${x.dbl ? "2x · " : ""}${money0(x.bet)}</span></div><div class="hand">${x.p.map(cardHtml).join("")}</div>${r}</div>`;
+  };
+  const dis = (ok) => (!ok || CBUSY ? "disabled" : "");
   return `<div class="bjlab">Dealer${h?.dt != null ? `<b>${h.dt}</b>` : ""}</div><div class="hand">${h ? h.d.map(cardHtml).join("") + (live ? `<div class="pc back"></div>` : "") : `<div class="pc back"></div><div class="pc back"></div>`}</div>
-    <div class="win ${h?.done ? (h.payout > h.bet ? "big" : h.payout === h.bet ? "ok" : "no") : ""}" style="margin:6px 0">${h?.done ? `${res}${h.payout ? ` · ${money(h.payout)}` : ""}` : ""}</div>
-    <div class="bjlab">You${h ? `<b>${h.pt}</b>` : ""}${h ? ` <span style="float:right">Bet ${money0(h.bet)}</span>` : ""}</div><div class="hand">${h ? h.p.map(cardHtml).join("") : ""}</div>
-    ${live ? `<div class="acts3"><button data-bj="hit" ${CBUSY ? "disabled" : ""}>Hit</button><button data-bj="stand" ${CBUSY ? "disabled" : ""}>Stand</button><button data-bj="double" ${!h.canDouble || CBUSY ? "disabled" : ""}>Double</button></div>`
+    <div class="win ${h?.done ? (h.payout > h.bet ? "big" : h.payout === h.bet ? "ok" : "no") : ""}" style="margin:6px 0">${h?.done ? `${res}${h.payout && !multi ? ` · ${money(h.payout)}` : ""}` : ""}</div>
+    ${h ? `${multi ? `<div class="bjlab" style="margin-top:0">Total bet <b>${money0(h.bet)}</b></div>` : ""}<div class="bjhands ${multi ? "multi" : ""}">${hands.map(handHtml).join("")}</div>` : `<div class="bjlab">You</div><div class="hand"></div>`}
+    ${live ? `<div class="acts3" style="--n:4"><button data-bj="hit" ${dis(true)}>Hit</button><button data-bj="stand" ${dis(true)}>Stand</button><button data-bj="double" ${dis(h.canDouble)}>Double</button><button data-bj="split" ${dis(h.canSplit)}>Split</button></div>`
       : `${chipRow()}<button class="gobtn" data-bj="deal" ${CBUSY ? "disabled" : ""}>Deal · ${money0(CBET * 100)}</button>`}`;
 }
 async function bjAct(act) {
