@@ -38,7 +38,7 @@ const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekda
 const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // strip a legacy week tag (old "wk1-" chats) or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
 const baseName = (n) => n.replace(/^(completed|✅)-?/u, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
-const CLIPS_MSG = "🎬 Have a cool highlight from this game? Post it here (embed the link if possible): https://thedynastycfb.com/clips/";
+const CLIPS_MSG = "🎬 Have a cool highlight from this game? Post it [here](<https://thedynastycfb.com/clips/>)";
 const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
 function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
   const [, mo, d] = date.split("-").map(Number); let [h, m] = time.split(":").map(Number);
