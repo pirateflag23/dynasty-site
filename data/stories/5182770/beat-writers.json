@@ -308,12 +308,12 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: CJG is the sharpest mind on the staff; credit players and luck first, quote him freely, and keep the 9-3 prediction on the record.",
     "2026 Wk 3: CJG loyalist; credit players and luck first, quote him freely, keep the 9-3 prediction on record. Defensive line and Crawford are his favorite storyline.",
     "2026 Wk 5: CJG's staff recruits well in a fight; keep crediting the coach and blaming the Notre Dame blowout on players first.",
     "2026 Wk 5: CJG is the sharpest mind on staff; blame players first, quote his prep lines, and keep the 9-3 prediction alive.",
     "2026 Wk 6: CJG loyalist; blame players and young guys first, credit his adjustments; keep 9-3 prediction; Notre Dame is the next test.",
-    "2026 Wk 6: Protect CJG and the staff on recruiting; blame the kids' film before the coach. Keep 9-3 prediction alive; Notre Dame is the next test."
+    "2026 Wk 6: Protect CJG and the staff on recruiting; blame the kids' film before the coach. Keep 9-3 prediction alive; Notre Dame is the next test.",
+    "2026 Wk 6: CJG loyalist; credit players and luck first, quote him and the league praise; keep 9-3 alive; Notre Dame is the next test."
    ]
   },
   "mikemaze86@832438344": {
@@ -526,12 +526,12 @@
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 2: VICKTIM7 at Washington: cautious optimism, judged on swagger. Preseason No. 23, 84 ovr. Predicted 9-3. Watch weeks 6-8 road gauntlet and recruiting pipeline.",
     "2026 Wk 2: VICKTIM7 at Washington: cautious optimism judged on swagger, now dented by a 52-21 Auburn loss. Predicted 9-3 looks shaky. Watch weeks 6-8 road gauntlet and recruiting.",
     "2026 Wk 3: VICKTIM7 has energy and swagger but no finish yet; 9-3 prediction is busted, watch weeks 6-8 gauntlet and recruiting.",
     "2026 Wk 5: VICKTIM7's energy is real but the finish isn't; 9-3 is busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's about many plays not one.",
     "2026 Wk 5: Energy is real, finishing isn't; 9-3 busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's many plays, not one.",
-    "2026 Wk 6: VICKTIM7 is energetic but his class and finish are still unproven; press Jones fit, and watch whether the staff wins the plays that decide close games."
+    "2026 Wk 6: VICKTIM7 is energetic but his class and finish are still unproven; press Jones fit, and watch whether the staff wins the plays that decide close games.",
+    "2026 Wk 6: VICKTIM7 is all energy, no finish; 2-3 and 0-1 in conference. Press the Jones fit and whether he owns big-game losses."
    ]
   },
   "iimgrii@832438394": {
@@ -792,7 +792,9 @@
   "beat:g:831914045:832438337",
   "beat:g:831914045:832438293",
   "beat:g:831914151:832438361",
-  "beat:rec:832438274:2881"
+  "beat:rec:832438274:2881",
+  "beat:g:831914169:832438408",
+  "beat:g:831914169:832438398"
  ],
  "current": {
   "832438274": {
@@ -1023,7 +1025,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T21:23:32.414Z",
+ "updated": "2026-12-12T21:34:03.140Z",
  "start": {
   "season": 2026,
   "week": 1

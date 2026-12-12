@@ -2337,12 +2337,30 @@
    "at": "2026-12-12T17:31:45.712Z",
    "msg": "1581362941385506940",
    "text": "Five texts unanswered, Coach, so I'll make this one quick. Four picks from Mestemaker and a 53-56 finish in Bedlam. Was that on him or on the play calls? I'm told the boosters are split."
+  },
+  {
+   "key": "recap:832438398:831914169",
+   "kind": "recap",
+   "team": 832438398,
+   "period": 2881,
+   "at": "2026-12-12T21:34:26.119Z",
+   "msg": "1581424012335128690",
+   "text": "Coach, 35-7 over Washington and the defense looked like it had a plan for everything. Was there one moment that told you this one was over, or did it just feel like it came together over four quarters?"
+  },
+  {
+   "key": "recap:832438408:831914169",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 2881,
+   "at": "2026-12-12T21:34:28.875Z",
+   "msg": "1581424023668129906",
+   "text": "Two of my questions have gone unanswered, so I'll try once more. Getting beat 35-7 at USC is a lot to sit with. When did you feel the game slip away, early or after halftime?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-12T21:23:51.632Z",
+ "updated": "2026-12-12T21:34:28.875Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
