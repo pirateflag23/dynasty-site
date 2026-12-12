@@ -20,7 +20,7 @@ const here = (f) => new URL(f, import.meta.url);
 let assets;
 async function load() {
   if (assets) return assets;
-  const [anton, marker, b6, b7, cfb, disc, book, lockup] = await Promise.all([
+  const [anton, marker, b6, b7, cfb, disc, book, lockup, tdLogo] = await Promise.all([
     b64(fontFile("anton", "anton-latin-400-normal.woff2")),
     b64(fontFile("permanent-marker", "permanent-marker-latin-400-normal.woff2")),
     b64(fontFile("barlow-condensed", "barlow-condensed-latin-600-normal.woff2")),
@@ -28,13 +28,14 @@ async function load() {
     b64(here("./assets/cfb27.png")), b64(here("./assets/discord.png")),
     b64(here("../../../../site/public/book/mark.png")).catch(() => ""),
     b64(here("./assets/book-lockup.png")).catch(() => ""),
+    b64(here("../../../../site/public/logo.png")).catch(() => ""),
   ]);
   assets = {
     css: `@font-face{font-family:A;src:url(data:font/woff2;base64,${anton})}
 @font-face{font-family:M;src:url(data:font/woff2;base64,${marker})}
 @font-face{font-family:B;font-weight:600;src:url(data:font/woff2;base64,${b6})}
 @font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,${b7})}`,
-    cfb: `data:image/png;base64,${cfb}`, disc: `data:image/png;base64,${disc}`, book: book ? `data:image/png;base64,${book}` : "", lockup: lockup ? `data:image/png;base64,${lockup}` : "",
+    cfb: `data:image/png;base64,${cfb}`, disc: `data:image/png;base64,${disc}`, book: book ? `data:image/png;base64,${book}` : "", lockup: lockup ? `data:image/png;base64,${lockup}` : "", td: tdLogo ? `data:image/png;base64,${tdLogo}` : "",
   };
   return assets;
 }
@@ -103,8 +104,8 @@ body{width:1080px;height:1350px;overflow:hidden}
     <div style="display:flex;align-items:baseline;gap:12px"><div class="mk" style="font-size:38px;line-height:1">${esc(W.coach || "")}</div><div class="an" style="font-size:28px;opacity:.85">${esc(W.record || "")}</div></div>
     <div style="font-size:20px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.75)">${esc(sub(W))}</div>
   </div>
-  <div class="abs an" style="left:-60px;top:742px;width:1200px;height:66px;transform:rotate(-3deg);background:#E9DFC7;box-shadow:0 6px 14px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:36px;font-size:40px;letter-spacing:8px;color:#111;white-space:nowrap;overflow:hidden">
-    ${Array.from({ length: 5 }, () => "<div>FINAL</div>").join(`<div style="color:${wBand}">/</div>`)}
+  <div class="abs an" style="left:-60px;top:742px;width:1200px;height:66px;transform:rotate(-3deg);background:#E9DFC7;box-shadow:0 6px 14px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:36px;font-size:40px;letter-spacing:8px;color:#111;white-space:nowrap">
+    ${Array.from({ length: 5 }, (_, i) => (i % 2 && a.td ? `<img src="${a.td}" alt="TheDynasty" style="height:84px;width:auto;display:block;margin:-10px 0;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))">` : "<div>FINAL</div>")).join(`<div style="color:${wBand}">/</div>`)}
   </div>
   <div class="abs" style="left:0;width:14px;top:830px;height:250px;background:${lStripe}"></div>
   <div class="abs" style="left:50px;top:850px;width:200px;height:200px">${logoImg(L.logo, L.name, "width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.4))")}</div>
