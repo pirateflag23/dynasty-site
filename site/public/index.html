@@ -1111,11 +1111,12 @@ async function heroEnrich(g) {
 }
 
 // Most recently completed game: latest week, then latest in-game date (season runs Aug→Jan), then the sync that
-// first saw it final; ties within the same day/sync favor league games, then the usual game order.
+// first saw it final; ties within the same day/sync fall back to the usual game order.
+// League games only: the Final card never shows a CPU team (no CPU vs CPU, no user vs CPU).
 function mostRecentFinal() {
   const MO = ["Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
   const day = (g) => { const m = /([A-Z][a-z]{2})\s+(\d+)/.exec(g.date || ""); return m ? MO.indexOf(m[1]) * 40 + +m[2] : -1; };
-  const all = games().filter((g) => g.played);
+  const all = games().filter((g) => g.played && g.kind === "user_vs_user");
   if (!all.length) return null;
   return [...all].sort((a, b) => (b.week - a.week) || (day(b) - day(a)) || String(b.updated_at || "").localeCompare(String(a.updated_at || "")) || (kindOrder[a.kind] - kindOrder[b.kind]) || (rankWeight(a) - rankWeight(b)))[0];
 }
@@ -1126,7 +1127,7 @@ function renderHome() {
   const w = latestPlayedWeek();
   const played = sortGames(games().filter((g) => g.week === w && g.played));
   const userGames = played.filter((g) => g.kind !== "cpu_vs_cpu");
-  const top = mostRecentFinal() || userGames[0] || played[0];
+  const top = mostRecentFinal();
   const rest = (userGames.length ? userGames : played).filter((g) => g !== top);
   // headlines: user games only, max 5 (hero game excluded so it isn't repeated)
   const heads = rest.filter((g) => g.kind !== "cpu_vs_cpu").slice(0, 5).map((g) => {
@@ -1139,7 +1140,7 @@ function renderHome() {
   $("#view").innerHTML = `<div class="grid">
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
-      <div id="breaking"></div>${featureCards()}${featuredVideoCard()}${heroCard(top) || '<div class="card"><div class="empty">No games played yet this season. Results show here after the first synced week.</div></div>'}
+      <div id="breaking"></div>${featureCards()}${featuredVideoCard()}${(top && heroCard(top)) || '<div class="card"><div class="empty">No league games final yet this season. The latest head-to-head result shows here.</div></div>'}
       <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
@@ -3052,14 +3053,12 @@ const fmtN = (n) => { n = +n || 0; return n >= 10000 ? (n / 1000).toFixed(0) + "
 const avatarFor = (name, plat) => { const cols = ["#7a3db8", "#c2410c", "#0f766e", "#1d4ed8", "#be123c", "#4d7c0f", "#a16207", "#334155"]; let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return `<span class="fz-av${plat === "snapgram" ? " ring" : ""}" style="background:${cols[h % cols.length]}">${esc(String(name).replace(/[^A-Za-z0-9]/g, "").slice(0, 1).toUpperCase() || "?")}</span>`; };
 const PHOTO_BASE = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/photos/";
-// a real-looking photo when the sync made one (falls back to the drawing if it can't load)
+// real photos only: posts without one are filtered out, and a post whose photo can't load removes itself
 function tempMedia(p, seed) {
-  const im = p.image; if (!im) return "";
-  const drawn = tempImage(im, seed);
-  if (!p.photo_file) return drawn;
+  const im = p.image; if (!im || !p.photo_file) return "";
   const tot = im.type === "receipt" ? (im.items || []).reduce((a, [, pr]) => a + (+pr || 0), 0) : 0;
   const chip = im.type === "stadium" || im.type === "scene" || im.type === "food" ? im.caption : im.type === "receipt" ? `🧾 ${im.place ? im.place + " · " : ""}$${tot.toFixed(2)}` : ""; // signs and scoreboards carry their own text in the photo
-  return `<div class="fz-img fz-photo"><img src="${PHOTO_BASE}${esc(p.photo_file)}" alt="${esc(p.photo || "Fan photo")}" loading="lazy" onerror="this.parentNode.outerHTML=this.parentNode.nextElementSibling.innerHTML">${chip ? `<span class="fz-cap">${esc(chip)}</span>` : ""}</div><template>${drawn}</template>`;
+  return `<div class="fz-img fz-photo"><img src="${PHOTO_BASE}${esc(p.photo_file)}" alt="${esc(p.photo || "Fan photo")}" loading="lazy" onerror="this.closest('.fz-post')?.remove()">${chip ? `<span class="fz-cap">${esc(chip)}</span>` : ""}</div>`;
 }
 function tempImage(im, seed) {
   if (!im) return "";
@@ -3109,7 +3108,7 @@ async function renderTemperature(q = {}) {
         <ul class="fz-why">${(t.factors || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         ${t.history?.length > 1 ? `<div class="fz-spark" title="Temperature over time">${t.history.slice(-16).map((h) => `<i style="height:${Math.max(6, h.temp)}%;background:${tempColor(h.temp)}" title="${esc(h.label)}: ${h.temp}°"></i>`).join("")}</div>` : ""}
       </aside>
-      <div class="fz-feed">${clip}${feed.posts.map((p, i) => tempPost(p, i, seed)).join("")}</div>
+      <div class="fz-feed">${clip}${feed.posts.filter((p) => !p.image || p.photo_file).map((p, i) => tempPost(p, i, seed)).join("")}</div>
     </div>
     <p class="fz-foot">Parody posts written by the TD Wire AI from what actually happened in the dynasty. Fans are fans: language warning.</p></section>`;
   const go = (k) => { try { localStorage.setItem("td-temp-team", JSON.stringify(+k)); } catch { /* storage off */ } renderTemperature({ team: k }); };

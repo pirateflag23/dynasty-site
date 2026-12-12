@@ -158,13 +158,15 @@ Hard rules:
 Return JSON only:
 {"clip": null or {"paper": "invented paper name", "headline": "...", "dek": "one sentence"},
  "posts": [ {"platform": "chirp|facespace|snapgram|board", "name": "display name", "handle": "@handle (chirp/snapgram) or board username", "thread": "thread title (board only)", "text": "...", "likes": number, "replies": number, "reposts": number,
-   "image": null or {"type": "stadium", "fill": 0-1, "caption": "..."} or {"type": "receipt", "place": "...", "items": [["item", 12.5], ...] (2-5 lines)} or {"type": "food", "caption": "short caption"} or {"type": "sign", "text": "handwritten sign text"} or {"type": "scoreboard", "home": "ABBR", "away": "ABBR", "hs": n, "as": n} or {"type": "scene", "caption": "short photo caption"},
+   "image": null or {"type": "receipt", "place": "...", "items": [["item", 12.5], ...] (2-5 lines)} or {"type": "food", "caption": "short caption"} or {"type": "sign", "text": "handwritten sign text"} or {"type": "scoreboard", "home": "ABBR", "away": "ABBR", "hs": n, "as": n} or {"type": "scene", "caption": "short photo caption"},
    "photo": only on posts with an image: one or two sentences describing what a real fan's phone photo of that moment looks like (the scene, crowd size, light, weather, time of day, team colors). No text, signs, logos, mascots, jersey numbers or recognizable real people. For a receipt post describe a real crumpled thermal paper receipt held in a fan's hand (or lying on a tray next to the food) in the stands; the receipt's printed lines are added separately. For a food post describe the actual concession food or drink up close (a loaded hot dog in a paper boat, nachos with pump cheese, a giant pretzel, a souvenir cup, a melting cone, a BBQ sandwich in foil) the way a fan snaps it before eating; for a sign post describe the fans holding the sign up (the sign's words are added separately). } ] }
 Never mention player or team ratings, overalls or any rating number (no "86 overall", no "93"), even if a storyline does: real fans just know a guy is a star, a bust everyone is mad at, or nobody worth talking about.
 If preseason_mode is true, no games have been played yet: never react to a record, score or result (no "0-0" posts, no postgame threads). This is fans gearing up for the season, like real fans do in the weeks before kickoff: hype and nervous optimism, circling (or dreading) specific early games from early_schedule, season-ticket packages arriving in the mail, new uniforms and alternates, the new merch drop, tailgate plans and the first-game road trip, predictions threads, whether the head coach is the right fit for this program, whether the QB (from starting_qb_candidates) is the guy or the backup should start, takes on other key players from best_players, preseason rankings disrespect, recruiting momentum, "this is our year" vs "same old" fans arguing. Clippings are season previews. Pictures fit summer/preseason (season tickets on the kitchen table, new jerseys on a store rack, an empty stadium being prepped, a calendar with the opener circled, tailgate gear in a garage).
-Game-day experience: the facts include fan_experience_topics. Write 1-2 posts built on those topics (in this fan base's own voice and situation), at least one with an image (a "food" photo or a "receipt" fits most of them). Don't fall back on the stock "concessions are too expensive" complaint: at most ONE post in the whole feed may be about prices, and only if a topic calls for it. Never open with "season tickets since <year>" or any other stock longtime-fan line; vary how fans introduce themselves.
-Write 12 posts: mix all four platforms, 3-4 posts with an image (mostly snapgram, sometimes chirp or facespace), 2-3 board threads.
-Vary the pictures. Don't default to stadium + receipt + sign + scoreboard every time; pick what this fan base would actually be posting about right now, good or bad. Ideas (use "scene" for anything that isn't a stadium, receipt, sign or scoreboard): tailgate grills and smoke at dawn, a parking-lot traffic jam leaving early, a $60 parking sign or cash lot, rain ponchos and puddles, a lightning-delay crowd under the concourse, sweating fans in 95-degree noon heat, sunburned students, freezing fans in blankets with breath fogging, the student section with painted chests, the band on the field, a flyover or fireworks, the empty upper deck, the bathroom line at halftime, the beer line, trash all over the stands after a loss, fans storming the field, a torn-down goalpost, a sunset over the stadium, a kid in a jersey asleep on dad's shoulder, a dog in a team bandana at the tailgate, a grandpa in a 1980s jacket, a cracked phone on the bleachers, a rival fan looking smug, a bowl-trip hotel lobby, empty bleachers in the 4th quarter, a sold-out crowd losing its mind, a souvenir cup collection, a merch stand with the clearance rack. Fit the season: early-season heat, November cold, bowl trips, offseason (spring game, empty stadium, a recruit visit from afar, renovation cranes). Include a clipping about half the time. Engagement numbers should fit the post (angry hot takes get the most). Keep chirps under 280 characters. If a post's text mentions what the receipt cost, it must match the receipt items' total.`;
+Game-day experience: the facts include fan_experience_topics. Write 1-2 posts built on those topics (in this fan base's own voice and situation); one of them may be a photo post (a "food" photo or a "receipt" fits most of them). Don't fall back on the stock "concessions are too expensive" complaint: at most ONE post in the whole feed may be about prices, and only if a topic calls for it. Never open with "season tickets since <year>" or any other stock longtime-fan line; vary how fans introduce themselves.
+Write 8 posts: mix all four platforms, 1-2 board threads. EXACTLY 2 posts have an image (snapgram, chirp or facespace); every other post is text only ("image": null). Both images become real phone photos, so make them worth looking at.
+The facts include photo_ideas: build the 2 photo posts on those ideas (one may be swapped for a game-day topic photo if it fits better). The 2 photos must be different kinds of picture (not two crowd shots, not two food shots). Use "scene" for anything that isn't a receipt, food, sign or scoreboard. Never a plain wide shot of the stadium seats or an empty upper deck: other teams already have those.
+Vary the text posts too: different fans, different angles (a play call, a player, the coach, recruiting, a rival, the schedule, the experience), different lengths. No two posts making the same point.
+Include a clipping about half the time. Engagement numbers should fit the post (angry hot takes get the most). Keep chirps under 280 characters. If a post's text mentions what the receipt cost, it must match the receipt items' total.`;
 
 // Game-day experience topics: two per team per advance, dealt from the bank so teams (and advances) don't repeat the same bit
 const FAN_EXP = [
@@ -178,6 +180,22 @@ const FAN_EXP = [
   "the band's halftime show", "the jumbotron kiss cam / fan cam moment", "the weather (heat, rain ponchos, cold) and how the stands handled it",
   "the hot chocolate / coffee line in the cold", "somebody spilled a full beer on the fan", "beer sales in the stadium (new, sold out, or cut off early)", "a long walk from the parking lot",
 ];
+// Photo ideas: shuffled once per advance and dealt two per team in team order, so no two teams start from the same picture
+const PHOTO_IDEAS = [
+  "tailgate grills and smoke at dawn", "a parking-lot traffic jam of fans leaving early", "a hand-painted cash parking sign on a front lawn near the stadium", "rain ponchos and puddles in the stands",
+  "fans packed under the concourse during a lightning delay", "sweating fans in brutal noon heat with towels on their heads", "freezing fans wrapped in blankets, breath fogging", "the student section with painted chests going nuts",
+  "the marching band on the field at halftime", "fireworks over the stadium at night", "the halftime bathroom line snaking down the concourse", "the beer line at a concourse stand",
+  "trash and empty cups all over the bleachers after a loss", "fans storming the field after a big win", "a sunset over the stadium rim", "a kid in a team jersey asleep on dad's shoulder",
+  "a dog in a team bandana at the tailgate", "an older fan in a vintage 1980s team jacket", "a cracked phone screen lying on the bleachers", "a smug rival fan in the visitors section",
+  "a souvenir cup collection lined up on a kitchen counter", "a merch stand with a clearance rack", "a loaded hot dog in a paper boat", "nachos with pump cheese on a stadium tray",
+  "a giant soft pretzel with mustard", "a melting soft-serve cone in a souvenir helmet", "a BBQ sandwich in foil from a stand inside the stadium", "a crumpled concession receipt in a fan's hand",
+  "a hand-made fan sign held up in the stands", "the scoreboard at the final whistle", "a tailgate tent city seen from a parking deck", "fans walking a long road to the stadium at dusk",
+  "a packed campus bar before kickoff", "a car with team flags stuck in traffic", "a cornhole game at the tailgate", "a fan asleep in a folding chair at the tailgate after the game",
+  "cold hot chocolate cups stacked on a bleacher", "a wet seat cushion and an empty row in the rain", "the team buses arriving with fans lining the walk", "a family photo outside the stadium gates",
+  "a hotel lobby full of fans on a road trip", "a gas-station stop on the drive to the away game", "students camping out in line for tickets", "a broken-down concession stand with a hand-written CLOSED sign",
+];
+const ideaDeck = PHOTO_IDEAS.map((x, i) => [hash(`${cur.id}:pi${i}`), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+const photoIdeas = (tk) => { const i = Math.max(0, userTeams.indexOf(tk)); return [ideaDeck[(2 * i) % ideaDeck.length], ideaDeck[(2 * i + 1) % ideaDeck.length]]; };
 const fanTopics = (tk) => FAN_EXP.map((x, i) => [hash(`${tk}:${cur.id}:fx${i}`), x]).sort((a, b) => a[0] - b[0]).slice(0, 2).map((x) => x[1]);
 function facts(tk, c) {
   const t = c.t, recent = c.gl.slice(-4).map((g) => `${g.wk}: ${g.win ? "W" : "L"} ${g.us}-${g.them} ${g.home ? "vs" : "at"} ${g.oppRank && g.oppRank <= 25 ? `No. ${g.oppRank} ` : ""}${g.opp}${g.oppUser ? " (league coach)" : ""}`);
@@ -188,7 +206,7 @@ function facts(tk, c) {
     coaching_news: (car.pending || []).filter((e) => String(e.from) === String(tk)).map((e) => `${e.coach} has accepted the ${e.to_name} job and is leaving ${t.name}. Fans feel betrayed or relieved depending on the season; this dominates the feed.`)
       .concat((car.moves || []).filter((m) => String(m.to) === String(tk) && Date.now() - Date.parse(m.at) < 45 * 86400e3).map((m) => `${m.gt} was just hired as head coach${m.from_name ? ` from ${m.from_name}` : ""}. New-coach honeymoon, but some skeptics.`)),
     beat_writer: beat.current?.[tk] ? { name: beat.current[tk].by, paper: beat.current[tk].outlet, latest_column: (beatArc.articles || []).find((x) => String(x.team) === String(tk))?.h || null } : null,
-    storylines: stories, ...(off ? {} : { fan_experience_topics: fanTopics(tk) }), temperature: `${c.temp}° (${b[1]}: ${b[2]})`, why: c.factors, ...preseasonFacts(tk, c) };
+    storylines: stories, ...(off ? {} : { fan_experience_topics: fanTopics(tk) }), photo_ideas: photoIdeas(tk), temperature: `${c.temp}° (${b[1]}: ${b[2]})`, why: c.factors, ...preseasonFacts(tk, c) };
 }
 // Before a team's first game: its early schedule and the players fans will argue about
 function preseasonFacts(tk, c) {
@@ -227,12 +245,14 @@ function templateFeed(tk, c) {
   const fans = deal(seed + "f", [["Big Mike", "@bigmike"], ["Section 112", "@sec112"], ["Coach Armchair", "@armchairqb"], ["Tailgate Terry", "@tailgate_terry"], [`${nm}Fan84`, `@${String(nm).toLowerCase().replace(/[^a-z]/g, "")}fan84`], ["Old Guard", "@oldguard"], ["Gameday Gary", "@gameday_gary"]]);
   const posts = [0, 1, 2, 3, 4].map((i) => ({ platform: i % 2 ? "facespace" : "chirp", name: fans[i][0], handle: fans[i][1],
     text: (i === 0 && res ? `we ${res}. ` : "") + lines[i % lines.length], likes: 40 + (hash(seed + i) % 900), replies: 5 + (hash(seed + i + "r") % 120), reposts: hash(seed + i + "p") % 200 }));
+  // (template feeds have no photos, so their posts carry no pictures: drawn images were retired Dec 2026)
   if (preseason) posts.push({ platform: "snapgram", name: "student_section", handle: "@studentsection", text: `countdown is ON. see you in the student section`, likes: 1840, replies: 64, reposts: 0, image: { type: "sign", text: `${String(nm).toUpperCase()} SZN` } });
   else if (hot) posts.push({ platform: "snapgram", name: "gameday_gary", handle: "@gameday_gary", text: `halftime. this is fine. everything is fine.`, likes: 812, replies: 140, reposts: 0, image: { type: "stadium", fill: 0.42, caption: "3rd quarter, home side" } },
     { platform: "snapgram", name: "dadof3", handle: "@dadof3_tailgates", text: pick(seed + "fx", [`halftime bathroom line wrapped around the concourse. missed the whole 3rd quarter. fitting`, `ice cream machine down AGAIN. this program can't even get that right`, `only thing that showed up today was the nachos`]), likes: 1204, replies: 230, reposts: 0, image: { type: "food", caption: "concourse, halftime" } });
   else posts.push({ platform: "snapgram", name: "student_section", handle: "@studentsection", text: `the student section was LOUD tonight`, likes: 2310, replies: 88, reposts: 0, image: { type: "sign", text: cold ? `IN ${coach.toUpperCase()} WE TRUST` : `JUST WIN, BABY` } });
   posts.push({ platform: "board", name: `${nm}Lifer`, handle: `${nm}Lifer`, thread: preseason ? `[Official] ${t.name} season predictions thread` : hot ? `[Official] ${coach} hot seat thread` : `Postgame thread: ${res || "this week"}`,
     text: preseason ? `Record prediction, breakout player, biggest worry. Go.` : hot ? `Not saying it's time. Just saying the AD should have a list.` : `Good not great. Thoughts?`, likes: 64, replies: 311, reposts: 0 });
+  for (const p of posts) delete p.image;
   return { clip: hot && !preseason ? { paper: `The ${t.name} Courier`, headline: `AD backs ${coach} amid ${c.streak?.startsWith("L") ? "skid" : "rocky stretch"}`, dek: `The athletic director says the program is "headed in the right direction." Fans aren't so sure.` } : null, posts, template: true };
 }
 
@@ -262,8 +282,7 @@ async function addPhotos(tk, feed, sig) {
   if (!OKEY) return 0;
   const all = feed.posts.map((p, i) => ({ p, i })).filter(({ p }) => p.image && p.photo).sort((a, b) => (b.p.likes || 0) - (a.p.likes || 0));
   // one photo slot goes to a game-day food/receipt post when there is one, so real concession photos mix in with the drawn ones
-  const fx = all.find(({ p }) => p.image.type === "food" || p.image.type === "receipt");
-  const cands = (fx ? [fx, ...all.filter((x) => x !== fx)] : all).slice(0, PH.per_team);
+  const cands = all.slice(0, PH.per_team);
   let n = 0;
   for (const [j, { p }] of cands.entries()) {
     try { const f = await photo(p.photo, j === 0 || p.image?.type === "sign" || p.image?.type === "receipt" ? PH.hero_quality : PH.quality, `${tk}-${sig}-${n}`, p.image); if (f) { p.photo_file = f; n++; } else break; }
@@ -291,6 +310,8 @@ async function doTeam(tk) {
       if (!Array.isArray(j.posts) || j.posts.length < 4) throw new Error("too few posts");
       feed = { clip: j.clip || null, posts: j.posts.slice(0, 16) }; wrote++;
       const np = await addPhotos(tk, feed, sig); if (np) log(`${c.t.name}: ${np} photo(s)`);
+      // no drawn pictures: a post whose picture didn't come back as a real photo is dropped
+      feed.posts = feed.posts.filter((p) => !p.image || p.photo_file);
     } catch (e) { log(`${c.t.name}: AI feed failed (${e.message}), using templates`); }
   }
   feed ||= was?.sig === sig && !was.feed?.template ? was.feed : templateFeed(tk, c);
