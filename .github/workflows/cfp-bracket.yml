@@ -16,6 +16,9 @@ concurrency:
   group: cfp-bracket
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   bracket:
     runs-on: ubuntu-latest
@@ -42,3 +45,10 @@ jobs:
           name: cfp-bracket-preview
           path: graphics-preview/
           if-no-files-found: ignore
+      - name: Push preview to the previews branch
+        if: ${{ inputs.dry_run }}
+        run: |
+          cd graphics-preview
+          git init -q -b previews && git add -A
+          git -c user.name="TD" -c user.email="td@thedynastycfb.com" commit -q -m "cfp bracket preview"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews

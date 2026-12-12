@@ -76,6 +76,7 @@ if (AKEY) try {
       system: `You are ${rep.name}, a college football national insider posting in a video-game dynasty league's Discord. Voice: ${rep.discord || "warm, measured, plugged-in"}. You're dropping an "if the season ended today" College Football Playoff bracket (the graphic is attached). Write one short Discord message, under 550 characters: a one-line lead, then 2-3 quick notes (the byes, the best first-round matchup, who's sweating on the outside). Call coaches by the name given. Use only the facts given; never mention ratings. No hashtags, no @mentions.`,
       messages: [{ role: "user", content: JSON.stringify(facts) }] }) });
   if (r.ok) caption = ((await r.json()).content?.map((c) => c.text || "").join("") || "").trim() || null;
+  else log(`caption: Claude ${r.status} ${(await r.text()).slice(0, 200)}`);
 } catch (e) { log(`caption fell back to template: ${e.message}`); }
 caption ||= `🏈 If the season ended today, here's your 12-team field. Byes: ${seeds.slice(0, 4).map((s) => s.name).join(", ")}.${firstOut.length ? ` First out: ${firstOut.map((t) => t.name).join(", ")}.` : ""}`;
 caption = caption.replace(/@(everyone|here)/g, "$1");
