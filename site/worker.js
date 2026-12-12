@@ -18,7 +18,8 @@
 
 import { DurableObject } from "cloudflare:workers";
 import { BookStore, BOOK_PATH } from "./book.js";
-export { BookStore };
+import { SocialStore, SOCIAL_PATH } from "./social.js";
+export { BookStore, SocialStore };
 
 const API_PATH = "/api/breakaway/scores";
 const TOP_N = 25;
@@ -400,6 +401,10 @@ export default {
     if (url.pathname === BOOK_PATH || url.pathname.startsWith(BOOK_PATH + "/")) {
       if (!env.BOOK) return json({ error: "The sportsbook isn't deployed yet." }, 503);
       return env.BOOK.get(env.BOOK.idFromName("book")).fetch(request);
+    }
+    if (url.pathname.startsWith(SOCIAL_PATH + "/")) {
+      if (!env.SOCIAL) return json({ error: "Social posting isn't deployed yet." }, 503);
+      return env.SOCIAL.get(env.SOCIAL.idFromName("social")).fetch(request);
     }
     if (url.pathname === ALERT_PATH) {
       return env.ALERTS.get(env.ALERTS.idFromName("alerts")).fetch(request);
