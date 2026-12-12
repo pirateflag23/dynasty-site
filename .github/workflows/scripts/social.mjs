@@ -58,8 +58,10 @@ export function captions(blurb, facts) {
 /* ---------------- platforms ---------------- */
 async function postInstagram(jpeg, id, caption, log) {
   const { token, user } = await site("POST", "/ig/token");
-  const G = "https://graph.instagram.com/v25.0";
+  // Instagram-login tokens ("IG…") use graph.instagram.com; business / system-user tokens ("EAA…", Unified login) use graph.facebook.com.
+  const G = /^IG/.test(token) ? "https://graph.instagram.com/v25.0" : "https://graph.facebook.com/v25.0";
   const igUser = user || (await (await fetch(`${G}/me?fields=user_id&access_token=${encodeURIComponent(token)}`)).json()).user_id;
+  if (!igUser) throw new Error("no Instagram user id (set the IG_USER_ID secret)");
   const { url } = await site("PUT", `/img/${id}.jpg`, jpeg, "image/jpeg");
   const call = async (path, params) => {
     const r = await fetch(`${G}/${path}`, { method: "POST", body: new URLSearchParams({ ...params, access_token: token }) });
