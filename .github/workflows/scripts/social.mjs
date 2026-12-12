@@ -39,12 +39,15 @@ async function recap(facts) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 200, system, messages: [{ role: "user", content: JSON.stringify(facts) }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 300, system, messages: [{ role: "user", content: JSON.stringify(facts) }] }),
     });
-    if (!r.ok) throw new Error(`${r.status}`);
-    const t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("").trim().replace(/^["“]|["”]$/g, "").replace(/#\w+/g, "").trim();
-    return t && t.length <= 230 ? t : fallback;
-  } catch { return fallback; }
+    if (!r.ok) throw new Error(`Claude API ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    let t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("").trim().replace(/^["“]|["”]$/g, "").replace(/#\w+/g, "").replace(/\s+/g, " ").trim();
+    // Too long for X: keep whole sentences that fit.
+    if (t.length > 230) { const cut = (t.match(/[^.!?]+[.!?]+/g) || []).reduce((a, x) => ((a + x).trim().length <= 230 ? a + x : a), "").trim(); t = cut || ""; }
+    if (!t) throw new Error("recap came back empty or too long");
+    return t;
+  } catch (e) { console.log(`[social] AI recap failed, using the plain one: ${e.message}`); return fallback; }
 }
 const tag = (s) => "#" + String(s).replace(/[^A-Za-z0-9]/g, "");
 export function captions(blurb, facts) {
