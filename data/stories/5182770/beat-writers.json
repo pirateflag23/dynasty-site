@@ -431,7 +431,8 @@
     "2026 Wk 2: TUDDY wins with offense, but the 96 defense leaked 21 to Duke; keep demanding sacks, takeaways and red-zone stops before believing.",
     "2026 Wk 3: TUDDY is my favorite coach to cover, so I defend him, but I keep grading the Buckeyes on sacks, takeaways, and red-zone stops. Still waiting for Week 8-14.",
     "2026 Wk 4: TUDDY is my favorite coach, but I'm grading the defense hard: 37 allowed to 0-3 Tennessee means the Week 8-14 gauntlet is still the real test.",
-    "2026 Wk 5: TUDDY's D finally held a team to 7 (UCLA); warmer coverage, but still need sacks/takeaways/red-zone stops on tape. Gauntlet Wk 8-14 is the real test."
+    "2026 Wk 5: TUDDY's D finally held a team to 7 (UCLA); warmer coverage, but still need sacks/takeaways/red-zone stops on tape. Gauntlet Wk 8-14 is the real test.",
+    "2026 Wk 6: TUDDY recruits well and I'll credit it, but I'm grading the defense on tape; Gant is the first real defensive piece I've cheered for."
    ]
   },
   "unchtime@832438333": {
@@ -475,7 +476,8 @@
     "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6.",
     "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding.",
     "2026 Wk 3: Xcomebackid's Tennessee: 0-3 with the same turnovers and fourth-down gambles I flagged. Pessimism confirmed; keep watching the picks and secondary.",
-    "2026 Wk 4: xcomebackid's Vols: 0-4, turnovers, fourth-down gambles, and a run defense that keeps leaking. Pessimism keeps getting confirmed; watch the secondary."
+    "2026 Wk 4: xcomebackid's Vols: 0-4, turnovers, fourth-down gambles, and a run defense that keeps leaking. Pessimism keeps getting confirmed; watch the secondary.",
+    "2026 Wk 6: Blowout at Georgia, but the secondary still leaks and the fourth-quarter silence bothers me. Keep watching the picks and the penalties."
    ]
   },
   "skettieddie0@832438299": {
@@ -566,7 +568,8 @@
    "since": "2026 Wk 5",
    "notes": [
     "2026 Wk 5: Carson62070 is earnest and quotable but Notre Dame's 1-2 start needs to become a real résumé; hold him to the bluebloods bar, not the morale line.",
-    "2026 Wk 5: Carson is earnest and quotable, but Notre Dame keeps selling morale instead of résumé. Judge against the bluebloods, not the locker room. Give credit, then ask for more."
+    "2026 Wk 5: Carson is earnest and quotable, but Notre Dame keeps selling morale instead of résumé. Judge against the bluebloods, not the locker room. Give credit, then ask for more.",
+    "2026 Wk 6: Carson is gracious and quotable, but Notre Dame keeps selling effort and prestige instead of résumé. Judge against the bluebloods every time."
    ]
   }
  },
@@ -768,7 +771,10 @@
   "beat:rec:832438332:2881",
   "beat:rec:832438394:2881",
   "beat:rec:832438408:2881",
-  "beat:rec:832438344:2881"
+  "beat:rec:832438344:2881",
+  "beat:g:831914448:832438383",
+  "beat:rec:832438359:2881",
+  "beat:rec:832438357:2881"
  ],
  "current": {
   "832438274": {
@@ -999,7 +1005,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T13:10:55.116Z",
+ "updated": "2026-12-12T13:17:58.960Z",
  "start": {
   "season": 2026,
   "week": 1
