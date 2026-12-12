@@ -2,7 +2,8 @@
 // TD reads this week's matchup chats; when both coaches have agreed on a time, the chat is renamed
 //   oklahoma-state-at-south-carolina  ->  12-1-1pm-oklahoma-state-at-south-carolina
 // and TD posts a one-line confirmation. If they later agree on a new time, it renames again.
-// When a coach says "gg" or "good game" the game is over: the chat becomes ✅-oklahoma-state-at-south-carolina (no more renames).
+// When a coach says "gg" or "good game" the game is over: the chat becomes ✅-oklahoma-state-at-south-carolina (no more renames)
+// and TD posts a one-time highlight-clips prompt in the chat.
 // Times are Eastern unless a coach names another zone (converted to ET).
 // Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV binding GREETER (bot already has Manage Channels: it made the chats).
 
@@ -37,6 +38,7 @@ const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekda
 const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // strip a legacy week tag (old "wk1-" chats) or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
 const baseName = (n) => n.replace(/^(completed|✅)-?/u, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
+const CLIPS_MSG = "🎬 Have a cool highlight from this game? Post it here (embed the link if possible): https://thedynastycfb.com/clips/";
 const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
 function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
   const [, mo, d] = date.split("-").map(Number); let [h, m] = time.split(":").map(Number);
@@ -116,6 +118,11 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
       if (dry) { did.push({ from: c.ch.name, to: name, why: "gg" }); continue; }
       try { await dc(env, "PATCH", `/channels/${c.id}`, { name }); set[c.id] = { ...(set[c.id] || {}), done: true }; seen[c.id] = c.seenTo; did.push(`#${c.ch.name} -> #${name}`); await bookLock(env, c.game, { gg: true }); }
       catch (e) { errors.push(String(e.message).slice(0, 200)); }
+      // game's over: ask for highlights (once per chat)
+      if (set[c.id]?.done && !set[c.id].clips) {
+        try { await dc(env, "POST", `/channels/${c.id}/messages`, { content: CLIPS_MSG, allowed_mentions: { parse: [] } }); set[c.id].clips = true; }
+        catch (e) { errors.push(String(e.message).slice(0, 200)); }
+      }
       continue;
     }
     const lines = human.map((m) => `[${et(m.timestamp)}] ${m.member?.nick || m.author.global_name || m.author.username}${coaches.has(m.author.id) ? " (coach)" : ""}: ${m.content.replace(/\s+/g, " ").slice(0, 300)}`);
