@@ -12,7 +12,7 @@
 //                                                                  graded automatically after 36 hours if untouched
 //  3. Bad beats: once a game is final, lines that lost by a hair (see isBadBeat in book-odds.mjs) post to a commish-only
 //     #bad-beats channel (Badmin role + TD only; created if missing) with who lost on them, for show content.
-//     Every main line counts; alt lines and alt prop yardages only when someone actually bet them. Posted once per game.
+//     Only lines someone in the league actually bet (no ticket = no bad beat). Posted once per game.
 // Bets, bankrolls and the leaderboard live on the site (site/book.js); nothing about bets is in this public repo.
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN.
 import { readFile } from "node:fs/promises";
@@ -254,8 +254,8 @@ async function badBeats() {
     const near = [];
     for (const s of G.markets || []) { const m = missBy(s.rule, g, box); if (isBadBeat(s.rule, m)) near.push({ s, m }); }
     const bets = near.length ? (await site("POST", "/beats", { game: key, ids: near.map((x) => x.s.id) })).bets || {} : {};
-    const main = (s) => s.grp === "main" || (s.rule.k === "prop" && !s.alt) || (s.grp === "teamtotal");
-    const rows = near.filter(({ s }) => bets[s.id]?.length || main(s))
+    // only lines somebody in the league actually bet: no ticket, no bad beat
+    const rows = near.filter(({ s }) => bets[s.id]?.length)
       .sort((a, b) => (bets[b.s.id]?.length || 0) - (bets[a.s.id]?.length || 0) || a.m - b.m).slice(0, 20);
     if (rows.length) {
       chan ||= await beatsChannel(cfgAll);
@@ -264,10 +264,8 @@ async function badBeats() {
         const who = bets[s.id] || [], lost = who.reduce((t, b) => t + b.stake, 0), big = [...who].sort((a, b) => b.stake - a.stake)[0];
         const dead = who.filter((b) => b.legs > 1 && b.only_leg).sort((a, b) => b.to_win - a.to_win);
         const what = s.rule.k === "ml" ? `lost by ${num(m)}` : `missed by ${num(m)}`;
-        const line = who.length
-          ? `${who.length} ticket${who.length > 1 ? "s" : ""} · ${money(lost)} lost · biggest: ${big.name} ${money(big.stake)}` +
-            (dead.length ? `\n💀 ${dead.length} parlay${dead.length > 1 ? "s" : ""} died on this leg alone (best: ${dead[0].name}, ${dead[0].legs} legs, would've paid ${money(dead[0].to_win)})` : "")
-          : "No action on this one";
+        const line = `${who.length} ticket${who.length > 1 ? "s" : ""} · ${money(lost)} lost · biggest: ${big.name} ${money(big.stake)}` +
+            (dead.length ? `\n💀 ${dead.length} parlay${dead.length > 1 ? "s" : ""} died on this leg alone (best: ${dead[0].name}, ${dead[0].legs} legs, would've paid ${money(dead[0].to_win)})` : "");
         const title = s.player ? `${s.player.name} ${s.mkt} ${s.label}` : `${s.mkt}: ${s.label}`;
         return { name: `${title} · ${what}`.slice(0, 256), value: line.slice(0, 1024) };
       });
