@@ -156,7 +156,8 @@
     "2026 Wk 1: First column. Tough love on PENGUIN: predicted 7-5, expects him to beat Clemson, Florida and the cupcakes. Will gloat or scold depending on Miami.",
     "2026 Wk 2: PENGUIN: praised the 30-25 road win, hammered three Sperry picks, Daniels bench question growing; 7-5 prediction still stands.",
     "2026 Wk 3: PENGUIN: tough-love target who earns praise on road wins; watch whether Wynn's reps translate and whether the defense stops giving up easy points.",
-    "2026 Wk 4: PENGUIN talks big and I'm a soft touch on him, but he needs to back up the fire with clean football. Watch ball security and penalties."
+    "2026 Wk 4: PENGUIN talks big and I'm a soft touch on him, but he needs to back up the fire with clean football. Watch ball security and penalties.",
+    "2026 Wk 6: Mae soft on PENGUIN (2-1, fire but needs clean football); skeptical of Glennon's film and effort; watch whether he shows up in practice."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -262,7 +263,8 @@
     "2026 Wk 3: Homer to the bone: blame refs and bad luck, keep the 11-1 prediction alive, and track Texas, Oklahoma and Texas A&M.",
     "2026 Wk 5: Homer forever. Robbie's Jelly-and-Jam line is the gift; keep 11-1 alive and keep tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 5: Robbie is the dynasty. Keep 11-1 alive, pre-blame any loss on refs, and keep tracking Texas, Oklahoma and Texas A&M.",
-    "2026 Wk 5: Still a homer for ROBBIEYOONCH; blames refs and luck; keep 11-1 alive and track Texas, Oklahoma, Texas A&M despite the Duke loss."
+    "2026 Wk 5: Still a homer for ROBBIEYOONCH; blames refs and luck; keep 11-1 alive and track Texas, Oklahoma, Texas A&M despite the Duke loss.",
+    "2026 Wk 6: Robbie is the dynasty; blame Duke's loss on lag and refs, keep 11-1 alive, track Texas, Oklahoma, Texas A&M."
    ]
   },
   "k dot 0024@832438274": {
@@ -778,7 +780,9 @@
   "beat:rec:832438359:2881",
   "beat:rec:832438357:2881",
   "beat:rec:832438387:2881",
-  "beat:rec:832438383:2881"
+  "beat:rec:832438383:2881",
+  "beat:rec:832438288:2881",
+  "beat:rec:832438310:2881"
  ],
  "current": {
   "832438274": {
@@ -1009,7 +1013,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-12T13:39:16.641Z",
+ "updated": "2026-12-12T13:47:14.030Z",
  "start": {
   "season": 2026,
   "week": 1
