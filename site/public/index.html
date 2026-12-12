@@ -62,6 +62,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sb-row{display:flex;align-items:center;gap:6px;font-size:13px;line-height:22px}
 .sb-row .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-row .sc{font-weight:700;min-width:20px;text-align:right}
+.sb-row .rec{margin-left:5px;font-size:.85em;font-weight:500;color:var(--dim,#8b93a1)}
 .sb-row.lost{color:var(--lose)}
 .sb-row.won{color:var(--win);font-weight:700}
 .rk{font-size:10px;color:var(--dim);font-weight:500;margin-right:2px}
@@ -984,9 +985,20 @@ function headline(g) {
 }
 
 /* ---------- scoreboard strip ---------- */
-function sbRow(side, other, played) {
+// a team's record through a given week (after that week's game if it's been played), so past weeks show the record at the time
+function recThrough(key, week) {
+  let w = 0, l = 0;
+  for (const g of games()) {
+    if (!g.played || g.week > week || (g.home.team_key !== key && g.away.team_key !== key)) continue;
+    const me = g.home.team_key === key ? g.home : g.away, op = me === g.home ? g.away : g.home;
+    if (me.score > op.score) w++; else if (me.score < op.score) l++;
+  }
+  return `${w}-${l}`;
+}
+function sbRow(side, other, played, week) {
   const cls = !played ? "" : side.score > other.score ? "won" : "lost";
-  return `<div class="sb-row ${cls}">${badge(side.team)}<span class="nm">${rk(side.rank_at_game)}${tLink(side.team, side.team_key)}</span><span class="sc">${played ? side.score : ""}</span></div>`;
+  const rec = week != null ? `<small class="rec">${recThrough(side.team_key, week)}</small>` : "";
+  return `<div class="sb-row ${cls}">${badge(side.team)}<span class="nm">${rk(side.rank_at_game)}${tLink(side.team, side.team_key)}${rec}</span><span class="sc">${played ? side.score : ""}</span></div>`;
 }
 function renderStrip() {
   const w = latestPlayedWeek();
@@ -997,7 +1009,7 @@ function renderStrip() {
     <div class="strip-games">${fill.map((g) => `
       <div class="sb"${g.played ? ` data-game="${g.key}"` : ""}>
         <div class="sb-status"><span>${g.played ? `<a href="#game/${g.key}">Final</a>` : esc(g.date || "Upcoming")}</span>${g.kind === "user_vs_user" ? '<span class="uvu">H2H</span>' : ""}</div>
-        ${sbRow(g.away, g.home, g.played)}${sbRow(g.home, g.away, g.played)}
+        ${sbRow(g.away, g.home, g.played, g.week)}${sbRow(g.home, g.away, g.played, g.week)}
       </div>`).join("") || '<div class="empty">No games synced yet.</div>'}
     </div>`;
 }
@@ -1402,7 +1414,7 @@ function renderScores() {
     ${scoresFilter === "conf" ? `<div class="ctrl">${SCORE_CONFS.map(([c, l]) => `<button class="pill" data-conf="${esc(c)}" aria-pressed="${c === scoresConf}">${esc(l)}</button>`).join("")}</div>` : ""}
     ${list.length ? `<div class="games">${list.map((g) => `<div class="g"${g.played ? ` data-game="${g.key}"` : ""}>
       <div class="sb-status"><span>${scoresFilter === "conf" && confOf(g.away.team_key) === confOf(g.home.team_key) ? '<b class="conf-tag">CONF</b> ' : ""}${g.played ? `<a href="#game/${g.key}">${g.has_box_score ? "Final · Box score" : "Final"}</a>` : esc(g.date || "Upcoming")}</span>${g.kind === "user_vs_user" ? '<span class="uvu">H2H</span>' : ""}</div>
-      ${sbRow(g.away, g.home, g.played)}${sbRow(g.home, g.away, g.played)}
+      ${sbRow(g.away, g.home, g.played, g.week)}${sbRow(g.home, g.away, g.played, g.week)}
       <div class="g-meta">${esc([coach(g.away), coach(g.home)].filter(Boolean).join(" vs ") || "CPU vs CPU")}</div></div>`).join("")}</div>`
       : '<div class="empty">No games this week for this filter. Try All FBS.</div>'}</section>`;
   document.querySelectorAll("[data-week]").forEach((b) => b.onclick = () => { scoresWeek = +b.dataset.week; renderScores(); });

@@ -61,8 +61,18 @@ export async function gameOfTheWeek(x, weekGames, label) {
     const cfp = await cfpOdds(x.lid), make = new Map((cfp?.teams || []).map((t) => [t.team, t.make]));
     const rank = (k) => { const r = x.teams.get(k)?.rank; return r > 0 && r <= 25 ? r : 0; };
     const pct = (k) => { const t = x.teams.get(k) || {}; const n = (t.wins || 0) + (t.losses || 0); return n ? t.wins / n : 0.5; };
-    const score = (g) => [g.home, g.away].reduce((a, t) => a + (rank(t.team_key) ? 26 - rank(t.team_key) : 0) + pct(t.team_key) * 20 + (make.get(t.team_key) || 0) / 5, 0)
-      + (g.kind === "user_vs_user" ? 100 : 0) + (x.rivalryName(g) ? 15 : 0);
+    // Each team's value: Top 25 rank (up to 25) + win % (up to 20) + CFP odds (up to 20).
+    // The weaker team counts 3x as much as the stronger one, so a great matchup beats a great team vs a bad one;
+    // lopsided records cost points; a rivalry only adds when both teams are decent (nothing at .300 or worse, full at .500+).
+    const val = (k) => (rank(k) ? 26 - rank(k) : 0) + pct(k) * 20 + (make.get(k) || 0) / 5;
+    const played = (k) => { const t = x.teams.get(k) || {}; return (t.wins || 0) + (t.losses || 0); };
+    const score = (g) => {
+      const a = val(g.away.team_key), h = val(g.home.team_key), pa = pct(g.away.team_key), ph = pct(g.home.team_key);
+      const both = played(g.away.team_key) >= 2 && played(g.home.team_key) >= 2;
+      const rivalW = Math.max(0, Math.min(1, (Math.min(pa, ph) - 0.3) / 0.2));
+      return (g.kind === "user_vs_user" ? 100 : 0) + 1.5 * Math.min(a, h) + 0.5 * Math.max(a, h)
+        - (both ? Math.abs(pa - ph) * 15 : 0) + (x.rivalryName(g) ? 15 * rivalW : 0);
+    };
     const g = [...weekGames].sort((a, b) => score(b) - score(a))[0];
     // Remember the pick so the site only badges the real Game of the Week (data/gotw.json).
     x.state.gotw_games = { ...(x.state.gotw_games || {}), [g.key]: `${x.cur.season} ${label}` };
