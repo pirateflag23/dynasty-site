@@ -69,13 +69,14 @@ const rep = (cfg.reporters || []).find((r) => r.id === "pete") || { name: "Pete 
 const facts = { week: `${cur.season} ${wk}`, seeds: seeds.map((s) => ({ seed: s.seed, team: s.name, record: s.record, rank: s.rank, coach: s.coach || null, conference_leader: s.champ, bye: s.seed <= 4 })),
   first_round: [[5, 12], [6, 11], [7, 10], [8, 9]].map(([a, b]) => `No. ${a} ${seeds[a - 1]?.name} hosts No. ${b} ${seeds[b - 1]?.name}`), first_four_out: firstOut.map((t) => `${t.name} (${t.record})`) };
 let caption = null;
+if (!AKEY) log("caption: no ANTHROPIC_API_KEY");
 if (AKEY) try {
   const r = await fetch(`${process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com"}/v1/messages`, { method: "POST",
     headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model: process.env.WRITER_MODEL || "claude-sonnet-5-5", max_tokens: 500,
       system: `You are ${rep.name}, a college football national insider posting in a video-game dynasty league's Discord. Voice: ${rep.discord || "warm, measured, plugged-in"}. You're dropping an "if the season ended today" College Football Playoff bracket (the graphic is attached). Write one short Discord message, under 550 characters: a one-line lead, then 2-3 quick notes (the byes, the best first-round matchup, who's sweating on the outside). Call coaches by the name given. Use only the facts given; never mention ratings. No hashtags, no @mentions.`,
       messages: [{ role: "user", content: JSON.stringify(facts) }] }) });
-  if (r.ok) caption = ((await r.json()).content?.map((c) => c.text || "").join("") || "").trim() || null;
+  if (r.ok) { const j = await r.json(); caption = (j.content?.map((c) => c.text || "").join("") || "").trim() || null; if (!caption) log(`caption: empty reply ${JSON.stringify(j).slice(0, 300)}`); }
   else log(`caption: Claude ${r.status} ${(await r.text()).slice(0, 200)}`);
 } catch (e) { log(`caption fell back to template: ${e.message}`); }
 caption ||= `🏈 If the season ended today, here's your 12-team field. Byes: ${seeds.slice(0, 4).map((s) => s.name).join(", ")}.${firstOut.length ? ` First out: ${firstOut.map((t) => t.name).join(", ")}.` : ""}`;
