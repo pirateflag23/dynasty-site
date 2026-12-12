@@ -11,6 +11,10 @@ on:
         description: "Discord channel to post in (default: #headlines)"
         required: false
         default: ""
+      caption:
+        description: "Pete's exact message (blank = AI-written)"
+        required: false
+        default: ""
 
 concurrency:
   group: cfp-bracket
@@ -37,6 +41,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           CHANNEL: ${{ inputs.channel }}
+          CAPTION: ${{ inputs.caption }}
         run: node .github/workflows/scripts/cfp-bracket.mjs
       - name: Save preview
         if: ${{ inputs.dry_run }}

@@ -68,9 +68,9 @@ const png = await renderBracket({ label: wk, sub: `${cur.season} season`, seeds,
 const rep = (cfg.reporters || []).find((r) => r.id === "pete") || { name: "Pete Garrison" };
 const facts = { week: `${cur.season} ${wk}`, seeds: seeds.map((s) => ({ seed: s.seed, team: s.name, record: s.record, rank: s.rank, coach: s.coach || null, conference_leader: s.champ, bye: s.seed <= 4 })),
   first_round: [[5, 12], [6, 11], [7, 10], [8, 9]].map(([a, b]) => `No. ${a} ${seeds[a - 1]?.name} hosts No. ${b} ${seeds[b - 1]?.name}`), first_four_out: firstOut.map((t) => `${t.name} (${t.record})`) };
-let caption = null;
-if (!AKEY) log("caption: no ANTHROPIC_API_KEY");
-if (AKEY) try {
+let caption = process.env.CAPTION?.trim() || null; // exact wording from the workflow input skips the AI caption
+if (!caption && !AKEY) log("caption: no ANTHROPIC_API_KEY");
+if (!caption && AKEY) try {
   const r = await fetch(`${process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com"}/v1/messages`, { method: "POST",
     headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model: process.env.WRITER_MODEL || "claude-sonnet-5-5", max_tokens: 4000,
