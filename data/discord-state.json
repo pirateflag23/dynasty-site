@@ -1549,63 +1549,63 @@
   "season:passYards": {
    "k": 557711671,
    "n": "S.Angeli",
-   "v": 1331,
+   "v": 1609,
    "y": 2026,
    "tn": "Syracuse"
   },
   "season:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 14,
+   "v": 19,
    "y": 2026,
    "tn": "Oklahoma State"
   },
   "season:rushYards": {
    "k": 557716657,
    "n": "B.Jackson",
-   "v": 502,
+   "v": 643,
    "y": 2026,
    "tn": "Ohio State"
   },
   "season:rushTD": {
    "k": 557715989,
    "n": "C.Hawkins",
-   "v": 7,
+   "v": 9,
    "y": 2026,
    "tn": "Oklahoma State"
   },
   "season:receivingYards": {
-   "k": 557727314,
-   "n": "R.Dorsey",
-   "v": 469,
+   "k": 557725041,
+   "n": "R.Jones",
+   "v": 552,
    "y": 2026,
-   "tn": "Georgia State"
+   "tn": "Boise State"
   },
   "season:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 33,
+   "v": 35,
    "y": 2026,
    "tn": "Georgia State"
   },
   "season:receiveTouchdowns": {
    "k": 557721287,
    "n": "J.Smith",
-   "v": 7,
+   "v": 8,
    "y": 2026,
    "tn": "Ohio State"
   },
   "season:defenseTotalTackles": {
-   "k": 557717874,
-   "n": "O.Long",
-   "v": 40,
+   "k": 557722874,
+   "n": "C.Wheatland",
+   "v": 46,
    "y": 2026,
-   "tn": "Arizona State"
+   "tn": "Michigan State"
   },
   "season:defenseSacks": {
    "k": 557712705,
    "n": "F.Brewu",
-   "v": 6.5,
+   "v": 7.5,
    "y": 2026,
    "tn": "Notre Dame"
   },
@@ -1617,64 +1617,64 @@
    "tn": "Oregon"
   },
   "season:kickFieldGoalsMade": {
-   "k": 557723754,
-   "n": "M.Bhaghani",
-   "v": 10,
+   "k": 557712335,
+   "n": "A.Birr",
+   "v": 12,
    "y": 2026,
-   "tn": "UCLA"
+   "tn": "Georgia Tech"
   },
   "career:passYards": {
    "k": 557711671,
    "n": "S.Angeli",
-   "v": 1331,
+   "v": 1609,
    "tn": "Syracuse"
   },
   "career:passTD": {
    "k": 557718708,
    "n": "D.Mestemaker",
-   "v": 14,
+   "v": 19,
    "tn": "Oklahoma State"
   },
   "career:rushYards": {
    "k": 557716657,
    "n": "B.Jackson",
-   "v": 502,
+   "v": 643,
    "tn": "Ohio State"
   },
   "career:rushTD": {
    "k": 557715989,
    "n": "C.Hawkins",
-   "v": 7,
+   "v": 9,
    "tn": "Oklahoma State"
   },
   "career:receivingYards": {
-   "k": 557727314,
-   "n": "R.Dorsey",
-   "v": 469,
-   "tn": "Georgia State"
+   "k": 557725041,
+   "n": "R.Jones",
+   "v": 552,
+   "tn": "Boise State"
   },
   "career:receiveReceptions": {
    "k": 557727314,
    "n": "R.Dorsey",
-   "v": 33,
+   "v": 35,
    "tn": "Georgia State"
   },
   "career:receiveTouchdowns": {
    "k": 557721287,
    "n": "J.Smith",
-   "v": 7,
+   "v": 8,
    "tn": "Ohio State"
   },
   "career:defenseTotalTackles": {
-   "k": 557717874,
-   "n": "O.Long",
-   "v": 40,
-   "tn": "Arizona State"
+   "k": 557722874,
+   "n": "C.Wheatland",
+   "v": 46,
+   "tn": "Michigan State"
   },
   "career:defenseSacks": {
    "k": 557712705,
    "n": "F.Brewu",
-   "v": 6.5,
+   "v": 7.5,
    "tn": "Notre Dame"
   },
   "career:defenseInterceptions": {
@@ -1684,10 +1684,10 @@
    "tn": "Oregon"
   },
   "career:kickFieldGoalsMade": {
-   "k": 557723754,
-   "n": "M.Bhaghani",
-   "v": 10,
-   "tn": "UCLA"
+   "k": 557712335,
+   "n": "A.Birr",
+   "v": 12,
+   "tn": "Georgia Tech"
   }
  },
  "top25Sig": "832438359,832438319,832438384,832438363,832438339,832438337,832438281,832438387,832438377,832438398,832438364,832438360,832438357,832438385,832438366,832438400,832438317,832438284,832438288,832438344,832438332,832438370,832438293,832438324,832438276",
