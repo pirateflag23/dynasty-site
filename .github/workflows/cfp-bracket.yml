@@ -1,0 +1,44 @@
+name: CFP bracket (if the season ended today)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only: save the graphic and caption as an artifact instead of posting"
+        type: boolean
+        default: true
+      channel:
+        description: "Discord channel to post in (default: #headlines)"
+        required: false
+        default: ""
+
+concurrency:
+  group: cfp-bracket
+  cancel-in-progress: false
+
+jobs:
+  bracket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install graphics renderer
+        run: npm ci --no-audit --no-fund --prefix .github/workflows/scripts/graphics
+      - name: Build (and post) the bracket
+        env:
+          DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          CHANNEL: ${{ inputs.channel }}
+        run: node .github/workflows/scripts/cfp-bracket.mjs
+      - name: Save preview
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfp-bracket-preview
+          path: graphics-preview/
+          if-no-files-found: ignore
