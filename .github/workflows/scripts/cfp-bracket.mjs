@@ -73,7 +73,7 @@ if (!AKEY) log("caption: no ANTHROPIC_API_KEY");
 if (AKEY) try {
   const r = await fetch(`${process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com"}/v1/messages`, { method: "POST",
     headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.WRITER_MODEL || "claude-sonnet-5-5", max_tokens: 500,
+    body: JSON.stringify({ model: process.env.WRITER_MODEL || "claude-sonnet-5-5", max_tokens: 4000,
       system: `You are ${rep.name}, a college football national insider posting in a video-game dynasty league's Discord. Voice: ${rep.discord || "warm, measured, plugged-in"}. You're dropping an "if the season ended today" College Football Playoff bracket (the graphic is attached). Write one short Discord message, under 550 characters: a one-line lead, then 2-3 quick notes (the byes, the best first-round matchup, who's sweating on the outside). Call coaches by the name given. Use only the facts given; never mention ratings. No hashtags, no @mentions.`,
       messages: [{ role: "user", content: JSON.stringify(facts) }] }) });
   if (r.ok) { const j = await r.json(); caption = (j.content?.map((c) => c.text || "").join("") || "").trim() || null; if (!caption) log(`caption: empty reply ${JSON.stringify(j).slice(0, 300)}`); }
