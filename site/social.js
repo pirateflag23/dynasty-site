@@ -103,7 +103,8 @@ export class SocialStore extends DurableObject {
       // A new IG_ACCESS_TOKEN secret (re-generated in the Meta dashboard) replaces the stored one.
       if (this.env.IG_ACCESS_TOKEN && ig?.seed !== this.env.IG_ACCESS_TOKEN) ig = { token: this.env.IG_ACCESS_TOKEN, seed: this.env.IG_ACCESS_TOKEN, refreshed: Date.now() };
       if (!ig?.token) return json({ error: "IG_ACCESS_TOKEN isn't set" }, 409);
-      if (Date.now() - (ig.refreshed || 0) > 6 * 864e5) {
+      // Only Instagram-login tokens ("IG…", 60 days) need refreshing; system-user tokens from Unified login never expire.
+      if (/^IG/.test(ig.token) && Date.now() - (ig.refreshed || 0) > 6 * 864e5) {
         const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(ig.token)}`);
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.access_token) ig = { ...ig, token: j.access_token, refreshed: Date.now(), expires: Date.now() + (j.expires_in || 5184000) * 1000 };
