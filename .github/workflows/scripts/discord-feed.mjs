@@ -324,6 +324,23 @@ async function main() {
     await once(`final:${g.key}`, "final", cfg.channels.final, () => box.get(g.key) && finalPost(g, box.get(g.key)));
   }
 
+  /* ============ Instagram + X (The Dynasty Media) ============ */
+  try {
+    const { socialFinals } = await import("./social.mjs");
+    const { CONF } = await import("./graphics/common.mjs");
+    const { createHash } = await import("node:crypto");
+    const recordAt = (g, k) => {
+      const gs = games.filter((x) => x.played && x.week <= g.week && (x.home.team_key === k || x.away.team_key === k));
+      const w = gs.filter((x) => (x.home.team_key === k ? x.home.score > x.away.score : x.away.score > x.home.score)).length;
+      const l = gs.filter((x) => (x.home.team_key === k ? x.home.score < x.away.score : x.away.score < x.home.score)).length;
+      return `${w}-${l}`;
+    };
+    const bookKey = createHash("sha256").update("td-book:" + (TOKEN || "")).digest("hex");
+    await socialFinals({ ...X, games, box, teams, allPlayers, recordAt, weekLabel,
+      confShort: (c) => (c ? CONF[c] || c : ""),
+      bookGame: async (key) => { const r = await fetch(`${(process.env.BOOK_SITE || "https://thedynastycfb.com/api/book")}/game?key=${key}`, { headers: { "x-book-key": bookKey } }); return r.ok ? r.json() : null; } });
+  } catch (e) { log(`Social posting failed: ${e.message}`); }
+
   /* ============ #big-performances ============ */
   const bpLines = [], bpRows = [];
   for (const g of played.filter(isUserGame)) {
