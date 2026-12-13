@@ -370,12 +370,12 @@
    "outlet": "Texas A&M Business Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on PSUSNOOP. Frame him as managing an expensive top-eight asset. Predicted 9-3; check whether the Ole Miss/Indiana road swing sank or saved the ROI.",
     "2026 Wk 3: Frame PSUSNOOP as an expensive top-eight asset; 1-0 start, ROI still unproven. Demand a quality-opponent test before calling it a return.",
     "2026 Wk 3: PSUSNOOP's top-eight asset is efficient on paper but leaks turnovers; the Ole Miss loss proved ROI is still unproven.",
     "2026 Wk 4: PSUSNOOP is an expensive top-eight asset with unproven ROI; the Indiana loss makes the quality-opponent test non-negotiable going forward.",
     "2026 Wk 5: PSUSNOOP is an expensive top-eight asset; Penn State win is first real test passed, but turnovers still leak. Watch Ole Miss closely.",
-    "2026 Wk 6: PSUSNOOP: top-eight asset, unproven ROI; recruiting fit is his next test, skeptical until depth chart and scheme are explained."
+    "2026 Wk 6: PSUSNOOP: top-eight asset, unproven ROI; recruiting fit is his next test, skeptical until depth chart and scheme are explained.",
+    "2026 Wk 6: PSUSNOOP's top-eight asset: beat No. 8 Tech but outgained them and needed six giveaways; ROI real but still leaning on opponent mistakes."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -801,7 +801,8 @@
   "beat:g:831914575:832438344",
   "beat:g:831914441:832438383",
   "beat:g:831914160:832438387",
-  "beat:g:831914441:832438281"
+  "beat:g:831914441:832438281",
+  "beat:g:831914160:832438385"
  ],
  "current": {
   "832438274": {
@@ -1032,7 +1033,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-13T21:32:25.857Z",
+ "updated": "2026-12-13T21:39:35.630Z",
  "start": {
   "season": 2026,
   "week": 1
