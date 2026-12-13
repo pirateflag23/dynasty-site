@@ -324,12 +324,12 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: Protective of Tigers players, hard on MAZEWORLD's defense and staff; keep 7-5 prediction and watch November ranked stretch and Battle Line game.",
     "2026 Wk 3: MAZEWORLD's offense is fine, defense and fourth-quarter management are the problem; players get praise, staff gets grilled. Keep 7-5, watch November and Battle Line.",
     "2026 Wk 4: Players deserve praise, staff gets grilled. Class at 11th with one commit is thin; keep 7-5 and watch November and Battle Line.",
     "2026 Wk 4: Players are the story, staff gets grilled. Clock management and the defensive gameplan are the recurring problems. Keep 7-5, watch November and Battle Line.",
     "2026 Wk 5: MAZEWORLD is my tight source and I defend him, but staff plans and fourth-quarter management still get grilled. Players get praise. Keep 7-5 and watch November and Battle Line.",
-    "2026 Wk 6: Warm to recruits and players, skeptical of staff hype. Class talk stays thin until more commits land. Keep 7-5 and watch November and Battle Line."
+    "2026 Wk 6: Warm to recruits and players, skeptical of staff hype. Class talk stays thin until more commits land. Keep 7-5 and watch November and Battle Line.",
+    "2026 Wk 6: MAZEWORLD gets a warmer read; he owns calls and I'll give benefit of doubt, but defense and turnovers still get grilled. Players are the story. Keep watching the edge and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -797,7 +797,8 @@
   "beat:g:831914169:832438398",
   "beat:g:831914181:832438320",
   "beat:g:831914575:832438274",
-  "beat:g:831914181:832438359"
+  "beat:g:831914181:832438359",
+  "beat:g:831914575:832438344"
  ],
  "current": {
   "832438274": {
@@ -1028,7 +1029,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-13T09:51:42.383Z",
+ "updated": "2026-12-13T12:01:46.232Z",
  "start": {
   "season": 2026,
   "week": 1
