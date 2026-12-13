@@ -25,7 +25,7 @@ const SITE = process.env.BOOK_SITE || "https://thedynastycfb.com/api/book";
 const LOGO = "https://dynasty-proxy.jw1388954.workers.dev/logo/";
 const { DYNASTY_API_KEY: DKEY, DISCORD_BOT_TOKEN: TOKEN } = process.env;
 const DRY = process.env.DRY_RUN === "1";
-const REVIEW_HOURS = 36, MIN_OPEN_HOURS = 48; // no agreed time: lock at the first scheduled advance at least 2 days after the week opens
+const REVIEW_HOURS = 36, ADVANCE_HOURS = 72; // advances are every 72 hours: no agreed time = lock 72h after the week opened
 const log = (...a) => console.log("[book]", ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d = null) => { try { return JSON.parse(await readFile(p, "utf8")); } catch { return d; } };
@@ -46,15 +46,9 @@ async function site(method, path, body) {
   return r.json();
 }
 
-// Scheduled advances: Wednesday 12:00 PM and Saturday 10:00 PM Eastern. Next one strictly after `from`.
+// Advances are every 72 hours: the next one is 72h after the week opened (`from` = when the week was first seen).
 function nextAdvance(from) {
-  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", year: "numeric", month: "numeric", day: "numeric" });
-  for (let i = 0; i <= 7; i++) {
-    const p = fmt.formatToParts(new Date(from + i * 864e5)), g = (k) => p.find((x) => x.type === k).value;
-    const h = { Wed: 12, Sat: 22 }[g("weekday")]; if (h == null) continue;
-    const t = etMs(+g("year"), +g("month"), +g("day"), h, 0); if (t > from) return t;
-  }
-  return from + 72 * 3600e3;
+  return from + ADVANCE_HOURS * 3600e3;
 }
 
 // Eastern wall-clock time -> epoch ms
@@ -106,7 +100,7 @@ async function main() {
   const wk = open.length ? Math.min(...open.map((g) => g.week)) : null;
   const stale = (K) => K && K.status === "open" && (!K.lock_at || K.lock_at > Date.now()) && (K.lines_v || 1) < linesV;
   const fresh = open.filter((g) => g.week === wk && (!known[g.key] || stale(known[g.key])));
-  const lockDefault = nextAdvance(Date.parse(cur.first_seen_at) + MIN_OPEN_HOURS * 3600e3);
+  const lockDefault = nextAdvance(Date.parse(cur.first_seen_at));
   const side = (g, s) => {
     const k = String(g[s].team_key), S = st.get(k) || {}, coach = Object.values(members).find((m) => String(m.team_key) === k)?.name;
     return { name: g[s].team, team_key: g[s].team_key, abbr: dstate.abbr?.[k] || null, rank: S.rank && S.rank <= 25 ? S.rank : null,

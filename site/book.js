@@ -21,17 +21,8 @@ import { DurableObject } from "cloudflare:workers";
 import { gameMarkets } from "../.github/workflows/scripts/book-odds.mjs";
 import { playCasino } from "./casino.js";
 
-// Scheduled advances: Wednesday 12:00 PM and Saturday 10:00 PM Eastern. Next one strictly after `from`.
+// Advances are every 72 hours. Fallback when nothing better is known: 72h from `from`.
 export function nextAdvance(from = Date.now()) {
-  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" });
-  const et = (y, mo, d, h) => { const want = Date.UTC(y, mo - 1, d, h, 0); let t = want;
-    for (let i = 0; i < 2; i++) { const p = fmt.formatToParts(new Date(t)), g = (k) => +p.find((x) => x.type === k).value; t += want - Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")); }
-    return t; };
-  for (let i = 0; i <= 7; i++) {
-    const p = fmt.formatToParts(new Date(from + i * 864e5)), g = (k) => p.find((x) => x.type === k).value;
-    const h = { Wed: 12, Sat: 22 }[g("weekday")]; if (h == null) continue;
-    const t = et(+g("year"), +g("month"), +g("day"), h); if (t > from) return t;
-  }
   return from + 72 * 3600e3;
 }
 
@@ -408,7 +399,9 @@ export class BookStore extends DurableObject {
         if (!G) break;
         if (G.status !== "locked") return { error: G.status === "open" ? "That game is already open." : "Only a locked game that hasn't been graded can reopen." };
         if (G.gg) return { error: "A coach went live or said gg for this game, so it was played. It stays locked." };
-        const at = Number.isFinite(Number(b.at)) && Number(b.at) > now ? Number(b.at) : nextAdvance(now);
+        // default: the week's advance-time lock (what the other games this week still lock at), else 72h out
+        const wkLock = this.sql.exec("SELECT MAX(lock_at) AS t FROM games WHERE season = ? AND week = ? AND lock_src = 'default' AND lock_at > ?", G.season, G.week, now).toArray()[0]?.t;
+        const at = Number.isFinite(Number(b.at)) && Number(b.at) > now ? Number(b.at) : (wkLock || nextAdvance(now));
         this.sql.exec("UPDATE games SET lock_at = ?, lock_src = 'default', updated = ? WHERE key = ?", at, now, G.key);
         return { ok: true, until: at };
       }
