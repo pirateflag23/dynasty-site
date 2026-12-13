@@ -2562,12 +2562,30 @@
    "at": "2026-12-13T14:05:41.365Z",
    "msg": "1581673469756833898",
    "text": "Word is Hawkeyes - jhubbard83 thinks Iowa's gonna dictate the tempo at Kinnick and his guys are ready to win the fourth quarter. Y'all have been stuck on last-second finishes, so how do you come into Week 7 and answer that?"
+  },
+  {
+   "key": "recap:832438281:831914441",
+   "kind": "recap",
+   "team": 832438281,
+   "period": 2881,
+   "at": "2026-12-13T18:04:36.518Z",
+   "msg": "1581733595091836971",
+   "text": "Six picks and a 33-0 shutout, and I'm supposed to write something nice about it? Was this B.Brown holding the ball too long, or did the whole offense forget how to block? Pick one, I'm on deadline."
+  },
+  {
+   "key": "preview:832438281:831914438",
+   "kind": "preview",
+   "team": 832438281,
+   "period": 2881,
+   "at": "2026-12-13T18:04:40.378Z",
+   "msg": "1581733611944681573",
+   "text": "Word around the league is people think Auburn has issues that can be exploited, the picks are 'unacceptable,' and a QB change is on the table. Georgia's the first real test, supposedly. What's your answer to all that?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-13T16:05:56.408Z",
+ "updated": "2026-12-13T18:04:40.378Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

@@ -478,12 +478,12 @@
    "outlet": "The Tennessee Sentinel",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Roster is solid but unspectacular; schedule is the real opponent. Waiting for the Ohio State and Georgia games to confirm my doubts. Called him 6-6.",
     "2026 Wk 2: Pessimist on xcomebackid: 0-2 with turnovers and aggressive fourth downs, so I was right. Watch whether Brandon's picks and the secondary keep bleeding.",
     "2026 Wk 3: Xcomebackid's Tennessee: 0-3 with the same turnovers and fourth-down gambles I flagged. Pessimism confirmed; keep watching the picks and secondary.",
     "2026 Wk 4: xcomebackid's Vols: 0-4, turnovers, fourth-down gambles, and a run defense that keeps leaking. Pessimism keeps getting confirmed; watch the secondary.",
     "2026 Wk 6: Blowout at Georgia, but the secondary still leaks and the fourth-quarter silence bothers me. Keep watching the picks and the penalties.",
-    "2026 Wk 6: Running take: win-or-lose, the Vols show warning signs. Coach admits no identity; the secondary and penalties still leak. Recruits chose the Georgia win, not the defense."
+    "2026 Wk 6: Running take: win-or-lose, the Vols show warning signs. Coach admits no identity; the secondary and penalties still leak. Recruits chose the Georgia win, not the defense.",
+    "2026 Wk 6: Pessimist on xcomebackid: 2-3 with a 33-0 win at Auburn, but identity still missing. Watch the secondary, the picks, and any second-half silence."
    ]
   },
   "skettieddie0@832438299": {
@@ -798,7 +798,8 @@
   "beat:g:831914181:832438320",
   "beat:g:831914575:832438274",
   "beat:g:831914181:832438359",
-  "beat:g:831914575:832438344"
+  "beat:g:831914575:832438344",
+  "beat:g:831914441:832438383"
  ],
  "current": {
   "832438274": {
@@ -1029,7 +1030,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-13T16:05:38.992Z",
+ "updated": "2026-12-13T18:03:52.523Z",
  "start": {
   "season": 2026,
   "week": 1
