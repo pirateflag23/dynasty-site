@@ -169,12 +169,12 @@
    "outlet": "The Texas Tech Bulletin",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on TEXACOTEA. Predicted 8-4. Treat him as a new coach on trial, watch the brutal schedule, and see if the 89-rated defense holds.",
     "2026 Wk 2: TEXACOTEA is a new coach on trial. The 89 defense failed its first real test; I predicted 8-4 and I'm holding it, but the seat is warming.",
     "2026 Wk 4: TEXACOTEA: good defense, shaky QB decisions. Win over Oregon bought time, not a pass. Watch the picks, not the scoreboard.",
     "2026 Wk 4: TEXACOTEA: aggressive fourth-down coach, shaky third downs, defense bends. Win keeps seat warm, not hot. Judge him on turnovers.",
     "2026 Wk 6: TEXACOTEA: a warm seat that wants real evidence. Beat FCS by 55, learned nothing. Judge him on turnovers and third downs in Big 12 play.",
-    "2026 Wk 6: TEXACOTEA: hits on recruits but treats wins like luck. Watch whether Potts gets buy-in. Seat warm, still wants Big 12 proof."
+    "2026 Wk 6: TEXACOTEA: hits on recruits but treats wins like luck. Watch whether Potts gets buy-in. Seat warm, still wants Big 12 proof.",
+    "2026 Wk 6: TEXACOTEA: hits on recruits, treats wins as luck, and now loses like a team that doesn't protect the ball. Seat hot. Turnovers and Big 12 third downs decide my 8-4 call."
    ]
   },
   "gatorz0806@832438308": {
@@ -799,7 +799,8 @@
   "beat:g:831914575:832438274",
   "beat:g:831914181:832438359",
   "beat:g:831914575:832438344",
-  "beat:g:831914441:832438383"
+  "beat:g:831914441:832438383",
+  "beat:g:831914160:832438387"
  ],
  "current": {
   "832438274": {
@@ -1030,7 +1031,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-13T19:38:04.850Z",
+ "updated": "2026-12-13T19:42:50.572Z",
  "start": {
   "season": 2026,
   "week": 1
