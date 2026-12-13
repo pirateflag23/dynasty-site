@@ -2580,12 +2580,30 @@
    "at": "2026-12-13T18:04:40.378Z",
    "msg": "1581733611944681573",
    "text": "Word around the league is people think Auburn has issues that can be exploited, the picks are 'unacceptable,' and a QB change is on the table. Georgia's the first real test, supposedly. What's your answer to all that?"
+  },
+  {
+   "key": "recap:832438385:831914160",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 2881,
+   "at": "2026-12-13T19:38:56.097Z",
+   "msg": "1581757333376077855",
+   "text": "44-14 in Lubbock, and Texas Tech gave you six giveaways. A road win over a top-10 team moves the recruiting and NIL market, and I'm already running the numbers. Do you think this one is worth real money to the program, or is it just a Saturday to you?"
+  },
+  {
+   "key": "recap:832438387:831914160",
+   "kind": "recap",
+   "team": 832438387,
+   "period": 2881,
+   "at": "2026-12-13T19:38:59.645Z",
+   "msg": "1581757348324839607",
+   "text": "Six giveaways and a 44-14 final against A&M, Coach. Was that screen pass pick six the moment the game slipped away, or had you felt it coming before that?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-13T18:04:40.378Z",
+ "updated": "2026-12-13T19:38:59.645Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
