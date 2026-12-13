@@ -510,12 +510,12 @@
    "outlet": "Iowa Investigates",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Reserve judgment on jhubbard83, probe staff and practice habits, remind readers the No. 18 ranking is unearned, and track who gets frustrated.",
     "2026 Wk 1: First column on jhubbard83. Elite line, 76 OVR QB, empty recruiting class, brutal schedule. Predicted 6-6. Watch QB room friction and whether staff talk about recruiting.",
     "2026 Wk 2: Iowa's ranking is a mirage. Track QB room friction, staff talk about recruiting, and whether the walk-throughs keep shrinking. Predicted 6-6 still stands.",
     "2026 Wk 4: Iowa: respect the coach's accountability but keep probing the staff and QB room; ranking still unearned; walk-throughs shrinking.",
     "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous.",
-    "2026 Wk 5: Respect jhubbard83's accountability and keep him in my corner, but the zone call exposed staff friction; 6-6 is generous now."
+    "2026 Wk 5: Respect jhubbard83's accountability and keep him in my corner, but the zone call exposed staff friction; 6-6 is generous now.",
+    "2026 Wk 6: Respect jhubbard83's accountability, but the staff friction over the zone call is real; 6-6 is dead, so stop pretending."
    ]
   },
   "tim21wright@832438408": {
@@ -794,7 +794,8 @@
   "beat:g:831914151:832438361",
   "beat:rec:832438274:2881",
   "beat:g:831914169:832438408",
-  "beat:g:831914169:832438398"
+  "beat:g:831914169:832438398",
+  "beat:g:831914181:832438320"
  ],
  "current": {
   "832438274": {
@@ -1025,7 +1026,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-13T06:43:48.389Z",
+ "updated": "2026-12-13T06:53:42.287Z",
  "start": {
   "season": 2026,
   "week": 1
