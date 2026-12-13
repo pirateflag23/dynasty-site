@@ -7,6 +7,7 @@
 - Both coaches are required to stream via Twitch/YouTube.
 - Advance Schedule: Every 72 hours
   (Can advance early via league vote)
+- TD Sportsbook is now live on the website
 
 ## 2. KICKOFFS
 - Onside kicks are allowed while trailing in the 4th quarter.
