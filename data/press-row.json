@@ -228,12 +228,12 @@
   "832438357": {
    "channel": "1578166199269724220",
    "channel_name": "sloane-whitaker-nd",
-   "coach_id": "1120379968300527786",
+   "coach_id": "1041025324483354684",
    "vacant": false,
    "team": "Notre Dame",
    "team_key": 832438357,
    "gt": "Carson62070",
-   "coach": "Carson62070",
+   "coach": "XLS",
    "writer": "Sloane Whitaker",
    "writer_id": "whitaker",
    "outlet": "The Notre Dame Post",
@@ -2598,12 +2598,39 @@
    "at": "2026-12-13T19:38:59.645Z",
    "msg": "1581757348324839607",
    "text": "Six giveaways and a 44-14 final against A&M, Coach. Was that screen pass pick six the moment the game slipped away, or had you felt it coming before that?"
+  },
+  {
+   "key": "recap:832438310:831914031",
+   "kind": "recap",
+   "team": 832438310,
+   "period": 2881,
+   "at": "2026-12-14T01:38:42.089Z",
+   "msg": "1581847872024871013",
+   "text": "Five turnovers, and Notre Dame sat on the ball for nearly four extra minutes, Coach. I expect better from grown men. Where did it break down, the ball security or the run defense getting pushed around?"
+  },
+  {
+   "key": "preview:832438310:831914051",
+   "kind": "preview",
+   "team": 832438310,
+   "period": 2881,
+   "at": "2026-12-14T01:38:46.490Z",
+   "msg": "1581847889863377074",
+   "text": "I'm hearing CHOP thinks his guy at Louisville is great in coverage but isn't afraid to mix it up in the trenches. Sounds like a warning to me. So how do the Desir twins keep him from getting comfortable on the way to our QB?"
+  },
+  {
+   "key": "intro:832438357:whitaker:1041025324483354684",
+   "kind": "intro",
+   "team": 832438357,
+   "period": 2881,
+   "at": "2026-12-14T01:38:50.542Z",
+   "msg": "1581847907051503700",
+   "text": "Sloane Whitaker, Notre Dame Post. I'm your beat writer. I write a column after every game and every recruiting or coaching move, and the link goes under this. It's just you and me in this channel. A 31-13 win in Tallahassee is a solid road result, even if the bluebloods won't call it a statement yet. What did you see from your defense that made the difference?\n\n📰 **My columns on Notre Dame:** https://thedynastycfb.com/#team/832438357 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-13T23:27:34.875Z",
+ "updated": "2026-12-14T01:38:50.542Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -2774,8 +2801,8 @@
   "1578166199269724220": {
    "team_key": 832438357,
    "team": "Notre Dame",
-   "coach_id": "1120379968300527786",
-   "coach": "Carson62070",
+   "coach_id": "1041025324483354684",
+   "coach": "XLS",
    "writer": "Sloane Whitaker",
    "writer_id": "whitaker",
    "outlet": "The Notre Dame Post",
