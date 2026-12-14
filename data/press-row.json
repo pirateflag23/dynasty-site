@@ -2625,12 +2625,30 @@
    "at": "2026-12-14T01:38:50.542Z",
    "msg": "1581847907051503700",
    "text": "Sloane Whitaker, Notre Dame Post. I'm your beat writer. I write a column after every game and every recruiting or coaching move, and the link goes under this. It's just you and me in this channel. A 31-13 win in Tallahassee is a solid road result, even if the bluebloods won't call it a statement yet. What did you see from your defense that made the difference?\n\n📰 **My columns on Notre Dame:** https://thedynastycfb.com/#team/832438357 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438288:831914574",
+   "kind": "recap",
+   "team": 832438288,
+   "period": 2881,
+   "at": "2026-12-14T18:18:56.341Z",
+   "msg": "1582099589761204227",
+   "text": "Robbie, a 14-20 loss to No. 4 Ole Miss is a learning moment, not a loss! What was the play that decided it?"
+  },
+  {
+   "key": "recap:832438363:831914574",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 2881,
+   "at": "2026-12-14T18:19:00.769Z",
+   "msg": "1582099608207884369",
+   "text": "Twenty to fourteen in Provo, and I'm still picking cold grass out of my notebook. Which fourth-quarter stop did you trust most, the one that kept BYU out of the end zone? The home crowd went dead quiet after it."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-14T17:03:22.300Z",
+ "updated": "2026-12-14T18:19:06.462Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
