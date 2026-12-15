@@ -289,7 +289,9 @@
   "potw:2026:5:Big 12": "2026-12-15",
   "potw:2026:5:Big Ten": "2026-12-15",
   "potw:2026:5:SEC": "2026-12-15",
-  "recruit:3270": "2026-12-15"
+  "recruit:3270": "2026-12-15",
+  "carousel:AntDawgtheGamer:join:832438332:3270": "2026-12-15",
+  "carousel:xCH0Px:leave:832438332:3270": "2026-12-15"
  },
  "chats": {
   "831914035": {
@@ -4828,6 +4830,10 @@
   "carson62070": {
    "gt": "Carson62070",
    "name": "XLS"
+  },
+  "antdawgthegamer": {
+   "gt": "AntDawgtheGamer",
+   "name": "ANTDAWG"
   }
  },
  "power": {

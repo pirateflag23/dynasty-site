@@ -152,18 +152,19 @@
   },
   "832438332": {
    "channel": "1578166220367204444",
-   "channel_name": "jasmine-reyes-holt-lou",
+   "channel_name": "vince-albanese-lou",
    "coach_id": "496374478759002112",
    "vacant": false,
    "team": "Louisville",
    "team_key": 832438332,
-   "gt": "xCH0Px",
+   "gt": "AntDawgtheGamer",
    "coach": "ANTDAWG",
-   "writer": "Jasmine Reyes-Holt",
-   "writer_id": "reyesholt",
-   "outlet": "Louisville Times-Herald",
+   "writer": "Vince Albanese",
+   "writer_id": "albanese",
+   "outlet": "Cardinals Talk",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Louisville",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Jasmine Reyes-Holt"
   },
   "832438333": {
    "channel": "1578166219528470602",
@@ -2648,7 +2649,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-15T03:39:04.144Z",
+ "updated": "2026-12-15T08:22:18.617Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -2766,11 +2767,11 @@
    "team": "Louisville",
    "coach_id": "496374478759002112",
    "coach": "ANTDAWG",
-   "writer": "Jasmine Reyes-Holt",
-   "writer_id": "reyesholt",
-   "outlet": "Louisville Times-Herald",
+   "writer": "Vince Albanese",
+   "writer_id": "albanese",
+   "outlet": "Cardinals Talk",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Louisville",
-   "style": "Fiery accountability columnist. Demands answers from the head coach, tracks promises vs results, raises hot-seat talk early. Respects wins but never lets the coach off the hook."
+   "style": "Bitter lifelong fan turned writer. Holds grudges against old coaches, rival schools and former players. Emotional, cranky, sarcastic, but bleeds for this team."
   },
   "1578166219528470602": {
    "team_key": 832438333,
