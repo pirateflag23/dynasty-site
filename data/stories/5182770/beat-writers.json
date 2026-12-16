@@ -24,12 +24,12 @@
    "outlet": "SMU Tailgate Times",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column on GLIZZYSAURUS. Predicted 8-4. Lot mood is hopeful but nervous about the brutal schedule. Track whether he wins a big home game.",
     "2026 Wk 2: GLIZZYSAURUS blew a home lead in Week 2; fans are nervous but hopeful, and the big-home-win test is still open. Watch the fourth quarter.",
     "2026 Wk 3: Hopeful but impatient; Week 2 and Week 3 both slipped late. Keep testing him on the big home win and the fourth quarter.",
     "2026 Wk 4: Hopeful turned impatient. 0-3 with a shutout, Jennings under fire, fourth quarter failing again. Big-home-win and late-game tests still unpassed.",
     "2026 Wk 5: Hopeful turned impatient; four straight losses, late-game failures and turnovers. Still waiting on a big win and a fourth quarter he can close.",
-    "2026 Wk 7: Hopeful-but-impatient lot; this 48-point win broke a four-game skid, but the fourth quarter (LT's 15) is still unpassed. Keep testing the late game."
+    "2026 Wk 7: Hopeful-but-impatient lot; this 48-point win broke a four-game skid, but the fourth quarter (LT's 15) is still unpassed. Keep testing the late game.",
+    "2026 Wk 7: Coach passed the Week 7 fourth-quarter test; fans still hopeful but guarded. Big home win still unproven, third-down offense a real worry."
    ]
   },
   "bbbglaspie@832438363": {
@@ -110,12 +110,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: DCANE recruits for proximity and gets lucky with ranked wins; I keep 9-3 and November test. Culture doubts on Donnell are my running concern.",
     "2026 Wk 5: DCANE wins ugly and lucky; defense leaks yards. Keep 9-3 and November test. Johnson ghosts remain the yardstick.",
     "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it.",
     "2026 Wk 5: DCANE's offense is real but the defense and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick.",
-    "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick."
+    "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
+    "2026 Wk 7: DCANE recruits proximity and wins classes without elite talent; keep 9-3 and November test, Johnson ghosts as yardstick."
    ]
   },
   "dealer4014@832438293": {
@@ -282,12 +282,12 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: KDOT: respects the D, offense folds vs elite teams, still won't go for it on 4th. Lost 14-21 to FSU; 9-3 preseason call wobbling.",
     "2026 Wk 4: KDOT: respects his D, offense folds vs good teams, won't go for it on 4th. Preseason 9-3 call is dead; keep pushing fourth-down aggression.",
     "2026 Wk 5: KDOT's recruiting gets graded on paper ranks; his 0-3 start and reluctance on 4th down are the real story. Stay skeptical of hype, not of the kids.",
     "2026 Wk 5: KDOT's D earns respect, but his offense keeps folding and he's still stingy on 4th down. Push for aggression; watch the turnover count.",
     "2026 Wk 6: KDOT: D earns respect, offense folds, still stingy on 4th. Grade recruits on fit and depth chart, not paper ranks. Lawrence the one to watch.",
-    "2026 Wk 6: KDOT's defense earns respect but the offense folds and he stays stingy on fourth; keep pushing aggression and turnover counts."
+    "2026 Wk 6: KDOT's defense earns respect but the offense folds and he stays stingy on fourth; keep pushing aggression and turnover counts.",
+    "2026 Wk 7: KDOT: elite recruiting, stingy on 4th, offense folds. Grade classes on fit and depth; pushing for aggression on 4th and watching turnovers."
    ]
   },
   "lazydayz44@832438357": {
@@ -864,7 +864,10 @@
   "beat:g:831914174:832438319",
   "beat:g:831914035:832438293",
   "beat:g:831914148:832438385",
-  "beat:g:831914161:832438360"
+  "beat:g:831914161:832438360",
+  "beat:g:831914035:832438375",
+  "beat:rec:832438274:3270",
+  "beat:rec:832438337:3270"
  ],
  "current": {
   "832438274": {
@@ -1095,7 +1098,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-16T14:58:04.748Z",
+ "updated": "2026-12-16T22:31:24.564Z",
  "start": {
   "season": 2026,
   "week": 1
