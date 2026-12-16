@@ -163,8 +163,7 @@
    "writer_id": "albanese",
    "outlet": "Cardinals Talk",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Louisville",
-   "seeded": true,
-   "took_over_from": "Jasmine Reyes-Holt"
+   "seeded": true
   },
   "832438333": {
    "channel": "1578166219528470602",
@@ -2784,7 +2783,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-16T00:44:25.937Z",
+ "updated": "2026-12-16T03:51:30.393Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

@@ -141,12 +141,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: Bullish on VIC's defense-first Michigan; Week 2 road win at No. 19 BYU reinforces it. Keep pivoting to bold calls. Watch whether the offense gets going.",
     "2026 Wk 4: VIC's offense is the real story now; keep pivoting bold, and keep pressing him on the receiver rotation and sloppy penalties.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan is a 3-1 defense-first team with an improving offense; keep pressing receivers and penalties, but credit the recruiting wins and pivot to Big Ten title hype.",
-    "2026 Wk 6: VIC's Michigan is a recruiting machine; keep crediting the pull, keep pressing receivers and penalties, and keep pivoting to Big Ten title hype."
+    "2026 Wk 6: VIC's Michigan is a recruiting machine; keep crediting the pull, keep pressing receivers and penalties, and keep pivoting to Big Ten title hype.",
+    "2026 Wk 7: VIC is a good-terms coach who gives straight answers; I backed him by 10 and got humbled. Keep pressing receivers and penalties, pivot to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -157,12 +157,12 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: PENGUIN: praised the 30-25 road win, hammered three Sperry picks, Daniels bench question growing; 7-5 prediction still stands.",
     "2026 Wk 3: PENGUIN: tough-love target who earns praise on road wins; watch whether Wynn's reps translate and whether the defense stops giving up easy points.",
     "2026 Wk 4: PENGUIN talks big and I'm a soft touch on him, but he needs to back up the fire with clean football. Watch ball security and penalties.",
     "2026 Wk 6: Mae soft on PENGUIN (2-1, fire but needs clean football); skeptical of Glennon's film and effort; watch whether he shows up in practice.",
     "2026 Wk 6: PENGUIN talks fire but Sperry's turnovers keep betraying the plan; I still soften on him, but hold him to ball security and the run defense next week.",
-    "2026 Wk 7: Mae backs PENGUIN and loves home-state recruits but doubts depth and scheme fit; she'll keep pressing on run defense and playing time."
+    "2026 Wk 7: Mae backs PENGUIN and loves home-state recruits but doubts depth and scheme fit; she'll keep pressing on run defense and playing time.",
+    "2026 Wk 7: PENGUIN's fire is earning my praise when the football is clean; I'm sold on Daniels but still want run defense and third-down answers."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -313,12 +313,12 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: CJG's staff recruits well in a fight; keep crediting the coach and blaming the Notre Dame blowout on players first.",
     "2026 Wk 5: CJG is the sharpest mind on staff; blame players first, quote his prep lines, and keep the 9-3 prediction alive.",
     "2026 Wk 6: CJG loyalist; blame players and young guys first, credit his adjustments; keep 9-3 prediction; Notre Dame is the next test.",
     "2026 Wk 6: Protect CJG and the staff on recruiting; blame the kids' film before the coach. Keep 9-3 prediction alive; Notre Dame is the next test.",
     "2026 Wk 6: CJG loyalist; credit players and luck first, quote him and the league praise; keep 9-3 alive; Notre Dame is the next test.",
-    "2026 Wk 7: CJG's recruiting is elite; I defend the staff but will question QB depth on record. Keep 9-3 alive; Michigan is the test."
+    "2026 Wk 7: CJG's recruiting is elite; I defend the staff but will question QB depth on record. Keep 9-3 alive; Michigan is the test.",
+    "2026 Wk 7: CJG is the sharpest mind on staff; credit the defense and luck first, quote his prep lines, and keep the 9-3 prediction alive."
    ]
   },
   "mikemaze86@832438344": {
@@ -597,7 +597,8 @@
    "outlet": "Cardinals Talk",
    "since": "2026 Wk 7",
    "notes": [
-    "2026 Wk 7: First look at AntDawg: skeptical welcome, 2-3 start, leaning on the PENGUIN dump-it-off quote; judge him on whether the offense stops playing scared."
+    "2026 Wk 7: First look at AntDawg: skeptical welcome, 2-3 start, leaning on the PENGUIN dump-it-off quote; judge him on whether the offense stops playing scared.",
+    "2026 Wk 7: Skeptical of ANTDAWG's offense; class is decent but fit doubts are real. Watch whether the Cardinals ever throw vertical, since a dump-off scheme wastes speed recruits."
    ]
   }
  },
@@ -853,7 +854,11 @@
   "beat:g:831914450:832438383",
   "beat:g:831914161:832438384",
   "beat:rec:832438363:3270",
-  "beat:rec:832438387:3270"
+  "beat:rec:832438387:3270",
+  "beat:g:831914051:832438310",
+  "beat:g:831914187:832438398",
+  "beat:g:831914187:832438339",
+  "beat:rec:832438332:3270"
  ],
  "current": {
   "832438274": {
@@ -1084,7 +1089,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-16T00:41:54.902Z",
+ "updated": "2026-12-16T03:50:06.015Z",
  "start": {
   "season": 2026,
   "week": 1
