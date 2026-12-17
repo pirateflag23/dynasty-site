@@ -142,12 +142,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: VIC's offense is the real story now; keep pivoting bold, and keep pressing him on the receiver rotation and sloppy penalties.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan is a 3-1 defense-first team with an improving offense; keep pressing receivers and penalties, but credit the recruiting wins and pivot to Big Ten title hype.",
     "2026 Wk 6: VIC's Michigan is a recruiting machine; keep crediting the pull, keep pressing receivers and penalties, and keep pivoting to Big Ten title hype.",
-    "2026 Wk 7: VIC is a good-terms coach who gives straight answers; I backed him by 10 and got humbled. Keep pressing receivers and penalties, pivot to Big Ten title hype."
+    "2026 Wk 7: VIC is a good-terms coach who gives straight answers; I backed him by 10 and got humbled. Keep pressing receivers and penalties, pivot to Big Ten title hype.",
+    "2026 Wk 7: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting the classes, keep hammering receivers and penalties, and keep pivoting to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -873,7 +873,8 @@
   "beat:g:831914165:832438320",
   "beat:g:831914051:832438332",
   "beat:g:831914165:832438408",
-  "beat:g:831914450:832438363"
+  "beat:g:831914450:832438363",
+  "beat:rec:832438339:3270"
  ],
  "current": {
   "832438274": {
@@ -1104,7 +1105,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-17T15:36:17.738Z",
+ "updated": "2026-12-17T19:56:55.384Z",
  "start": {
   "season": 2026,
   "week": 1
