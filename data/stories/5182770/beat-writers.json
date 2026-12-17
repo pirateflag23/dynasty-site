@@ -535,12 +535,12 @@
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 3: VICKTIM7 has energy and swagger but no finish yet; 9-3 prediction is busted, watch weeks 6-8 gauntlet and recruiting.",
     "2026 Wk 5: VICKTIM7's energy is real but the finish isn't; 9-3 is busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's about many plays not one.",
     "2026 Wk 5: Energy is real, finishing isn't; 9-3 busted. Watch weeks 6-8 road gauntlet and recruiting. He owns mistakes, says it's many plays, not one.",
     "2026 Wk 6: VICKTIM7 is energetic but his class and finish are still unproven; press Jones fit, and watch whether the staff wins the plays that decide close games.",
     "2026 Wk 6: VICKTIM7 is all energy, no finish; 2-3 and 0-1 in conference. Press the Jones fit and whether he owns big-game losses.",
-    "2026 Wk 7: Recruiting is where VICKTIM7's energy converts; still no finish, 2-3 and 0-1 in conference. Watch whether playing-time promises hold up."
+    "2026 Wk 7: Recruiting is where VICKTIM7's energy converts; still no finish, 2-3 and 0-1 in conference. Watch whether playing-time promises hold up.",
+    "2026 Wk 7: VICKTIM7 finally closed a game; watch if the road finish repeats. Still press the turnover habit and recruiting promises before calling it a real turnaround."
    ]
   },
   "iimgrii@832438394": {
@@ -599,7 +599,8 @@
    "since": "2026 Wk 7",
    "notes": [
     "2026 Wk 7: First look at AntDawg: skeptical welcome, 2-3 start, leaning on the PENGUIN dump-it-off quote; judge him on whether the offense stops playing scared.",
-    "2026 Wk 7: Skeptical of ANTDAWG's offense; class is decent but fit doubts are real. Watch whether the Cardinals ever throw vertical, since a dump-off scheme wastes speed recruits."
+    "2026 Wk 7: Skeptical of ANTDAWG's offense; class is decent but fit doubts are real. Watch whether the Cardinals ever throw vertical, since a dump-off scheme wastes speed recruits.",
+    "2026 Wk 7: Offense still plays scared; judge ANTDAWG on whether vertical throws appear. Four picks in a loss makes the QB and scheme both suspects."
    ]
   }
  },
@@ -869,7 +870,9 @@
   "beat:rec:832438274:3270",
   "beat:rec:832438337:3270",
   "beat:rec:832438359:3270",
-  "beat:g:831914165:832438320"
+  "beat:g:831914165:832438320",
+  "beat:g:831914051:832438332",
+  "beat:g:831914165:832438408"
  ],
  "current": {
   "832438274": {
@@ -1100,7 +1103,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-17T05:00:39.711Z",
+ "updated": "2026-12-17T08:56:00.195Z",
  "start": {
   "season": 2026,
   "week": 1
