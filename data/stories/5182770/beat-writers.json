@@ -519,12 +519,12 @@
    "outlet": "Iowa Investigates",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: Iowa's ranking is a mirage. Track QB room friction, staff talk about recruiting, and whether the walk-throughs keep shrinking. Predicted 6-6 still stands.",
     "2026 Wk 4: Iowa: respect the coach's accountability but keep probing the staff and QB room; ranking still unearned; walk-throughs shrinking.",
     "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous.",
     "2026 Wk 5: Respect jhubbard83's accountability and keep him in my corner, but the zone call exposed staff friction; 6-6 is generous now.",
     "2026 Wk 6: Respect jhubbard83's accountability, but the staff friction over the zone call is real; 6-6 is dead, so stop pretending.",
-    "2026 Wk 7: Iowa recruiting is real, but the staff friction over the defense is the story; playing-time promises will matter if the LB room stays this exposed."
+    "2026 Wk 7: Iowa recruiting is real, but the staff friction over the defense is the story; playing-time promises will matter if the LB room stays this exposed.",
+    "2026 Wk 7: jhubbard83 is accountable and warm to me, but the defensive staff friction and LB room are the real story; keep probing the zone call decisions."
    ]
   },
   "tim21wright@832438408": {
@@ -868,7 +868,8 @@
   "beat:g:831914035:832438375",
   "beat:rec:832438274:3270",
   "beat:rec:832438337:3270",
-  "beat:rec:832438359:3270"
+  "beat:rec:832438359:3270",
+  "beat:g:831914165:832438320"
  ],
  "current": {
   "832438274": {
@@ -1099,7 +1100,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-17T02:45:29.765Z",
+ "updated": "2026-12-17T05:00:39.711Z",
  "start": {
   "season": 2026,
   "week": 1
