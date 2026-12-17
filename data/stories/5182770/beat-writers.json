@@ -439,12 +439,12 @@
    "outlet": "BuckNut",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: TUDDY wins with offense, but the 96 defense leaked 21 to Duke; keep demanding sacks, takeaways and red-zone stops before believing.",
     "2026 Wk 3: TUDDY is my favorite coach to cover, so I defend him, but I keep grading the Buckeyes on sacks, takeaways, and red-zone stops. Still waiting for Week 8-14.",
     "2026 Wk 4: TUDDY is my favorite coach, but I'm grading the defense hard: 37 allowed to 0-3 Tennessee means the Week 8-14 gauntlet is still the real test.",
     "2026 Wk 5: TUDDY's D finally held a team to 7 (UCLA); warmer coverage, but still need sacks/takeaways/red-zone stops on tape. Gauntlet Wk 8-14 is the real test.",
     "2026 Wk 6: TUDDY recruits well and I'll credit it, but I'm grading the defense on tape; Gant is the first real defensive piece I've cheered for.",
-    "2026 Wk 6: TUDDY's D finally forcing takeaways; still no sacks on tape. Give credit, keep grading, Gauntlet Wk 8-14 decides it. Cincere Johnson is the first defender I'm backing."
+    "2026 Wk 6: TUDDY's D finally forcing takeaways; still no sacks on tape. Give credit, keep grading, Gauntlet Wk 8-14 decides it. Cincere Johnson is the first defender I'm backing.",
+    "2026 Wk 7: TUDDY's class is skill-heavy; keep grading the defense, credit Haddad and Cincere Johnson, and ask for sacks on signing day."
    ]
   },
   "unchtime@832438333": {
@@ -867,7 +867,8 @@
   "beat:g:831914161:832438360",
   "beat:g:831914035:832438375",
   "beat:rec:832438274:3270",
-  "beat:rec:832438337:3270"
+  "beat:rec:832438337:3270",
+  "beat:rec:832438359:3270"
  ],
  "current": {
   "832438274": {
@@ -1098,7 +1099,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-16T22:31:24.564Z",
+ "updated": "2026-12-17T02:45:29.765Z",
  "start": {
   "season": 2026,
   "week": 1
