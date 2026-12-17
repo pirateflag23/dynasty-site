@@ -40,12 +40,12 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: Skeptical of BIGBRIAN's defense after Clemson tackling collapse. Still holding 9-win pick; November at Georgia and Alabama decides if he's real.",
     "2026 Wk 3: BIGBRIAN is a decent coach who talks in generalities. Defense won it, but the front seven still hasn't proven itself. November road games decide everything.",
     "2026 Wk 4: BIGBRIAN is a good guy who wins with takeaways. Front seven still unproven; he dodges naming players. November decides him.",
     "2026 Wk 5: BIGBRIAN is a good coach who wins on the ground and defense; quarterback turnovers and vague depth talk bother me. November still decides him.",
     "2026 Wk 6: BIGBRIAN's program runs on the ground and defense; recruiting wins are real but I want proof the big men play. Skeptical of hype, fond of him.",
-    "2026 Wk 7: Hank is fond of BIGBRIAN but wants proof from the front seven and big men; wins are real, recruiting hype gets squinted at."
+    "2026 Wk 7: Hank is fond of BIGBRIAN but wants proof from the front seven and big men; wins are real, recruiting hype gets squinted at.",
+    "2026 Wk 7: BIGBRIAN wins on the ground and with takeaways; still wants names from the front seven. Respect him, squint at recruiting hype, and remember he hates naming defenders."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -872,7 +872,8 @@
   "beat:rec:832438359:3270",
   "beat:g:831914165:832438320",
   "beat:g:831914051:832438332",
-  "beat:g:831914165:832438408"
+  "beat:g:831914165:832438408",
+  "beat:g:831914450:832438363"
  ],
  "current": {
   "832438274": {
@@ -1103,7 +1104,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-17T08:56:00.195Z",
+ "updated": "2026-12-17T15:36:17.738Z",
  "start": {
   "season": 2026,
   "week": 1

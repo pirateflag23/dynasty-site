@@ -3003,12 +3003,48 @@
    "at": "2026-12-16T15:00:21.432Z",
    "msg": "1582774391060570113",
    "text": "Heard Hawkeyes - jhubbard83 is telling people your in-game adjustments are the only reason you're 5-1, and he doesn't know yet how you'll handle his tape. What's your answer to that before Iowa?"
+  },
+  {
+   "key": "recap:832438320:831914165",
+   "kind": "recap",
+   "team": 832438320,
+   "period": 3270,
+   "at": "2026-12-17T15:36:54.767Z",
+   "msg": "1583145978335338507",
+   "text": "Forty-five points and a 218-yard back. I've heard the staff room saw that defense differently than you did. Was the decision to gamble on D yours alone, or did someone in the building push back?"
+  },
+  {
+   "key": "preview:832438320:831914180",
+   "kind": "preview",
+   "team": 832438320,
+   "period": 3270,
+   "at": "2026-12-17T15:36:59.159Z",
+   "msg": "1583145996769165333",
+   "text": "Word around the league is USC already sees this as a bounce-back spot for them against you. What's your response, coach?"
+  },
+  {
+   "key": "recap:832438408:831914165",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 3270,
+   "at": "2026-12-17T15:37:02.264Z",
+   "msg": "1583146009838489811",
+   "text": "Took a few tries to get you on the record, but a 45-21 road win at Iowa is worth talking about. What was the moment you knew it was over, J.Washington's 218 or a stop on defense?"
+  },
+  {
+   "key": "preview:832438408:831914578",
+   "kind": "preview",
+   "team": 832438408,
+   "period": 3270,
+   "at": "2026-12-17T15:37:06.358Z",
+   "msg": "1583146026838007963",
+   "text": "Word around the league is this SMU game comes down to Byrum Brown. Fair read in your building?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-17T08:56:18.164Z",
+ "updated": "2026-12-17T15:37:06.358Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
