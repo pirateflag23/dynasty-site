@@ -3039,12 +3039,102 @@
    "at": "2026-12-17T15:37:06.358Z",
    "msg": "1583146026838007963",
    "text": "Word around the league is this SMU game comes down to Byrum Brown. Fair read in your building?"
+  },
+  {
+   "key": "recap:832438274:831914427",
+   "kind": "recap",
+   "team": 832438274,
+   "period": 3547,
+   "at": "2026-12-18T15:29:58.492Z",
+   "msg": "1583506617687736563",
+   "text": "Tough day in Athens, 31-7 final, and the offense stalled where it counted again. Which call from that game would you take back if you could?"
+  },
+  {
+   "key": "recap:832438299:831914048",
+   "kind": "recap",
+   "team": 832438299,
+   "period": 3547,
+   "at": "2026-12-18T15:30:01.507Z",
+   "msg": "1583506632342769858",
+   "text": "Congrats on the 48-29 win over Louisville, Eddie. Zero turnovers is the headline, but I still had questions on third downs and the fourth quarter. Was that you easing off with the lead, or something you're working on before Week 9?"
+  },
+  {
+   "key": "recap:832438308:831914432",
+   "kind": "recap",
+   "team": 832438308,
+   "period": 3547,
+   "at": "2026-12-18T15:30:05.553Z",
+   "msg": "1583506648922587156",
+   "text": "Hell of a game against PIRATE and South Carolina. 27-34 is a tough one to swallow. What was the moment that decided it for you, the fourth-quarter drive or a call you'd want back? I'll wait on the other two questions, but this one's bigger."
+  },
+  {
+   "key": "recap:832438312:831914427",
+   "kind": "recap",
+   "team": 832438312,
+   "period": 3547,
+   "at": "2026-12-18T15:30:08.914Z",
+   "msg": "1583506663854309558",
+   "text": "That 31-7 win over Alabama was something special, Coach. What did you tell the guys before the third quarter that sparked those 14 points? I'd love to get that straight from you."
+  },
+  {
+   "key": "recap:832438332:831914048",
+   "kind": "recap",
+   "team": 832438332,
+   "period": 3547,
+   "at": "2026-12-18T15:30:12.541Z",
+   "msg": "1583506678845018155",
+   "text": "Nine questions and you've answered zero, so I'm guessing the Duke loss is a sore subject. 29-48 on the road, though. Give me the one play that broke it open. Just one."
+  },
+  {
+   "key": "recap:832438333:831914577",
+   "kind": "recap",
+   "team": 832438333,
+   "period": 3547,
+   "at": "2026-12-18T15:30:15.919Z",
+   "msg": "1583506693315100683",
+   "text": "Guarantee cashed, and then some. Lovely to see the offense hold the ball 35 minutes instead of just talking about it. Was that ground game the plan all week, or did Texas Tech just hand it to you?"
+  },
+  {
+   "key": "recap:832438364:831914183",
+   "kind": "recap",
+   "team": 832438364,
+   "period": 3547,
+   "at": "2026-12-18T15:30:19.785Z",
+   "msg": "1583506709534605453",
+   "text": "Three unanswered texts and you're still giving me a 37-29 road win at 1-5 UCLA to talk about? Fine, I'll take it. What decided it for you, the defense getting stops or the offense hanging on when it mattered?"
+  },
+  {
+   "key": "recap:832438377:831914432",
+   "kind": "recap",
+   "team": 832438377,
+   "period": 3547,
+   "at": "2026-12-18T15:30:25.054Z",
+   "msg": "1583506730711785564",
+   "text": "Coach, the boys at the diner want to know: what was the moment in Gainesville you knew you'd hold on? Baugh's 159 yards has this columnist sweating a little."
+  },
+  {
+   "key": "recap:832438387:831914577",
+   "kind": "recap",
+   "team": 832438387,
+   "period": 3547,
+   "at": "2026-12-18T15:30:30.010Z",
+   "msg": "1583506752236691467",
+   "text": "Four of 11 on third down and outgained by 102 against 1-4 LSU, Coach. What was the play that really decided this one? And three texts unanswered, I'm starting to take it personally."
+  },
+  {
+   "key": "recap:832438394:831914183",
+   "kind": "recap",
+   "team": 832438394,
+   "period": 3547,
+   "at": "2026-12-18T15:30:34.548Z",
+   "msg": "1583506771324964928",
+   "text": "Three of my questions went unanswered, so one more shot: what was the moment that decided the 29-37 loss to Oregon?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-18T08:49:48.006Z",
+ "updated": "2026-12-18T15:30:34.548Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
