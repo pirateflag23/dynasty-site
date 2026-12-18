@@ -8,12 +8,12 @@
    "outlet": "The Penn State Playbill",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 1: First column. Treat ANDY as a young prince facing a gauntlet. Predicted 9-3, losses at A&M, Notre Dame and Miami. Keep milking PSUSNOOP 'betrayal' bit.",
     "2026 Wk 2: Class is No. 1 with one commit (Flanagan, DT). Mock the class-of-one mirage, demand five-stars, keep PSUSNOOP-as-Brutus bit alive. Preseason pick still 9-3.",
     "2026 Wk 2: ANDY as young prince on a gauntlet; 9-3 preseason prophecy still stands but is nervous. Keep the PSUSNOOP Brutus bit alive.",
     "2026 Wk 4: ANDY is a likable young prince; I go easy on him but keep pressing Rocco's picks and the jitters line. Keep Brutus/PSUSNOOP bit going.",
     "2026 Wk 5: ANDY is a likable young prince, but Becht's ball security is his fatal flaw; keep pressing picks and the jitters line while staying warm.",
-    "2026 Wk 5: Andy is a warm, likable prince whose ball security (Becht) is his fatal flaw. Keep pressing the picks and the 'control what you can control' creed; Brutus/PSUSNOOP still stalks him."
+    "2026 Wk 5: Andy is a warm, likable prince whose ball security (Becht) is his fatal flaw. Keep pressing the picks and the 'control what you can control' creed; Brutus/PSUSNOOP still stalks him.",
+    "2026 Wk 8: ANDY is a warm, likable prince; Becht's zero-turnover day eased the fatal-flaw talk. Keep Brutus/PSUSNOOP and the 9-3 jitters alive."
    ]
   },
   "aldotimko@832438375": {
@@ -333,12 +333,12 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: Players are the story, staff gets grilled. Clock management and the defensive gameplan are the recurring problems. Keep 7-5, watch November and Battle Line.",
     "2026 Wk 5: MAZEWORLD is my tight source and I defend him, but staff plans and fourth-quarter management still get grilled. Players get praise. Keep 7-5 and watch November and Battle Line.",
     "2026 Wk 6: Warm to recruits and players, skeptical of staff hype. Class talk stays thin until more commits land. Keep 7-5 and watch November and Battle Line.",
     "2026 Wk 6: MAZEWORLD gets a warmer read; he owns calls and I'll give benefit of doubt, but defense and turnovers still get grilled. Players are the story. Keep watching the edge and Battle Line.",
     "2026 Wk 7: MAZEWORLD gets a warmer read on recruiting too; praise the kids, keep class talk modest until more commits arrive, and keep watching the edge and Battle Line.",
-    "2026 Wk 8: Warm to the kids, skeptical of staff hype. Keep class talk modest until more commits land. Watch the edge and Battle Line."
+    "2026 Wk 8: Warm to the kids, skeptical of staff hype. Keep class talk modest until more commits land. Watch the edge and Battle Line.",
+    "2026 Wk 8: MAZEWORLD owns his mistakes and I respect it, but the turnovers and line changes still get grilled. Praise the kids, watch the edge and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -556,12 +556,12 @@
    "outlet": "Bruins QB Club",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 4: MGR has elite raw QB talent but hasn't shown he can develop decision-making; judge him on second-half offense and turnovers, not talent.",
     "2026 Wk 4: MGR's talent is elite but his QB development is unproven; judge second-half offense and turnovers, and credit wins without buying the development story yet.",
     "2026 Wk 5: MGR has elite QB talent but no proof of development; survival-mode offense after the OSU loss. Judge second halves and turnovers, not the Missouri blowout.",
     "2026 Wk 6: MGR's recruiting is a talent-not-fit story; I'd respect the wins more if the staff showed it can use what it signs.",
     "2026 Wk 7: MGR's survival-mode offense is the story; keep judging second halves and turnovers, credit the defense only when it's earned, and press the 'just survive' answer.",
-    "2026 Wk 8: MGR's talent-not-fit story: big-name recruiting wins are celebrated, but judge the staff on second halves, turnovers and whether it develops linemen and QBs."
+    "2026 Wk 8: MGR's talent-not-fit story: big-name recruiting wins are celebrated, but judge the staff on second halves, turnovers and whether it develops linemen and QBs.",
+    "2026 Wk 8: MGR's offense moves the ball but turns it over and stalls on third down; credit second-half rallies, press the 'just survive' answer, and keep judging development on QB decisions."
    ]
   },
   "texanole__@832438360": {
@@ -909,7 +909,10 @@
   "beat:rec:832438398:3547",
   "beat:rec:832438361:3547",
   "beat:rec:832438308:3547",
-  "beat:rec:832438360:3547"
+  "beat:rec:832438360:3547",
+  "beat:g:831914148:832438344",
+  "beat:g:831914183:832438394",
+  "beat:g:831914592:832438366"
  ],
  "current": {
   "832438274": {
@@ -1140,7 +1143,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-18T15:27:19.679Z",
+ "updated": "2026-12-18T19:57:48.784Z",
  "start": {
   "season": 2026,
   "week": 1
