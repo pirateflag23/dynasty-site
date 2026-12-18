@@ -1,0 +1,10 @@
+name: Dispatch token check target (no-op)
+# Started by token-check.yml to prove ODL_DISPATCH_PAT can dispatch workflows. Does nothing.
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dispatch works"

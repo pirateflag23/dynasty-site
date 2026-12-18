@@ -1,0 +1,21 @@
+name: Dispatch token check (read-only)
+# Tests ODL_DISPATCH_PAT the same way odl-dispatch uses it. Prints status codes and the expiry date, never the token.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PAT: ${{ secrets.ODL_DISPATCH_PAT }}
+        run: |
+          if [ -z "$PAT" ]; then echo "ODL_DISPATCH_PAT is empty"; exit 1; fi
+          H=(-H "Authorization: Bearer $PAT" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -H "User-Agent: odl-token-check")
+          echo "== token identity / expiry"
+          curl -s -o /dev/null -D - "${H[@]}" https://api.github.com/repos/pirateflag23/dynasty-site | grep -iE "^HTTP|github-authentication-token-expiration|x-accepted-github-permissions" || true
+          echo "== can it see the sync workflow? (needs Actions: read)"
+          curl -s -o /dev/null -w "%{http_code}\n" "${H[@]}" https://api.github.com/repos/pirateflag23/dynasty-site/actions/workflows/player-stats.yml
+          echo "== can it dispatch? (needs Actions: write) — dispatches token-check itself, harmless"
+          curl -s -w "\n%{http_code}\n" -X POST "${H[@]}" -d '{"ref":"main"}' https://api.github.com/repos/pirateflag23/dynasty-site/actions/workflows/token-check-noop.yml/dispatches | tail -3
