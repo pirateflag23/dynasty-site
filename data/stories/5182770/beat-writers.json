@@ -40,12 +40,12 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: BIGBRIAN is a good guy who wins with takeaways. Front seven still unproven; he dodges naming players. November decides him.",
     "2026 Wk 5: BIGBRIAN is a good coach who wins on the ground and defense; quarterback turnovers and vague depth talk bother me. November still decides him.",
     "2026 Wk 6: BIGBRIAN's program runs on the ground and defense; recruiting wins are real but I want proof the big men play. Skeptical of hype, fond of him.",
     "2026 Wk 7: Hank is fond of BIGBRIAN but wants proof from the front seven and big men; wins are real, recruiting hype gets squinted at.",
     "2026 Wk 7: BIGBRIAN wins on the ground and with takeaways; still wants names from the front seven. Respect him, squint at recruiting hype, and remember he hates naming defenders.",
-    "2026 Wk 7: BIGBRIAN wins with the run game and takeaways; I respect him but still want front-seven names. Hates naming defenders. Squint at hype."
+    "2026 Wk 7: BIGBRIAN wins with the run game and takeaways; I respect him but still want front-seven names. Hates naming defenders. Squint at hype.",
+    "2026 Wk 8: BIGBRIAN: honest, tough, wins on ground and takeaways; turnovers and third downs still his bugaboo. Defend him, but keep asking for front-seven names."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -508,12 +508,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: Eddie's pitch wins recruits, but I want a four-star and one-giveaway games before I buy the class ranking. Keep holding him to his own bar.",
     "2026 Wk 5: Eddie's zero-turnover win is real progress, but he's still 2-of-8 on third downs and quiet late. Keep holding him to his own bar. Warm, but not buying yet.",
     "2026 Wk 6: Eddie's pitch is real and I like him, but I won't buy the No. 4 class until a four-star arrives. Keep holding him to his own bar.",
     "2026 Wk 7: Eddie's pitch wins recruits, but I still want a four-star before buying the class. Hold him to his own standard. Class now No. 6 national, No. 2 ACC.",
     "2026 Wk 8: Eddie's pitch wins: got the first four-star, so I hold the class ranking loosely until these kids show up. Warm terms, still skeptical.",
-    "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and late-game defense are his bar. Warm terms; keep asking for the receipts."
+    "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and late-game defense are his bar. Warm terms; keep asking for the receipts.",
+    "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and third-quarter defense are his bar. Warm terms, still asking for receipts."
    ]
   },
   "jhubbard83@832438320": {
@@ -932,7 +932,9 @@
   "beat:hire:srussi81:832438394:3547",
   "beat:g:831914142:832438385",
   "beat:g:831914180:832438398",
-  "beat:g:831914180:832438320"
+  "beat:g:831914180:832438320",
+  "beat:g:831914607:832438299",
+  "beat:g:831914434:832438363"
  ],
  "current": {
   "832438274": {
@@ -1163,7 +1165,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-19T18:42:21.021Z",
+ "updated": "2026-12-19T21:41:49.566Z",
  "start": {
   "season": 2026,
   "week": 1
