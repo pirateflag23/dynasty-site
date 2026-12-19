@@ -1,3 +1,4 @@
+import { pfetch } from "./proxy.js";
 import { pressIntel } from "./press.js";
 // TD Wire reporters in Discord: Cole Rutledge and Pete Garrison.
 // Runs from the odl-dispatch cron (every 2 minutes). They:
@@ -59,7 +60,7 @@ async function claude(env, system, user) {
 async function leagueContext(env) {
   const cached = await kvJ(env, "rep:ctx");
   if (cached && Date.now() - cached.at < 20 * 60e3) return cached;
-  const get = async (u) => { try { const r = await fetch(`${u}?t=${Date.now()}`); return r.ok ? r.json() : null; } catch { return null; } };
+  const get = async (u) => { try { const r = await pfetch(env, `${u}?t=${Date.now()}`); return r.ok ? r.json() : null; } catch { return null; } };
   const cfg = (await get(`${RAW}/discord.config.json`)) || {};
   const lg = await get("https://dynasty-proxy.jw1388954.workers.dev/v1/league");
   const lid = lg?.league_id ?? lg?.data?.league_id ?? cfg.league_id ?? 4943020;

@@ -15,6 +15,7 @@ import { runReady } from "./ready.js";
 import { runArcade } from "./arcade.js";
 import { runPress, pressQuotes, pressStatus } from "./press.js";
 import { runOffice } from "./office.js";
+import { pfetch } from "./proxy.js";
 
 const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
 const PAGES = "https://pirateflag23.github.io/dynasty-site/data/stories";
@@ -26,14 +27,14 @@ const GAMETIMES_CRON = "15 */2 * * *"; // every 2 hours at :15: game times / "co
 const PR_HOURS = 30;
 const OFFICE_HOUR = 10, OFFICE_GAP = 8; // Coach's Office: first 10am ET at least 8h after an advance (office.open_hour_et / open_min_gap_hours) // matches power_rankings.after_hours in discord.config.json
 
-async function getJson(url, init) {
-  const r = await fetch(url, init);
+async function getJson(url, init, env) {
+  const r = await pfetch(env, url, init);
   if (!r.ok) throw new Error(`${url} -> ${r.status}`);
   return r.json();
 }
 
 async function check(env) {
-  const lg = await getJson(`${PROXY}/league`);
+  const lg = await getJson(`${PROXY}/league`, undefined, env);
   const id = lg.league_id ?? lg.data?.league_id;
   const dv = lg.data_version;
   const period = lg.data?.current_period?.id;

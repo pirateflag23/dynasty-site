@@ -1,3 +1,4 @@
+import { pfetch } from "./proxy.js";
 // Press Row, live side: when a coach writes in his private beat-writer channel, the writer answers him
 // (in persona, through the channel's "Press Row" webhook) and the answer is kept as a quote.
 // Channels, intros and the per-advance questions come from the sync (.github/workflows/scripts/press-row.mjs),
@@ -68,7 +69,7 @@ async function board(env) {
   const c = await kvJ(env, "press:board");
   if (c && Date.now() - c.at < BOARD_TTL) return c;
   try {
-    const get = (p) => fetch(`${PROXY}${p}`).then((r) => (r.ok ? r.json() : null));
+    const get = (p) => pfetch(env, `${PROXY}${p}`).then((r) => (r.ok ? r.json() : null));
     const [lg, sch, st] = await Promise.all([get("/league"), get("/schedule"), get("/standings")]);
     if (!sch?.data) return c;
     const cur = lg?.data?.current_period || {};

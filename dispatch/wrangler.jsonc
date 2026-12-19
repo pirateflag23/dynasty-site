@@ -8,6 +8,7 @@
   "compatibility_date": "2026-11-16",
   "workers_dev": true,
   "keep_vars": true, // don't wipe variables added in the Cloudflare dashboard on deploy
+  "services": [{ "binding": "PROXY_SVC", "service": "dynasty-proxy" }], // call dynasty-proxy directly: Worker->Worker over workers.dev URLs is blocked (404/1042)
   "triggers": { "crons": ["*/2 * * * *", "1-59/2 * * * *", "15 */2 * * *"] } // second cron = #game-streams alerts (dispatch/streams.js), third = game times in matchup chat names (dispatch/gametimes.js)
   // KV "GREETER" (member list for leave logging) is added at deploy time by deploy-dispatch.yml
 }
