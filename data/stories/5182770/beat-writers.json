@@ -144,12 +144,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: VIC's Michigan: defense-first, offense improving, penalties and receiver rotation are the recurring problems. Keep pressing; pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan: defense-first, offense finally rolling; penalties and receiver rotation still the recurring knocks. Keep pressing, pivot to Big Ten title hype.",
     "2026 Wk 5: VIC's Michigan is a 3-1 defense-first team with an improving offense; keep pressing receivers and penalties, but credit the recruiting wins and pivot to Big Ten title hype.",
     "2026 Wk 6: VIC's Michigan is a recruiting machine; keep crediting the pull, keep pressing receivers and penalties, and keep pivoting to Big Ten title hype.",
     "2026 Wk 7: VIC is a good-terms coach who gives straight answers; I backed him by 10 and got humbled. Keep pressing receivers and penalties, pivot to Big Ten title hype.",
-    "2026 Wk 7: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting the classes, keep hammering receivers and penalties, and keep pivoting to Big Ten title hype."
+    "2026 Wk 7: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting the classes, keep hammering receivers and penalties, and keep pivoting to Big Ten title hype.",
+    "2026 Wk 8: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting classes, question scheme fit on top prospects, pivot to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -285,12 +285,12 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: KDOT's recruiting gets graded on paper ranks; his 0-3 start and reluctance on 4th down are the real story. Stay skeptical of hype, not of the kids.",
     "2026 Wk 5: KDOT's D earns respect, but his offense keeps folding and he's still stingy on 4th down. Push for aggression; watch the turnover count.",
     "2026 Wk 6: KDOT: D earns respect, offense folds, still stingy on 4th. Grade recruits on fit and depth chart, not paper ranks. Lawrence the one to watch.",
     "2026 Wk 6: KDOT's defense earns respect but the offense folds and he stays stingy on fourth; keep pushing aggression and turnover counts.",
     "2026 Wk 7: KDOT: elite recruiting, stingy on 4th, offense folds. Grade classes on fit and depth; pushing for aggression on 4th and watching turnovers.",
-    "2026 Wk 8: KDOT: stingy on 4th, offense folds, dodges my questions. Push fourth-down aggression and turnovers. Don't soften after the Georgia loss."
+    "2026 Wk 8: KDOT: stingy on 4th, offense folds, dodges my questions. Push fourth-down aggression and turnovers. Don't soften after the Georgia loss.",
+    "2026 Wk 8: KDOT: elite recruiting, offense still folds, stingy on 4th. Grade the class on playing-time fit and depth. Ask about 4th-down aggression again; he dodges, so keep asking."
    ]
   },
   "lazydayz44@832438357": {
@@ -556,13 +556,14 @@
    "outlet": "Bruins QB Club",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 4: MGR's talent is elite but his QB development is unproven; judge second-half offense and turnovers, and credit wins without buying the development story yet.",
     "2026 Wk 5: MGR has elite QB talent but no proof of development; survival-mode offense after the OSU loss. Judge second halves and turnovers, not the Missouri blowout.",
     "2026 Wk 6: MGR's recruiting is a talent-not-fit story; I'd respect the wins more if the staff showed it can use what it signs.",
     "2026 Wk 7: MGR's survival-mode offense is the story; keep judging second halves and turnovers, credit the defense only when it's earned, and press the 'just survive' answer.",
     "2026 Wk 8: MGR's talent-not-fit story: big-name recruiting wins are celebrated, but judge the staff on second halves, turnovers and whether it develops linemen and QBs.",
-    "2026 Wk 8: MGR's offense moves the ball but turns it over and stalls on third down; credit second-half rallies, press the 'just survive' answer, and keep judging development on QB decisions."
-   ]
+    "2026 Wk 8: MGR's offense moves the ball but turns it over and stalls on third down; credit second-half rallies, press the 'just survive' answer, and keep judging development on QB decisions.",
+    "2026 Wk 8: MGR: elite QB talent, zero proof of development, turnovers and third downs killed him. Send-off was grudging; he never answered the pocket-or-calls question."
+   ],
+   "ended": "2026 Wk 8"
   },
   "texanole__@832438360": {
    "gt": "TEXANOLE__",
@@ -913,7 +914,10 @@
   "beat:g:831914148:832438344",
   "beat:g:831914183:832438394",
   "beat:g:831914592:832438366",
-  "beat:rec:832438377:3547"
+  "beat:rec:832438377:3547",
+  "beat:exit:iimgrii:832438394:3547",
+  "beat:rec:832438274:3547",
+  "beat:rec:832438339:3547"
  ],
  "current": {
   "832438274": {
@@ -1112,13 +1116,6 @@
    "since": "2026 Wk 1",
    "coach": "TEXACOTEA"
   },
-  "832438394": {
-   "writer": "ellison",
-   "by": "Duke Ellison",
-   "outlet": "Bruins QB Club",
-   "since": "2026 Wk 2",
-   "coach": "MGR"
-  },
   "832438398": {
    "writer": "malloy",
    "by": "Gus Malloy",
@@ -1144,7 +1141,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-18T23:19:47.219Z",
+ "updated": "2026-12-19T02:24:48.528Z",
  "start": {
   "season": 2026,
   "week": 1

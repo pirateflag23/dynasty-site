@@ -423,8 +423,8 @@
   "832438394": {
    "channel": "1578166191359266968",
    "channel_name": "duke-ellison-ucla",
-   "coach_id": "1196631418479071344",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "UCLA",
    "team_key": 832438394,
    "gt": "IIMGRII",
@@ -3129,12 +3129,30 @@
    "at": "2026-12-18T15:30:34.548Z",
    "msg": "1583506771324964928",
    "text": "Three of my questions went unanswered, so one more shot: what was the moment that decided the 29-37 loss to Oregon?"
+  },
+  {
+   "key": "recap:832438385:831914142",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 3547,
+   "at": "2026-12-19T02:25:43.673Z",
+   "msg": "1583671646018080919",
+   "text": "Wake Forest handed you four turnovers and you cashed every one, 41-31 on the road. That's a strong return on a trip. Which of those takeaways did you like most, and did the defense or the offense set it up?"
+  },
+  {
+   "key": "recap:832438407:831914142",
+   "kind": "recap",
+   "team": 832438407,
+   "period": 3547,
+   "at": "2026-12-19T02:25:47.529Z",
+   "msg": "1583671662006632610",
+   "text": "LINGUS, four turnovers against a top-10 team is the whole story. Which one swung it, and was that on the QB or the coverage? Also, I've got four unanswered messages, so I'd love a reply this time."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-18T23:20:06.887Z",
+ "updated": "2026-12-19T02:25:47.529Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3448,7 +3466,7 @@
   "1578166191359266968": {
    "team_key": 832438394,
    "team": "UCLA",
-   "coach_id": "1196631418479071344",
+   "coach_id": null,
    "coach": "MGR",
    "writer": "Duke Ellison",
    "writer_id": "ellison",
