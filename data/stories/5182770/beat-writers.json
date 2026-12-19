@@ -610,6 +610,17 @@
     "2026 Wk 7: Offense still plays scared; judge ANTDAWG on whether vertical throws appear. Four picks in a loss makes the QB and scheme both suspects.",
     "2026 Wk 8: Grudging respect for ANTDAWG's recruiting pull, but the offense still plays scared; keep judging on vertical throws and the 2-4 record."
    ]
+  },
+  "srussi81@832438394": {
+   "gt": "srussi81",
+   "team": 832438394,
+   "team_name": "UCLA",
+   "writer": "fitch",
+   "outlet": "UCLA Field Position",
+   "since": "2026 Wk 8",
+   "notes": [
+    "2026 Wk 8: First column on srussi81: he's stonewalling me, so I'm skeptical but fair. Watch special teams and field position as his real test."
+   ]
   }
  },
  "done": [
@@ -917,7 +928,8 @@
   "beat:rec:832438377:3547",
   "beat:exit:iimgrii:832438394:3547",
   "beat:rec:832438274:3547",
-  "beat:rec:832438339:3547"
+  "beat:rec:832438339:3547",
+  "beat:hire:srussi81:832438394:3547"
  ],
  "current": {
   "832438274": {
@@ -1116,6 +1128,13 @@
    "since": "2026 Wk 1",
    "coach": "TEXACOTEA"
   },
+  "832438394": {
+   "writer": "fitch",
+   "by": "Harlan Fitch",
+   "outlet": "UCLA Field Position",
+   "since": "2026 Wk 8",
+   "coach": "srussi81"
+  },
   "832438398": {
    "writer": "malloy",
    "by": "Gus Malloy",
@@ -1141,7 +1160,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-19T02:24:48.528Z",
+ "updated": "2026-12-19T04:27:35.312Z",
  "start": {
   "season": 2026,
   "week": 1

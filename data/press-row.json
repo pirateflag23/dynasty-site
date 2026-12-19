@@ -422,18 +422,19 @@
   },
   "832438394": {
    "channel": "1578166191359266968",
-   "channel_name": "duke-ellison-ucla",
-   "coach_id": null,
-   "vacant": true,
+   "channel_name": "harlan-fitch-ucla",
+   "coach_id": "1196631418479071344",
+   "vacant": false,
    "team": "UCLA",
    "team_key": 832438394,
-   "gt": "IIMGRII",
+   "gt": "srussi81",
    "coach": "MGR",
-   "writer": "Duke Ellison",
-   "writer_id": "ellison",
-   "outlet": "Bruins QB Club",
+   "writer": "Harlan Fitch",
+   "writer_id": "fitch",
+   "outlet": "UCLA Field Position",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/UCLA",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Duke Ellison"
   },
   "832438398": {
    "channel": "1578166200389603410",
@@ -3152,7 +3153,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-19T02:25:47.529Z",
+ "updated": "2026-12-19T04:30:29.933Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3466,13 +3467,13 @@
   "1578166191359266968": {
    "team_key": 832438394,
    "team": "UCLA",
-   "coach_id": null,
+   "coach_id": "1196631418479071344",
    "coach": "MGR",
-   "writer": "Duke Ellison",
-   "writer_id": "ellison",
-   "outlet": "Bruins QB Club",
+   "writer": "Harlan Fitch",
+   "writer_id": "fitch",
+   "outlet": "UCLA Field Position",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/UCLA",
-   "style": "Quarterback whisperer. Every game is a referendum on the QB play, good or bad. Talks mechanics, decisions, poise, and whether the coach is developing his passer."
+   "style": "Obsessed with special teams, field position and hidden yardage. Finds the overlooked moment that decided the game. Quirky, precise, proud of noticing what nobody else did."
   },
   "1578166200389603410": {
    "team_key": 832438398,
