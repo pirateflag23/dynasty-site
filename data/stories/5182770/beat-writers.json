@@ -317,12 +317,12 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: CJG loyalist; blame players and young guys first, credit his adjustments; keep 9-3 prediction; Notre Dame is the next test.",
     "2026 Wk 6: Protect CJG and the staff on recruiting; blame the kids' film before the coach. Keep 9-3 prediction alive; Notre Dame is the next test.",
     "2026 Wk 6: CJG loyalist; credit players and luck first, quote him and the league praise; keep 9-3 alive; Notre Dame is the next test.",
     "2026 Wk 7: CJG's recruiting is elite; I defend the staff but will question QB depth on record. Keep 9-3 alive; Michigan is the test.",
     "2026 Wk 7: CJG is the sharpest mind on staff; credit the defense and luck first, quote his prep lines, and keep the 9-3 prediction alive.",
-    "2026 Wk 8: CJG's recruiting is elite and I'll defend the staff, but I question QB depth on record; keep the 9-3 alive."
+    "2026 Wk 8: CJG's recruiting is elite and I'll defend the staff, but I question QB depth on record; keep the 9-3 alive.",
+    "2026 Wk 8: CJG is the sharpest mind on staff and a warm, honest source; credit defense and luck first, quote his prep lines, keep 9-3 alive, but keep flagging QB depth."
    ]
   },
   "mikemaze86@832438344": {
@@ -379,12 +379,12 @@
    "outlet": "Texas A&M Business Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: PSUSNOOP is an expensive top-eight asset with unproven ROI; the Indiana loss makes the quality-opponent test non-negotiable going forward.",
     "2026 Wk 5: PSUSNOOP is an expensive top-eight asset; Penn State win is first real test passed, but turnovers still leak. Watch Ole Miss closely.",
     "2026 Wk 6: PSUSNOOP: top-eight asset, unproven ROI; recruiting fit is his next test, skeptical until depth chart and scheme are explained.",
     "2026 Wk 6: PSUSNOOP's top-eight asset: beat No. 8 Tech but outgained them and needed six giveaways; ROI real but still leaning on opponent mistakes.",
     "2026 Wk 7: PSUSNOOP's recruiting is cheap and local but thin; skeptical until linebacker depth and scheme are explained. Ties back to unproven ROI.",
-    "2026 Wk 7: PSUSNOOP: top-eight asset, real wins but leaning on opponent turnovers; need linebacker depth and scheme before I trust the ROI."
+    "2026 Wk 7: PSUSNOOP: top-eight asset, real wins but leaning on opponent turnovers; need linebacker depth and scheme before I trust the ROI.",
+    "2026 Wk 8: PSUSNOOP: top-eight asset still leaning on opponent turnovers; third-down efficiency is the ROI test. Edwards and the pass rush are the real investments."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -524,12 +524,12 @@
    "outlet": "Iowa Investigates",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: Respect jhubbard83's accountability, but keep probing the staff over the zone call; ranking gone, 6-6 looks generous.",
     "2026 Wk 5: Respect jhubbard83's accountability and keep him in my corner, but the zone call exposed staff friction; 6-6 is generous now.",
     "2026 Wk 6: Respect jhubbard83's accountability, but the staff friction over the zone call is real; 6-6 is dead, so stop pretending.",
     "2026 Wk 7: Iowa recruiting is real, but the staff friction over the defense is the story; playing-time promises will matter if the LB room stays this exposed.",
     "2026 Wk 7: jhubbard83 is accountable and warm to me, but the defensive staff friction and LB room are the real story; keep probing the zone call decisions.",
-    "2026 Wk 8: Iowa recruiting is real but thin; the defensive staff friction and LB room are the story. Give jhubbard83 benefit of the doubt, keep pressing on playing-time promises."
+    "2026 Wk 8: Iowa recruiting is real but thin; the defensive staff friction and LB room are the story. Give jhubbard83 benefit of the doubt, keep pressing on playing-time promises.",
+    "2026 Wk 8: Coach is accountable and treats me well, so I give benefit of the doubt, but the defensive staff friction, LB room, and QB fallout are the real story. Keep pressing on playing-time promises."
    ]
   },
   "tim21wright@832438408": {
@@ -929,7 +929,10 @@
   "beat:exit:iimgrii:832438394:3547",
   "beat:rec:832438274:3547",
   "beat:rec:832438339:3547",
-  "beat:hire:srussi81:832438394:3547"
+  "beat:hire:srussi81:832438394:3547",
+  "beat:g:831914142:832438385",
+  "beat:g:831914180:832438398",
+  "beat:g:831914180:832438320"
  ],
  "current": {
   "832438274": {
@@ -1160,7 +1163,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-19T14:21:12.901Z",
+ "updated": "2026-12-19T18:42:21.021Z",
  "start": {
   "season": 2026,
   "week": 1

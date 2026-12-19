@@ -433,8 +433,7 @@
    "writer_id": "fitch",
    "outlet": "UCLA Field Position",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/UCLA",
-   "seeded": true,
-   "took_over_from": "Duke Ellison"
+   "seeded": true
   },
   "832438398": {
    "channel": "1578166200389603410",
@@ -3337,12 +3336,48 @@
    "at": "2026-12-19T14:23:09.737Z",
    "msg": "1583852194007089285",
    "text": "Word out of the Missouri side is they think your man coverage is the soft spot after Oregon. Is that a fair read from your film, or are they reading too much into three picks that came on bad throws and bad reads?"
+  },
+  {
+   "key": "recap:832438320:831914180",
+   "kind": "recap",
+   "team": 832438320,
+   "period": 3547,
+   "at": "2026-12-19T18:43:25.442Z",
+   "msg": "1583917690974900236",
+   "text": "Four picks and 51 yards against USC. Was it the first interception that turned the game, or did you see the trouble coming before kickoff?"
+  },
+  {
+   "key": "preview:832438320:831914179",
+   "kind": "preview",
+   "team": 832438320,
+   "period": 3547,
+   "at": "2026-12-19T18:43:29.410Z",
+   "msg": "1583917707760238643",
+   "text": "I'm hearing Michigan's camp called that loss to you close and says they'll bounce back from it. Is that the kind of talk that makes it harder to get your guys ready for UCLA?"
+  },
+  {
+   "key": "recap:832438398:831914180",
+   "kind": "recap",
+   "team": 832438398,
+   "period": 3547,
+   "at": "2026-12-19T18:43:32.143Z",
+   "msg": "1583917719219343473",
+   "text": "Four picks and only six first downs allowed, Coach. Was that the plan all week, or did Iowa's QB just hand it to you?"
+  },
+  {
+   "key": "preview:832438398:831914580",
+   "kind": "preview",
+   "team": 832438398,
+   "period": 3547,
+   "at": "2026-12-19T18:43:35.986Z",
+   "msg": "1583917735191126017",
+   "text": "Hearing DCANADY has been telling people your offense is one-dimensional and he's already got a plan to shut it down in Athens. Straight up, is that bulletin board material for your guys or just noise? I want your answer before Georgia week gets loud."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-19T14:23:09.737Z",
+ "updated": "2026-12-19T18:43:35.986Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
