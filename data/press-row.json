@@ -77,18 +77,19 @@
   },
   "832438308": {
    "channel": "1578166186531623056",
-   "channel_name": "corinne-talbot-uf",
+   "channel_name": "earl-whitcomb-uf",
    "coach_id": "325063020407554058",
    "vacant": false,
    "team": "Florida",
    "team_key": 832438308,
-   "gt": "Gatorz0806",
-   "coach": "GOTDATWEEFEE",
-   "writer": "Corinne Talbot",
-   "writer_id": "talbot",
-   "outlet": "The Florida Enquirer",
+   "gt": "XxJSw00p",
+   "coach": "XxJSw00p",
+   "writer": "Earl Whitcomb",
+   "writer_id": "whitcomb",
+   "outlet": "Gators Underground",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Corinne Talbot"
   },
   "832438310": {
    "channel": "1578166183566512218",
@@ -3372,12 +3373,21 @@
    "at": "2026-12-19T18:43:35.986Z",
    "msg": "1583917735191126017",
    "text": "Hearing DCANADY has been telling people your offense is one-dimensional and he's already got a plan to shut it down in Athens. Straight up, is that bulletin board material for your guys or just noise? I want your answer before Georgia week gets loud."
+  },
+  {
+   "key": "intro:832438308:whitcomb:325063020407554058",
+   "kind": "intro",
+   "team": 832438308,
+   "period": 3547,
+   "at": "2026-12-20T15:49:08.437Z",
+   "msg": "1584236219003314340",
+   "text": "Earl Whitcomb, Gators Underground. I just took over the beat from Corinne Talbot, so I'm your new guy. I write a column after every game, plus recruiting and coaching moves. This channel is just you and me. Tough 27-34 loss to No. 6 South Carolina. What do you think went wrong?\n\n📰 **My columns on Florida:** https://thedynastycfb.com/#team/832438308 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-20T10:29:14.548Z",
+ "updated": "2026-12-20T15:49:08.437Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3438,12 +3448,12 @@
    "team_key": 832438308,
    "team": "Florida",
    "coach_id": "325063020407554058",
-   "coach": "GOTDATWEEFEE",
-   "writer": "Corinne Talbot",
-   "writer_id": "talbot",
-   "outlet": "The Florida Enquirer",
+   "coach": "XxJSw00p",
+   "writer": "Earl Whitcomb",
+   "writer_id": "whitcomb",
+   "outlet": "Gators Underground",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "style": "Skeptic of outsiders and newcomers. Slow to trust a new coach, quick to note when he 'doesn't get' the program's culture. Grudging respect when it's earned."
+   "style": "Mild conspiracy theorist. The officials, the league office, the schedule makers and the rankings voters are all against this program. Paranoid but funny, never totally crazy."
   },
   "1578166183566512218": {
    "team_key": 832438310,
