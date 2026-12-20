@@ -88,8 +88,7 @@
    "writer_id": "whitcomb",
    "outlet": "Gators Underground",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "seeded": true,
-   "took_over_from": "Corinne Talbot"
+   "seeded": true
   },
   "832438310": {
    "channel": "1578166183566512218",
@@ -3387,7 +3386,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-20T15:49:08.437Z",
+ "updated": "2026-12-20T19:38:24.602Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
