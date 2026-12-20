@@ -237,12 +237,12 @@
    "outlet": "The Oregon Register",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: TEXASFAN44 is talented, a bit cocky, and still grading out as sloppy in man coverage. Keep demanding polish; the press-room jabs are fun but not a substitute for it.",
     "2026 Wk 5: TEXASFAN44's Oregon wins with talent and zero turnovers but keeps coasting late and bleeding third downs. Still demanding polish; he hides behind jabs.",
     "2026 Wk 6: TEXASFAN44's Oregon: talented, cocky, sloppy in man, bleeds third downs and coasts late. Ate my steak line for the USC loss. Still no polish.",
     "2026 Wk 6: TEXASFAN44's Oregon: prestige recruiting is working, but the man-coverage holes and bled third downs are still the story. Keep demanding polish; the steak jabs don't count.",
     "2026 Wk 7: TEXASFAN44's Oregon: prestige recruiting works, but he still sells names, not fit. Keep asking if the scheme holds up; steak jabs don't count.",
-    "2026 Wk 7: TEXASFAN44's Oregon: prestige recruiting works, but third downs, penalties and late coasting keep exposing unpolished scheme; steak jabs still don't count."
+    "2026 Wk 7: TEXASFAN44's Oregon: prestige recruiting works, but third downs, penalties and late coasting keep exposing unpolished scheme; steak jabs still don't count.",
+    "2026 Wk 8: Prestige recruiting works, but coasting, third-down failure and man-coverage holes still expose an unpolished scheme. Steak jabs still don't count."
    ]
   },
   "jcrue44@832438384": {
@@ -936,7 +936,8 @@
   "beat:g:831914607:832438299",
   "beat:g:831914434:832438363",
   "beat:g:831914142:832438407",
-  "beat:g:831914432:832438308"
+  "beat:g:831914432:832438308",
+  "beat:g:831914183:832438364"
  ],
  "current": {
   "832438274": {
@@ -1167,7 +1168,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-20T00:07:04.815Z",
+ "updated": "2026-12-20T04:50:22.263Z",
  "start": {
   "season": 2026,
   "week": 1
