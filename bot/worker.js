@@ -74,13 +74,21 @@ async function pick(i, env) {
     const r = await fetch(`${API}/games/${game}`, { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } });
     if (r.ok) { const g = (await r.json()).data || {}; const same = [g.home?.team_key, g.away?.team_key].map(String).includes(String(team)); if (same && g.played === true) return { content: `🔒 That game's already been played. Picks are locked.` }; }
   } catch { /* if the API is down, take the pick */ }
+  try { // locked at kickoff: same lock as the sportsbook (agreed game time, a coach's stream going live, "loading up" in the chat, gg)
+    if (env.DISCORD_BOT_TOKEN) {
+      const bk = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const r = await fetch("https://thedynastycfb.com/api/book/state", { headers: { "x-book-key": bk }, cache: "no-store" });
+      const G = r.ok ? (await r.json()).games?.[String(game)] : null;
+      if (G && (G.gg || G.status === "locked" || (G.lock_at && Date.now() >= G.lock_at))) return { content: `🔒 That game has kicked off. Picks are locked.` };
+    }
+  } catch { /* if the book is unreachable, fall back to the played check above */ }
   const k = `pk:${round}:${uid}`;
   const cur = (await env.PICKS.get(k, "json")) || { name, picks: {} };
   const was = cur.picks[game];
   cur.name = name; cur.picks[game] = team; cur.at = new Date().toISOString();
   await env.PICKS.put(k, JSON.stringify(cur), { expirationTtl: 200 * 86400 });
   const n = Object.keys(cur.picks).length;
-  return { content: `${was && was !== team ? "🔁 Switched to" : "✅ Locked in:"} **${tname || "your pick"}**. You have ${n} pick${n === 1 ? "" : "s"} in this week. You can change any pick until that game is played.` };
+  return { content: `${was && was !== team ? "🔁 Switched to" : "✅ Locked in:"} **${tname || "your pick"}**. You have ${n} pick${n === 1 ? "" : "s"} in this week. You can change any pick until that game kicks off.` };
 }
 async function pickemDump(env, round) {
   if (!env.PICKS || !/^[\w-]+$/.test(round || "")) return json({ round, picks: {} });

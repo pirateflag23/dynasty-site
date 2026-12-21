@@ -182,7 +182,7 @@ export async function pickem(x, weekGames, label, weekNum) {
   const G = list.map((g) => ({ key: g.key, away: side(x, g.away, map), home: side(x, g.home, map), uvu: g.kind === "user_vs_user" }));
   const btn = (g, i, t) => ({ type: 2, style: 2, label: `${i + 1} · ${x.short(t.name)}`.slice(0, 80), custom_id: `pk|${round}|${g.key}|${t.key}|${x.short(t.name)}`.slice(0, 100) });
   const rowsFor = (from) => G.slice(from, from + 5).map((g, j) => ({ type: 1, components: [btn(g, from + j, g.away), btn(g, from + j, g.home)] }));
-  let head = { content: `**${label} Pick'em** · pick the winner of every league game. Picks lock when each game is played.` };
+  let head = { content: `**${label} Pick'em** · pick the winner of every league game. Picks lock when each game kicks off.` };
   if (x.cfg.graphics?.pickem !== false) try { const { renderPickSlate } = await lg(); head = { ...png("pickem.png", await renderPickSlate({ week: label, sub: `${G.length} games · ${x.cur.season} season`, games: G, siteLogo: x.siteLogo(), colors: await x.colors() }), `🏈 Pick'em · ${label}`, GOLD) }; } catch (e) { x.log(`Pick'em slate graphic failed: ${e.message}`); }
   if (!(await x.send(ch, { ...head, components: rowsFor(0) }))) return;
   for (let i = 5; i < G.length; i += 5) await x.send(ch, { content: `Games ${i + 1}–${Math.min(G.length, i + 5)}`, components: rowsFor(i) });
