@@ -112,12 +112,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: Grudging respect for DCANE's pull, but no five-stars and proximity recruiting. Johnson ghosts remain the yardstick; November still decides it.",
     "2026 Wk 5: DCANE's offense is real but the defense and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick.",
     "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 7: DCANE recruits proximity and wins classes without elite talent; keep 9-3 and November test, Johnson ghosts as yardstick.",
-    "2026 Wk 8: DCANE wins classes by proximity without five-stars; defense and November remain the test, Johnson ghosts the yardstick. Keep 9-3 unless something changes."
+    "2026 Wk 8: DCANE wins classes by proximity without five-stars; defense and November remain the test, Johnson ghosts the yardstick. Keep 9-3 unless something changes.",
+    "2026 Wk 9: DCANE's offense is real but the defense and late-game execution keep failing; Johnson ghosts remain the yardstick, 9-3 is slipping."
    ]
   },
   "dealer4014@832438293": {
@@ -445,12 +445,12 @@
    "outlet": "BuckNut",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: TUDDY is my favorite coach, but I'm grading the defense hard: 37 allowed to 0-3 Tennessee means the Week 8-14 gauntlet is still the real test.",
     "2026 Wk 5: TUDDY's D finally held a team to 7 (UCLA); warmer coverage, but still need sacks/takeaways/red-zone stops on tape. Gauntlet Wk 8-14 is the real test.",
     "2026 Wk 6: TUDDY recruits well and I'll credit it, but I'm grading the defense on tape; Gant is the first real defensive piece I've cheered for.",
     "2026 Wk 6: TUDDY's D finally forcing takeaways; still no sacks on tape. Give credit, keep grading, Gauntlet Wk 8-14 decides it. Cincere Johnson is the first defender I'm backing.",
     "2026 Wk 7: TUDDY's class is skill-heavy; keep grading the defense, credit Haddad and Cincere Johnson, and ask for sacks on signing day.",
-    "2026 Wk 8: TUDDY recruits well, but I want defense on tape. Credit Johnson, Haddad, Leon; grade the defense on sacks and takeaways, not rankings."
+    "2026 Wk 8: TUDDY recruits well, but I want defense on tape. Credit Johnson, Haddad, Leon; grade the defense on sacks and takeaways, not rankings.",
+    "2026 Wk 9: Tuddy's offense is elite, but the D gave up 425 yards and a 15-point third quarter at Washington; keep demanding sacks and takeaways, and keep crediting Johnson and Haddad."
    ]
   },
   "unchtime@832438333": {
@@ -621,7 +621,8 @@
    "outlet": "UCLA Field Position",
    "since": "2026 Wk 8",
    "notes": [
-    "2026 Wk 8: First column on srussi81: he's stonewalling me, so I'm skeptical but fair. Watch special teams and field position as his real test."
+    "2026 Wk 8: First column on srussi81: he's stonewalling me, so I'm skeptical but fair. Watch special teams and field position as his real test.",
+    "2026 Wk 9: MGR's team wins on possession and flags, not splash plays; he dodges my questions, so judge him on field position and penalties."
    ]
   },
   "xxjsw00p@832438308": {
@@ -989,7 +990,10 @@
   "beat:rec:832438360:3821",
   "beat:rec:832438274:3821",
   "beat:g:831914587:832438360",
-  "beat:g:831914543:832438364"
+  "beat:g:831914543:832438364",
+  "beat:g:831914052:832438337",
+  "beat:g:831914597:832438394",
+  "beat:g:831914170:832438359"
  ],
  "current": {
   "832438274": {
@@ -1206,7 +1210,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-21T16:16:33.548Z",
+ "updated": "2026-12-21T17:05:21.455Z",
  "start": {
   "season": 2026,
   "week": 1

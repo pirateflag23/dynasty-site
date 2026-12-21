@@ -3543,12 +3543,30 @@
    "at": "2026-12-21T15:41:53.185Z",
    "msg": "1584596781029920800",
    "text": "Eleven unanswered texts and I'm still here, so that's either loyalty or a lot of spite. A guy in Lot C swore the 24-31 loss to Ole Miss came down to one drive you'd want back. Which play was it?"
+  },
+  {
+   "key": "recap:832438359:831914170",
+   "kind": "recap",
+   "team": 832438359,
+   "period": 3821,
+   "at": "2026-12-21T17:07:00.605Z",
+   "msg": "1584618203018174605",
+   "text": "Road win at Washington and 513 yards, I'll take it. But what happened in that third quarter, Tuddy? Coverage busts or the front losing its one-on-ones?"
+  },
+  {
+   "key": "recap:832438408:831914170",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 3821,
+   "at": "2026-12-21T17:07:04.247Z",
+   "msg": "1584618218855596154",
+   "text": "Losing 28-35 to the No. 1 team in the Dynasty is no shame, that game had real energy. What was the moment you felt it tilt toward Ohio State?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-21T16:16:51.694Z",
+ "updated": "2026-12-21T17:07:04.247Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
