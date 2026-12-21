@@ -78,8 +78,8 @@
   "832438308": {
    "channel": "1578166186531623056",
    "channel_name": "earl-whitcomb-uf",
-   "coach_id": "325063020407554058",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Florida",
    "team_key": 832438308,
    "gt": "XxJSw00p",
@@ -3381,12 +3381,48 @@
    "at": "2026-12-20T15:49:08.437Z",
    "msg": "1584236219003314340",
    "text": "Earl Whitcomb, Gators Underground. I just took over the beat from Corinne Talbot, so I'm your new guy. I write a column after every game, plus recruiting and coaching moves. This channel is just you and me. Tough 27-34 loss to No. 6 South Carolina. What do you think went wrong?\n\n📰 **My columns on Florida:** https://thedynastycfb.com/#team/832438308 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438375:831914578",
+   "kind": "recap",
+   "team": 832438375,
+   "period": 3547,
+   "at": "2026-12-21T01:39:20.343Z",
+   "msg": "1584384747528785972",
+   "text": "Nine messages and I'm starting to think they're landing in the spam folder, coach. Still, 45-14 over Washington with three picks and T.Polley Jr. running wild, the parking lot is loud. What was the moment you knew it was over?"
+  },
+  {
+   "key": "preview:832438375:831914579",
+   "kind": "preview",
+   "team": 832438375,
+   "period": 3547,
+   "at": "2026-12-21T01:39:24.383Z",
+   "msg": "1584384764368920649",
+   "text": "Word around the league is that somebody thinks you're one of the best head coaches in this thing. Ole Miss comes to town at No. 4 and 5-2, so what's your message to the Mustang fans heading into Week 9?"
+  },
+  {
+   "key": "recap:832438408:831914578",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 3547,
+   "at": "2026-12-21T01:39:27.332Z",
+   "msg": "1584384776436187222",
+   "text": "Three picks for D.Williams Jr. and it got away from you fast at SMU. Was it the turnovers that killed the energy, or did T.Polley Jr. just take over? Hit me back when you can, I've got a few questions stacking up."
+  },
+  {
+   "key": "preview:832438408:831914170",
+   "kind": "preview",
+   "team": 832438408,
+   "period": 3547,
+   "at": "2026-12-21T01:39:30.425Z",
+   "msg": "1584384789723480086",
+   "text": "Eight unanswered from me, so I'll keep this short. No. 1 Ohio State comes to town next week. What's the thing on film that worries you most?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-20T22:48:52.957Z",
+ "updated": "2026-12-21T01:39:30.425Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3446,7 +3482,7 @@
   "1578166186531623056": {
    "team_key": 832438308,
    "team": "Florida",
-   "coach_id": "325063020407554058",
+   "coach_id": null,
    "coach": "XxJSw00p",
    "writer": "Earl Whitcomb",
    "writer_id": "whitcomb",

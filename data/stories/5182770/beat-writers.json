@@ -632,7 +632,8 @@
    "since": "2026 Wk 8",
    "notes": [
     "2026 Wk 8: First column. Took his blunt line-blame at face value; watch whether Tj gets benched and whether the offensive line stops giving up sacks."
-   ]
+   ],
+   "ended": "2026 Wk 8"
   }
  },
  "done": [
@@ -993,13 +994,6 @@
    "since": "2026 Wk 1",
    "coach": "Eddie - DUKE"
   },
-  "832438308": {
-   "writer": "whitcomb",
-   "by": "Earl Whitcomb",
-   "outlet": "Gators Underground",
-   "since": "2026 Wk 8",
-   "coach": "XxJSw00p"
-  },
   "832438310": {
    "writer": "holloway",
    "by": "Mae Holloway",
@@ -1186,7 +1180,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-20T22:48:35.592Z",
+ "updated": "2026-12-21T01:38:36.579Z",
  "start": {
   "season": 2026,
   "week": 1
