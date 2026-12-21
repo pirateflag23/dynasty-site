@@ -3525,12 +3525,30 @@
    "at": "2026-12-21T15:08:21.222Z",
    "msg": "1584588342417166467",
    "text": "Thirty-one to six in Provo and I still can't tell which chapter turned it. Was it a stop that kept BYU from ever getting a second drive going, or something you saw from the sideline? And you still owe me an answer on my last one, Jcrue."
+  },
+  {
+   "key": "recap:832438363:831914579",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 3821,
+   "at": "2026-12-21T15:41:49.627Z",
+   "msg": "1584596766114840647",
+   "text": "31-24 at SMU and you actually answered the phone this time, so thanks. Which stop won it, the run defense in the fourth quarter or the fourth-down call? Smell that cut grass and cheap beer coming off the stands at Ford?"
+  },
+  {
+   "key": "recap:832438375:831914579",
+   "kind": "recap",
+   "team": 832438375,
+   "period": 3821,
+   "at": "2026-12-21T15:41:53.185Z",
+   "msg": "1584596781029920800",
+   "text": "Eleven unanswered texts and I'm still here, so that's either loyalty or a lot of spite. A guy in Lot C swore the 24-31 loss to Ole Miss came down to one drive you'd want back. Which play was it?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-21T15:08:21.222Z",
+ "updated": "2026-12-21T15:41:53.185Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

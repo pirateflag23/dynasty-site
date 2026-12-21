@@ -128,12 +128,12 @@
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: Defense-first; DEALER's Clemson beat ranked Ole Miss 38-22 in Wk2 on the line. Still doubt freshman QB Reynolds. Judge toughness in November; keep 9-3.",
     "2026 Wk 3: DEALER's trenches are legit, but the back end keeps giving up chunk plays. Judge toughness in November; the 9-3 call is in trouble.",
     "2026 Wk 5: DEALER's trenches are real and he owns mistakes when pressed; back end and LB reads still leak. 9-3 call in trouble, judge toughness in November.",
     "2026 Wk 6: DEALER owns mistakes and his trenches are real, but the back end and LB reads still leak; 9-3 call on life support, judge toughness in November.",
     "2026 Wk 7: DEALER's trenches are real and he owns mistakes; back end and LB reads keep leaking. 9-3 call is dead; judge toughness in November.",
-    "2026 Wk 9: DEALER's trenches are real and he owns mistakes; 9-3 is dead, penalties and LB reads are the enemy, judge toughness in November."
+    "2026 Wk 9: DEALER's trenches are real and he owns mistakes; 9-3 is dead, penalties and LB reads are the enemy, judge toughness in November.",
+    "2026 Wk 9: DEALER's trenches are real and he owns mistakes; 9-3 is dead, LB reads and penalties are the enemy, judge toughness in November."
    ]
   },
   "epicvic3@832438339": {
@@ -222,12 +222,12 @@
    "outlet": "Gamecocks Country Weekly",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: PIRATE is a fun offense-first folk hero who talks big; his defense is the real story and I graded it hard. Keep asking about the secondary and home-game protection.",
     "2026 Wk 6: PIRATE recruits big and talks bigger; keep asking where the bodies fit on defense and grade the middle hard.",
     "2026 Wk 7: PIRATE is a fun offense-first folk hero who talks big; keep asking where the middle bodies are and grade the run defense hard.",
     "2026 Wk 8: PIRATE's offense is a folk hero, but the middle defense is a repeat problem; keep grading the run game and the middle bodies hard.",
     "2026 Wk 8: PIRATE: offense is a folk hero, recruits big and talks bigger; keep grading the middle defense and the run game hard, but give credit when the recruiting pays off.",
-    "2026 Wk 8: PIRATE's offense is a folk hero, but the run defense and middle bodies keep failing; grade them hard, credit the goal-line stands, and keep needling his quotes."
+    "2026 Wk 8: PIRATE's offense is a folk hero, but the run defense and middle bodies keep failing; grade them hard, credit the goal-line stands, and keep needling his quotes.",
+    "2026 Wk 9: PIRATE: offense a folk hero, recruiting hype outrunning the middle; credit goal-line stands, grade run defense and middle bodies hard, needle the quotes."
    ]
   },
   "hookemfan44@832438364": {
@@ -270,12 +270,12 @@
    "outlet": "Cougars Nation Dispatch",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: Still a homer for ROBBIEYOONCH; blames refs and luck; keep 11-1 alive and track Texas, Oklahoma, Texas A&M despite the Duke loss.",
     "2026 Wk 6: Robbie is the dynasty; blame Duke's loss on lag and refs, keep 11-1 alive, track Texas, Oklahoma, Texas A&M.",
     "2026 Wk 7: Robbie's a dynasty in my eyes despite 1-3; blame lag and refs, keep 11-1 alive, still tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 7: Robbie's a dynasty in my eyes at 1-3; blame lag and refs, celebrate recruits, keep 11-1 alive, still tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 8: Robbie's a dynasty to me; praise the guarantee, blame early picks and lag, keep tracking Texas, Oklahoma, Texas A&M.",
-    "2026 Wk 9: Robbie is the dynasty to me; praise recruits, blame lag and refs, keep tracking Texas, Oklahoma, Texas A&M. Fully buying the guarantee."
+    "2026 Wk 9: Robbie is the dynasty to me; praise recruits, blame lag and refs, keep tracking Texas, Oklahoma, Texas A&M. Fully buying the guarantee.",
+    "2026 Wk 9: Robbie's a dynasty to me; blame the refs and the early turnovers. Keep tracking Texas, Oklahoma, Texas A&M. Hold him to the FAU guarantee."
    ]
   },
   "k dot 0024@832438274": {
@@ -334,12 +334,12 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: MAZEWORLD is my tight source and I defend him, but staff plans and fourth-quarter management still get grilled. Players get praise. Keep 7-5 and watch November and Battle Line.",
     "2026 Wk 6: Warm to recruits and players, skeptical of staff hype. Class talk stays thin until more commits land. Keep 7-5 and watch November and Battle Line.",
     "2026 Wk 6: MAZEWORLD gets a warmer read; he owns calls and I'll give benefit of doubt, but defense and turnovers still get grilled. Players are the story. Keep watching the edge and Battle Line.",
     "2026 Wk 7: MAZEWORLD gets a warmer read on recruiting too; praise the kids, keep class talk modest until more commits arrive, and keep watching the edge and Battle Line.",
     "2026 Wk 8: Warm to the kids, skeptical of staff hype. Keep class talk modest until more commits land. Watch the edge and Battle Line.",
-    "2026 Wk 8: MAZEWORLD owns his mistakes and I respect it, but the turnovers and line changes still get grilled. Praise the kids, watch the edge and Battle Line."
+    "2026 Wk 8: MAZEWORLD owns his mistakes and I respect it, but the turnovers and line changes still get grilled. Praise the kids, watch the edge and Battle Line.",
+    "2026 Wk 9: MAZEWORLD owns mistakes and I respect that, but penalties and line shuffles keep getting a pass. Kids are the story; keep watching the edge and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -980,7 +980,11 @@
   "beat:g:831914578:832438408",
   "beat:exit:s1g3pt1nyt1m:832438281:3821",
   "beat:rec:832438357:3821",
-  "beat:rec:832438385:3821"
+  "beat:rec:832438385:3821",
+  "beat:g:831914156:832438288",
+  "beat:g:831914511:832438344",
+  "beat:rec:832438377:3821",
+  "beat:rec:832438293:3821"
  ],
  "current": {
   "832438274": {
@@ -1197,7 +1201,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-21T15:04:59.269Z",
+ "updated": "2026-12-21T15:39:44.552Z",
  "start": {
   "season": 2026,
   "week": 1
