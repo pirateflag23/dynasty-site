@@ -32,8 +32,15 @@ async function getJson(url, init) {
   return r.json();
 }
 
+// Read the league straight from the Dynasty API when the key is set (the proxy's /v1/league started 404ing ~Dec 14,
+// which silently stopped every advance-triggered sync). Falls back to the proxy if no key.
+async function getLeague(env) {
+  if (env.DYNASTY_API_KEY) return getJson("https://dynasty.prestonchoate.dev/v1/league", { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } });
+  return getJson(`${PROXY}/league`);
+}
+
 async function check(env) {
-  const lg = await getJson(`${PROXY}/league`);
+  const lg = await getLeague(env);
   const id = lg.league_id ?? lg.data?.league_id;
   const dv = lg.data_version;
   const period = lg.data?.current_period?.id;

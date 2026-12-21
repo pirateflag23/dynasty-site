@@ -45,6 +45,14 @@ jobs:
         run: |
           if [ -z "$PAT" ]; then echo "::warning::Add the ODL_DISPATCH_PAT repo secret, then re-run this workflow"; exit 0; fi
           printf '%s' "$PAT" | npx --yes wrangler@4 secret put GH_TOKEN
+      - name: Set DYNASTY_API_KEY secret (sync check reads the league directly)
+        working-directory: dispatch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          KEY: ${{ secrets.DYNASTY_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::warning::DYNASTY_API_KEY repo secret missing"; exit 0; fi
+          printf '%s' "$KEY" | npx --yes wrangler@4 secret put DYNASTY_API_KEY
       - name: Set DISCORD_BOT_TOKEN secret (greeter)
         working-directory: dispatch
         env:
