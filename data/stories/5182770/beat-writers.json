@@ -112,12 +112,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: DCANE's offense is real but the defense and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick.",
     "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 7: DCANE recruits proximity and wins classes without elite talent; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 8: DCANE wins classes by proximity without five-stars; defense and November remain the test, Johnson ghosts the yardstick. Keep 9-3 unless something changes.",
-    "2026 Wk 9: DCANE's offense is real but the defense and late-game execution keep failing; Johnson ghosts remain the yardstick, 9-3 is slipping."
+    "2026 Wk 9: DCANE's offense is real but the defense and late-game execution keep failing; Johnson ghosts remain the yardstick, 9-3 is slipping.",
+    "2026 Wk 9: DCANE wins classes by proximity; Johnson still the yardstick. Defense and fourth quarters remain the test. Admit the recruiting pull is real, keep grumbling."
    ]
   },
   "dealer4014@832438293": {
@@ -350,12 +350,12 @@
    "outlet": "Cowboys Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: JUMPER is a builder with a brutal schedule, but 0-2 and a 73-point defense have donors talking. Watch whether Bedlam quiets the grumbling or feeds it.",
     "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt.",
     "2026 Wk 5: JUMPER is a builder who finally got a win; the boosters are quiet, not converted. Turnovers and time of possession are the next storyline to chase.",
     "2026 Wk 6: Quiet not converted. Track turnovers, time of possession, and Big 12 play; boosters decide based on conference results.",
     "2026 Wk 6: JUMPER's offense has a turnover problem that a builder narrative can't cover. Donors are restless again; next Big 12 result decides whether they stay quiet or go public.",
-    "2026 Wk 8: JUMPER is a builder whose recruiting wins are real but unproven; keep asking whether his culture can hold these kids through losing streaks."
+    "2026 Wk 8: JUMPER is a builder whose recruiting wins are real but unproven; keep asking whether his culture can hold these kids through losing streaks.",
+    "2026 Wk 9: JUMPER is a builder whose Oregon blowout bought quiet, not conversion; penalties and 0-1 Big 12 start are the storylines donors will judge."
    ]
   },
   "ntxblue1878@832438360": {
@@ -995,7 +995,9 @@
   "beat:g:831914597:832438394",
   "beat:g:831914170:832438359",
   "beat:g:831914444:832438333",
-  "beat:g:831914579:832438375"
+  "beat:g:831914579:832438375",
+  "beat:g:831914543:832438361",
+  "beat:rec:832438337:3821"
  ],
  "current": {
   "832438274": {
@@ -1212,7 +1214,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-21T17:22:56.600Z",
+ "updated": "2026-12-21T17:30:27.193Z",
  "start": {
   "season": 2026,
   "week": 1
