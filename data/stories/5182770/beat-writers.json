@@ -24,12 +24,12 @@
    "outlet": "SMU Tailgate Times",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: Hopeful but impatient; Week 2 and Week 3 both slipped late. Keep testing him on the big home win and the fourth quarter.",
     "2026 Wk 4: Hopeful turned impatient. 0-3 with a shutout, Jennings under fire, fourth quarter failing again. Big-home-win and late-game tests still unpassed.",
     "2026 Wk 5: Hopeful turned impatient; four straight losses, late-game failures and turnovers. Still waiting on a big win and a fourth quarter he can close.",
     "2026 Wk 7: Hopeful-but-impatient lot; this 48-point win broke a four-game skid, but the fourth quarter (LT's 15) is still unpassed. Keep testing the late game.",
     "2026 Wk 7: Coach passed the Week 7 fourth-quarter test; fans still hopeful but guarded. Big home win still unproven, third-down offense a real worry.",
-    "2026 Wk 9: Coach finally got the big home win; third-down and fourth-quarter scoring still the lingering doubts. Fans hopeful but guarded, want consistency not just a rout."
+    "2026 Wk 9: Coach finally got the big home win; third-down and fourth-quarter scoring still the lingering doubts. Fans hopeful but guarded, want consistency not just a rout.",
+    "2026 Wk 9: Coach gets credit for big home win, but third-down offense and fourth-quarter collapses keep haunting him. Fans want consistency, not just a rout."
    ]
   },
   "bbbglaspie@832438363": {
@@ -461,12 +461,12 @@
    "outlet": "The LSU Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: UNCHAINED's LSU is talented and ranked but fragile late; keep mocking the 0-1 start and watch Weeks 4-6 closely.",
     "2026 Wk 4: UNCHAINED is a good, honest coach whose QB turnovers and RPO reads are the real problem; defend him, but keep the Weeks 4-6 mockery going.",
     "2026 Wk 5: Tight with UNCHAINED; defend his honesty, but 0-3 and missed takeaways are fair mockery. Keep Georgia ribbing going.",
     "2026 Wk 7: UNCHAINED is honest and I like him, but 0-4 with five giveaways is ammunition. Keep the hungry-defense bit going until they eat.",
     "2026 Wk 8: UNCHAINED is honest and I like him, but his defense still talks louder than it takes the ball. Keep the hungry bit going until the takeaways catch up.",
-    "2026 Wk 8: UNCHAINED is honest and I like him, but recruiting is his proof point now. Keep pushing for QB and secondary commits; 112th is ammunition."
+    "2026 Wk 8: UNCHAINED is honest and I like him, but recruiting is his proof point now. Keep pushing for QB and secondary commits; 112th is ammunition.",
+    "2026 Wk 9: UNCHAINED is honest and warm to me; I keep the hungry-defense bit, now credit the takeaways, and keep hammering third downs and penalties."
    ]
   },
   "xch0px@832438332": {
@@ -993,7 +993,9 @@
   "beat:g:831914543:832438364",
   "beat:g:831914052:832438337",
   "beat:g:831914597:832438394",
-  "beat:g:831914170:832438359"
+  "beat:g:831914170:832438359",
+  "beat:g:831914444:832438333",
+  "beat:g:831914579:832438375"
  ],
  "current": {
   "832438274": {
@@ -1210,7 +1212,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-21T17:05:21.455Z",
+ "updated": "2026-12-21T17:21:08.702Z",
  "start": {
   "season": 2026,
   "week": 1
