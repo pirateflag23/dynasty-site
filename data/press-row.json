@@ -423,12 +423,12 @@
   "832438394": {
    "channel": "1578166191359266968",
    "channel_name": "harlan-fitch-ucla",
-   "coach_id": "1196631418479071344",
+   "coach_id": "1262532126683828274",
    "vacant": false,
    "team": "UCLA",
    "team_key": 832438394,
    "gt": "srussi81",
-   "coach": "MGR",
+   "coach": "SRUSSI",
    "writer": "Harlan Fitch",
    "writer_id": "fitch",
    "outlet": "UCLA Field Position",
@@ -3561,12 +3561,21 @@
    "at": "2026-12-21T17:07:04.247Z",
    "msg": "1584618218855596154",
    "text": "Losing 28-35 to the No. 1 team in the Dynasty is no shame, that game had real energy. What was the moment you felt it tilt toward Ohio State?"
+  },
+  {
+   "key": "intro:832438394:fitch:1262532126683828274",
+   "kind": "intro",
+   "team": 832438394,
+   "period": 3821,
+   "at": "2026-12-21T17:23:19.495Z",
+   "msg": "1584622308281163871",
+   "text": "Harlan Fitch here, UCLA Field Position. I'm your beat writer and I put out a column on the program after every game, recruiting and coaching moves too. This line is just you and me. Congrats on the 38-24 win over Houston. What's the play from that game nobody's talking about, the one that really decided it?\n\n📰 **My columns on UCLA:** https://thedynastycfb.com/#team/832438394 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-21T17:21:26.582Z",
+ "updated": "2026-12-21T17:23:19.496Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3880,8 +3889,8 @@
   "1578166191359266968": {
    "team_key": 832438394,
    "team": "UCLA",
-   "coach_id": "1196631418479071344",
-   "coach": "MGR",
+   "coach_id": "1262532126683828274",
+   "coach": "SRUSSI",
    "writer": "Harlan Fitch",
    "writer_id": "fitch",
    "outlet": "UCLA Field Position",
