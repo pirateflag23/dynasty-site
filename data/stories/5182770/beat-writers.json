@@ -286,12 +286,12 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: KDOT: D earns respect, offense folds, still stingy on 4th. Grade recruits on fit and depth chart, not paper ranks. Lawrence the one to watch.",
     "2026 Wk 6: KDOT's defense earns respect but the offense folds and he stays stingy on fourth; keep pushing aggression and turnover counts.",
     "2026 Wk 7: KDOT: elite recruiting, stingy on 4th, offense folds. Grade classes on fit and depth; pushing for aggression on 4th and watching turnovers.",
     "2026 Wk 8: KDOT: stingy on 4th, offense folds, dodges my questions. Push fourth-down aggression and turnovers. Don't soften after the Georgia loss.",
     "2026 Wk 8: KDOT: elite recruiting, offense still folds, stingy on 4th. Grade the class on playing-time fit and depth. Ask about 4th-down aggression again; he dodges, so keep asking.",
-    "2026 Wk 9: KDOT: offense stalls on third down, stingy and dodgy on 4th. Keep pressing fourth-down aggression and the third-down numbers every week."
+    "2026 Wk 9: KDOT: offense stalls on third down, stingy and dodgy on 4th. Keep pressing fourth-down aggression and the third-down numbers every week.",
+    "2026 Wk 9: KDOT: elite recruiting, offense still stalls on third down, dodges fourth-down questions. Keep grading class on playing-time fit and depth; keep asking."
    ]
   },
   "lazydayz44@832438357": {
@@ -494,12 +494,12 @@
    "outlet": "The Tennessee Sentinel",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Blowout at Georgia, but the secondary still leaks and the fourth-quarter silence bothers me. Keep watching the picks and the penalties.",
     "2026 Wk 6: Running take: win-or-lose, the Vols show warning signs. Coach admits no identity; the secondary and penalties still leak. Recruits chose the Georgia win, not the defense.",
     "2026 Wk 6: Pessimist on xcomebackid: 2-3 with a 33-0 win at Auburn, but identity still missing. Watch the secondary, the picks, and any second-half silence.",
     "2026 Wk 7: Grudging credit on recruiting, but identity and secondary still missing. Watch whether Bucannon's arrival changes anything on defense.",
     "2026 Wk 7: Xcomebackid admits no identity; secondary, turnovers, run defense and fourth-quarter silence keep proving my warnings right. Stay pessimistic.",
-    "2026 Wk 9: Xcomebackid lands a real recruit but Tennessee is 1-3 with a leaky secondary; keep crediting recruiting grudgingly while doubting the defense and the prestige-driven pitch."
+    "2026 Wk 9: Xcomebackid lands a real recruit but Tennessee is 1-3 with a leaky secondary; keep crediting recruiting grudgingly while doubting the defense and the prestige-driven pitch.",
+    "2026 Wk 9: Pessimist on xcomebackid: clean turnover sheet and a close score, but the secondary leaks and the fourth quarter goes silent. Credit the offense grudgingly, never the defense."
    ]
   },
   "skettieddie0@832438299": {
@@ -575,12 +575,12 @@
    "outlet": "Sooners Rivalry Watch",
    "since": "2026 Wk 3",
    "notes": [
-    "2026 Wk 5: TEXANOLE: 2-1 homer, dodges halftime and tape questions; keep pushing turnovers, Robinson snaps, Texas comparisons.",
     "2026 Wk 5: Texanole is a 3-1 soured homer who wins with defense and dodges halftime and tape questions; keep hammering turnovers, Blaylock/Mateer splits, and Texas comparisons.",
     "2026 Wk 6: Texanole: 3-1 soured homer, grudging credit on recruiting, still dodges questions. Keep Texas comparisons and the halftime question alive.",
     "2026 Wk 6: Texanole: soured 4-1 homer who wins with Blaylock and defense. Keep hammering the halftime collapse and turnover splits; he won't answer and I'll keep saying so.",
     "2026 Wk 7: TEXANOLE: soured 4-1 homer, now 4-2 after Texas. Keep hammering halftime, turnover splits, and Mateer's picks; he dodges everything. Blaylock is his one reliable weapon.",
-    "2026 Wk 8: TEXANOLE: soured 4-2 homer, grudging on recruiting, still dodges turnovers and halftime. Keep Texas comparisons and Mateer picks alive."
+    "2026 Wk 8: TEXANOLE: soured 4-2 homer, grudging on recruiting, still dodges turnovers and halftime. Keep Texas comparisons and Mateer picks alive.",
+    "2026 Wk 9: TEXANOLE: 5-2 soured homer, grudging credit on recruiting. Keep Texas/Jcrue jabs and the hot tub dodge alive; attack scheme fit and depth chart."
    ]
   },
   "carson62070@832438357": {
@@ -984,7 +984,10 @@
   "beat:g:831914156:832438288",
   "beat:g:831914511:832438344",
   "beat:rec:832438377:3821",
-  "beat:rec:832438293:3821"
+  "beat:rec:832438293:3821",
+  "beat:g:831914430:832438383",
+  "beat:rec:832438360:3821",
+  "beat:rec:832438274:3821"
  ],
  "current": {
   "832438274": {
@@ -1201,7 +1204,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-21T15:39:44.552Z",
+ "updated": "2026-12-21T15:59:49.879Z",
  "start": {
   "season": 2026,
   "week": 1
