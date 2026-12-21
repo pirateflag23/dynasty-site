@@ -18,8 +18,8 @@
   "832438281": {
    "channel": "1578166211043270707",
    "channel_name": "pris-vandermeer-aub",
-   "coach_id": "573189567687950386",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Auburn",
    "team_key": 832438281,
    "gt": "S1G3pT1nYT1M",
@@ -3422,7 +3422,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-21T01:39:30.425Z",
+ "updated": "2026-12-21T08:11:26.580Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3438,7 +3438,7 @@
   "1578166211043270707": {
    "team_key": 832438281,
    "team": "Auburn",
-   "coach_id": "573189567687950386",
+   "coach_id": null,
    "coach": "PARKERTEMPLETON",
    "writer": "Pris Vandermeer",
    "writer_id": "vandermeer",
