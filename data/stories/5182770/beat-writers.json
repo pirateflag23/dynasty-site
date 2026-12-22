@@ -334,12 +334,12 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Warm to recruits and players, skeptical of staff hype. Class talk stays thin until more commits land. Keep 7-5 and watch November and Battle Line.",
     "2026 Wk 6: MAZEWORLD gets a warmer read; he owns calls and I'll give benefit of doubt, but defense and turnovers still get grilled. Players are the story. Keep watching the edge and Battle Line.",
     "2026 Wk 7: MAZEWORLD gets a warmer read on recruiting too; praise the kids, keep class talk modest until more commits arrive, and keep watching the edge and Battle Line.",
     "2026 Wk 8: Warm to the kids, skeptical of staff hype. Keep class talk modest until more commits land. Watch the edge and Battle Line.",
     "2026 Wk 8: MAZEWORLD owns his mistakes and I respect it, but the turnovers and line changes still get grilled. Praise the kids, watch the edge and Battle Line.",
-    "2026 Wk 9: MAZEWORLD owns mistakes and I respect that, but penalties and line shuffles keep getting a pass. Kids are the story; keep watching the edge and Battle Line."
+    "2026 Wk 9: MAZEWORLD owns mistakes and I respect that, but penalties and line shuffles keep getting a pass. Kids are the story; keep watching the edge and Battle Line.",
+    "2026 Wk 9: MAZEWORLD owns mistakes, which earns respect, but line shuffles and penalties still get a pass. Kids carry the team; keep watching edge and Battle Line."
    ]
   },
   "myjumperisgreen@832438361": {
@@ -1020,7 +1020,8 @@
   "beat:g:831914438:832438281",
   "beat:exit:sgt_lingus330:832438407:3821",
   "beat:hire:sgt_lingus330:832438281:3821",
-  "beat:g:831914436:832438383"
+  "beat:g:831914436:832438383",
+  "beat:g:831914136:832438344"
  ],
  "current": {
   "832438274": {
@@ -1237,7 +1238,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-22T20:46:49.124Z",
+ "updated": "2026-12-22T20:48:44.352Z",
  "start": {
   "season": 2026,
   "week": 1
