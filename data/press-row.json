@@ -17,18 +17,19 @@
   },
   "832438281": {
    "channel": "1578166211043270707",
-   "channel_name": "pris-vandermeer-aub",
-   "coach_id": null,
-   "vacant": true,
+   "channel_name": "danica-fortune-aub",
+   "coach_id": "573189567687950386",
+   "vacant": false,
    "team": "Auburn",
    "team_key": 832438281,
-   "gt": "S1G3pT1nYT1M",
-   "coach": "PARKERTEMPLETON",
-   "writer": "Pris Vandermeer",
-   "writer_id": "vandermeer",
-   "outlet": "The Auburn Observer",
+   "gt": "Sgt_Lingus330",
+   "coach": "LINGUS",
+   "writer": "Danica Fortune",
+   "writer_id": "fortune",
+   "outlet": "Auburn Sunday Edition",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Auburn",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Pris Vandermeer"
   },
   "832438288": {
    "channel": "1578166196182716439",
@@ -453,8 +454,8 @@
   "832438407": {
    "channel": "1578166212477849764",
    "channel_name": "brynn-okafor-wake",
-   "coach_id": "1284207854613561374",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Wake Forest",
    "team_key": 832438407,
    "gt": "Sgt_Lingus330",
@@ -3768,12 +3769,57 @@
    "at": "2026-12-22T17:09:40.827Z",
    "msg": "1584981263276576941",
    "text": "Word is somebody around the league is calling Demond Williams one of the most underrated QBs out there. We head to Michigan next week against VIC's 4-2 squad. Is that take on your guy, and what's your response?"
+  },
+  {
+   "key": "intro:832438281:fortune:573189567687950386",
+   "kind": "intro",
+   "team": 832438281,
+   "period": 3821,
+   "at": "2026-12-22T20:40:41.923Z",
+   "msg": "1585034367934144572",
+   "text": "Hi Coach, Danica Fortune, new beat writer for Auburn Sunday Edition. I took over from Pris Vandermeer, so this channel's just you and me. I'll write a column after every game and coaching move. Georgia was a rough 3-35 night. What's the one thing you took from that game that we can build on?\n\n📰 **My columns on Auburn:** https://thedynastycfb.com/#team/832438281 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438312:831914438",
+   "kind": "recap",
+   "team": 832438312,
+   "period": 3821,
+   "at": "2026-12-22T20:40:45.486Z",
+   "msg": "1585034382958395645",
+   "text": "Coach, 35-3 over No. 16 Auburn in the Deep South's Oldest Rivalry is a beautiful performance from this group. Which moment told you early that this one was going our way?"
+  },
+  {
+   "key": "preview:832438333:831914440",
+   "kind": "preview",
+   "team": 832438333,
+   "period": 3821,
+   "at": "2026-12-22T20:40:50.428Z",
+   "msg": "1585034403653095496",
+   "text": "Hearing LINGUS thinks Auburn wins Tiger Bowl with a forced fumble, a scoop and a pick six on the way out. Bold talk from a guy at 4-2. What's your answer, and is ball security this week a priority or just a prayer?"
+  },
+  {
+   "key": "preview:832438363:831914439",
+   "kind": "preview",
+   "team": 832438363,
+   "period": 3821,
+   "at": "2026-12-22T20:40:56.235Z",
+   "msg": "1585034428009287732",
+   "text": "Word is LINGUS figures your offensive line is getting run over and he's already dialing up pressure for Auburn. What's your answer to that, coach? Smoke from the tailgates drifting over the Plains is the only thing I'm sure of this week."
+  },
+  {
+   "key": "recap:832438377:831914436",
+   "kind": "recap",
+   "team": 832438377,
+   "period": 3821,
+   "at": "2026-12-22T20:40:59.931Z",
+   "msg": "1585034442999734405",
+   "text": "Coach, I know you've been busy, but the diner's been asking after you. Down in Tennessee it was 44-36, and that's a lot of points to give back. What was the moment that finally shut the door?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-22T18:43:38.071Z",
+ "updated": "2026-12-22T20:40:59.931Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3789,13 +3835,13 @@
   "1578166211043270707": {
    "team_key": 832438281,
    "team": "Auburn",
-   "coach_id": null,
-   "coach": "PARKERTEMPLETON",
-   "writer": "Pris Vandermeer",
-   "writer_id": "vandermeer",
-   "outlet": "The Auburn Observer",
+   "coach_id": "573189567687950386",
+   "coach": "LINGUS",
+   "writer": "Danica Fortune",
+   "writer_id": "fortune",
+   "outlet": "Auburn Sunday Edition",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Auburn",
-   "style": "Snarky, dry wit. Roasts everyone equally: coach, fans, opponent, the band. Clever one-liners, eye-rolls in print, secretly cares."
+   "style": "Relentless optimist. Finds the silver lining in anything, believes in the process, calls losses 'growth'. Sweet tone, quietly loyal to the coach."
   },
   "1578166196182716439": {
    "team_key": 832438288,
@@ -4109,7 +4155,7 @@
   "1578166212477849764": {
    "team_key": 832438407,
    "team": "Wake Forest",
-   "coach_id": "1284207854613561374",
+   "coach_id": null,
    "coach": "LINGUS",
    "writer": "Brynn Okafor",
    "writer_id": "okafor",

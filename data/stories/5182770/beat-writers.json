@@ -413,13 +413,14 @@
    "outlet": "Wake Forest Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: Lingus: process sound, ball security still the problem. Credits problems he names himself. Lopez's picks decide whether 6-6 survives; leash getting short.",
     "2026 Wk 7: Lingus: process sound, ball security improved at Louisville (1 TO). Third downs (3/10) are now the test; 6-6 still alive on Lopez's arm.",
     "2026 Wk 8: Recruiting: LINGUS sells wins well; Ahmed a single data point, class thin at No. 123. Judge pipeline, not one commit.",
     "2026 Wk 8: Lingus: process sound, ball security fixed with 0 TO vs KSU. Third downs 4/9 now trend up. Credits self-diagnosis. 6-6 alive on Lopez's arm.",
     "2026 Wk 8: Lingus: process sound, third downs improving, but ball security broke again vs A&M. Credits self-diagnosis; judge the giveaways hardest.",
-    "2026 Wk 9: Lingus's process is sound and ball security is fixed; judge third and fourth-down decisions hardest now. Record is 3-4, 0-2 Big 12, leash shorter than ever."
-   ]
+    "2026 Wk 9: Lingus's process is sound and ball security is fixed; judge third and fourth-down decisions hardest now. Record is 3-4, 0-2 Big 12, leash shorter than ever.",
+    "2026 Wk 9: Lingus: sound process, fixed ball security, poor fourth-down judgment. Left 3-4, 0-2 Big 12 for Auburn. Judge close-game calls over giveaways."
+   ],
+   "ended": "2026 Wk 9"
   },
   "tsm_lockdownd05@832438319": {
    "gt": "TSM_LockdownD05",
@@ -637,6 +638,18 @@
     "2026 Wk 8: First column. Took his blunt line-blame at face value; watch whether Tj gets benched and whether the offensive line stops giving up sacks."
    ],
    "ended": "2026 Wk 8"
+  },
+  "sgt_lingus330@832438281": {
+   "gt": "Sgt_Lingus330",
+   "team": 832438281,
+   "team_name": "Auburn",
+   "writer": "fortune",
+   "outlet": "Auburn Sunday Edition",
+   "since": "2026 Wk 9",
+   "notes": [
+    "2026 Wk 9: LINGUS: 4-2 first-year, process guy. Turnovers are the fixable problem. Don't let the Ole Miss trash talk get to me. Stay loyal.",
+    "2026 Wk 9: LINGUS: 4-2, 1-2 SEC, No. 16. Turnovers are the fix. Ole Miss and Tennessee talk is noise; stay loyal and keep the process framing."
+   ]
   }
  },
  "done": [
@@ -1003,7 +1016,10 @@
   "beat:g:831914158:832438387",
   "beat:g:831914170:832438408",
   "beat:g:831914048:832438332",
-  "beat:g:831914136:832438407"
+  "beat:g:831914136:832438407",
+  "beat:g:831914438:832438281",
+  "beat:exit:sgt_lingus330:832438407:3821",
+  "beat:hire:sgt_lingus330:832438281:3821"
  ],
  "current": {
   "832438274": {
@@ -1012,6 +1028,13 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "coach": "KDOT"
+  },
+  "832438281": {
+   "writer": "fortune",
+   "by": "Danica Fortune",
+   "outlet": "Auburn Sunday Edition",
+   "since": "2026 Wk 9",
+   "coach": "LINGUS"
   },
   "832438288": {
    "writer": "purcell",
@@ -1202,13 +1225,6 @@
    "since": "2026 Wk 1",
    "coach": "CJG"
   },
-  "832438407": {
-   "writer": "okafor",
-   "by": "Brynn Okafor",
-   "outlet": "Wake Forest Insider",
-   "since": "2026 Wk 1",
-   "coach": "LINGUS"
-  },
   "832438408": {
    "writer": "dabney",
    "by": "Mo Dabney",
@@ -1220,7 +1236,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-22T18:43:19.442Z",
+ "updated": "2026-12-22T20:39:09.452Z",
  "start": {
   "season": 2026,
   "week": 1
