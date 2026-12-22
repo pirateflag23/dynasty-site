@@ -3570,12 +3570,30 @@
    "at": "2026-12-21T17:23:19.495Z",
    "msg": "1584622308281163871",
    "text": "Harlan Fitch here, UCLA Field Position. I'm your beat writer and I put out a column on the program after every game, recruiting and coaching moves too. This line is just you and me. Congrats on the 38-24 win over Houston. What's the play from that game nobody's talking about, the one that really decided it?\n\n📰 **My columns on UCLA:** https://thedynastycfb.com/#team/832438394 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438360:831914158",
+   "kind": "recap",
+   "team": 832438360,
+   "period": 3821,
+   "at": "2026-12-22T02:38:57.299Z",
+   "msg": "1584762138193428532",
+   "text": "Third time asking, so I'll keep it short. You lost 18-21 in Lubbock and the second half got away from you again. What happened after halftime? Be honest, I've got a column to file tonight."
+  },
+  {
+   "key": "recap:832438387:831914158",
+   "kind": "recap",
+   "team": 832438387,
+   "period": 3821,
+   "at": "2026-12-22T02:39:01.315Z",
+   "msg": "1584762154018541669",
+   "text": "Five of my questions ignored and you still went out and beat No. 12 Oklahoma 21-18. Brutal for my inbox. So what was the moment that decided it?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-21T23:47:09.554Z",
+ "updated": "2026-12-22T02:39:01.315Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
