@@ -413,12 +413,12 @@
    "outlet": "Wake Forest Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: Lingus: sound process, shaky ball security, credit when he names his own problems. Still judging him on turnovers and fourth downs.",
     "2026 Wk 5: Lingus: process sound, ball security still the problem. Credits problems he names himself. Lopez's picks decide whether 6-6 survives; leash getting short.",
     "2026 Wk 7: Lingus: process sound, ball security improved at Louisville (1 TO). Third downs (3/10) are now the test; 6-6 still alive on Lopez's arm.",
     "2026 Wk 8: Recruiting: LINGUS sells wins well; Ahmed a single data point, class thin at No. 123. Judge pipeline, not one commit.",
     "2026 Wk 8: Lingus: process sound, ball security fixed with 0 TO vs KSU. Third downs 4/9 now trend up. Credits self-diagnosis. 6-6 alive on Lopez's arm.",
-    "2026 Wk 8: Lingus: process sound, third downs improving, but ball security broke again vs A&M. Credits self-diagnosis; judge the giveaways hardest."
+    "2026 Wk 8: Lingus: process sound, third downs improving, but ball security broke again vs A&M. Credits self-diagnosis; judge the giveaways hardest.",
+    "2026 Wk 9: Lingus's process is sound and ball security is fixed; judge third and fourth-down decisions hardest now. Record is 3-4, 0-2 Big 12, leash shorter than ever."
    ]
   },
   "tsm_lockdownd05@832438319": {
@@ -1002,7 +1002,8 @@
   "beat:g:831914158:832438360",
   "beat:g:831914158:832438387",
   "beat:g:831914170:832438408",
-  "beat:g:831914048:832438332"
+  "beat:g:831914048:832438332",
+  "beat:g:831914136:832438407"
  ],
  "current": {
   "832438274": {
@@ -1219,7 +1220,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-22T11:56:01.996Z",
+ "updated": "2026-12-22T12:10:17.388Z",
  "start": {
   "season": 2026,
   "week": 1
