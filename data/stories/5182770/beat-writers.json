@@ -495,12 +495,12 @@
    "outlet": "The Tennessee Sentinel",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Running take: win-or-lose, the Vols show warning signs. Coach admits no identity; the secondary and penalties still leak. Recruits chose the Georgia win, not the defense.",
     "2026 Wk 6: Pessimist on xcomebackid: 2-3 with a 33-0 win at Auburn, but identity still missing. Watch the secondary, the picks, and any second-half silence.",
     "2026 Wk 7: Grudging credit on recruiting, but identity and secondary still missing. Watch whether Bucannon's arrival changes anything on defense.",
     "2026 Wk 7: Xcomebackid admits no identity; secondary, turnovers, run defense and fourth-quarter silence keep proving my warnings right. Stay pessimistic.",
     "2026 Wk 9: Xcomebackid lands a real recruit but Tennessee is 1-3 with a leaky secondary; keep crediting recruiting grudgingly while doubting the defense and the prestige-driven pitch.",
-    "2026 Wk 9: Pessimist on xcomebackid: clean turnover sheet and a close score, but the secondary leaks and the fourth quarter goes silent. Credit the offense grudgingly, never the defense."
+    "2026 Wk 9: Pessimist on xcomebackid: clean turnover sheet and a close score, but the secondary leaks and the fourth quarter goes silent. Credit the offense grudgingly, never the defense.",
+    "2026 Wk 9: Grudging credit for the offense, zero trust in the secondary or the fourth quarter; five turnovers and a silent finish confirm every warning."
    ]
   },
   "skettieddie0@832438299": {
@@ -1019,7 +1019,8 @@
   "beat:g:831914136:832438407",
   "beat:g:831914438:832438281",
   "beat:exit:sgt_lingus330:832438407:3821",
-  "beat:hire:sgt_lingus330:832438281:3821"
+  "beat:hire:sgt_lingus330:832438281:3821",
+  "beat:g:831914436:832438383"
  ],
  "current": {
   "832438274": {
@@ -1236,7 +1237,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-22T20:39:09.452Z",
+ "updated": "2026-12-22T20:46:49.124Z",
  "start": {
   "season": 2026,
   "week": 1

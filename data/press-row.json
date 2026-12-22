@@ -28,8 +28,7 @@
    "writer_id": "fortune",
    "outlet": "Auburn Sunday Edition",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Auburn",
-   "seeded": true,
-   "took_over_from": "Pris Vandermeer"
+   "seeded": true
   },
   "832438288": {
    "channel": "1578166196182716439",
@@ -3814,12 +3813,30 @@
    "at": "2026-12-22T20:40:59.931Z",
    "msg": "1585034442999734405",
    "text": "Coach, I know you've been busy, but the diner's been asking after you. Down in Tennessee it was 44-36, and that's a lot of points to give back. What was the moment that finally shut the door?"
+  },
+  {
+   "key": "recap:832438281:831914438",
+   "kind": "recap",
+   "team": 832438281,
+   "period": 3821,
+   "at": "2026-12-22T20:47:10.824Z",
+   "msg": "1585035999241568327",
+   "text": "Coach, I know 35-3 is hard to look at, but I still think Athens taught us something. Five turnovers really hurt, though. What was the moment you felt it slip away?"
+  },
+  {
+   "key": "preview:832438281:831914440",
+   "kind": "preview",
+   "team": 832438281,
+   "period": 3821,
+   "at": "2026-12-22T20:47:14.677Z",
+   "msg": "1585036015389773905",
+   "text": "Coach, word is some folks around the league are calling your offense a tear-down job, and a couple teams are already talking like Auburn's next on the list. Before you head to Tiger Bowl, what's your answer to that?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-22T20:40:59.931Z",
+ "updated": "2026-12-22T20:47:14.677Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
