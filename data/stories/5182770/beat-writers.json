@@ -446,12 +446,12 @@
    "outlet": "BuckNut",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: TUDDY's D finally held a team to 7 (UCLA); warmer coverage, but still need sacks/takeaways/red-zone stops on tape. Gauntlet Wk 8-14 is the real test.",
     "2026 Wk 6: TUDDY recruits well and I'll credit it, but I'm grading the defense on tape; Gant is the first real defensive piece I've cheered for.",
     "2026 Wk 6: TUDDY's D finally forcing takeaways; still no sacks on tape. Give credit, keep grading, Gauntlet Wk 8-14 decides it. Cincere Johnson is the first defender I'm backing.",
     "2026 Wk 7: TUDDY's class is skill-heavy; keep grading the defense, credit Haddad and Cincere Johnson, and ask for sacks on signing day.",
     "2026 Wk 8: TUDDY recruits well, but I want defense on tape. Credit Johnson, Haddad, Leon; grade the defense on sacks and takeaways, not rankings.",
-    "2026 Wk 9: Tuddy's offense is elite, but the D gave up 425 yards and a 15-point third quarter at Washington; keep demanding sacks and takeaways, and keep crediting Johnson and Haddad."
+    "2026 Wk 9: Tuddy's offense is elite, but the D gave up 425 yards and a 15-point third quarter at Washington; keep demanding sacks and takeaways, and keep crediting Johnson and Haddad.",
+    "2026 Wk 9: TUDDY's offense is elite but D allowed 587 yards and 1,177 possession seconds; keep grading on sacks, takeaways; credit Jackson Jr. sacks."
    ]
   },
   "unchtime@832438333": {
@@ -1021,7 +1021,8 @@
   "beat:exit:sgt_lingus330:832438407:3821",
   "beat:hire:sgt_lingus330:832438281:3821",
   "beat:g:831914436:832438383",
-  "beat:g:831914136:832438344"
+  "beat:g:831914136:832438344",
+  "beat:g:831914176:832438359"
  ],
  "current": {
   "832438274": {
@@ -1238,7 +1239,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-22T20:48:44.352Z",
+ "updated": "2026-12-22T23:35:57.646Z",
  "start": {
   "season": 2026,
   "week": 1
