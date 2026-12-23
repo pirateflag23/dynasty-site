@@ -430,12 +430,12 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 5: LOCKDOWN's defense-first identity now doubles as a recruiting pitch; he pulled Stewart over OSU and PSU. Keep watching the offense, keep 11-2 and LSU/OSU/Oregon.",
     "2026 Wk 5: LOCKDOWN's defense-first Hoosiers finally got a balanced offensive win at LSU; I raised my view but still watch OSU and Oregon, and the Richard/Hoover combo is the new story.",
     "2026 Wk 7: LOCKDOWN is a defense-first closer whose recruiting pull is now real; still doubt the thin class and offense, but credit the Harris get.",
     "2026 Wk 7: LOCKDOWN is a defense-first closer whose offense finally showed up; still flag penalties and points allowed, but credit the 3-for-3 fourth downs.",
     "2026 Wk 8: LOCKDOWN's offense is real but Hoover's three picks are the open question; still hyping the 11-2 call, now shakier after the OSU loss.",
-    "2026 Wk 9: Offense is real now; Hoover's picks are the open question. Credit the clean penalty sheet, but Indiana still can't hold onto the ball late."
+    "2026 Wk 9: Offense is real now; Hoover's picks are the open question. Credit the clean penalty sheet, but Indiana still can't hold onto the ball late.",
+    "2026 Wk 10: LOCKDOWN's Indiana is a defense-first program with a real recruiting pull, but the late-game ball security and thin class still worry me; Hocker is the best news yet."
    ]
   },
   "tuddy_roosevelt@832438359": {
@@ -511,12 +511,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: Eddie's pitch wins recruits, but I still want a four-star before buying the class. Hold him to his own standard. Class now No. 6 national, No. 2 ACC.",
     "2026 Wk 8: Eddie's pitch wins: got the first four-star, so I hold the class ranking loosely until these kids show up. Warm terms, still skeptical.",
     "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and late-game defense are his bar. Warm terms; keep asking for the receipts.",
     "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and third-quarter defense are his bar. Warm terms, still asking for receipts.",
     "2026 Wk 9: Eddie recruits linemen on conference prestige and a title pitch; still holding the No. 6 class to the one four-star until these kids arrive.",
-    "2026 Wk 9: Eddie's zero-turnover identity broke at Notre Dame; third downs (0-5) and screen defense are his real bar. Warm but keep demanding receipts."
+    "2026 Wk 9: Eddie's zero-turnover identity broke at Notre Dame; third downs (0-5) and screen defense are his real bar. Warm but keep demanding receipts.",
+    "2026 Wk 10: Eddie's class is climbing (No. 7, 3 four-stars) but still zero five-stars; keep holding the ranking loosely and tie recruiting claims to complete games."
    ]
   },
   "jhubbard83@832438320": {
@@ -1077,7 +1077,9 @@
   "beat:rec:832438387:4172",
   "beat:rec:832438375:4172",
   "beat:rec:832438312:4172",
-  "beat:g:831914044:832438332"
+  "beat:g:831914044:832438332",
+  "beat:rec:832438299:4172",
+  "beat:rec:832438319:4172"
  ],
  "current": {
   "832438274": {
@@ -1301,7 +1303,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T21:23:19.166Z",
+ "updated": "2026-12-23T22:16:13.147Z",
  "start": {
   "season": 2026,
   "week": 1

@@ -18,7 +18,7 @@
   "832438281": {
    "channel": "1578166211043270707",
    "channel_name": "danica-fortune-aub",
-   "coach_id": "573189567687950386",
+   "coach_id": "1284207854613561374",
    "vacant": false,
    "team": "Auburn",
    "team_key": 832438281,
@@ -4065,12 +4065,21 @@
    "at": "2026-12-23T21:14:35.238Z",
    "msg": "1585405283985789003",
    "text": "Tough one in Athens, Coach. Your culture column is still standing, but that lead slipped away. Who do you point to first, the defense or the offense, and how much of it was just bad luck?"
+  },
+  {
+   "key": "intro:832438281:fortune:1284207854613561374",
+   "kind": "intro",
+   "team": 832438281,
+   "period": 4172,
+   "at": "2026-12-23T22:17:06.091Z",
+   "msg": "1585421015876640801",
+   "text": "Hi Coach! I'm Danica Fortune with Auburn Sunday Edition, and I'm your beat writer. I write a column on the program after every game, plus recruiting and coaching moves (link's below). This line is just between us, so talk to me. That LSU game ended 21-42, but I always say every loss is growth. What did you see out there that we can build on?\n\n📰 **My columns on Auburn:** https://thedynastycfb.com/#team/832438281 (bottom of your team page). Every league writer's work is under News → Beat writers."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-23T21:24:06.462Z",
+ "updated": "2026-12-23T22:17:06.092Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -4086,7 +4095,7 @@
   "1578166211043270707": {
    "team_key": 832438281,
    "team": "Auburn",
-   "coach_id": "573189567687950386",
+   "coach_id": "1284207854613561374",
    "coach": "LINGUS",
    "writer": "Danica Fortune",
    "writer_id": "fortune",
