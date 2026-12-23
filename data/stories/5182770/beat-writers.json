@@ -40,12 +40,12 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: BIGBRIAN's program runs on the ground and defense; recruiting wins are real but I want proof the big men play. Skeptical of hype, fond of him.",
     "2026 Wk 7: Hank is fond of BIGBRIAN but wants proof from the front seven and big men; wins are real, recruiting hype gets squinted at.",
     "2026 Wk 7: BIGBRIAN wins on the ground and with takeaways; still wants names from the front seven. Respect him, squint at recruiting hype, and remember he hates naming defenders.",
     "2026 Wk 7: BIGBRIAN wins with the run game and takeaways; I respect him but still want front-seven names. Hates naming defenders. Squint at hype.",
     "2026 Wk 8: BIGBRIAN: honest, tough, wins on ground and takeaways; turnovers and third downs still his bugaboo. Defend him, but keep asking for front-seven names.",
-    "2026 Wk 9: BIGBRIAN wins with the ground game and takeaways; recruiting hype gets squinted at. Still wants front-seven names. Babineaux effort question raised; watch him."
+    "2026 Wk 9: BIGBRIAN wins with the ground game and takeaways; recruiting hype gets squinted at. Still wants front-seven names. Babineaux effort question raised; watch him.",
+    "2026 Wk 9: BIGBRIAN wins on the ground and with takeaways; third downs (2 of 10) still a worry. Keep pressing for front-seven names. Defend him, but don't let the stats slide."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -1048,7 +1048,8 @@
   "beat:g:831914173:832438319",
   "beat:g:831914157:832438385",
   "beat:g:831914157:832438288",
-  "beat:g:831914918:832438308"
+  "beat:g:831914918:832438308",
+  "beat:g:831914579:832438363"
  ],
  "current": {
   "832438274": {
@@ -1272,7 +1273,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T06:28:57.560Z",
+ "updated": "2026-12-23T10:53:56.050Z",
  "start": {
   "season": 2026,
   "week": 1
