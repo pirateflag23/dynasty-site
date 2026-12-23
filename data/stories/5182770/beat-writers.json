@@ -95,12 +95,12 @@
    "outlet": "Bulldogs Bright Side",
    "since": "2026 Wk 4",
    "notes": [
-    "2026 Wk 7: DCANADY is sharp, poised, and rebuilding the offense; keep praising the playbook overhaul and stay warmer than ever after every result.",
     "2026 Wk 7: DCANADY is sharp and poised, the playbook overhaul is his pitch; praise the recruiting eye and stay warmer after every result.",
     "2026 Wk 8: DCANADY is poised and rebuilding the offense; keep praising the playbook and be even warmer after each result.",
     "2026 Wk 8: DCANADY is poised, generous with his time, and rebuilding the offense from the ground up; praise his recruiting eye and playbook overhaul and stay warmer than ever.",
     "2026 Wk 9: DCANADY is poised, warm, and rebuilding the offense; praise the playbook and recruiting eye, and be even warmer after every result.",
-    "2026 Wk 9: DCANADY is poised, warm and patient, and his recruiting eye is the story. Keep praising the playbook pitch and get warmer after every result."
+    "2026 Wk 9: DCANADY is poised, warm and patient, and his recruiting eye is the story. Keep praising the playbook pitch and get warmer after every result.",
+    "2026 Wk 10: DCANADY is poised, patient and rebuilding the offense; keep praising the playbook and recruiting eye, get warmer after every result, and take his jabs as compliments."
    ],
    "previous_writer": "whitaker"
   },
@@ -112,12 +112,12 @@
    "outlet": "The Miami Chronicle",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: DCANE recruits for proximity and gets top-ranked classes without five-stars; defense and November still the test, Johnson ghosts the yardstick.",
     "2026 Wk 6: DCANE's offense is real, but six turnovers and fourth-quarter collapses are the story; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 7: DCANE recruits proximity and wins classes without elite talent; keep 9-3 and November test, Johnson ghosts as yardstick.",
     "2026 Wk 8: DCANE wins classes by proximity without five-stars; defense and November remain the test, Johnson ghosts the yardstick. Keep 9-3 unless something changes.",
     "2026 Wk 9: DCANE's offense is real but the defense and late-game execution keep failing; Johnson ghosts remain the yardstick, 9-3 is slipping.",
-    "2026 Wk 9: DCANE wins classes by proximity; Johnson still the yardstick. Defense and fourth quarters remain the test. Admit the recruiting pull is real, keep grumbling."
+    "2026 Wk 9: DCANE wins classes by proximity; Johnson still the yardstick. Defense and fourth quarters remain the test. Admit the recruiting pull is real, keep grumbling.",
+    "2026 Wk 10: DCANE's offense and recruiting are real; defense and late-game execution remain the test. 9-3 slipping. Johnson ghosts still the yardstick. Keep grumbling, admit the pull."
    ]
   },
   "dealer4014@832438293": {
@@ -318,12 +318,12 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: CJG loyalist; credit players and luck first, quote him and the league praise; keep 9-3 alive; Notre Dame is the next test.",
     "2026 Wk 7: CJG's recruiting is elite; I defend the staff but will question QB depth on record. Keep 9-3 alive; Michigan is the test.",
     "2026 Wk 7: CJG is the sharpest mind on staff; credit the defense and luck first, quote his prep lines, and keep the 9-3 prediction alive.",
     "2026 Wk 8: CJG's recruiting is elite and I'll defend the staff, but I question QB depth on record; keep the 9-3 alive.",
     "2026 Wk 8: CJG is the sharpest mind on staff and a warm, honest source; credit defense and luck first, quote his prep lines, keep 9-3 alive, but keep flagging QB depth.",
-    "2026 Wk 9: CJG's recruiting is elite and the staff gets my defense; keep flagging QB depth on record and keep the 9-3 alive."
+    "2026 Wk 9: CJG's recruiting is elite and the staff gets my defense; keep flagging QB depth on record and keep the 9-3 alive.",
+    "2026 Wk 10: CJG is my guy: defend the staff, blame defense and luck first, keep 9-3 alive, flag QB depth every week."
    ]
   },
   "mikemaze86@832438344": {
@@ -462,12 +462,12 @@
    "outlet": "The LSU Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: UNCHAINED is a good, honest coach whose QB turnovers and RPO reads are the real problem; defend him, but keep the Weeks 4-6 mockery going.",
     "2026 Wk 5: Tight with UNCHAINED; defend his honesty, but 0-3 and missed takeaways are fair mockery. Keep Georgia ribbing going.",
     "2026 Wk 7: UNCHAINED is honest and I like him, but 0-4 with five giveaways is ammunition. Keep the hungry-defense bit going until they eat.",
     "2026 Wk 8: UNCHAINED is honest and I like him, but his defense still talks louder than it takes the ball. Keep the hungry bit going until the takeaways catch up.",
     "2026 Wk 8: UNCHAINED is honest and I like him, but recruiting is his proof point now. Keep pushing for QB and secondary commits; 112th is ammunition.",
-    "2026 Wk 9: UNCHAINED is honest and warm to me; I keep the hungry-defense bit, now credit the takeaways, and keep hammering third downs and penalties."
+    "2026 Wk 9: UNCHAINED is honest and warm to me; I keep the hungry-defense bit, now credit the takeaways, and keep hammering third downs and penalties.",
+    "2026 Wk 10: UNCHAINED is honest and warm, but still needs to fix third downs and penalties; the takeaways finally arrived, so credit them and keep the hungry bit going."
    ]
   },
   "xch0px@832438332": {
@@ -1052,7 +1052,11 @@
   "beat:g:831914918:832438308",
   "beat:g:831914579:832438363",
   "beat:g:831914918:832438394",
-  "beat:g:831914436:832438377"
+  "beat:g:831914436:832438377",
+  "beat:g:831914440:832438333",
+  "beat:g:831914580:832438312",
+  "beat:g:831914580:832438398",
+  "beat:g:831914599:832438337"
  ],
  "current": {
   "832438274": {
@@ -1276,7 +1280,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T17:42:34.943Z",
+ "updated": "2026-12-23T21:04:52.173Z",
  "start": {
   "season": 2026,
   "week": 1
