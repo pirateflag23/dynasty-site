@@ -95,12 +95,12 @@
    "outlet": "Bulldogs Bright Side",
    "since": "2026 Wk 4",
    "notes": [
-    "2026 Wk 7: DCANADY is sharp and poised, the playbook overhaul is his pitch; praise the recruiting eye and stay warmer after every result.",
     "2026 Wk 8: DCANADY is poised and rebuilding the offense; keep praising the playbook and be even warmer after each result.",
     "2026 Wk 8: DCANADY is poised, generous with his time, and rebuilding the offense from the ground up; praise his recruiting eye and playbook overhaul and stay warmer than ever.",
     "2026 Wk 9: DCANADY is poised, warm, and rebuilding the offense; praise the playbook and recruiting eye, and be even warmer after every result.",
     "2026 Wk 9: DCANADY is poised, warm and patient, and his recruiting eye is the story. Keep praising the playbook pitch and get warmer after every result.",
-    "2026 Wk 10: DCANADY is poised, patient and rebuilding the offense; keep praising the playbook and recruiting eye, get warmer after every result, and take his jabs as compliments."
+    "2026 Wk 10: DCANADY is poised, patient and rebuilding the offense; keep praising the playbook and recruiting eye, get warmer after every result, and take his jabs as compliments.",
+    "2026 Wk 10: DCANADY is poised, warm and patient; his recruiting eye is the real story. Keep praising the pitch and be warmer after every result."
    ],
    "previous_writer": "whitaker"
   },
@@ -612,7 +612,8 @@
     "2026 Wk 7: Skeptical of ANTDAWG's offense; class is decent but fit doubts are real. Watch whether the Cardinals ever throw vertical, since a dump-off scheme wastes speed recruits.",
     "2026 Wk 7: Offense still plays scared; judge ANTDAWG on whether vertical throws appear. Four picks in a loss makes the QB and scheme both suspects.",
     "2026 Wk 8: Grudging respect for ANTDAWG's recruiting pull, but the offense still plays scared; keep judging on vertical throws and the 2-4 record.",
-    "2026 Wk 9: Offense now throws vertical sometimes, but Kienholz's picks and 6-of-15 third downs keep ANTDAWG on thin ice; 2-5 is unacceptable."
+    "2026 Wk 9: Offense now throws vertical sometimes, but Kienholz's picks and 6-of-15 third downs keep ANTDAWG on thin ice; 2-5 is unacceptable.",
+    "2026 Wk 10: ANTDAWG: scared offense improving but third downs and penalties still rough. Beat a 3-4 team, won't call it a turnaround. Keep the thin-ice line."
    ]
   },
   "srussi81@832438394": {
@@ -1074,7 +1075,9 @@
   "beat:rec:832438383:4172",
   "beat:rec:832438361:4172",
   "beat:rec:832438387:4172",
-  "beat:rec:832438375:4172"
+  "beat:rec:832438375:4172",
+  "beat:rec:832438312:4172",
+  "beat:g:831914044:832438332"
  ],
  "current": {
   "832438274": {
@@ -1298,7 +1301,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T21:20:54.988Z",
+ "updated": "2026-12-23T21:23:19.166Z",
  "start": {
   "season": 2026,
   "week": 1
