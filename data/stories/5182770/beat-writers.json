@@ -222,12 +222,12 @@
    "outlet": "Gamecocks Country Weekly",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: PIRATE recruits big and talks bigger; keep asking where the bodies fit on defense and grade the middle hard.",
     "2026 Wk 7: PIRATE is a fun offense-first folk hero who talks big; keep asking where the middle bodies are and grade the run defense hard.",
     "2026 Wk 8: PIRATE's offense is a folk hero, but the middle defense is a repeat problem; keep grading the run game and the middle bodies hard.",
     "2026 Wk 8: PIRATE: offense is a folk hero, recruits big and talks bigger; keep grading the middle defense and the run game hard, but give credit when the recruiting pays off.",
     "2026 Wk 8: PIRATE's offense is a folk hero, but the run defense and middle bodies keep failing; grade them hard, credit the goal-line stands, and keep needling his quotes.",
-    "2026 Wk 9: PIRATE: offense a folk hero, recruiting hype outrunning the middle; credit goal-line stands, grade run defense and middle bodies hard, needle the quotes."
+    "2026 Wk 9: PIRATE: offense a folk hero, recruiting hype outrunning the middle; credit goal-line stands, grade run defense and middle bodies hard, needle the quotes.",
+    "2026 Wk 9: PIRATE: offense a folk hero, middle defense still failing; credit Scott's picks, grade run D hard, keep needling quotes."
    ]
   },
   "hookemfan44@832438364": {
@@ -1051,7 +1051,8 @@
   "beat:g:831914157:832438288",
   "beat:g:831914918:832438308",
   "beat:g:831914579:832438363",
-  "beat:g:831914918:832438394"
+  "beat:g:831914918:832438394",
+  "beat:g:831914436:832438377"
  ],
  "current": {
   "832438274": {
@@ -1275,7 +1276,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T17:36:50.506Z",
+ "updated": "2026-12-23T17:42:34.943Z",
  "start": {
   "season": 2026,
   "week": 1

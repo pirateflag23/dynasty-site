@@ -88,8 +88,7 @@
    "writer_id": "castellanos",
    "outlet": "Florida Film Room",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "seeded": true,
-   "took_over_from": "Earl Whitcomb"
+   "seeded": true
   },
   "832438310": {
    "channel": "1578166183566512218",
@@ -3931,12 +3930,30 @@
    "at": "2026-12-23T17:38:00.169Z",
    "msg": "1585350778678288488",
    "text": "Word is jhubbard83 thinks Iowa's receivers can run past your secondary all day, and that the rain delay was the only thing keeping UCLA in it. Want to respond before Week 10 at Iowa?"
+  },
+  {
+   "key": "recap:832438308:831914918",
+   "kind": "recap",
+   "team": 832438308,
+   "period": 3821,
+   "at": "2026-12-23T17:42:56.385Z",
+   "msg": "1585352020859293831",
+   "text": "Five questions and you're still not answering, so I'll try a sixth: 1-for-8 on third down in a 29-18 win. Was that protection breakdowns or the call sheet? Which one are you losing sleep over?"
+  },
+  {
+   "key": "preview:832438308:831914442",
+   "kind": "preview",
+   "team": 832438308,
+   "period": 3821,
+   "at": "2026-12-23T17:43:00.481Z",
+   "msg": "1585352038114660424",
+   "text": "Word is DCANADY's already calling this a get-better game for Georgia, and that a must-win for you at 0-4 in conference. Want to respond before Week 10 kickoff?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-23T17:38:00.170Z",
+ "updated": "2026-12-23T17:43:00.481Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
