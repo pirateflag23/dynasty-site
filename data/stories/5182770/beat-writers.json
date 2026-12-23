@@ -8,12 +8,12 @@
    "outlet": "The Penn State Playbill",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 2: ANDY as young prince on a gauntlet; 9-3 preseason prophecy still stands but is nervous. Keep the PSUSNOOP Brutus bit alive.",
     "2026 Wk 4: ANDY is a likable young prince; I go easy on him but keep pressing Rocco's picks and the jitters line. Keep Brutus/PSUSNOOP bit going.",
     "2026 Wk 5: ANDY is a likable young prince, but Becht's ball security is his fatal flaw; keep pressing picks and the jitters line while staying warm.",
     "2026 Wk 5: Andy is a warm, likable prince whose ball security (Becht) is his fatal flaw. Keep pressing the picks and the 'control what you can control' creed; Brutus/PSUSNOOP still stalks him.",
     "2026 Wk 8: ANDY is a warm, likable prince; Becht's zero-turnover day eased the fatal-flaw talk. Keep Brutus/PSUSNOOP and the 9-3 jitters alive.",
-    "2026 Wk 9: ANDY is a warm, likable prince; Becht's zero-turnover day eased the fatal-flaw talk, but the fourth-quarter collapse is the new jitters line. Keep Brutus/PSUSNOOP and 9-3 doubt alive."
+    "2026 Wk 9: ANDY is a warm, likable prince; Becht's zero-turnover day eased the fatal-flaw talk, but the fourth-quarter collapse is the new jitters line. Keep Brutus/PSUSNOOP and 9-3 doubt alive.",
+    "2026 Wk 9: ANDY is a warm, likable prince; zero-turnover day and quiet fourth quarter eased fatal-flaw talk. Keep Brutus/PSUSNOOP and 9-3 doubt alive."
    ]
   },
   "aldotimko@832438375": {
@@ -430,12 +430,12 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 4: LOCKDOWN is a confident closer with a defense-first identity; offense remains the open question. Keep 11-2 and watch LSU/OSU/Oregon. Enjoys hyping his own grit lines.",
     "2026 Wk 5: LOCKDOWN's defense-first identity now doubles as a recruiting pitch; he pulled Stewart over OSU and PSU. Keep watching the offense, keep 11-2 and LSU/OSU/Oregon.",
     "2026 Wk 5: LOCKDOWN's defense-first Hoosiers finally got a balanced offensive win at LSU; I raised my view but still watch OSU and Oregon, and the Richard/Hoover combo is the new story.",
     "2026 Wk 7: LOCKDOWN is a defense-first closer whose recruiting pull is now real; still doubt the thin class and offense, but credit the Harris get.",
     "2026 Wk 7: LOCKDOWN is a defense-first closer whose offense finally showed up; still flag penalties and points allowed, but credit the 3-for-3 fourth downs.",
-    "2026 Wk 8: LOCKDOWN's offense is real but Hoover's three picks are the open question; still hyping the 11-2 call, now shakier after the OSU loss."
+    "2026 Wk 8: LOCKDOWN's offense is real but Hoover's three picks are the open question; still hyping the 11-2 call, now shakier after the OSU loss.",
+    "2026 Wk 9: Offense is real now; Hoover's picks are the open question. Credit the clean penalty sheet, but Indiana still can't hold onto the ball late."
    ]
   },
   "tuddy_roosevelt@832438359": {
@@ -592,12 +592,12 @@
    "outlet": "The Notre Dame Post",
    "since": "2026 Wk 5",
    "notes": [
-    "2026 Wk 6: Carson62070 is gracious and quotable; Notre Dame at 3-2 needs ranked wins, not turnover luck. Judge against bluebloods every week.",
     "2026 Wk 7: Credit XLS on big closes, then ask for depth. Hold him to bluebloods recruiting, not one headline. Keep pressing on the 49th-ranked class.",
     "2026 Wk 8: XLS wins big closes; hold him to bluebloods recruiting. Class is 31st nationally, so press depth and the DL. Credit first, then ask for more.",
     "2026 Wk 8: XLS wins big closes and clean games; credit first, then press DL depth and the 31st-ranked class versus bluebloods every week.",
     "2026 Wk 9: XLS wins big closes and gets credit first; keep pressing DL depth, 31st-ranked class, and bluebloods comparison. Needs a ranked win.",
-    "2026 Wk 9: XLS closes big recruits and gets credit first; keep pressing DL depth and bluebloods comparison. Needs a ranked win; the class is now 9th, grudgingly."
+    "2026 Wk 9: XLS closes big recruits and gets credit first; keep pressing DL depth and bluebloods comparison. Needs a ranked win; the class is now 9th, grudgingly.",
+    "2026 Wk 9: XLS finally got a ranked win; still press DL depth and the bluebloods comparison, and credit the 9th-ranked class grudgingly."
    ]
   },
   "antdawgthegamer@832438332": {
@@ -659,7 +659,8 @@
    "outlet": "Florida Film Room",
    "since": "2026 Wk 9",
    "notes": [
-    "2026 Wk 9: First column on Hezus II: skeptical but fair, set the bar on 0-4 SEC start; watch third-down protection, run fits, and 4th-down calls."
+    "2026 Wk 9: First column on Hezus II: skeptical but fair, set the bar on 0-4 SEC start; watch third-down protection, run fits, and 4th-down calls.",
+    "2026 Wk 9: NO1Z's offense moves the ball; turnovers and fourth-down timidity are the problem. Keep pushing the fourth-down question."
    ]
   }
  },
@@ -1039,7 +1040,11 @@
   "beat:hire:hezus ii:832438308:3821",
   "beat:g:831914050:832438310",
   "beat:g:831914152:832438384",
-  "beat:g:831914173:832438339"
+  "beat:g:831914173:832438339",
+  "beat:g:831914030:832438357",
+  "beat:g:831914050:832438366",
+  "beat:g:831914444:832438308",
+  "beat:g:831914173:832438319"
  ],
  "current": {
   "832438274": {
@@ -1263,7 +1268,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T05:19:30.824Z",
+ "updated": "2026-12-23T06:20:50.996Z",
  "start": {
   "season": 2026,
   "week": 1
