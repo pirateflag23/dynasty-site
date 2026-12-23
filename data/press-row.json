@@ -3832,12 +3832,111 @@
    "at": "2026-12-22T20:47:14.677Z",
    "msg": "1585036015389773905",
    "text": "Coach, word is some folks around the league are calling your offense a tear-down job, and a couple teams are already talking like Auburn's next on the list. Before you head to Tiger Bowl, what's your answer to that?"
+  },
+  {
+   "key": "recap:832438299:831914030",
+   "kind": "recap",
+   "team": 832438299,
+   "period": 3821,
+   "at": "2026-12-23T17:37:26.111Z",
+   "msg": "1585350635593662579",
+   "text": "Three giveaways, no third-down conversions, and the screen game kept beating us in South Bend. Was the turnover problem more on the QB's reads or on the protection up front?"
+  },
+  {
+   "key": "preview:832438299:831914047",
+   "kind": "preview",
+   "team": 832438299,
+   "period": 3821,
+   "at": "2026-12-23T17:37:29.715Z",
+   "msg": "1585350651091746928",
+   "text": "Word is ANDY's already talking up Penn State's defense, saying they took care of business in Tallahassee and expect the same up front. You've spent all year telling me you read screens. How do you keep the Nittany Lions from making you hand it over early?"
+  },
+  {
+   "key": "intro:832438308:castellanos:1245445393907712167",
+   "kind": "intro",
+   "team": 832438308,
+   "period": 3821,
+   "at": "2026-12-23T17:37:32.461Z",
+   "msg": "1585350662575755364",
+   "text": "Hey, Coach, Nadia Castellanos with Florida Film Room. I'm the new beat writer on your program, taking over from Earl Whitcomb, and I'll write a column after every game. This channel is just you and me. Congrats on the 29-18 win over UCLA. What did you see on film that made the difference?\n\n📰 **My columns on Florida:** https://thedynastycfb.com/#team/832438308 (bottom of your team page). Every league writer's work is under News → Beat writers."
+  },
+  {
+   "key": "recap:832438319:831914173",
+   "kind": "recap",
+   "team": 832438319,
+   "period": 3821,
+   "at": "2026-12-23T17:37:35.725Z",
+   "msg": "1585350676119294035",
+   "text": "Five questions unanswered and I'm still here, Coach. 495 yards and Hoover's two picks sank us 28-25. Was there one moment where you felt it slip, or was it the picks all the way down?"
+  },
+  {
+   "key": "preview:832438319:831914172",
+   "kind": "preview",
+   "team": 832438319,
+   "period": 3821,
+   "at": "2026-12-23T17:37:39.476Z",
+   "msg": "1585350692053450783",
+   "text": "Okay I'm hearing the Oregon side is already talking about your D-line like it's the wall they have to climb, and that your run game is still a question mark. Are they sleeping on your front or is that a fair read?"
+  },
+  {
+   "key": "recap:832438333:831914444",
+   "kind": "recap",
+   "team": 832438333,
+   "period": 3821,
+   "at": "2026-12-23T17:37:43.510Z",
+   "msg": "1585350708956233781",
+   "text": "Congrats on the 31-16 win at Florida. Four takeaways, and the defense finally caught something, which is nice to see. Which of those four swung it for you?"
+  },
+  {
+   "key": "recap:832438339:831914173",
+   "kind": "recap",
+   "team": 832438339,
+   "period": 3821,
+   "at": "2026-12-23T17:37:46.292Z",
+   "msg": "1585350720369066159",
+   "text": "Indiana out-gained you 495-308 and you still walked out with it. Be honest, was that the defense getting stops when it mattered or the offense cashing in on the few chances it got?"
+  },
+  {
+   "key": "recap:832438385:831914157",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 3821,
+   "at": "2026-12-23T17:37:49.783Z",
+   "msg": "1585350735237750925",
+   "text": "Saka's three sacks carried you past BYU, but your third-down efficiency is still a money pit. What's the fix on that, or is this just how the offense is going to look?"
+  },
+  {
+   "key": "preview:832438385:831914153",
+   "kind": "preview",
+   "team": 832438385,
+   "period": 3821,
+   "at": "2026-12-23T17:37:53.994Z",
+   "msg": "1585350752996696175",
+   "text": "Word around the league is Oklahoma State's camp thinks your turnovers are the way in, and that the Missouri game was decided by two picks. You're 6-2 heading to Stillwater. Is ball security the whole game for you this week?"
+  },
+  {
+   "key": "recap:832438394:831914918",
+   "kind": "recap",
+   "team": 832438394,
+   "period": 3821,
+   "at": "2026-12-23T17:37:56.728Z",
+   "msg": "1585350764342288405",
+   "text": "Six questions unanswered, so I'll keep this one short. Zero penalties, the ball held longer, and still 4-for-14 on third down at Florida. Was that on the play calls or on the guys actually executing them?"
+  },
+  {
+   "key": "preview:832438394:831914179",
+   "kind": "preview",
+   "team": 832438394,
+   "period": 3821,
+   "at": "2026-12-23T17:38:00.169Z",
+   "msg": "1585350778678288488",
+   "text": "Word is jhubbard83 thinks Iowa's receivers can run past your secondary all day, and that the rain delay was the only thing keeping UCLA in it. Want to respond before Week 10 at Iowa?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-23T10:54:14.570Z",
+ "updated": "2026-12-23T17:38:00.170Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
