@@ -350,12 +350,12 @@
    "outlet": "Cowboys Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 3: JUMPER is a builder under pressure; the 73-point defense and now 56 more have donors whispering. Track whether Big 12 play calms or feeds the revolt.",
     "2026 Wk 5: JUMPER is a builder who finally got a win; the boosters are quiet, not converted. Turnovers and time of possession are the next storyline to chase.",
     "2026 Wk 6: Quiet not converted. Track turnovers, time of possession, and Big 12 play; boosters decide based on conference results.",
     "2026 Wk 6: JUMPER's offense has a turnover problem that a builder narrative can't cover. Donors are restless again; next Big 12 result decides whether they stay quiet or go public.",
     "2026 Wk 8: JUMPER is a builder whose recruiting wins are real but unproven; keep asking whether his culture can hold these kids through losing streaks.",
-    "2026 Wk 9: JUMPER is a builder whose Oregon blowout bought quiet, not conversion; penalties and 0-1 Big 12 start are the storylines donors will judge."
+    "2026 Wk 9: JUMPER is a builder whose Oregon blowout bought quiet, not conversion; penalties and 0-1 Big 12 start are the storylines donors will judge.",
+    "2026 Wk 9: JUMPER is a builder whose turnovers and fourth-down gambles are now the donor storyline; watch the next Big 12 result, and keep pushing the culture-holding-through-losses question."
    ]
   },
   "ntxblue1878@832438360": {
@@ -511,12 +511,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Eddie's pitch is real and I like him, but I won't buy the No. 4 class until a four-star arrives. Keep holding him to his own bar.",
     "2026 Wk 7: Eddie's pitch wins recruits, but I still want a four-star before buying the class. Hold him to his own standard. Class now No. 6 national, No. 2 ACC.",
     "2026 Wk 8: Eddie's pitch wins: got the first four-star, so I hold the class ranking loosely until these kids show up. Warm terms, still skeptical.",
     "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and late-game defense are his bar. Warm terms; keep asking for the receipts.",
     "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and third-quarter defense are his bar. Warm terms, still asking for receipts.",
-    "2026 Wk 9: Eddie recruits linemen on conference prestige and a title pitch; still holding the No. 6 class to the one four-star until these kids arrive."
+    "2026 Wk 9: Eddie recruits linemen on conference prestige and a title pitch; still holding the No. 6 class to the one four-star until these kids arrive.",
+    "2026 Wk 9: Eddie's zero-turnover identity broke at Notre Dame; third downs (0-5) and screen defense are his real bar. Warm but keep demanding receipts."
    ]
   },
   "jhubbard83@832438320": {
@@ -649,6 +649,17 @@
    "notes": [
     "2026 Wk 9: LINGUS: 4-2 first-year, process guy. Turnovers are the fixable problem. Don't let the Ole Miss trash talk get to me. Stay loyal.",
     "2026 Wk 9: LINGUS: 4-2, 1-2 SEC, No. 16. Turnovers are the fix. Ole Miss and Tennessee talk is noise; stay loyal and keep the process framing."
+   ]
+  },
+  "hezus ii@832438308": {
+   "gt": "Hezus II",
+   "team": 832438308,
+   "team_name": "Florida",
+   "writer": "castellanos",
+   "outlet": "Florida Film Room",
+   "since": "2026 Wk 9",
+   "notes": [
+    "2026 Wk 9: First column on Hezus II: skeptical but fair, set the bar on 0-4 SEC start; watch third-down protection, run fits, and 4th-down calls."
    ]
   }
  },
@@ -1022,7 +1033,10 @@
   "beat:hire:sgt_lingus330:832438281:3821",
   "beat:g:831914436:832438383",
   "beat:g:831914136:832438344",
-  "beat:g:831914176:832438359"
+  "beat:g:831914176:832438359",
+  "beat:g:831914030:832438299",
+  "beat:g:831914152:832438361",
+  "beat:hire:hezus ii:832438308:3821"
  ],
  "current": {
   "832438274": {
@@ -1059,6 +1073,13 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "coach": "Eddie - DUKE"
+  },
+  "832438308": {
+   "writer": "castellanos",
+   "by": "Nadia Castellanos",
+   "outlet": "Florida Film Room",
+   "since": "2026 Wk 9",
+   "coach": "Hezus II"
   },
   "832438310": {
    "writer": "holloway",
@@ -1239,7 +1260,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T03:38:05.805Z",
+ "updated": "2026-12-23T05:05:25.554Z",
  "start": {
   "season": 2026,
   "week": 1

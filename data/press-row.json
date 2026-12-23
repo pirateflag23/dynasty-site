@@ -77,18 +77,19 @@
   },
   "832438308": {
    "channel": "1578166186531623056",
-   "channel_name": "earl-whitcomb-uf",
-   "coach_id": null,
-   "vacant": true,
+   "channel_name": "nadia-castellanos-uf",
+   "coach_id": "1245445393907712167",
+   "vacant": false,
    "team": "Florida",
    "team_key": 832438308,
-   "gt": "XxJSw00p",
-   "coach": "XxJSw00p",
-   "writer": "Earl Whitcomb",
-   "writer_id": "whitcomb",
-   "outlet": "Gators Underground",
+   "gt": "Hezus II",
+   "coach": "NO1Z",
+   "writer": "Nadia Castellanos",
+   "writer_id": "castellanos",
+   "outlet": "Florida Film Room",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Earl Whitcomb"
   },
   "832438310": {
    "channel": "1578166183566512218",
@@ -3836,7 +3837,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-23T03:38:22.425Z",
+ "updated": "2026-12-23T05:07:28.784Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -3896,13 +3897,13 @@
   "1578166186531623056": {
    "team_key": 832438308,
    "team": "Florida",
-   "coach_id": null,
-   "coach": "XxJSw00p",
-   "writer": "Earl Whitcomb",
-   "writer_id": "whitcomb",
-   "outlet": "Gators Underground",
+   "coach_id": "1245445393907712167",
+   "coach": "NO1Z",
+   "writer": "Nadia Castellanos",
+   "writer_id": "castellanos",
+   "outlet": "Florida Film Room",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Florida",
-   "style": "Mild conspiracy theorist. The officials, the league office, the schedule makers and the rankings voters are all against this program. Paranoid but funny, never totally crazy."
+   "style": "Scheme nerd. Breaks down why it happened: protections, coverages, run fits, fourth-down choices. Precise, teacherly, sharp on bad play-calling, delighted by clever calls."
   },
   "1578166183566512218": {
    "team_key": 832438310,
