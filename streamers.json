@@ -5,6 +5,7 @@
   "paused": false,
   "streamers": [
     { "team": "Alabama",        "coach": "KDOT",          "twitch": "kdot0024" },
+    { "team": "Auburn",         "coach": "LINGUS",        "twitch": "sgt_lingus" },
     { "team": "BYU",            "coach": "ROBBIEYOONCH",  "twitch": "robbieyoonch" },
     { "team": "Clemson",        "coach": "DEALER",        "youtube": "@Dealer4014" },
     { "team": "Duke",           "coach": "SKETTIEDDIE",   "twitch": "sketti_eddie" },
@@ -33,7 +34,6 @@
     { "team": "Texas Tech",     "coach": "TEXACOTEA",     "twitch": "texacotea", "youtube": "@brentjohnson4182" },
     { "team": "UCLA",           "coach": "SRUSSI",        "twitch": "sr8123" },
     { "team": "USC",            "coach": "CJG",           "twitch": "lcjgl" },
-    { "team": "Washington",     "coach": "VICKTIM",       "twitch": "vicktim7" },
-    { "team": "Wake Forest",    "coach": "SGT_LINGUS",    "twitch": "sgt_lingus" }
+    { "team": "Washington",     "coach": "VICKTIM",       "twitch": "vicktim7" }
   ]
 }
