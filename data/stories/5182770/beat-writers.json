@@ -144,12 +144,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: VIC's Michigan is a recruiting machine; keep crediting the pull, keep pressing receivers and penalties, and keep pivoting to Big Ten title hype.",
     "2026 Wk 7: VIC is a good-terms coach who gives straight answers; I backed him by 10 and got humbled. Keep pressing receivers and penalties, pivot to Big Ten title hype.",
     "2026 Wk 7: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting the classes, keep hammering receivers and penalties, and keep pivoting to Big Ten title hype.",
     "2026 Wk 8: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting classes, question scheme fit on top prospects, pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, and pivot to Big Ten title hype.",
-    "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, pivot to Big Ten title hype."
+    "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, pivot to Big Ten title hype.",
+    "2026 Wk 9: VIC is straight-talking and wins ugly; keep crediting classes, flag receivers/penalties if they reappear, always pivot to Big Ten title."
    ]
   },
   "fsupenguin@832438310": {
@@ -160,12 +160,12 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Mae soft on PENGUIN (2-1, fire but needs clean football); skeptical of Glennon's film and effort; watch whether he shows up in practice.",
     "2026 Wk 6: PENGUIN talks fire but Sperry's turnovers keep betraying the plan; I still soften on him, but hold him to ball security and the run defense next week.",
     "2026 Wk 7: Mae backs PENGUIN and loves home-state recruits but doubts depth and scheme fit; she'll keep pressing on run defense and playing time.",
     "2026 Wk 7: PENGUIN's fire is earning my praise when the football is clean; I'm sold on Daniels but still want run defense and third-down answers.",
     "2026 Wk 8: PENGUIN: fire plus home-state love; class at 49 nationally, 5th in ACC. Keep pressing on depth and star power.",
-    "2026 Wk 9: PENGUIN's clean win earns warmth, but keep pressing on MLB depth, fourth-quarter run defense, and penalties; Daniels has earned the QB debate."
+    "2026 Wk 9: PENGUIN's clean win earns warmth, but keep pressing on MLB depth, fourth-quarter run defense, and penalties; Daniels has earned the QB debate.",
+    "2026 Wk 9: PENGUIN's fire is real but ball security keeps betraying him; MLB depth is still the hole. Give credit for clean discipline, press turnovers and third downs next week."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -254,12 +254,12 @@
    "outlet": "Texas Review",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Jcrue's Texas: stubborn, defense-anchored, and I defend him hard. Trust the D, doubt October road trips, save A&M for the last page.",
     "2026 Wk 6: Jcrue's Texas: stubborn, defense-anchored, and a recruiter I defend hard. Trust the D, doubt October road trips, save A&M for the last page.",
     "2026 Wk 7: Jcrue's Texas: a defense-anchored, stubborn winner I defend hard. Trust the D, doubt road trips, save A&M for the finale. Warmer terms now.",
     "2026 Wk 8: Jcrue: warmer now, defense-anchored, recruiting hungry. Trust the D, but ask where the recruits actually play. Save A&M for the finale.",
     "2026 Wk 9: Warmer terms with Jcrue; trust the D, praise his turnover talk, but keep pressing on where recruits play. A&M still the finale.",
-    "2026 Wk 9: Warmer toward Jcrue now; trust the D and his honesty, but keep asking where recruits play. Save A&M for the finale."
+    "2026 Wk 9: Warmer toward Jcrue now; trust the D and his honesty, but keep asking where recruits play. Save A&M for the finale.",
+    "2026 Wk 9: Warmer toward Jcrue; trust the D and his turnover honesty, keep asking where recruits play. A&M stays the finale."
    ]
   },
   "junks_87@832438288": {
@@ -1036,7 +1036,10 @@
   "beat:g:831914176:832438359",
   "beat:g:831914030:832438299",
   "beat:g:831914152:832438361",
-  "beat:hire:hezus ii:832438308:3821"
+  "beat:hire:hezus ii:832438308:3821",
+  "beat:g:831914050:832438310",
+  "beat:g:831914152:832438384",
+  "beat:g:831914173:832438339"
  ],
  "current": {
   "832438274": {
@@ -1079,7 +1082,7 @@
    "by": "Nadia Castellanos",
    "outlet": "Florida Film Room",
    "since": "2026 Wk 9",
-   "coach": "Hezus II"
+   "coach": "NO1Z"
   },
   "832438310": {
    "writer": "holloway",
@@ -1260,7 +1263,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T05:05:25.554Z",
+ "updated": "2026-12-23T05:19:30.824Z",
  "start": {
   "season": 2026,
   "week": 1
