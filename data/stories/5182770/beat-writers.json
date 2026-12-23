@@ -270,12 +270,12 @@
    "outlet": "Cougars Nation Dispatch",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Robbie is the dynasty; blame Duke's loss on lag and refs, keep 11-1 alive, track Texas, Oklahoma, Texas A&M.",
     "2026 Wk 7: Robbie's a dynasty in my eyes despite 1-3; blame lag and refs, keep 11-1 alive, still tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 7: Robbie's a dynasty in my eyes at 1-3; blame lag and refs, celebrate recruits, keep 11-1 alive, still tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 8: Robbie's a dynasty to me; praise the guarantee, blame early picks and lag, keep tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 9: Robbie is the dynasty to me; praise recruits, blame lag and refs, keep tracking Texas, Oklahoma, Texas A&M. Fully buying the guarantee.",
-    "2026 Wk 9: Robbie's a dynasty to me; blame the refs and the early turnovers. Keep tracking Texas, Oklahoma, Texas A&M. Hold him to the FAU guarantee."
+    "2026 Wk 9: Robbie's a dynasty to me; blame the refs and the early turnovers. Keep tracking Texas, Oklahoma, Texas A&M. Hold him to the FAU guarantee.",
+    "2026 Wk 9: Robbie's a dynasty to me; blame Stewart's misses and bad luck, hold him to the FAU guarantee, keep tracking Texas, Oklahoma, Texas A&M."
    ]
   },
   "k dot 0024@832438274": {
@@ -380,12 +380,12 @@
    "outlet": "Texas A&M Business Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: PSUSNOOP's top-eight asset: beat No. 8 Tech but outgained them and needed six giveaways; ROI real but still leaning on opponent mistakes.",
     "2026 Wk 7: PSUSNOOP's recruiting is cheap and local but thin; skeptical until linebacker depth and scheme are explained. Ties back to unproven ROI.",
     "2026 Wk 7: PSUSNOOP: top-eight asset, real wins but leaning on opponent turnovers; need linebacker depth and scheme before I trust the ROI.",
     "2026 Wk 8: PSUSNOOP: top-eight asset still leaning on opponent turnovers; third-down efficiency is the ROI test. Edwards and the pass rush are the real investments.",
     "2026 Wk 8: PSUSNOOP: top-eight asset, still unproven ROI. Recruiting skeptic until scheme and WR/LB depth are explained. Wake Forest win real, but opponent-mistake reliance persists.",
-    "2026 Wk 9: PSUSNOOP: recruiting skeptic. Cheap, local, thin on WR/LB depth; ranking oversells the class. Still unproven ROI until third downs and depth show up."
+    "2026 Wk 9: PSUSNOOP: recruiting skeptic. Cheap, local, thin on WR/LB depth; ranking oversells the class. Still unproven ROI until third downs and depth show up.",
+    "2026 Wk 9: PSUSNOOP: skeptic still. Saka and pass rush real investments; zero giveaways good. Third downs and LB/WR depth are the ROI test. Won ugly vs 2-5 BYU."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -660,7 +660,8 @@
    "since": "2026 Wk 9",
    "notes": [
     "2026 Wk 9: First column on Hezus II: skeptical but fair, set the bar on 0-4 SEC start; watch third-down protection, run fits, and 4th-down calls.",
-    "2026 Wk 9: NO1Z's offense moves the ball; turnovers and fourth-down timidity are the problem. Keep pushing the fourth-down question."
+    "2026 Wk 9: NO1Z's offense moves the ball; turnovers and fourth-down timidity are the problem. Keep pushing the fourth-down question.",
+    "2026 Wk 9: NO1Z's offense moves the ball but third downs and zero fourth-down tries are the tell. Keep pushing the aggressiveness question every week."
    ]
   }
  },
@@ -1044,7 +1045,10 @@
   "beat:g:831914030:832438357",
   "beat:g:831914050:832438366",
   "beat:g:831914444:832438308",
-  "beat:g:831914173:832438319"
+  "beat:g:831914173:832438319",
+  "beat:g:831914157:832438385",
+  "beat:g:831914157:832438288",
+  "beat:g:831914918:832438308"
  ],
  "current": {
   "832438274": {
@@ -1268,7 +1272,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T06:26:09.341Z",
+ "updated": "2026-12-23T06:28:57.560Z",
  "start": {
   "season": 2026,
   "week": 1
