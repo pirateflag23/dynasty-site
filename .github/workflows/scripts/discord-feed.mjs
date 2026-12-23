@@ -697,13 +697,16 @@ async function main() {
   async function advancePost(wkText) {
     const seasons = [...(league.data.seasons || [])].map(Number).sort((a, b) => a - b); // API lists newest first
     const yr = seasons.indexOf(cur.season) >= 0 ? `Year ${seasons.indexOf(cur.season) + 1}` : "";
-    const lines = cfg.advance_notes || ["Please try and schedule your game within 24hr", "Remember to include \"TheDynasty\" in your stream title"];
+    const lines = [...(cfg.advance_notes || ["Please try and schedule your game within 24hr", "Remember to include \"TheDynasty\" in your stream title"])];
+    const extra = cfg.advance_note_once; // one-off line (holiday notes etc.), dropped after `until`
+    const showExtra = extra?.text && Date.now() < Date.parse(extra.until);
+    if (showExtra) lines.push(extra.text);
     const round = nowRound();
     const text = { embeds: [{ title: `📣 We have advanced to ${wkText}${round ? ` · ${round}` : ""}`, color: RED, description: [yr && `${yr} · ${cur.season} season`, ...lines.map((l) => `• ${l}`)].filter(Boolean).join("\n") }] };
     if (cfg.graphics?.advance === false) return text;
     try {
       const { renderAdvance } = await extraGraphics();
-      const png = await renderAdvance({ week: wkText, round, year: yr, season: `${cur.season} Season`, lines: lines.map((l, i) => [["🗓️", "🎥"][i] || "📌", l]), siteLogo: gfxSiteLogo() });
+      const png = await renderAdvance({ week: wkText, round, year: yr, season: `${cur.season} Season`, lines: lines.map((l, i) => [(showExtra && i === lines.length - 1 && extra.icon) || ["🗓️", "🎥"][i] || "📌", l]), siteLogo: gfxSiteLogo() });
       return { embeds: [{ ...text.embeds[0], description: undefined, image: { url: "attachment://advance.png" } }], files: [{ name: "advance.png", data: png }] };
     } catch (err) { log(`Advance graphic failed, posting text instead: ${err.message}`); return text; }
   }

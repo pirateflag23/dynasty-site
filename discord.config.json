@@ -24,6 +24,7 @@
   "on_deck_delay_hours": 60,
 
   "advance_notes": ["Please try and schedule your game within 24hr", "Remember to include \"TheDynasty\" in your stream title"],
+  "advance_note_once": { "text": "Have a Merry Christmas! We'll set the next advance to December 27th", "icon": "🎄", "until": "2026-12-26T12:00:00-05:00" },
 
   "channels": {
     "signing_day": ["signing-day", "recruiting"],
