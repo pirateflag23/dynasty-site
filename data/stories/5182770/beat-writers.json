@@ -350,12 +350,12 @@
    "outlet": "Cowboys Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Quiet not converted. Track turnovers, time of possession, and Big 12 play; boosters decide based on conference results.",
     "2026 Wk 6: JUMPER's offense has a turnover problem that a builder narrative can't cover. Donors are restless again; next Big 12 result decides whether they stay quiet or go public.",
     "2026 Wk 8: JUMPER is a builder whose recruiting wins are real but unproven; keep asking whether his culture can hold these kids through losing streaks.",
     "2026 Wk 9: JUMPER is a builder whose Oregon blowout bought quiet, not conversion; penalties and 0-1 Big 12 start are the storylines donors will judge.",
     "2026 Wk 9: JUMPER is a builder whose turnovers and fourth-down gambles are now the donor storyline; watch the next Big 12 result, and keep pushing the culture-holding-through-losses question.",
-    "2026 Wk 10: JUMPER recruits real but untested; keep asking whether culture holds these kids through losses. Donors tie everything to the next Big 12 result."
+    "2026 Wk 10: JUMPER recruits real but untested; keep asking whether culture holds these kids through losses. Donors tie everything to the next Big 12 result.",
+    "2026 Wk 10: JUMPER: builder with real but untested recruits. 56-51 win over No. 6 A&M bought quiet; donors judge next Big 12 result. Culture-through-losses question still open."
    ]
   },
   "ntxblue1878@832438360": {
@@ -527,12 +527,12 @@
    "outlet": "Iowa Investigates",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: Respect jhubbard83's accountability, but the staff friction over the zone call is real; 6-6 is dead, so stop pretending.",
     "2026 Wk 7: Iowa recruiting is real, but the staff friction over the defense is the story; playing-time promises will matter if the LB room stays this exposed.",
     "2026 Wk 7: jhubbard83 is accountable and warm to me, but the defensive staff friction and LB room are the real story; keep probing the zone call decisions.",
     "2026 Wk 8: Iowa recruiting is real but thin; the defensive staff friction and LB room are the story. Give jhubbard83 benefit of the doubt, keep pressing on playing-time promises.",
     "2026 Wk 8: Coach is accountable and treats me well, so I give benefit of the doubt, but the defensive staff friction, LB room, and QB fallout are the real story. Keep pressing on playing-time promises.",
-    "2026 Wk 10: Class is real but thin; playing-time promises and the zone scheme are the pressure points. Give jhubbard83 credit, keep asking who gets the QB job."
+    "2026 Wk 10: Class is real but thin; playing-time promises and the zone scheme are the pressure points. Give jhubbard83 credit, keep asking who gets the QB job.",
+    "2026 Wk 10: Credible, accountable coach, but the defensive staff split, thin LB room, and unanswered QB question are the real story. Press the playing-time promises harder."
    ]
   },
   "tim21wright@832438408": {
@@ -626,7 +626,8 @@
    "notes": [
     "2026 Wk 8: First column on srussi81: he's stonewalling me, so I'm skeptical but fair. Watch special teams and field position as his real test.",
     "2026 Wk 9: MGR's team wins on possession and flags, not splash plays; he dodges my questions, so judge him on field position and penalties.",
-    "2026 Wk 9: SRUSSI's teams play clean, disciplined football with no flags, but third-down failure is the recurring flaw; keep judging on field position and third downs."
+    "2026 Wk 9: SRUSSI's teams play clean, disciplined football with no flags, but third-down failure is the recurring flaw; keep judging on field position and third downs.",
+    "2026 Wk 10: SRUSSI's teams play clean, unflagged football; keep judging on field position and third downs, and don't overrate a shutout over 1-7 Iowa."
    ]
   },
   "xxjsw00p@832438308": {
@@ -1088,7 +1089,10 @@
   "beat:rec:832438344:4172",
   "beat:rec:832438385:4172",
   "beat:g:831914440:832438281",
-  "beat:g:831914586:832438339"
+  "beat:g:831914586:832438339",
+  "beat:g:831914179:832438320",
+  "beat:g:831914153:832438361",
+  "beat:g:831914179:832438394"
  ],
  "current": {
   "832438274": {
@@ -1312,7 +1316,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-24T16:44:46.237Z",
+ "updated": "2026-12-24T20:30:09.105Z",
  "start": {
   "season": 2026,
   "week": 1

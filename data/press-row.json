@@ -4110,12 +4110,48 @@
    "at": "2026-12-24T15:03:19.909Z",
    "msg": "1585674242316439616",
    "text": "Forty-five points, Duke answering with 33, and Becht carving up six scores like a soliloquy. Which act decided it for you: Becht's show, or the stand your defense made when Duke kept coming?"
+  },
+  {
+   "key": "recap:832438320:831914179",
+   "kind": "recap",
+   "team": 832438320,
+   "period": 4172,
+   "at": "2026-12-24T20:30:31.352Z",
+   "msg": "1585756582623445015",
+   "text": "Four questions, no answers, so I'm trying once more. Shut out 21-0 by UCLA, sixth straight loss. What was the moment that decided this one for you?"
+  },
+  {
+   "key": "recap:832438361:831914153",
+   "kind": "recap",
+   "team": 832438361,
+   "period": 4172,
+   "at": "2026-12-24T20:30:33.957Z",
+   "msg": "1585756593751064648",
+   "text": "56-51 over No. 6 A&M, and I'm told the boosters are texting in all caps. You've ignored ten of my messages, so I'll make this easy: what was the one play that decided it?"
+  },
+  {
+   "key": "recap:832438385:831914153",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 4172,
+   "at": "2026-12-24T20:30:37.717Z",
+   "msg": "1585756608166625322",
+   "text": "Six messages unanswered, so I'll keep it simple. What was the play that decided 51-56 at Oklahoma State?"
+  },
+  {
+   "key": "recap:832438394:831914179",
+   "kind": "recap",
+   "team": 832438394,
+   "period": 4172,
+   "at": "2026-12-24T20:30:41.719Z",
+   "msg": "1585756626177101905",
+   "text": "Shutout at Iowa, 21-0, and I'm still chewing on the field position. Did you plan that edge going in, or did Bhaghani's leg just make the kicking game look easy? One line works, I know you've got eight of my questions to ignore."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-24T16:45:03.608Z",
+ "updated": "2026-12-24T20:30:41.719Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
