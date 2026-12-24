@@ -14,6 +14,7 @@
 // get invented quotes, only narration. Quotes come only from generated recruits and league coaches.
 
 import { currentGames } from "./current-games.mjs";
+import { coachDisplay } from "./coach-display.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { buildOutlook } from "./stories-outlook.mjs";
 
@@ -105,9 +106,10 @@ async function main() {
   const keyOfSchool = (s) => (s ? byTid.get(s.team_id) ?? standings.data.find((t) => t.name === s.name)?.team_key : null);
   const userTeams = new Set(members.data.map((m) => m.team_key));
   const memberOf = new Map(members.data.map((m) => [m.team_key, m]));
+  const disp = await coachDisplay(); // league name, not gamertag
   const coachName = (gt) => cfg.coach_names?.[gt] || hist.learned_names?.[gt] || coachHist.find((c) => c.gamertag === gt)?.name || null;
-  const coachTok = (teamKey) => { const m = memberOf.get(teamKey); if (!m) return null; const n = coachName(m.user_name); return `[[c:${m.user_name}|${n ? `Coach ${lastName(n)}` : m.user_name}]]`; };
-  const coachSays = (teamKey) => { const m = memberOf.get(teamKey); if (!m) return null; const n = coachName(m.user_name); return n ? `Coach ${lastName(n)}` : m.user_name; };
+  const coachTok = (teamKey) => { const m = memberOf.get(teamKey); if (!m) return null; const n = coachName(m.user_name); return `[[c:${m.user_name}|${n ? `Coach ${lastName(n)}` : disp(m.user_name)}]]`; };
+  const coachSays = (teamKey) => { const m = memberOf.get(teamKey); if (!m) return null; const n = coachName(m.user_name); return n ? `Coach ${lastName(n)}` : disp(m.user_name); };
   const nilRank = new Map([...teamStats.data].sort((a, b) => (b.nil_spend?.total || 0) - (a.nil_spend?.total || 0)).map((t, i) => [t.team_key, i + 1]));
   const gradeOf = (name, teamKey) => { const g = grades.data.find((x) => x.grade === name); const row = g?.rows?.find((r) => r.team_key === teamKey || r.name === team.get(teamKey)?.conference); return row ? { rank: row.rank, letter: row.letter, of: g.rows.length } : null; };
   const goodLetter = (l) => /^(A|B\+)/.test(l || "");
@@ -403,7 +405,7 @@ async function main() {
     for (const tk of userTeams) {
       const out_ = tp.filter((r) => r.transfer_from?.name && nk(r.transfer_from.name) === nk(tName(tk))).sort((a, b) => (b.stars - a.stars) || ((a.national_rank || 9999) - (b.national_rank || 9999)));
       if (!out_.length) continue;
-      const big = out_.filter((r) => r.stars >= 4), coachN = members.data.find((m) => m.team_key === tk)?.user_name || "", TT = tTok(tk), seed = tk + "exodus" + cur.season;
+      const big = out_.filter((r) => r.stars >= 4), coachN = disp(members.data.find((m) => m.team_key === tk)?.user_name) || "", TT = tTok(tk), seed = tk + "exodus" + cur.season;
       const nm = (r) => { const full = [r.first_name, r.last_name].filter(Boolean).join(" "); return `${r.stars}-star ${POS_WORD[r.position] || r.position} ${r.prospect_key ? R(r.prospect_key, full) : full}`; };
       const lead = out_.slice(0, 3).map(nm);
       retention.push({ id: `${tk}:exodus:${cur.season}`, cat: "portal", kind: "gone", team: tk, user: true, risk: out_.length >= 10 ? "high" : "medium",
@@ -446,7 +448,7 @@ async function main() {
     const POSN = (p) => POS_WORD[p] || p, nth = (n) => `No. ${n}`;
     for (const m of posts) {
       const { x } = m, PT = P(x.player_key, x.name), TT = tTok(x.team_key), seed = x.player_key + "pos" + cur.season;
-      const coachN = m.user ? members.data.find((q) => q.team_key === x.team_key)?.user_name : null;
+      const coachN = m.user ? disp(members.data.find((q) => q.team_key === x.team_key)?.user_name) : null;
       portalStories.push({ id: `${x.player_key}:position:${cur.season}`, cat: "portal", kind: "position", player: x.player_key, team: x.team_key, user: m.user,
         kick: m.pt ? "Path to the field" : "Position change", score: 90 + m.score,
         h: capH(m.pt ? pick(seed, [`${PT} moves from ${POSN(m.from)} to ${POSN(m.to)}, and it gets him on the field at ${TT}`, `Playing time play: ${TT} shifts ${PT} to ${POSN(m.to)}`, `Stuck at ${POSN(m.from)}, ${PT} gets a fresh start at ${POSN(m.to)}`])
@@ -483,7 +485,7 @@ async function main() {
     const encS = enc.list.sort((a, b) => (b.user - a.user) || (b.ovr - a.ovr)).slice(0, 8);
     for (const e of encS) {
       const PT = P(e.pk, e.name), TT = tTok(e.tk), seed = e.pk + "enc" + cur.season, posW = POS_WORD[e.pos] || e.pos;
-      const coachN = e.user ? members.data.find((q) => q.team_key === e.tk)?.user_name : null;
+      const coachN = e.user ? disp(members.data.find((q) => q.team_key === e.tk)?.user_name) : null;
       portalStories.push({ id: `${e.pk}:encouraged:${cur.season}`, cat: "portal", kind: "encouraged", player: e.pk, team: e.tk, user: e.user, kick: "Shown the door",
         score: 100 + e.ovr + (e.user ? 30 : 0),
         h: capH(pick(seed, [`${TT} shows ${PT} the door`, `${PT} is out at ${TT}, and it wasn't his call`, `${TT} encourages ${e.ovr}-rated ${posW} ${PT} to transfer`])),
@@ -712,15 +714,15 @@ async function main() {
   const recentMoves = carOut.moves.filter((m) => Date.now() - Date.parse(m.at) < 7 * 86400e3 && freshMove(m));
   for (const m of recentMoves) {
     const ch = coachHist.find((c) => c.gamertag.toLowerCase() === m.gt.toLowerCase());
-    const nm = coachName(m.gt), who = `[[c:${m.gt}|${nm ? `Coach ${lastName(nm)}` : m.gt}]]`;
+    const nm = coachName(m.gt), who = `[[c:${m.gt}|${nm ? `Coach ${lastName(nm)}` : disp(m.gt)}]]`;
     const stint = m.from && ch?.stints?.filter((x) => String(x.team_key) === String(m.from)).reduce((a, x) => ({ w: a.w + x.w, l: a.l + x.l }), { w: 0, l: 0 });
     const toT = m.to ? team.get(m.to) : null;
     const toLine = toT ? ` ${T(m.to, m.to_name)} is ${toT.record}${toT.rank > 0 && toT.rank <= 25 ? ` and ranked No. ${toT.rank}` : ""}.` : "";
     const st = stint && stint.w + stint.l ? ` He went ${stint.w}-${stint.l} there.` : "";
     const base = { id: `carousel:${m.gt}:${m.kind}:${m.to || m.from}:${m.period}`, cat: "game", kind: "carousel", team: m.to || m.from, user: true, kick: "Coaching carousel", score: 130 };
-    if (m.kind === "move") gamesOut.push({ ...base, h: `${who} leaves ${T(m.from, m.from_name)} for ${T(m.to, m.to_name)}`, d: `${m.gt} is taking over at ${m.to_name} after his run at ${m.from_name}.${st}${toLine}` });
-    else if (m.kind === "join") gamesOut.push({ ...base, h: `${T(m.to, m.to_name)} hands the keys to ${who}`, d: `${m.gt} joins The Dynasty as the new head coach at ${m.to_name}.${toLine}` });
-    else gamesOut.push({ ...base, h: `${who} is out at ${T(m.from, m.from_name)}`, d: `${m.gt} and ${m.from_name} have parted ways.${st} The program goes back to the CPU for now.` });
+    if (m.kind === "move") gamesOut.push({ ...base, h: `${who} leaves ${T(m.from, m.from_name)} for ${T(m.to, m.to_name)}`, d: `${disp(m.gt)} is taking over at ${m.to_name} after his run at ${m.from_name}.${st}${toLine}` });
+    else if (m.kind === "join") gamesOut.push({ ...base, h: `${T(m.to, m.to_name)} hands the keys to ${who}`, d: `${disp(m.gt)} joins The Dynasty as the new head coach at ${m.to_name}.${toLine}` });
+    else gamesOut.push({ ...base, h: `${who} is out at ${T(m.from, m.from_name)}`, d: `${disp(m.gt)} and ${m.from_name} have parted ways.${st} The program goes back to the CPU for now.` });
   }
 
   // real NCAA FBS records: one that fell this period, or a player closing in on one

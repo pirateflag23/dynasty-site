@@ -21,6 +21,7 @@
 // Testing: BEAT_FIXTURES=<dir> reads API responses from <dir>/<path>.json; BEAT_FAKE_AI=1 skips Claude.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { currentGames } from "./current-games.mjs";
+import { weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DKEY = process.env.DYNASTY_API_KEY, AKEY = process.env.ANTHROPIC_API_KEY;
@@ -251,7 +252,7 @@ async function main() {
     const t = tInfo(e.tk), a = state.assignments[akey(e.gt, e.tk)];
     const base = { league_coach: { name: coachLabel(e.gt), call_him: coachShort(e.gt), career_at_school: careerAt(e.gt, e.tk), career_overall: careerAll(e.gt) },
       school: t.name, nickname: t.nickname || null, conference: t.conference || null, record: t.record || null, conference_record: t.conference_record || null,
-      ranking: rk(t.rank) ? `No. ${t.rank}` : "unranked", streak: streakOf(e.tk), season_stage: cur.season_text };
+      ranking: rk(t.rank) ? `No. ${t.rank}` : "unranked", streak: streakOf(e.tk), season_stage: weekText(cur.season_text) };
     const kind = !!(a && writerOf(a).kindness);
     const pr = pressRoom(e.tk, e.id, kind); if (pr) base.press_room = pr;
     if (e.kind === "game") {

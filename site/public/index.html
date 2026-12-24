@@ -2697,9 +2697,26 @@ let WIRE = null, wireP = null;
 let frontP = null;
 const frontLoad = () => (frontP ??= (() => { const lid = D.league?.league_id ?? D.league?.data?.league_id; return lid ? fetch(`${WIRE_BASE}/${lid}/front.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null); })());
 const wireLoad = () => (wireP ??= (() => { const lid = D.league?.league_id ?? D.league?.data?.league_id; return lid ? fetch(`${WIRE_BASE}/${lid}/latest.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((w) => (WIRE = w)).catch(() => null) : Promise.resolve(null); })());
+// Stories written with a raw gamertag show the coach's league name instead (link keys inside [[c:…|…]] are left alone).
+let _cnSrc = null, _cnRx = null, _cnMap = null;
+function leagueNames(s) {
+  if (_cnSrc !== COACH_NAMES) {
+    _cnSrc = COACH_NAMES; _cnMap = new Map();
+    const nk = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (const [gt, name] of Object.entries(COACH_NAMES)) {
+      const parts = String(name).split(/\s+-\s+/); // "Eddie - DUKE" → "Eddie"
+      const n = parts.length > 1 ? parts.find((p) => nk(p) && nk(gt).includes(nk(p))) || name : name;
+      if (gt.length > 3 && n !== gt) _cnMap.set(gt.toLowerCase(), n);
+    }
+    const alts = [..._cnMap.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    _cnRx = alts.length ? new RegExp(`\\[\\[\\w:[^|\\]]*\\||(?<![A-Za-z0-9_])(?:${alts.join("|")})(?![A-Za-z0-9_])`, "gi") : null;
+  }
+  return _cnRx ? String(s).replace(_cnRx, (m) => (m.startsWith("[[") ? m : _cnMap.get(m.toLowerCase()))) : String(s);
+}
 // Turns [[t:key|Name]] style tokens into site links; everything else is escaped.
 function wireHtml(s) {
   if (!s) return "";
+  s = leagueNames(s);
   const href = { t: (k) => `#team/${k}`, r: (k) => `#recruit/${k}`, p: (k) => `#player/${k}`, c: (k) => `#coach/${encodeURIComponent(k)}`, g: (k) => `#game/${k}` };
   let out = "", last = 0;
   for (const m of s.matchAll(/\[\[(\w):([^|\]]*)\|([^\]]*)\]\]/g)) {
@@ -2709,10 +2726,10 @@ function wireHtml(s) {
   }
   return out + esc(s.slice(last));
 }
-const wireQuote = (q) => (q?.text ? `<blockquote class="wire-q">“${esc(q.text)}”<cite>${esc(q.by || "")}</cite></blockquote>` : "");
+const wireQuote = (q) => (q?.text ? `<blockquote class="wire-q">“${esc(leagueNames(q.text))}”<cite>${esc(leagueNames(q.by || ""))}</cite></blockquote>` : "");
 // byline + tag on stories written by the TD Wire AI desk: game results are "Game recap"
 // (even when the writer added color); "Rumor mill" is for invented-reporting stories off the field
-const isRecap = (st) => st?.cat === "game" && st.kind !== "streak";
+const isRecap = (st) => st?.cat === "game" && !!st.game && st.kind !== "streak"; // no game attached (coaching moves, press quotes) = not a recap
 const wireTag = (st) => (isRecap(st) ? ' <span class="rumor recap">Game recap</span>' : st?.rumor ? ' <span class="rumor">Rumor mill</span>' : "");
 const wireBy = (st) => (st?.by ? `<div class="wire-by">By ${esc(st.by)}${wireTag(st)}</div>` : "");
 const wireTeamName = (k) => teamByKey(k)?.name || games().map((g) => [g.home, g.away]).flat().find((s) => s.team_key === k)?.team || "";

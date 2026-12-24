@@ -10,6 +10,7 @@
 // The site falls back to latest.json's games when front.json is missing or more than 2 days old.
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { currentGames } from "./current-games.mjs";
+import { coachDisplay, weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DKEY = process.env.DYNASTY_API_KEY, AKEY = process.env.ANTHROPIC_API_KEY;
@@ -71,14 +72,15 @@ Reply with ONLY JSON: {"stories":[{"slot":"take|preview|rumors","team":"<school 
 async function writeMorning(LID, DIR, latest, prev) {
   const [league, schedule, standings, members] = await Promise.all([api("/league"), api("/schedule"), api("/standings"), api("/members")]);
   const cur = league.data.current_period;
-  const cfg = await readJson("discord.config.json", {});
-  const disp = (gt) => cfg.display_names?.[gt] || gt;
+  const disp = await coachDisplay();
   const byKey = new Map(standings.data.map((t) => [t.team_key, t]));
   const coachOf = new Map(members.data.map((m) => [m.team_key, disp(m.user_name)]));
   const tline = (k) => { const t = byKey.get(k); return t ? `${t.rank > 0 && t.rank <= 25 ? `No. ${t.rank} ` : ""}${t.name} (${t.record})${coachOf.has(k) ? ` [coach ${coachOf.get(k)}]` : " [CPU]"}` : String(k); };
   const games = currentGames(schedule.data, cur.season).filter((g) => g.kind !== "cpu_vs_cpu");
   const played = games.filter((g) => g.played), lastWk = Math.max(-1, ...played.map((g) => g.week));
   const nextWk = Math.min(Infinity, ...games.filter((g) => !g.played).map((g) => g.week));
+  // raw week numbers run one ahead of what the game and site show: use the displayed week
+  const wkName = (w) => { const d = String(games.find((g) => g.week === w)?.displayed_week ?? "").trim(); return /^\d+$/.test(d) ? `Week ${d}` : d || "this week"; };
   const fmt = (g) => g.played ? `${tline(g.away.team_key)} ${g.away.score}, ${tline(g.home.team_key)} ${g.home.score}` : `${tline(g.away.team_key)} at ${tline(g.home.team_key)}${g.kind === "user_vs_user" ? " (league vs league)" : ""}`;
   const archive = await readJson(`${DIR}/news-${cur.season}.json`, { stories: [] });
   const recent = archive.stories.filter((s) => Date.now() - Date.parse(s.first_seen || s.at) < 4 * 86400e3).slice(0, 30).map((s) => `- [${s.kick}] ${strip(s.h)}`);
@@ -87,12 +89,12 @@ async function writeMorning(LID, DIR, latest, prev) {
   try { const r = await fetch(`https://odl-dispatch.jw1388954.workers.dev/press?t=${Date.now()}`); if (r.ok) press = ((await r.json()).quotes || []).filter((q) => Date.now() - Date.parse(q.at) < 4 * 86400e3); } catch { /* none */ }
   const userStand = standings.data.filter((t) => coachOf.has(t.team_key)).sort((a, b) => (a.rank > 0 ? a.rank : 99) - (b.rank > 0 ? b.rank : 99));
 
-  const sheet = `Today: ${TODAY}. Dynasty: ${cur.season_text}.
+  const sheet = `Today: ${TODAY}. Dynasty: ${weekText(cur.season_text)}.
 League teams:
 ${userStand.map((t) => `- ${tline(t.team_key)}`).join("\n")}
-Last week's league results (${Number.isFinite(lastWk) && lastWk >= 0 ? `week ${lastWk}` : "none yet"}):
+Last week's league results (${Number.isFinite(lastWk) && lastWk >= 0 ? wkName(lastWk) : "none yet"}):
 ${played.filter((g) => g.week === lastWk).map((g) => `- ${fmt(g)}`).join("\n") || "- none"}
-Upcoming (${Number.isFinite(nextWk) ? `week ${nextWk}` : "none scheduled"}):
+Upcoming (${Number.isFinite(nextWk) ? wkName(nextWk) : "none scheduled"}):
 ${games.filter((g) => g.week === nextWk).sort((a, b) => (b.kind === "user_vs_user") - (a.kind === "user_vs_user")).slice(0, 14).map((g) => `- ${fmt(g)}`).join("\n") || "- none"}
 Running storylines:
 ${memory.weeks.slice(-2).flatMap((w) => w.lines.map((l) => `- ${l}`)).join("\n") || "- none"}

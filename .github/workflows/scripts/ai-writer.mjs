@@ -5,6 +5,7 @@
 // Runs after build-stories.mjs. Needs ANTHROPIC_API_KEY; without it (or on any error) the template
 // stories are left as they are. Only new or changed stories are sent; the rest come from ai-cache.json.
 import { readFile, writeFile } from "node:fs/promises";
+import { weekText } from "./coach-display.mjs";
 
 const KEY = process.env.ANTHROPIC_API_KEY;
 const MODEL = process.env.WRITER_MODEL || "claude-sonnet-5-5";
@@ -39,7 +40,7 @@ function cleanTokens(s, allowed) {
   return String(s || "").replace(/\[\[(\w):([^|\]]*)\|([^\]]*)\]\]/g, (m, t, k, n) => (allowed.has(m) ? m : n)).trim();
 }
 
-const SYSTEM = `You are the writing staff of TD Wire, the news desk for "The Dynasty", a 32-coach online College Football 27 dynasty league run on Discord. Each coach is a real league member (known by gamertag) running one school; every other team is CPU-controlled. Players and recruits are game-generated.
+const SYSTEM = `You are the writing staff of TD Wire, the news desk for "The Dynasty", a 32-coach online College Football 27 dynasty league run on Discord. Each coach is a real league member (use the name in the fact sheet) running one school; every other team is CPU-controlled. Players and recruits are game-generated.
 
 Your job: rewrite each story from the fact sheet the way real college football beat writers and insiders write: headlines with bite, ledes that tell you why it matters, and the color around the facts: "sources say", "per a source close to the program", visits that went well or badly, a recruit's family loving a campus, a player not caring for a coach's postgame comments, a breakout star getting phone calls from bigger programs, a hot coach at a small school drawing job rumors that make a recruit nervous, a coach benching a guy over attitude, locker-room tension after a blowout, a fan base getting restless.
 
@@ -108,10 +109,10 @@ async function main() {
       const batch = todo.slice(at, at + 30);
       const coaches = Object.entries(cfg.coaches || {}).map(([team, who]) => `${team}: ${/^\d+$/.test(who) ? "league coach" : who}`).join("; ");
       const sheet = batch.map((s) => ({ id: s.id, section: s._cat, kicker: s.kick, facts_headline: s.h, facts: s.d, template_quote: s.quote?.text || null, league_team: !!s.user, ...(s.angle ? { angle: s.angle } : {}) }));
-      const user = `League: The Dynasty · ${latest.period.season_text} (season ${latest.period.season}).
+      const user = `League: The Dynasty · ${weekText(latest.period.season_text)} (season ${latest.period.season}).
 League coaches by team: ${coaches || "see stories"}.
 Running storylines from earlier weeks (follow up where the facts fit, don't force it):
-${memory.weeks.slice(-3).flatMap((w) => w.lines.map((l) => `- [${w.label}] ${l}`)).join("\n") || "- none yet"}
+${memory.weeks.slice(-3).flatMap((w) => w.lines.map((l) => `- [${weekText(w.label)}] ${l}`)).join("\n") || "- none yet"}
 ${press.length ? `Pete Garrison's back channels: what coaches told their local beat writers in private interviews this week (Pete can hint at any of it as "what I'm hearing"; garbling it a little is fine):\n${press.filter((q) => !q.off_record || parseInt(hash(q.id), 36) % 2).slice(-12).map((q) => `- ${q.coach} (${q.team}): ${q.summary || q.text}`).join("\n")}` : ""}
 ${quotes.quotes.length ? `Things league coaches actually said to reporters recently (you may quote these verbatim, attributed):\n${quotes.quotes.slice(-12).map((q) => `- ${q.coach}: "${q.text}"`).join("\n")}` : ""}
 
