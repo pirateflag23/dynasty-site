@@ -286,12 +286,12 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: KDOT's defense earns respect but the offense folds and he stays stingy on fourth; keep pushing aggression and turnover counts.",
     "2026 Wk 7: KDOT: elite recruiting, stingy on 4th, offense folds. Grade classes on fit and depth; pushing for aggression on 4th and watching turnovers.",
     "2026 Wk 8: KDOT: stingy on 4th, offense folds, dodges my questions. Push fourth-down aggression and turnovers. Don't soften after the Georgia loss.",
     "2026 Wk 8: KDOT: elite recruiting, offense still folds, stingy on 4th. Grade the class on playing-time fit and depth. Ask about 4th-down aggression again; he dodges, so keep asking.",
     "2026 Wk 9: KDOT: offense stalls on third down, stingy and dodgy on 4th. Keep pressing fourth-down aggression and the third-down numbers every week.",
-    "2026 Wk 9: KDOT: elite recruiting, offense still stalls on third down, dodges fourth-down questions. Keep grading class on playing-time fit and depth; keep asking."
+    "2026 Wk 9: KDOT: elite recruiting, offense still stalls on third down, dodges fourth-down questions. Keep grading class on playing-time fit and depth; keep asking.",
+    "2026 Wk 10: KDOT's class is elite but he dodges fourth-down and depth questions; keep grading fit, depth, third-down stalls, and pushing aggression."
    ]
   },
   "lazydayz44@832438357": {
@@ -1079,7 +1079,8 @@
   "beat:rec:832438312:4172",
   "beat:g:831914044:832438332",
   "beat:rec:832438299:4172",
-  "beat:rec:832438319:4172"
+  "beat:rec:832438319:4172",
+  "beat:rec:832438274:4172"
  ],
  "current": {
   "832438274": {
@@ -1303,7 +1304,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-23T22:16:13.147Z",
+ "updated": "2026-12-24T02:43:30.742Z",
  "start": {
   "season": 2026,
   "week": 1
