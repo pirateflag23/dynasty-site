@@ -66,7 +66,7 @@ Staff:
 - Cole Rutledge: certain, loud, takes a hard side, no hedging.
 - Pete Garrison: measured, warm, well-sourced national insider.
 
-Reply with ONLY JSON: {"stories":[{"slot":"take|preview|rumors","team":"<exact team name from the sheet or null>","kick":"<2-3 words>","h":"<headline>","d":"<dek>","quote":{"text":"...","by":"..."} or null,"by":"Cole Rutledge|Pete Garrison","rumor":true|false}]}`;
+Reply with ONLY JSON: {"stories":[{"slot":"take|preview|rumors","team":"<school name only, no rank, record or coach, e.g. Ohio State; the main school in the headline>","kick":"<2-3 words>","h":"<headline>","d":"<dek>","quote":{"text":"...","by":"..."} or null,"by":"Cole Rutledge|Pete Garrison","rumor":true|false}]}`;
 
 async function writeMorning(LID, DIR, latest, prev) {
   const [league, schedule, standings, members] = await Promise.all([api("/league"), api("/schedule"), api("/standings"), api("/members")]);
@@ -103,10 +103,22 @@ Yesterday's morning pieces (don't repeat these):
 ${(prev.stories || []).map((s) => `- ${strip(s.h)}`).join("\n") || "- none"}`;
 
   const out = JSON.parse((await claude(SYSTEM, sheet)).match(/\{[\s\S]*\}/)?.[0] || "{}");
-  const teamKey = (n) => standings.data.find((t) => t.name.toLowerCase() === String(n || "").toLowerCase())?.team_key ?? null;
+  // The writer sometimes copies the whole sheet line ("No. 1 Ohio State (7-0)") or leaves team out: find the school inside the
+  // text, earliest mention wins. Longest names go first so "Ohio State" is never read as "Ohio".
+  const byLen = [...standings.data].filter((t) => t.name).sort((a, b) => b.name.length - a.name.length);
+  const teamKey = (txt) => {
+    let t = strip(txt), best = null;
+    for (const x of byLen) {
+      const m = t.match(new RegExp(`(?<![A-Za-z])${x.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`));
+      if (!m) continue;
+      if (!best || m.index < best.i) best = { i: m.index, k: x.team_key };
+      t = t.replaceAll(m[0], "#".repeat(x.name.length));
+    }
+    return best?.k ?? null;
+  };
   const KIND = { take: "column", preview: "preview", rumors: "rumor" };
   const stories = (out.stories || []).filter((s) => s?.h).slice(0, 3).map((s, i) => {
-    const tk = teamKey(s.team);
+    const tk = teamKey(s.team) ?? teamKey(s.h);
     return { id: `morning:${TODAY}:${s.slot || i}`, cat: "feature", kind: KIND[s.slot] || "column", team: tk, user: tk != null && coachOf.has(tk), score: 500 - i,
       kick: String(s.kick || "Morning take").slice(0, 24), h: String(s.h).slice(0, 160), d: String(s.d || "").slice(0, 600),
       quote: s.quote?.text ? { text: String(s.quote.text).slice(0, 220), by: String(s.quote.by || "").slice(0, 60) } : undefined,

@@ -1177,6 +1177,7 @@ function storyArt(st) {
   const photos = CONFIG.STORY_PHOTOS?.[st.type] || [];
   if (photos.length) return `<img src="${esc(photos[hue(st.id) % photos.length])}" alt="" loading="lazy">`;
   const a = st.team || "", b = st.team2 || "";
+  if (!a) return `<div class="lp solo" style="background:radial-gradient(circle at 50% 40%, #3a3d42, #17191c 70%)"><div class="lg"><img src="logo.png" alt="The Dynasty" loading="lazy"></div><span class="stripe" style="background:#c00"></span></div>`; // league-wide story: no single school
   if (b) return `<div class="lp" style="background:linear-gradient(115deg, ${teamColor(a)} 0 49.5%, #fff 49.5% 50.5%, ${teamColor(b)} 50.5% 100%)">${logoTile(a)}<span class="vs">VS</span>${logoTile(b)}</div>`;
   return `<div class="lp solo" style="background:radial-gradient(circle at 50% 40%, color-mix(in srgb, ${teamColor(a)} 80%, #fff), ${teamColor(a)} 55%, color-mix(in srgb, ${teamColor(a)} 55%, #000))">${logoTile(a)}<span class="stripe" style="background:${teamAccent(a)}"></span></div>`;
 }
@@ -2715,12 +2716,24 @@ const isRecap = (st) => st?.cat === "game" && st.kind !== "streak";
 const wireTag = (st) => (isRecap(st) ? ' <span class="rumor recap">Game recap</span>' : st?.rumor ? ' <span class="rumor">Rumor mill</span>' : "");
 const wireBy = (st) => (st?.by ? `<div class="wire-by">By ${esc(st.by)}${wireTag(st)}</div>` : "");
 const wireTeamName = (k) => teamByKey(k)?.name || games().map((g) => [g.home, g.away]).flat().find((s) => s.team_key === k)?.team || "";
+// Schools named in a headline, in the order they appear. Longest names match first, so "Ohio State" is never read as "Ohio".
+function teamsInText(txt) {
+  let t = String(txt || "").replace(/\[\[\w:[^|\]]*\|([^\]]*)\]\]/g, "$1");
+  const hits = [];
+  for (const n of standings().map((x) => x.name).filter(Boolean).sort((a, b) => b.length - a.length)) {
+    const m = t.match(new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`));
+    if (m) { hits.push([m.index, n]); t = t.replaceAll(m[0], "#".repeat(n.length)); }
+  }
+  return hits.sort((a, b) => a[0] - b[0]).map((h) => h[1]);
+}
+const storyTeam = (st) => wireTeamName(st.team) || teamsInText(st.h)[0] || "";
 function wireGameCards(list) {
   const pairKinds = /^(upset|comeback|ot|rivalry|shutout|blowout)$/;
   return list.map((st) => {
     const g = games().find((x) => x.key === st.game);
     const other = g ? (g.home.team_key === st.team ? g.away : g.home).team : "";
-    const art = st.img ? `<img src="${esc(st.img)}" alt="" loading="lazy">` : storyArt({ id: st.id, type: String(st.kind || "").split(":")[0], team: wireTeamName(st.team), team2: pairKinds.test(st.kind) ? other : "" }); // desk stories can carry their own photo
+    const team = storyTeam(st), team2 = pairKinds.test(st.kind) ? other : st.kind === "preview" ? teamsInText(st.h).find((n) => n !== team) || "" : "";
+    const art = st.img ? `<img src="${esc(st.img)}" alt="" loading="lazy">` : storyArt({ id: st.id, type: String(st.kind || "").split(":")[0], team, team2 }); // desk stories can carry their own photo
     return `<article class="story-card"><div class="art">${art}</div><div class="txt"><div class="kick">${esc(st.kick)}</div><h3>${st.link ? `<a class="tl" href="${esc(st.link)}">${wireHtml(st.h)}</a>` : wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></article>`;
   }).join("");
 }
@@ -2899,7 +2912,7 @@ const newsSeasons = () => { const lid = D.league?.league_id ?? D.league?.data?.l
   return (newsIdx ??= fetch(`${WIRE_BASE}/${lid}/news-index.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.seasons || []).catch(() => [])); };
 const NW_CATS = [["", "All"], ["game", "Games"], ["recruiting", "Recruiting"], ["portal", "Portal"], ["feature", "Features"], ["beat", "Beat writers"]];
 const newsWhen = (st) => /OFF/i.test(st.season_text || "") ? (st.season_text.match(/OFF\s*Stg\s*(\d+)/i) ? `Offseason · Stage ${st.season_text.match(/OFF\s*Stg\s*(\d+)/i)[1]}` : "Offseason") : st.week != null ? weekLabel(st.week) : periodText(st.season_text).replace(/^\d{4}\s*·\s*/, "");
-const newsItem = (st) => { const tn = wireTeamName(st.team); const href = st.link || (st.game ? `#game/${st.game}` : "");
+const newsItem = (st) => { const tn = storyTeam(st); const href = st.link || (st.game ? `#game/${st.game}` : "");
   return `<div class="pw${st.user ? " mine" : ""}"><div class="lg">${tn ? badge(tn) : ""}</div><div><div class="kick">${esc(st.kick || "")}<span class="wk">· ${esc(newsWhen(st))}</span></div><h3>${href ? `<a class="tl" href="${href}">${wireHtml(st.h)}</a>` : wireHtml(st.h)}</h3>${st.d ? `<p>${wireHtml(st.d)}</p>` : ""}${wireQuote(st.quote)}${wireBy(st)}</div></div>`; };
 async function renderNews(q = {}) {
   const view = $("#view");
