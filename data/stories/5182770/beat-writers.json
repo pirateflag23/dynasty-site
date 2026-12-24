@@ -144,12 +144,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting the classes, keep hammering receivers and penalties, and keep pivoting to Big Ten title hype.",
     "2026 Wk 8: VIC is a recruiting pull machine and a straight-talking good guy; keep crediting classes, question scheme fit on top prospects, pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, and pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is straight-talking and wins ugly; keep crediting classes, flag receivers/penalties if they reappear, always pivot to Big Ten title.",
-    "2026 Wk 10: VIC runs a recruiting pull machine and a straight-talking program; keep crediting classes, press receivers and penalties, and always pivot to the Big Ten title."
+    "2026 Wk 10: VIC runs a recruiting pull machine and a straight-talking program; keep crediting classes, press receivers and penalties, and always pivot to the Big Ten title.",
+    "2026 Wk 10: VIC is a straight-talking recruiting machine who wins ugly; keep crediting classes, pivot to Big Ten title hype, and keep the Indiana beatdown line on ice."
    ]
   },
   "fsupenguin@832438310": {
@@ -650,7 +650,8 @@
    "since": "2026 Wk 9",
    "notes": [
     "2026 Wk 9: LINGUS: 4-2 first-year, process guy. Turnovers are the fixable problem. Don't let the Ole Miss trash talk get to me. Stay loyal.",
-    "2026 Wk 9: LINGUS: 4-2, 1-2 SEC, No. 16. Turnovers are the fix. Ole Miss and Tennessee talk is noise; stay loyal and keep the process framing."
+    "2026 Wk 9: LINGUS: 4-2, 1-2 SEC, No. 16. Turnovers are the fix. Ole Miss and Tennessee talk is noise; stay loyal and keep the process framing.",
+    "2026 Wk 10: LINGUS is a patient process guy; turnovers remain the fixable issue. Keep loyal, keep the growth framing, and never let the trash talk get under my skin."
    ]
   },
   "hezus ii@832438308": {
@@ -1085,7 +1086,9 @@
   "beat:g:831914047:832438366",
   "beat:g:831914586:832438333",
   "beat:rec:832438344:4172",
-  "beat:rec:832438385:4172"
+  "beat:rec:832438385:4172",
+  "beat:g:831914440:832438281",
+  "beat:g:831914586:832438339"
  ],
  "current": {
   "832438274": {
@@ -1309,7 +1312,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-24T03:53:55.851Z",
+ "updated": "2026-12-24T03:57:22.629Z",
  "start": {
   "season": 2026,
   "week": 1
