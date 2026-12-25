@@ -380,12 +380,12 @@
    "outlet": "Texas A&M Business Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: PSUSNOOP: top-eight asset, real wins but leaning on opponent turnovers; need linebacker depth and scheme before I trust the ROI.",
     "2026 Wk 8: PSUSNOOP: top-eight asset still leaning on opponent turnovers; third-down efficiency is the ROI test. Edwards and the pass rush are the real investments.",
     "2026 Wk 8: PSUSNOOP: top-eight asset, still unproven ROI. Recruiting skeptic until scheme and WR/LB depth are explained. Wake Forest win real, but opponent-mistake reliance persists.",
     "2026 Wk 9: PSUSNOOP: recruiting skeptic. Cheap, local, thin on WR/LB depth; ranking oversells the class. Still unproven ROI until third downs and depth show up.",
     "2026 Wk 9: PSUSNOOP: skeptic still. Saka and pass rush real investments; zero giveaways good. Third downs and LB/WR depth are the ROI test. Won ugly vs 2-5 BYU.",
-    "2026 Wk 10: Skeptic on PSUSNOOP's recruiting: ranking oversells the class; LB/WR depth and third downs remain the ROI test. Dahl film questions noted."
+    "2026 Wk 10: Skeptic on PSUSNOOP's recruiting: ranking oversells the class; LB/WR depth and third downs remain the ROI test. Dahl film questions noted.",
+    "2026 Wk 10: PSUSNOOP: ranking oversells the roster. Turnovers and third downs (3-of-7) still the ROI test; deflects money questions. Edwards is the real asset."
    ]
   },
   "s1g3pt1nyt1m@832438281": {
@@ -1092,7 +1092,8 @@
   "beat:g:831914586:832438339",
   "beat:g:831914179:832438320",
   "beat:g:831914153:832438361",
-  "beat:g:831914179:832438394"
+  "beat:g:831914179:832438394",
+  "beat:g:831914153:832438385"
  ],
  "current": {
   "832438274": {
@@ -1316,7 +1317,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-25T01:59:31.460Z",
+ "updated": "2026-12-25T08:11:33.983Z",
  "start": {
   "season": 2026,
   "week": 1
