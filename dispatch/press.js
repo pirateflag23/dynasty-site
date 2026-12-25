@@ -6,6 +6,8 @@
 // Quotes (GET /press) feed the beat columns, TD Wire (juicy ones become homepage stories) and Pete Garrison.
 // Runs from the 2-minute cron. Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV GREETER.
 
+import { startedGames } from "../.github/workflows/scripts/started-games.mjs";
+
 const DC = "https://discord.com/api/v10";
 const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main";
 const MODEL = "claude-haiku-5-5";
@@ -64,17 +66,24 @@ export function rapportNow(r, now = Date.now()) {
 
 // Live results from the Dynasty API (through the proxy), so a writer knows what his coach just did
 // without waiting on the sync's question cycle. Cached in KV for BOARD_TTL.
-async function board(env) {
+async function kickoffs(env) { // games under way or over whose final hasn't synced yet
+  try {
+    const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const r = await fetch("https://thedynastycfb.com/api/book/state", { headers: { "x-book-key": key } });
+    return r.ok ? startedGames((await r.json()).games) : new Set();
+  } catch { return new Set(); }
+}
+export async function board(env) {
   const c = await kvJ(env, "press:board");
   if (c && Date.now() - c.at < BOARD_TTL) return c;
   try {
     const get = (p) => fetch(`${PROXY}${p}`).then((r) => (r.ok ? r.json() : null));
-    const [lg, sch, st] = await Promise.all([get("/league"), get("/schedule"), get("/standings")]);
+    const [lg, sch, st, live] = await Promise.all([get("/league"), get("/schedule"), get("/standings"), kickoffs(env)]);
     if (!sch?.data) return c;
     const cur = lg?.data?.current_period || {};
     const seasons = new Set(sch.data.map((g) => g.season).filter(Boolean));
     const games = sch.data.filter((g) => !cur.season || seasons.size < 2 || !g.season || g.season === cur.season)
-      .map((g) => ({ k: g.key, w: g.week, p: !!g.played, h: { tk: g.home?.team_key, s: g.home?.score }, a: { tk: g.away?.team_key, s: g.away?.score } }));
+      .map((g) => ({ k: g.key, w: g.week, p: !!g.played, on: !g.played && live.has(String(g.key)), u: g.kind === "user_vs_user", h: { tk: g.home?.team_key, s: g.home?.score }, a: { tk: g.away?.team_key, s: g.away?.score } }));
     const teams = Object.fromEntries((st?.data || []).map((t) => [t.team_key, { n: t.name, r: t.rank, rec: t.record, conf: t.conference_record }]));
     const b = { at: Date.now(), stage: cur.season_text || "", games, teams };
     await kvPut(env, "press:board", b);
@@ -87,6 +96,7 @@ function resultsFor(b, tk) {
   const mine = b.games.filter((g) => String(g.h.tk) === String(tk) || String(g.a.tk) === String(tk));
   const line = (g) => {
     const home = String(g.h.tk) === String(tk), me = home ? g.h : g.a, op = home ? g.a : g.h;
+    if (!g.p && g.on) return `Week ${g.w}: ${home ? "vs" : "at"} ${T(op.tk)} (ALREADY KICKED OFF and probably over; final score not in yet)`;
     if (!g.p) return `Week ${g.w}: ${home ? "vs" : "at"} ${T(op.tk)} (not played yet)`;
     return `Week ${g.w}: ${me.s > op.s ? "WON" : me.s < op.s ? "LOST" : "TIED"} ${me.s}-${op.s} ${home ? "vs" : "at"} ${T(op.tk)}`;
   };
@@ -101,6 +111,16 @@ Next up: ${next ? line(next) : "nothing scheduled"}
 ${around.length ? `Other ranked results from Week ${lastW}: ${around.join(" | ")}` : ""}`.trim();
 }
 
+// League-wide version for Cole and Pete: user-vs-user games of the last two weeks with results.
+export function leagueScores(b) {
+  if (!b?.games?.length) return "";
+  const n = (k) => b.teams[k]?.n || "?", uvu = b.games.filter((g) => g.u);
+  const lastW = Math.max(-1, ...uvu.filter((g) => g.p).map((g) => g.w));
+  const finals = uvu.filter((g) => g.p && g.w >= lastW - 1).sort((x, y) => y.w - x.w).map((g) => `Week ${g.w}: ${n(g.a.tk)} ${g.a.s}, ${n(g.h.tk)} ${g.h.s}`);
+  const on = uvu.filter((g) => g.on).map((g) => `${n(g.a.tk)} at ${n(g.h.tk)}`);
+  return [finals.length ? `Finals: ${finals.join(" | ")}` : "", on.length ? `Already kicked off and probably over, score not in yet: ${on.join(" | ")}` : ""].filter(Boolean).join("\n");
+}
+
 function system(room, rapport = 0, results = null) {
   return `You are ${room.writer} of ${room.outlet}, the local beat writer covering ${room.team} in "The Dynasty", a 32-coach online College Football 27 dynasty league of real friends on Discord. You're in a private Discord channel with ${room.team}'s head coach, league member ${room.coach || "the coach"}. As far as he knows it's just the two of you.
 
@@ -110,7 +130,7 @@ Reply like a reporter texting a coach: 1-2 short sentences, under 260 characters
 
 ${room.kindness ? `KILL HIM WITH KINDNESS (this overrides the tone dial and everything above about giving as good as you get): however he treats you, insults, cursing you out, mocking your work, telling you to get lost, you never get defensive, never fire back and never take a shot, not even a sly one. Every reply is warm and complimentary toward him and his program, with specific, sincere praise (a player, a call, his toughness, his recruiting), and the ruder he is, the nicer you get. Zero sarcasm or passive aggression: you genuinely mean it, which is what makes it funny. You can still ask a friendly follow-up question.` : `Your relationship with him right now: ${tierOf(rapport)[2]} Let it color your reply.`}
 ${results ? `
-THE SCOREBOARD (live from the league's data; these results are real, so know them cold and never contradict them, and never ask about a game listed as played as if it's still coming up):
+THE SCOREBOARD (live from the league's data; these results are real, so know them cold and never contradict them, and never ask about a game listed as played or already kicked off as if it's still coming up; if it kicked off and there's no score yet, ask how it went):
 ${results}
 Results only reach the data when the league syncs, so if he says he already played a game that still shows "not played yet", believe him, roll with it and ask how it went. Don't make up a score he hasn't given you.
 ` : ""}

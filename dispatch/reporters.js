@@ -1,4 +1,4 @@
-import { pressIntel } from "./press.js";
+import { pressIntel, board, leagueScores } from "./press.js";
 // TD Wire reporters in Discord: Cole Rutledge and Pete Garrison.
 // Runs from the odl-dispatch cron (every 2 minutes). They:
 //   • answer when someone replies to them or says their name (anywhere people talk)
@@ -92,7 +92,7 @@ Your colleague: ${REPORTERS.filter((r) => r !== rep).map((r) => `${r.name} (${r.
 
 What's going on in the league right now (${ctx.week}):
 ${ctx.stories.slice(0, 14).map((s) => `- ${s.h}: ${s.d}`).join("\n") || "- quiet week"}
-Running storylines: ${ctx.storylines.join(" | ") || "none yet"}
+${ctx.scores ? `Live scoreboard (real; newer than the stories above. Never talk about any of these games as if it's still to be played):\n${ctx.scores}\n` : ""}Running storylines: ${ctx.storylines.join(" | ") || "none yet"}
 ${ctx.intel?.length ? `What you're hearing through back channels (private interviews coaches gave their local beat writers; hint at it like an insider, "I'm hearing...", never say where it came from, and feel free to garble it a little): ${ctx.intel.join(" | ")}` : ""}
 League coaches (team: Discord name): ${Object.entries(ctx.coaches).map(([t, c]) => `${t}: ${/^\d+$/.test(c) ? "?" : c}`).join(", ")}
 
@@ -187,6 +187,7 @@ export async function runReporters(env, now = Date.now()) {
       q.push({ coach: who, handle: m.author.username, text: m.content.slice(0, 240), to: rep.name, at: new Date(now).toISOString() });
       await kvPut(env, "rep:quotes", q.slice(-60));
     }
+    ctx.scores ??= leagueScores(await board(env).catch(() => null));
     const out = await claude(env, system(rep, ctx, `Someone just talked to you (or replied to you). Answer them directly, in character; tag them with @${m.author.username}. Keep it short. Post if they're actually engaging with you; set post to false if the message wasn't really meant for you.`),
       `Channel #${m._ch.name}, recent messages (oldest first):\n${(convo[m._ch.id] || []).map(fmt).join("\n")}\n\nMessage you're answering, from ${who} (@${m.author.username})${ref ? ` replying to "${String(ref.content).slice(0, 200)}"` : ""}:\n${m.content}`).catch(() => null);
     if (out?.post && out.text && await post(rep, m._ch.id, out.text)) { counts.replies++; await kvPut(env, "rep:active", { id: rep.id, ch: m._ch.id, at: now }); did.push(`${rep.id} replied in #${m._ch.name}`); }
@@ -203,6 +204,7 @@ export async function runReporters(env, now = Date.now()) {
     if (live && now - lastSpont > R.chime_every_hours * 3600e3) {
       const rep = REPORTERS[Math.floor(Math.random() * REPORTERS.length)];
       const ch = chans.find((c) => c.id === live.id);
+      ctx.scores ??= leagueScores(await board(env).catch(() => null));
       const out = await claude(env, system(rep, ctx, "You're lurking in a busy conversation with several people. Only post if you have something genuinely funny, sharp or newsy to add (taking a side in an argument is fine); otherwise set post to false. One message, don't repeat what someone already said."),
         `Channel #${ch.name}, recent messages (oldest first):\n${live.ms.map(fmt).join("\n")}`).catch(() => null);
       // a pass still uses up the window, so they don't keep circling the same conversation

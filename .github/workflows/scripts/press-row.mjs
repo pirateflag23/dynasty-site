@@ -6,8 +6,10 @@
 //     then asks questions each advance:
 //       recap   right after the coach's latest game shows up in a sync (user-vs-user games only)
 //       preview first sync at least preview_after_hours after an advance, about the next user-vs-user opponent;
-//               uses whatever other coaches have said about this team in THEIR press rooms (the leak)
-//     Max 2 questions per team per advance. Coaches can answer or ignore; silence gets noticed too.
+//               uses whatever other coaches have said about this team in THEIR press rooms (the leak).
+//               Never sent once that game has kicked off (stream live, "gg", "loading up", agreed time passed),
+//               even if its final hasn't been synced yet: the recap covers it as soon as the score is in.
+//     Previews stop at 2 questions per team per advance; a recap always goes out, whatever was asked before it. Coaches can answer or ignore; silence gets noticed too.
 //   • Coaches' answers are handled live by the odl-dispatch Worker (dispatch/press.js): the writer replies,
 //     and every answer is stored as a quote (GET https://odl-dispatch.../press) that the beat columns,
 //     TD Wire and Pete Garrison use. Juicy quotes get TD Wire headlines on the homepage.
@@ -15,7 +17,9 @@
 // Writes data/press-row.json (channel ↔ team ↔ writer map the Worker reads; no secrets in it).
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY. DRY_RUN=1 prints instead of posting.
 import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { currentGames } from "./current-games.mjs";
+import { startedGames } from "./started-games.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DC = "https://discord.com/api/v10";
@@ -254,6 +258,17 @@ async function main() {
   const advancedAt = Date.parse(cur.first_seen_at || "") || 0;
   const hoursIn = advancedAt ? (Date.now() - advancedAt) / 3600e3 : 99;
   const out = [];
+  // Games that kicked off (or finished) since the last sync: the schedule still says "not played", so ask the sportsbook,
+  // which hears about streams going live, "gg", "loading up" and agreed kickoff times within minutes.
+  let started = new Set();
+  try {
+    const r = await fetch(`${process.env.BOOK_SITE || "https://thedynastycfb.com/api/book"}/state`, { headers: { "x-book-key": createHash("sha256").update("td-book:" + (TOKEN || "")).digest("hex") } });
+    if (!r.ok) throw new Error(`status ${r.status}`);
+    started = startedGames((await r.json()).games);
+  } catch (e) { log("couldn't read kickoffs from the sportsbook, going by chat names only:", e.message); }
+  // matchup chats renamed to "✅-..." are over
+  for (const [key, c] of Object.entries(dstate.chats || {})) if (/^(✅|completed-)/u.test(chans.find((x) => x.id === c.id)?.name || "")) started.add(String(key));
+  const kickedOff = (g) => !g.played && started.has(String(g.key));
   const isUvU = (g) => g.kind === "user_vs_user" || (userKeys.has(g.home.team_key) && userKeys.has(g.away.team_key));
   for (const [tkS, t] of Object.entries(state.teams)) {
     if (!t.coach_id || t.vacant) continue;
@@ -286,7 +301,7 @@ async function main() {
         your_column_on_it: myArt ? `${myArt.h}: ${myArt.dek}` : null },
         ask: "He just played this game. Ask about it: the moment that decided it, a call you'd question, a player, or what it means for the season. If he's been ignoring you, you can needle him about the silence." });
     }
-    if (nextUp && isUvU(nextUp) && hoursIn >= P.preview_after_hours && !asked.has(`preview:${tk}:${nextUp.key}`)) {
+    if (nextUp && isUvU(nextUp) && hoursIn >= P.preview_after_hours && !kickedOff(nextUp) && !asked.has(`preview:${tk}:${nextUp.key}`)) {
       const opp = nextUp.home.team_key === tk ? nextUp.away : nextUp.home;
       const leak = quotesAbout(tk).filter((q) => String(q.team_key) === String(opp.team_key)).concat(quotesAbout(tk)).slice(-3);
       const rogue = hash(`${tk}:${nextUp.key}`) % 4 === 0;
@@ -298,13 +313,16 @@ async function main() {
     }
     // the intro carries its own opening question: regular questions start next sync
     if (items.some((x) => x.kind === "intro")) { out.push({ t, ...items.find((x) => x.kind === "intro") }); continue; }
-    for (const it of items.filter((x) => x.kind === "intro").concat(items.filter((x) => x.kind !== "intro").slice(0, Math.max(0, P.max_questions_per_advance - thisAdvance)))) out.push({ t, ...it });
+    // a recap always goes out (it's the after-game question); a preview only if there's no recap to ask and he's under the cap
+    const recap = items.find((x) => x.kind === "recap"), preview = items.find((x) => x.kind === "preview");
+    if (recap) out.push({ t, ...recap });
+    else if (preview && thisAdvance < P.max_questions_per_advance) out.push({ t, ...preview });
   }
 
   function gameLine(g, tk) {
     const me = g.home.team_key === tk ? g.home : g.away, op = me === g.home ? g.away : g.home;
     const r = g.played ? `${me.score > op.score ? "WON" : me.score < op.score ? "LOST" : "TIED"} ${me.score}-${op.score} ` : "";
-    return `${r}${g.played ? "" : `Week ${g.week}: `}${me === g.home ? "vs" : "at"} ${teamLine(op.team_key)}${coachOf(op.team_key) ? `, coached by league member ${coachOf(op.team_key)}` : ""}${rivalry(me.team, op.team) ? ` · rivalry: ${rivalry(me.team, op.team)}` : ""}`;
+    return `${r}${g.played ? "" : `Week ${g.week}${kickedOff(g) ? " (already kicked off and may be over; score not in yet, so don't ask about it as an upcoming game)" : ""}: `}${me === g.home ? "vs" : "at"} ${teamLine(op.team_key)}${coachOf(op.team_key) ? `, coached by league member ${coachOf(op.team_key)}` : ""}${rivalry(me.team, op.team) ? ` · rivalry: ${rivalry(me.team, op.team)}` : ""}`;
   }
 
   log(`${Object.keys(state.teams).length} press rooms; ${out.length} message(s) to send (${hoursIn.toFixed(0)}h into ${cur.season_text})`);

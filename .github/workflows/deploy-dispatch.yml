@@ -3,7 +3,7 @@ name: Deploy dispatcher
 on:
   push:
     branches: [main]
-    paths: ["dispatch/**", ".github/workflows/deploy-dispatch.yml"]
+    paths: ["dispatch/**", ".github/workflows/scripts/started-games.mjs", ".github/workflows/deploy-dispatch.yml"]
   workflow_dispatch:
 
 concurrency:
