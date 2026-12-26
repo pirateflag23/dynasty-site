@@ -128,12 +128,12 @@
    "outlet": "The Clemson Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 6: DEALER owns mistakes and his trenches are real, but the back end and LB reads still leak; 9-3 call on life support, judge toughness in November.",
     "2026 Wk 7: DEALER's trenches are real and he owns mistakes; back end and LB reads keep leaking. 9-3 call is dead; judge toughness in November.",
     "2026 Wk 9: DEALER's trenches are real and he owns mistakes; 9-3 is dead, penalties and LB reads are the enemy, judge toughness in November.",
     "2026 Wk 9: DEALER's trenches are real and he owns mistakes; 9-3 is dead, LB reads and penalties are the enemy, judge toughness in November.",
     "2026 Wk 10: DEALER's trenches are real and he owns mistakes; 9-3 is dead. Penalties, LB reads still killing us. Judge toughness in November.",
-    "2026 Wk 10: DEALER's trenches are real; he's getting thumpers now. Still judge toughness in November. 9-3 is dead, LB reads and penalties are the enemy."
+    "2026 Wk 10: DEALER's trenches are real; he's getting thumpers now. Still judge toughness in November. 9-3 is dead, LB reads and penalties are the enemy.",
+    "2026 Wk 10: DEALER's trenches are legit and he finally cleaned up the penalties; LB reads still a question mark. Keep judging toughness into November."
    ]
   },
   "epicvic3@832438339": {
@@ -1096,7 +1096,8 @@
   "beat:g:831914179:832438394",
   "beat:g:831914153:832438385",
   "beat:g:831914439:832438281",
-  "beat:g:831914439:832438363"
+  "beat:g:831914439:832438363",
+  "beat:g:831914042:832438293"
  ],
  "current": {
   "832438274": {
@@ -1320,7 +1321,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-26T15:48:17.290Z",
+ "updated": "2026-12-26T17:33:31.013Z",
  "start": {
   "season": 2026,
   "week": 1

@@ -4308,12 +4308,30 @@
    "at": "2026-12-26T15:49:12.632Z",
    "msg": "1586410563565519124",
    "text": "Word around the league is your offense is a tear-down job after Oxford, with Sellers running for his life for four quarters. Now you're headed to Athens."
+  },
+  {
+   "key": "recap:832438293:831914042",
+   "kind": "recap",
+   "team": 832438293,
+   "period": 4172,
+   "at": "2026-12-26T17:34:15.280Z",
+   "msg": "1586436999261454530",
+   "text": "Zero flags, 508 yards, and a 16-minute edge in time of possession in Tallahassee. That's a physical win, no question. Which guy up front earned his keep out there?"
+  },
+  {
+   "key": "recap:832438310:831914042",
+   "kind": "recap",
+   "team": 832438310,
+   "period": 4172,
+   "at": "2026-12-26T17:34:17.802Z",
+   "msg": "1586437009797415135",
+   "text": "Clemson 24, us 10. I've got a column due and I don't want to write 'bad breaks' again. What was the moment that decided it, Coach?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-26T15:49:12.632Z",
+ "updated": "2026-12-26T17:34:17.802Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
