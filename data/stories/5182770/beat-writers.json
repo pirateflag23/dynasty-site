@@ -160,12 +160,12 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: Mae backs PENGUIN and loves home-state recruits but doubts depth and scheme fit; she'll keep pressing on run defense and playing time.",
     "2026 Wk 7: PENGUIN's fire is earning my praise when the football is clean; I'm sold on Daniels but still want run defense and third-down answers.",
     "2026 Wk 8: PENGUIN: fire plus home-state love; class at 49 nationally, 5th in ACC. Keep pressing on depth and star power.",
     "2026 Wk 9: PENGUIN's clean win earns warmth, but keep pressing on MLB depth, fourth-quarter run defense, and penalties; Daniels has earned the QB debate.",
     "2026 Wk 9: PENGUIN's fire is real but ball security keeps betraying him; MLB depth is still the hole. Give credit for clean discipline, press turnovers and third downs next week.",
-    "2026 Wk 10: PENGUIN treats me well, so I gave him credit for the Garcia get, but his MLB depth and run-defense holes keep showing. Keep pressing on scheme fit and depth."
+    "2026 Wk 10: PENGUIN treats me well, so I gave him credit for the Garcia get, but his MLB depth and run-defense holes keep showing. Keep pressing on scheme fit and depth.",
+    "2026 Wk 10: PENGUIN is warm to me, so I'm giving benefit of doubt, but MLB depth, third downs and run defense are still the hole. Keep pressing those every week."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -1097,7 +1097,8 @@
   "beat:g:831914153:832438385",
   "beat:g:831914439:832438281",
   "beat:g:831914439:832438363",
-  "beat:g:831914042:832438293"
+  "beat:g:831914042:832438293",
+  "beat:g:831914042:832438310"
  ],
  "current": {
   "832438274": {
@@ -1321,7 +1322,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-26T17:38:04.938Z",
+ "updated": "2026-12-26T18:07:28.871Z",
  "start": {
   "season": 2026,
   "week": 1
