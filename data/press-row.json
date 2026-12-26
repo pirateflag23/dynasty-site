@@ -4281,12 +4281,30 @@
    "at": "2026-12-25T01:48:33.288Z",
    "msg": "1585836617837314116",
    "text": "Word out of BYU's building is ROBBIEYOONCH thinks this one stays close right to the end, and he likes his chances if you hand him the ball a few times. You've ignored my last five, so I'll ask straight: is that bluff talk or are you worried?"
+  },
+  {
+   "key": "recap:832438281:831914439",
+   "kind": "recap",
+   "team": 832438281,
+   "period": 4172,
+   "at": "2026-12-26T15:44:05.552Z",
+   "msg": "1586409275800952998",
+   "text": "Coach, I know you've been dodging my messages, so I'll keep this quick. Three points short to No. 7 Ole Miss is a tough one. What's the moment from that 44-41 game you keep replaying?"
+  },
+  {
+   "key": "recap:832438363:831914439",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 4172,
+   "at": "2026-12-26T15:44:08.575Z",
+   "msg": "1586409288375476347",
+   "text": "Forty-four to forty-one at Auburn. Tell me what won it. The stop on their last drive or something on offense? Whatever it was, the place went quiet in a hurry. Still smells like fried dough and wet grass down there."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-26T13:58:41.985Z",
+ "updated": "2026-12-26T15:44:08.575Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
