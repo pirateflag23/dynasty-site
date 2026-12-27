@@ -185,6 +185,7 @@ jobs:
           if-no-files-found: ignore
       - name: Commit if changed
         if: always()
+        timeout-minutes: 3   # normally seconds; a frozen push once blocked every queued sync until the 30-min job limit
         run: |
           if [ -z "$(git status --porcelain -- data/)" ]; then echo "No changes"; exit 0; fi
           git config user.name "odl-stats-bot"
