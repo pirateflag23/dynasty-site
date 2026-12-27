@@ -4,9 +4,10 @@
 //  1. Once a day, at the first sync after MORNING_HOUR (6am ET), the desk writes 3 new pieces on Haiku:
 //     Cole's morning take, a game-to-circle preview (or a power check when nothing is scheduled), and Pete's rumor mill.
 //     Saved in data/stories/<league>/morning.json (the news archive picks them up as Features).
-//  2. Every sync, it ranks the homepage lineup into data/stories/<league>/front.json: today's morning pieces first,
-//     then TD Wire + beat-writer stories, newest first, with anything that already led the page on an earlier
-//     morning pushed down, so the page reads differently each day even between advances.
+//  2. Every sync, it ranks the homepage lineup into data/stories/<league>/front.json: newest first, always.
+//     Morning pieces, TD Wire and beat-writer stories all compete on publish time, so whatever just went up leads the
+//     page and pushes older stories down. Stories published together (same sync) are ordered by how big they are.
+//     Only a commish desk story (data/desk.json) can be pinned above that.
 // The site falls back to latest.json's games when front.json is missing or more than 2 days old.
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { currentGames } from "./current-games.mjs";
@@ -130,32 +131,38 @@ ${(prev.stories || []).map((s) => `- ${strip(s.h)}`).join("\n") || "- none"}`;
   return { date: TODAY, league_id: LID, period: { id: cur.id, season: cur.season, season_text: cur.season_text }, week: latest.week, generated_at: new Date().toISOString(), stories };
 }
 
-// Rank the homepage lineup. Fresh beats old; a story that already led on an earlier morning drops.
+// Rank the homepage lineup: newest first. Inside one batch, bigger stories first (one that already led on an earlier morning drops).
 async function compose(LID, DIR, latest, morning, state) {
   const season = latest.period?.season;
   const archive = await readJson(`${DIR}/news-${season}.json`, { stories: [] });
   const seen = new Map(archive.stories.map((s) => [s.id, s.first_seen || s.at]));
   const beat = (await readJson(`${DIR}/beat-${season}.json`, { articles: [] })).articles || [];
   const now = Date.now(), ageH = (t) => (t ? Math.max(0, (now - Date.parse(t)) / 36e5) : 0);
+  const fresh = morning?.date === TODAY || (morning?.date && ageH(morning.generated_at) < 30) ? morning.stories : [];
   const cands = [
+    ...fresh.map((s, i) => ({ ...s, _at: morning.generated_at, _base: 300 - i })),
     ...(latest.games || []).map((s) => ({ ...s, _at: seen.get(s.id) || latest.generated_at, _base: Math.min(+s.score || 60, 150) })),
     ...beat.filter((b) => ageH(b.at) < 96).map((b) => ({ id: `beat:${b.id}`, cat: "beat", kind: `beat:${b.kind || "column"}`, team: b.team, user: true,
       kick: b.kick || "Beat", h: b.h, d: b.dek || "", by: `${b.by} · ${b.outlet}`, link: `#beat/${b.id}`, game: b.game, _at: b.at, _base: b.kind === "game" ? 95 : 85 })),
   ];
   const led = state.led || {};
-  const rank = (s) => s._base + Math.max(0, 72 - ageH(s._at)) * 0.8 - 55 * (led[s.id]?.filter((d) => d !== TODAY).length || 0);
-  // one beat column per team, at most 4 beat columns overall, so TD Wire still anchors the page
+  const rank = (s) => s._base - 55 * (led[s.id]?.filter((d) => d !== TODAY).length || 0);
+  // group into batches (everything within 5 min of the batch's newest story = one sync), newest batch first
+  const time = (s) => Date.parse(s._at) || 0;
+  cands.sort((a, b) => time(b) - time(a));
+  let head = Infinity, batch = 0;
+  for (const s of cands) { if (head - time(s) > 5 * 60e3) { head = time(s); batch++; } s._batch = batch; }
+  // one beat column per team (its newest batch), at most 6 beat columns of the 12, so TD Wire still has room
   const perTeam = {}; let beats = 0;
-  const pickd = cands.sort((a, b) => rank(b) - rank(a)).filter((s) => {
+  const pickd = cands.sort((a, b) => a._batch - b._batch || rank(b) - rank(a) || time(b) - time(a)).filter((s) => {
     if (s.cat !== "beat") return true;
-    if (perTeam[s.team] || beats >= 4) return false;
+    if (perTeam[s.team] || beats >= 6) return false;
     perTeam[s.team] = 1; beats++; return true;
   });
-  const fresh = morning?.date === TODAY || (morning?.date && ageH(morning.generated_at) < 30) ? morning.stories : [];
   // commish desk (data/desk.json): hand-planted stories pinned to the top inside their front_from/front_until window
   const desk = ((await readJson("data/desk.json", {})).stories || []).filter((x) => (!x.front_from || now >= Date.parse(x.front_from)) && x.front_until && now < Date.parse(x.front_until))
     .map(({ front_from, front_until, discord_after_period, discord_until, ...x }) => ({ cat: "feature", kind: "desk", user: true, score: 999, rumor: false, ...x }));
-  const lineup = [...desk, ...fresh.filter((f) => !desk.some((x) => x.id === f.id)), ...pickd.filter((s) => !desk.some((x) => x.id === s.id)).filter((s) => !fresh.some((f) => f.id === s.id))].slice(0, SLOTS).map(({ _at, _base, ...s }) => s);
+  const lineup = [...desk, ...pickd.filter((s) => !desk.some((x) => x.id === s.id))].slice(0, SLOTS).map(({ _at, _base, _batch, ...s }) => s);
   return { date: TODAY, league_id: LID, period: latest.period, week: latest.week, generated_at: new Date().toISOString(), stories: lineup };
 }
 
