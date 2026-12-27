@@ -4326,12 +4326,30 @@
    "at": "2026-12-26T17:34:17.802Z",
    "msg": "1586437009797415135",
    "text": "Clemson 24, us 10. I've got a column due and I don't want to write 'bad breaks' again. What was the moment that decided it, Coach?"
+  },
+  {
+   "key": "recap:832438359:831914191",
+   "kind": "recap",
+   "team": 832438359,
+   "period": 4172,
+   "at": "2026-12-27T02:12:04.978Z",
+   "msg": "1586567314839699608",
+   "text": "Forty-four points at USC, Tuddy. I'm not gonna pretend that didn't hurt. Where did the defense break first, the coverage or the tackling?"
+  },
+  {
+   "key": "recap:832438398:831914191",
+   "kind": "recap",
+   "team": 832438398,
+   "period": 4172,
+   "at": "2026-12-27T02:12:06.391Z",
+   "msg": "1586567320698884187",
+   "text": "CJG, you beat the No. 1 team in the country 44-28 and you've been quiet since. Be honest, when did you know Ohio State was cooked? Was it the first drive or was there a specific stop that flipped it?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-27T02:01:31.832Z",
+ "updated": "2026-12-27T02:12:06.392Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
