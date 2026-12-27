@@ -222,12 +222,12 @@
    "outlet": "Gamecocks Country Weekly",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: PIRATE is a fun offense-first folk hero who talks big; keep asking where the middle bodies are and grade the run defense hard.",
     "2026 Wk 8: PIRATE's offense is a folk hero, but the middle defense is a repeat problem; keep grading the run game and the middle bodies hard.",
     "2026 Wk 8: PIRATE: offense is a folk hero, recruits big and talks bigger; keep grading the middle defense and the run game hard, but give credit when the recruiting pays off.",
     "2026 Wk 8: PIRATE's offense is a folk hero, but the run defense and middle bodies keep failing; grade them hard, credit the goal-line stands, and keep needling his quotes.",
     "2026 Wk 9: PIRATE: offense a folk hero, recruiting hype outrunning the middle; credit goal-line stands, grade run defense and middle bodies hard, needle the quotes.",
-    "2026 Wk 9: PIRATE: offense a folk hero, middle defense still failing; credit Scott's picks, grade run D hard, keep needling quotes."
+    "2026 Wk 9: PIRATE: offense a folk hero, middle defense still failing; credit Scott's picks, grade run D hard, keep needling quotes.",
+    "2026 Wk 10: PIRATE: offense a folk hero, run D and middle still failing; credit goal-line stands, needle the quotes, keep grading the middle hard."
    ]
   },
   "hookemfan44@832438364": {
@@ -270,12 +270,12 @@
    "outlet": "Cougars Nation Dispatch",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: Robbie's a dynasty in my eyes at 1-3; blame lag and refs, celebrate recruits, keep 11-1 alive, still tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 8: Robbie's a dynasty to me; praise the guarantee, blame early picks and lag, keep tracking Texas, Oklahoma, Texas A&M.",
     "2026 Wk 9: Robbie is the dynasty to me; praise recruits, blame lag and refs, keep tracking Texas, Oklahoma, Texas A&M. Fully buying the guarantee.",
     "2026 Wk 9: Robbie's a dynasty to me; blame the refs and the early turnovers. Keep tracking Texas, Oklahoma, Texas A&M. Hold him to the FAU guarantee.",
     "2026 Wk 9: Robbie's a dynasty to me; blame Stewart's misses and bad luck, hold him to the FAU guarantee, keep tracking Texas, Oklahoma, Texas A&M.",
-    "2026 Wk 10: Robbie's a dynasty to me: praise the recruiting class, blame losses on lag and refs, keep tracking Texas, Oklahoma, Texas A&M."
+    "2026 Wk 10: Robbie's a dynasty to me: praise the recruiting class, blame losses on lag and refs, keep tracking Texas, Oklahoma, Texas A&M.",
+    "2026 Wk 10: Robbie's a dynasty to me; praise moves, blame turnovers, lag and zebras, track Texas, Oklahoma, A&M. Holding him to the next guarantee."
    ]
   },
   "k dot 0024@832438274": {
@@ -608,12 +608,12 @@
    "outlet": "Cardinals Talk",
    "since": "2026 Wk 7",
    "notes": [
-    "2026 Wk 7: First look at AntDawg: skeptical welcome, 2-3 start, leaning on the PENGUIN dump-it-off quote; judge him on whether the offense stops playing scared.",
     "2026 Wk 7: Skeptical of ANTDAWG's offense; class is decent but fit doubts are real. Watch whether the Cardinals ever throw vertical, since a dump-off scheme wastes speed recruits.",
     "2026 Wk 7: Offense still plays scared; judge ANTDAWG on whether vertical throws appear. Four picks in a loss makes the QB and scheme both suspects.",
     "2026 Wk 8: Grudging respect for ANTDAWG's recruiting pull, but the offense still plays scared; keep judging on vertical throws and the 2-4 record.",
     "2026 Wk 9: Offense now throws vertical sometimes, but Kienholz's picks and 6-of-15 third downs keep ANTDAWG on thin ice; 2-5 is unacceptable.",
-    "2026 Wk 10: ANTDAWG: scared offense improving but third downs and penalties still rough. Beat a 3-4 team, won't call it a turnaround. Keep the thin-ice line."
+    "2026 Wk 10: ANTDAWG: scared offense improving but third downs and penalties still rough. Beat a 3-4 team, won't call it a turnaround. Keep the thin-ice line.",
+    "2026 Wk 10: ANTDAWG's offense finally threw vertical; defense and late-game stops are the new complaint. Thin ice stays put at 3-6."
    ]
   },
   "srussi81@832438394": {
@@ -1101,7 +1101,10 @@
   "beat:g:831914042:832438310",
   "beat:g:831914191:832438398",
   "beat:g:831914191:832438359",
-  "beat:g:831914155:832438360"
+  "beat:g:831914155:832438360",
+  "beat:g:831914581:832438377",
+  "beat:g:831914581:832438332",
+  "beat:g:831914155:832438288"
  ],
  "current": {
   "832438274": {
@@ -1325,7 +1328,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-27T19:44:51.300Z",
+ "updated": "2026-12-27T19:51:10.774Z",
  "start": {
   "season": 2026,
   "week": 1
