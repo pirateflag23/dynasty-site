@@ -4371,12 +4371,30 @@
    "at": "2026-12-27T16:13:55.670Z",
    "msg": "1586779171533889537",
    "text": "Six questions ignored and you still got a 37-23 win over BYU. What was the moment that actually decided it? Be honest, was it the play you drew up or a lucky bounce?"
+  },
+  {
+   "key": "recap:832438332:831914581",
+   "kind": "recap",
+   "team": 832438332,
+   "period": 4172,
+   "at": "2026-12-27T19:45:48.171Z",
+   "msg": "1586832492009099295",
+   "text": "Tough one in Columbia, 35-42 against the No. 2 team in the country. Thirteen questions unanswered and you finally show up, so I'll take it. What was the moment that decided it?"
+  },
+  {
+   "key": "recap:832438377:831914581",
+   "kind": "recap",
+   "team": 832438377,
+   "period": 4172,
+   "at": "2026-12-27T19:45:52.769Z",
+   "msg": "1586832511571468519",
+   "text": "Forty-two to thirty-five over Louisville, and the Monday diner crowd is still chewing on it. What was the moment you felt the game turn your way? Also, I've sent four messages, Coach, and my coffee's going cold waiting on you."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-27T17:55:44.085Z",
+ "updated": "2026-12-27T19:45:52.769Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
