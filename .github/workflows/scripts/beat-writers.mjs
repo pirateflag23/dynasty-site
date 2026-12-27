@@ -46,12 +46,13 @@ async function api(path, tries = 4) {
     throw new Error(`API ${path} → ${r.status}`);
   }
 }
+// The model thinks before it writes and that counts toward max_tokens: at 2000 the column was cut off or never started.
 async function claude(system, user) {
   for (let i = 1; ; i++) {
     const r = await fetch(`${BASE}/v1/messages`, { method: "POST",
       headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 2000, system, messages: [{ role: "user", content: user }] }) });
-    if (r.ok) { const j = await r.json(); return j.content.filter((c) => c.type === "text").map((c) => c.text).join(""); }
+      body: JSON.stringify({ model: MODEL, max_tokens: 8000, system, messages: [{ role: "user", content: user }] }) });
+    if (r.ok) { const j = await r.json(); if (j.stop_reason === "max_tokens") throw new Error(`reply cut off at the token limit (${j.usage?.output_tokens} tokens)`); return j.content.filter((c) => c.type === "text").map((c) => c.text).join(""); }
     if ((r.status === 429 || r.status >= 500) && i < 4) { await new Promise((s) => setTimeout(s, 5000 * i)); continue; }
     throw new Error(`Claude API ${r.status}: ${(await r.text()).slice(0, 200)}`);
   }

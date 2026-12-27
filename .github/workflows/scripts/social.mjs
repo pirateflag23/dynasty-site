@@ -39,7 +39,7 @@ async function recap(facts) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 300, system, messages: [{ role: "user", content: JSON.stringify(facts) }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 3000, system, messages: [{ role: "user", content: JSON.stringify(facts) }] }),
     });
     if (!r.ok) throw new Error(`Claude API ${r.status}: ${(await r.text()).slice(0, 200)}`);
     let t = (await r.json()).content.filter((c) => c.type === "text").map((c) => c.text).join("").trim().replace(/^["“]|["”]$/g, "").replace(/#\w+/g, "").replace(/\s+/g, " ").trim();
