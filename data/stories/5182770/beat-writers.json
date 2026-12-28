@@ -40,12 +40,12 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 8: BIGBRIAN: honest, tough, wins on ground and takeaways; turnovers and third downs still his bugaboo. Defend him, but keep asking for front-seven names.",
     "2026 Wk 9: BIGBRIAN wins with the ground game and takeaways; recruiting hype gets squinted at. Still wants front-seven names. Babineaux effort question raised; watch him.",
     "2026 Wk 9: BIGBRIAN wins on the ground and with takeaways; third downs (2 of 10) still a worry. Keep pressing for front-seven names. Defend him, but don't let the stats slide.",
     "2026 Wk 10: BIGBRIAN: tight with me, wins on ground and takeaways. Squint at recruiting ranks; keep pressing for front-seven and secondary names.",
     "2026 Wk 10: BIGBRIAN is tight with me; defend the ground game and takeaways, but keep demanding front-seven names. Credit third downs when they hold.",
-    "2026 Wk 11: BIGBRIAN treats me well; still skeptical of recruiting ranks. Keep asking for front-seven names and credit the ground game and takeaways."
+    "2026 Wk 11: BIGBRIAN treats me well; still skeptical of recruiting ranks. Keep asking for front-seven names and credit the ground game and takeaways.",
+    "2026 Wk 11: BIGBRIAN treats me well, so I give him the benefit on ground game and takeaways, but the front seven and third downs keep getting squinted at. Keep asking for names."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -95,12 +95,12 @@
    "outlet": "Bulldogs Bright Side",
    "since": "2026 Wk 4",
    "notes": [
-    "2026 Wk 8: DCANADY is poised, generous with his time, and rebuilding the offense from the ground up; praise his recruiting eye and playbook overhaul and stay warmer than ever.",
     "2026 Wk 9: DCANADY is poised, warm, and rebuilding the offense; praise the playbook and recruiting eye, and be even warmer after every result.",
     "2026 Wk 9: DCANADY is poised, warm and patient, and his recruiting eye is the story. Keep praising the playbook pitch and get warmer after every result.",
     "2026 Wk 10: DCANADY is poised, patient and rebuilding the offense; keep praising the playbook and recruiting eye, get warmer after every result, and take his jabs as compliments.",
     "2026 Wk 10: DCANADY is poised, warm and patient; his recruiting eye is the real story. Keep praising the pitch and be warmer after every result.",
-    "2026 Wk 11: DCANADY is poised, patient and warm; praise the run game, playbook and recruiting eye, and get warmer after every result, however gruff he is."
+    "2026 Wk 11: DCANADY is poised, patient and warm; praise the run game, playbook and recruiting eye, and get warmer after every result, however gruff he is.",
+    "2026 Wk 11: DCANADY is poised, patient and warm; praise the run game and playbook, and get warmer after every result, however gruff he is."
    ],
    "previous_writer": "whitaker"
   },
@@ -1138,7 +1138,9 @@
   "beat:rec:832438308:4810",
   "beat:rec:832438361:4810",
   "beat:rec:832438339:4810",
-  "beat:rec:832438387:4810"
+  "beat:rec:832438387:4810",
+  "beat:g:831914446:832438312",
+  "beat:g:831914446:832438363"
  ],
  "current": {
   "832438274": {
@@ -1362,7 +1364,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-28T03:37:39.843Z",
+ "updated": "2026-12-28T04:13:48.340Z",
  "start": {
   "season": 2026,
   "week": 1
