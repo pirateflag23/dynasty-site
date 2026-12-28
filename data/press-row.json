@@ -4461,12 +4461,30 @@
    "at": "2026-12-28T01:13:20.508Z",
    "msg": "1586914920174198956",
    "text": "Seven questions unanswered, coach, and now a 14-41 loss at No. 8 Missouri has my readers asking if this season is slipping away. What was the moment that broke it open?"
+  },
+  {
+   "key": "recap:832438312:831914446",
+   "kind": "recap",
+   "team": 832438312,
+   "period": 4810,
+   "at": "2026-12-28T15:01:08.444Z",
+   "msg": "1587123242194440235",
+   "text": "That 38-20 win over No. 5 Ole Miss was a beauty, Coach. Running the football the way you did when it mattered most was something to see. Which drive or stop do you think broke it open?"
+  },
+  {
+   "key": "recap:832438363:831914446",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 4810,
+   "at": "2026-12-28T15:01:12.532Z",
+   "msg": "1587123259412062339",
+   "text": "Georgia ran it down our throats in Athens, Coach. Was it the line giving ground, or the back seven missing tackles? Still smelled like fried food and wet wool in that stadium when I walked out."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-28T10:47:35.886Z",
+ "updated": "2026-12-28T15:01:12.533Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
