@@ -612,6 +612,14 @@ footer{max-width:1280px;margin:0 auto;padding:8px 16px 32px;color:var(--dim);fon
 .cfp-t tr.cut td{border-bottom:2px dashed var(--red)}.cfp-d.up{color:#16a34a}.cfp-d.dn{color:var(--red)}
 .cfp-n{padding:8px 14px;border-top:1px solid var(--line-2);font-size:13px;line-height:1.45}.cfp-n b{font:800 11px var(--head);text-transform:uppercase;color:var(--red);margin-right:6px}
 .cfp-legend{padding:10px 14px;font-size:12px;color:var(--dim);line-height:1.5}.cfp-legend summary{cursor:pointer;font-weight:700;color:inherit}
+.cb-note{padding:16px 16px 14px;border-bottom:1px solid var(--line-2)}.cb-note h2{font:800 26px/1.1 var(--head);margin:0 0 8px}.cb-note p{margin:0;font-size:15px;line-height:1.5}
+.cb-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 18px;padding:12px 14px}
+.cb-side{min-width:0}.cb-side h3{margin:0 0 8px;font:700 13px var(--head);color:var(--dim)}
+.cb-pod{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.cb-pod .rd{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;font:700 12px var(--head);color:var(--dim);background:var(--line-2)}
+.cb-t{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 8px;border-left:4px solid var(--tc)}.cb-t .sd{width:20px;text-align:center;font:800 16px var(--head)}
+.cb-t .nm{flex:1;min-width:0;font:700 15px/1.2 var(--head)}.cb-t .nm small{display:block;font:500 12px var(--body);color:var(--dim)}.cb-t .rc{font:700 14px var(--head);font-variant-numeric:tabular-nums}
+.cb-aq{color:var(--red);font-weight:800}
 .cfp-mini td{padding:5px 8px}.feat{padding:14px;border-top:1px solid var(--line-2)}.feat:first-of-type{border-top:0}
 .feat .kick{font:800 11px var(--head);color:var(--red);text-transform:uppercase;letter-spacing:.4px}.feat h3{margin:4px 0;font:800 18px/1.2 var(--head)}.feat h3 a{color:inherit}.feat p{margin:0;font-size:13px;color:var(--dim);line-height:1.45}
 .art-h{padding:16px 16px 6px}.art-h h1{margin:4px 0 6px;font:800 26px/1.15 var(--head)}.art-h p{margin:0;color:var(--dim);font-size:14px;line-height:1.5}
@@ -1136,6 +1144,7 @@ function mostRecentFinal() {
 function renderHome() {
   setTimeout(enrichStories, 0);
   setTimeout(loadBreaking, 0);
+  setTimeout(loadCfpNote, 0);
   const w = latestPlayedWeek();
   const played = sortGames(games().filter((g) => g.week === w && g.played));
   const userGames = played.filter((g) => g.kind !== "cpu_vs_cpu");
@@ -1152,7 +1161,7 @@ function renderHome() {
   $("#view").innerHTML = `<div class="grid">
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
-      <div id="breaking"></div>${featureCards()}${featuredVideoCard()}${(top && heroCard(top)) || '<div class="card"><div class="empty">No league games final yet this season. The latest head-to-head result shows here.</div></div>'}
+      <div id="breaking"></div><div id="cfp-first"></div>${featureCards()}${featuredVideoCard()}${(top && heroCard(top)) || '<div class="card"><div class="empty">No league games final yet this season. The latest head-to-head result shows here.</div></div>'}
       <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
@@ -2869,6 +2878,40 @@ async function leagueSideCards() {
   return prC + pkC;
 }
 
+// CFP bracket "if the season ended today", live from the synced schedule: the game's four CFP First Round matchups,
+// plus the four highest-ranked teams outside them (the byes). Hidden once a first-round game has been played.
+// Quarterfinal bowls by bye seed, from the in-game 2026-27 bracket; other seasons just say "Quarterfinal".
+const CFP_BOWLS = { 2026: { 1: "Peach Bowl", 2: "Fiesta Bowl", 3: "Cotton Bowl", 4: "Rose Bowl" } };
+function bracketCard(note) {
+  const fr = games().filter((g) => /^CFP First Round/i.test(g.bowl_name || ""));
+  if (fr.length !== 4 || fr.some((g) => g.played)) return "";
+  const inFr = new Set(fr.flatMap((g) => [g.home.team_key, g.away.team_key]));
+  const ord = (t) => (t.rank > 0 ? t.rank : 999);
+  const byes = standings().filter((t) => t.rank > 0 && !inFr.has(t.team_key)).sort((a, b) => a.rank - b.rank).slice(0, 4);
+  const field = [...byes, ...[...inFr].map(teamByKey).filter(Boolean).sort((a, b) => ord(a) - ord(b))];
+  if (field.length !== 12 || inFr.size !== 8) return "";
+  const seed = new Map(field.map((t, i) => [t.team_key, i + 1]));
+  const byHost = {};
+  for (const g of fr) { const [a, b] = [g.home, g.away].map((s) => teamByKey(s.team_key)).sort((x, y) => seed.get(x.team_key) - seed.get(y.team_key)); byHost[seed.get(a.team_key)] = [a, b]; }
+  if (![5, 6, 7, 8].every((n) => byHost[n])) return "";
+  // automatic bids: each Power 4 conference leader, plus the CPU team
+  const cr = (t) => { const [w = 0, l = 0] = String(t.conference_record || "0-0").split("-").map(Number); return w + l ? w / (w + l) : 0; };
+  const auto = new Set(ONDECK_CONFS.map((c) => standings().filter((t) => confKey(t.conference) === confKey(c)).sort((a, b) => cr(b) - cr(a) || ord(a) - ord(b))[0]?.team_key));
+  const who = Object.fromEntries((D.members?.data || []).map((m) => [m.team_key, dn(m.user_name)]));
+  const row = (t) => `<div class="cb-t" style="--tc:${teamColor(t.name)}"><span class="sd">${seed.get(t.team_key)}</span>${badge(t.name)}<span class="nm">${tLink(t.name, t.team_key)}${auto.has(t.team_key) || !who[t.team_key] ? ' <span class="cb-aq" title="Automatic qualifier">*</span>' : ""}<small>${esc(who[t.team_key] || "CPU")} · ${esc(t.conference)}</small></span><span class="rc">${esc(t.record)}</span></div>`;
+  const bowls = CFP_BOWLS[D.league?.data?.current_period?.season] || {};
+  const pod = (bye, host) => `<div class="cb-pod"><div class="rd"><span>${bowls[bye] || "Quarterfinal"}</span><span>Bye</span></div>${row(field[bye - 1])}<div class="rd"><span>vs. winner of</span><span>at ${esc(byHost[host][0].name)}</span></div>${byHost[host].map(row).join("")}</div>`;
+  return `<section class="card" id="cfp-bracket"><h2 class="card-h">${esc(note?.tag || "If the season ended today")} <small>${note ? '<a class="tl" href="#standings/cfp">Playoff odds</a>' : esc(periodText(D.league?.data?.season_text))}</small></h2>
+    ${note ? `<div class="cb-note"><h2>${wireHtml(note.h)}</h2><p>${wireHtml(note.d)}</p>${wireBy(note)}</div>` : ""}
+    <div class="cb-sides"><div class="cb-side"><h3>Semifinal 1</h3>${pod(1, 8)}${pod(4, 5)}</div><div class="cb-side"><h3>Semifinal 2</h3>${pod(2, 7)}${pod(3, 6)}</div></div>
+    <div class="cfp-legend"><span class="cb-aq">*</span> Automatic qualifier. This is the game's own bracket as of the latest sync. The playoff odds simulate the rest of the season, so the two can disagree.</div></section>`;
+}
+// Homepage: bracket plus write-up (data/cfp-bracket.json), only during the advance it was written for.
+function loadCfpNote() {
+  sideData("cfp-bracket.json").then((n) => { const el = $("#cfp-first"), lg = D.league?.data;
+    if (el && n?.h && n.league_id === hLeague() && n.period === lg?.current_period?.id) el.innerHTML = bracketCard(n); });
+}
+
 function renderCfp() {
   const c = WIRE?.cfp;
   const nav = `<nav class="subnav" aria-label="Standings"><h1>Standings</h1><a href="#standings">Conferences</a><a href="#standings/cfp" aria-current="page">Playoff odds</a></nav>`;
@@ -2881,6 +2924,7 @@ function renderCfp() {
   const sw = (c.games || []).map((g) => { const big = g.away_swing >= g.home_swing ? [g.away_name, g.away_swing, 100 - g.win_home] : [g.home_name, g.home_swing, g.win_home];
     return `<div class="cfp-n"><a class="tl" href="#game/${g.game}">${esc(g.away_name)} at ${esc(g.home_name)}</a>: ${esc(big[0])}'s playoff odds swing ${big[1]} points on this one (win chance ${big[2]}%).</div>`; }).join("");
   $("#view").innerHTML = `${nav}<div class="tp-grid"><div>
+    ${bracketCard()}
     <section class="card"><h2 class="card-h">Playoff odds <small>${esc(periodText(c.season_text))}${c.final ? " · final" : ""}</small></h2>
       <div class="scroll"><table class="tbl cfp-t"><thead><tr><th>Team</th><th>Rec</th><th>Make CFP</th><th>Δ</th><th>Bye</th><th>Conf</th><th>Title</th><th>Proj</th><th>Power</th><th>SOS</th><th>Rem SOS</th><th>Pt diff</th><th>OVR</th></tr></thead><tbody>${rows}</tbody></table></div>
       <details class="cfp-legend"><summary>What drives these numbers</summary><p>${esc(c.method)}</p><p><b>Make CFP</b> chance to reach the 12-team field. <b>Δ</b> change since last advance. <b>Bye</b> top-four seed. <b>Conf</b> conference title. <b>Title</b> national championship. <b>Proj</b> average final record. <b>Power</b> rank from team ratings and scoring margin. <b>SOS</b> full-schedule strength rank (1 = hardest). <b>Rem SOS</b> remaining schedule rank (1 = hardest). <b>Pt diff</b> average scoring margin. The dashed line marks the 12-team cut.</p></details></section>
