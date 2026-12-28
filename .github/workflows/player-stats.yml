@@ -108,6 +108,10 @@ jobs:
           DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node .github/workflows/scripts/morning-edition.mjs || echo "morning edition step failed, continuing"
+      - name: Homepage Final card (new league game at least every 24 hours)
+        env:
+          DYNASTY_API_KEY: ${{ secrets.DYNASTY_API_KEY }}
+        run: node .github/workflows/scripts/hero-rotation.mjs || echo "hero rotation step failed, continuing"
       - name: News archive (keep every story for the News tab)
         run: node .github/workflows/scripts/build-news-archive.mjs || echo "build-news-archive step failed, continuing"
       - name: Register slash commands (only when they change)

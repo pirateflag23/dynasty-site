@@ -1141,6 +1141,20 @@ function mostRecentFinal() {
   return [...all].sort((a, b) => (b.week - a.week) || (day(b) - day(a)) || String(b.updated_at || "").localeCompare(String(a.updated_at || "")) || (kindOrder[a.kind] - kindOrder[b.kind]) || (rankWeight(a) - rankWeight(b)))[0];
 }
 
+// Homepage Final card: a new league game at least every 24 hours (data/hero.json, written each sync by hero-rotation.mjs).
+// A final the file doesn't know yet leads right away; otherwise the queue moves one game per 24 hours.
+let HERO = null, heroP = null;
+const heroLoad = () => (heroP ??= sideData("hero.json").then((j) => (HERO = j || {})));
+function heroGame() {
+  const H = HERO; if (!H?.key || H.league_id !== hLeague()) return mostRecentFinal();
+  const ok = games().filter((g) => g.played && g.has_box_score && g.kind === "user_vs_user"), known = new Set(H.known || []);
+  const fresh = ok.filter((g) => !known.has(g.key)).sort((a, b) => b.week - a.week || rankWeight(a) - rankWeight(b))[0];
+  if (fresh) return fresh;
+  const n = Math.floor((Date.now() - H.since) / 864e5), q = H.next || [];
+  const key = n > 0 && q.length ? q[(n - 1) % q.length] : H.key;
+  return ok.find((g) => g.key === key) || mostRecentFinal();
+}
+
 function renderHome() {
   setTimeout(enrichStories, 0);
   setTimeout(loadBreaking, 0);
@@ -1148,7 +1162,7 @@ function renderHome() {
   const w = latestPlayedWeek();
   const played = sortGames(games().filter((g) => g.week === w && g.played));
   const userGames = played.filter((g) => g.kind !== "cpu_vs_cpu");
-  const top = mostRecentFinal();
+  const top = heroGame();
   const rest = (userGames.length ? userGames : played).filter((g) => g !== top);
   // headlines: user games only, max 5 (hero game excluded so it isn't repeated)
   const heads = rest.filter((g) => g.kind !== "cpu_vs_cpu").slice(0, 5).map((g) => {
@@ -3238,6 +3252,7 @@ async function init() {
   const lg = D.league?.data;
   document.title = `${CONFIG.SITE_NAME} · ${lg?.name || "Dynasty"}`;
   $("#foot").innerHTML = esc([lg?.name, lg?.last_sync_at && `Last synced ${new Date(lg.last_sync_at).toLocaleString()}`, "Fan-made league site. Not affiliated with ESPN or EA Sports."].filter(Boolean).join(" · ")) + ' · <a href="#logos">League admin</a>';
+  if (!isDemo) await Promise.race([heroLoad(), new Promise((r) => setTimeout(r, 2500))]); // which game leads the homepage
   renderStrip();
   route();
 }
