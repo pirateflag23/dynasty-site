@@ -9,6 +9,7 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { renderBracket } from "./graphics/bracket.mjs";
 import { siteTeamColors } from "./graphics/common.mjs";
+import { weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const KEY = process.env.DYNASTY_API_KEY, TOKEN = process.env.DISCORD_BOT_TOKEN, AKEY = process.env.ANTHROPIC_API_KEY;
@@ -57,7 +58,7 @@ const logoFor = (n) => (logos[n] != null && cfg.logo_base ? `${cfg.logo_base.rep
 
 const seeds = field.map((t, i) => ({ seed: i + 1, name: t.name, record: t.record, rank: ranked(t) ? t.rank : null, conference: t.conference, user: t.user,
   coach: t.user ? coachOf(t.team_key) : "", logo: logoFor(t.name), champ: champs.includes(t) || t === g6, key: t.team_key }));
-const wk = String(cur.season_text || "").replace(/^\d{4}\s*/, "").replace(/\bWk\b/, "Week");
+const wk = weekText(cur.season_text).replace(/^\d{4}\s*/, "").replace(/\bWk\b/, "Week"); // in-game week, same as the site
 log(`${cur.season_text}: ${seeds.map((s) => `${s.seed}. ${s.name}${s.champ ? "*" : ""}`).join(", ")} | first out: ${firstOut.map((t) => t.name).join(", ")}`);
 
 const png = await renderBracket({ label: wk, sub: `${cur.season} season`, seeds,
