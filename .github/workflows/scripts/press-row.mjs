@@ -18,7 +18,7 @@
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY. DRY_RUN=1 prints instead of posting.
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 import { startedGames } from "./started-games.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
@@ -103,7 +103,7 @@ async function main() {
   const coachNames = await readJson("data/coach-names.json", {});
 
   const league = (await api("/league")).data, LID = league.league_id, cur = league.current_period;
-  const [schedule, standings, members] = await Promise.all([api("/schedule"), api("/standings"), api("/members")]);
+  const [schedule, standings, members] = await Promise.all([api("/schedule"), api("/standings"), api("/members").then(activeMembers)]);
   const teams = new Map(standings.data.map((t) => [t.team_key, t]));
   const nowMem = members.data.filter((m) => m.user_name && m.user_name !== "CPU" && m.team_key);
   const userKeys = new Set(nowMem.map((m) => m.team_key));

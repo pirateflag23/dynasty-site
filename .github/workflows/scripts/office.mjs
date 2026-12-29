@@ -18,7 +18,7 @@
 // Needs DYNASTY_API_KEY, DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY; OPENAI_API_KEY for pictures.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash, createHmac } from "node:crypto";
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DC = "https://discord.com/api/v10", SITE_API = "https://thedynastycfb.com/api/office";
@@ -194,7 +194,7 @@ async function main() {
   const releaseAt = advancedAt ? openTime(advancedAt, O.open_hour_et, O.open_min_gap_hours) : 0;
   if (Date.now() < releaseAt && process.env.OFFICE_NOW !== "1") {
     log(`${cur.season_text}: offices open at ${new Date(releaseAt).toLocaleString("en-US", { timeZone: "America/New_York" })} ET, holding`); return; }
-  const [schedule, standings, members, teamStats, grades] = await Promise.all([api("/schedule"), api("/standings"), api("/members"), api("/team-stats"), api("/school-grades").catch(() => ({ data: [] }))]);
+  const [schedule, standings, members, teamStats, grades] = await Promise.all([api("/schedule"), api("/standings"), api("/members").then(activeMembers), api("/team-stats"), api("/school-grades").catch(() => ({ data: [] }))]);
   const teams = new Map(standings.data.map((t) => [t.team_key, t]));
   const byName = new Map(standings.data.map((t) => [lc(t.name), t]));
   const ts = new Map(teamStats.data.map((t) => [t.team_key, t]));

@@ -15,7 +15,7 @@
 // Files: discord.config.json (settings), data/discord-state.json (what's been posted),
 //        data/player-stats-all.json (from build-player-stats.mjs), data/bot/*.json (written for the slash bot)
 
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { gameOfTheWeek, pickem, powerRankings, seriesFor, carouselCards, signingDay, recordDesk, positionRules } from "./league-extras.mjs";
 // Graphics (PNG) need the packages in ./graphics — loaded lazily so text posts still work without them.
@@ -118,7 +118,7 @@ async function main() {
 
   /* ---- load league data ---- */
   const [league, schedule, standings, teamStats, members, awards, periods] = await Promise.all([
-    api("/league"), soft("/schedule"), soft("/standings"), soft("/team-stats"), api("/members"), soft("/awards"), api("/periods"),
+    api("/league"), soft("/schedule"), soft("/standings"), soft("/team-stats"), api("/members").then(activeMembers), soft("/awards"), api("/periods"),
   ]);
   const cur = league.data.current_period;
   const prevPeriod = periods.data.find((p) => p.id !== cur.id);

@@ -11,6 +11,7 @@
 // slurs or attacks on who someone is, no threats or wishing harm/injury, no sexual content, nothing about
 // players' private lives, nothing negative about high-school recruits, no invented quotes from real people,
 // parody platform names and invented newspapers only.
+import { activeMembers } from "./current-games.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
@@ -44,7 +45,7 @@ async function claude(system, user) {
 
 if (!KEY) { log("no DYNASTY_API_KEY, skipping"); process.exit(0); }
 const cfg = await readJson("discord.config.json", {});
-const [league, standings, sched, members] = await Promise.all([api("/league"), api("/standings"), api("/schedule?played=true"), api("/members")]);
+const [league, standings, sched, members] = await Promise.all([api("/league"), api("/standings"), api("/schedule?played=true"), api("/members").then(activeMembers)]);
 const LID = league.data?.league_id ?? league.league_id;
 const cur = league.data.current_period;
 const DIR = `data/stories/${LID}`, FILE = `${DIR}/temperature.json`;

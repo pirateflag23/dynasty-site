@@ -10,7 +10,7 @@
 //     Only a commish desk story (data/desk.json) can be pinned above that.
 // The site falls back to latest.json's games when front.json is missing or more than 2 days old.
 import { readFile, writeFile, readdir } from "node:fs/promises";
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 import { coachDisplay, weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
@@ -71,7 +71,7 @@ Staff:
 Reply with ONLY JSON: {"stories":[{"slot":"take|preview|rumors","team":"<school name only, no rank, record or coach, e.g. Ohio State; the main school in the headline>","kick":"<2-3 words>","h":"<headline>","d":"<dek>","quote":{"text":"...","by":"..."} or null,"by":"Cole Rutledge|Pete Garrison","rumor":true|false}]}`;
 
 async function writeMorning(LID, DIR, latest, prev) {
-  const [league, schedule, standings, members] = await Promise.all([api("/league"), api("/schedule"), api("/standings"), api("/members")]);
+  const [league, schedule, standings, members] = await Promise.all([api("/league"), api("/schedule"), api("/standings"), api("/members").then(activeMembers)]);
   const cur = league.data.current_period;
   const disp = await coachDisplay();
   const byKey = new Map(standings.data.map((t) => [t.team_key, t]));

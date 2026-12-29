@@ -13,7 +13,7 @@
 // Quote policy: CFB27 rosters start with real players and real CPU head coaches, so they never
 // get invented quotes, only narration. Quotes come only from generated recruits and league coaches.
 
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 import { coachDisplay } from "./coach-display.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { buildOutlook } from "./stories-outlook.mjs";
@@ -94,7 +94,7 @@ async function main() {
   const rivalOf = new Map(); for (const [a, b, n] of rivalries) { rivalOf.set(nk(a) + "|" + nk(b), n); rivalOf.set(nk(b) + "|" + nk(a), n); }
 
   const [standings, teamStats, members, grades, proPot, style, classes, commitsR, commitsT, board, committed] = await Promise.all([
-    api("/standings"), api("/team-stats"), api("/members"), api("/school-grades").catch(() => ({ data: [] })),
+    api("/standings"), api("/team-stats"), api("/members").then(activeMembers), api("/school-grades").catch(() => ({ data: [] })),
     api("/school-grades/pro-potential").catch(() => ({ data: [] })), api("/school-grades/playing-style").catch(() => ({ data: [] })),
     api("/recruits/classes").catch(() => ({ data: [] })), api("/recruits/commits?type=recruits").catch(() => ({ data: [] })),
     api("/recruits/commits?type=transfers").catch(() => ({ data: [] })), api("/recruits?type=recruits&committed=false").catch(() => ({ data: [] })),

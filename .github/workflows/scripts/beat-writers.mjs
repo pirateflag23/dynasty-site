@@ -20,7 +20,7 @@
 // Needs DYNASTY_API_KEY and ANTHROPIC_API_KEY; without the Claude key nothing is written.
 // Testing: BEAT_FIXTURES=<dir> reads API responses from <dir>/<path>.json; BEAT_FAKE_AI=1 skips Claude.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { currentGames } from "./current-games.mjs";
+import { currentGames, activeMembers } from "./current-games.mjs";
 import { weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
@@ -97,7 +97,7 @@ async function main() {
   const coachLabel = (gt) => { const n = inGameName(gt), d = discordName(gt); return n ? `${n}${d ? ` (${d})` : ""}` : d || gt; };
   const coachShort = (gt) => { const n = inGameName(gt); return n ? `Coach ${lastName(n)}` : discordName(gt) || gt; };
 
-  const [schedule, standings, members] = await Promise.all([api("/schedule"), api("/standings"), api("/members")]);
+  const [schedule, standings, members] = await Promise.all([api("/schedule"), api("/standings"), api("/members").then(activeMembers)]);
   const team = new Map(standings.data.map((t) => [t.team_key, t]));
   const tInfo = (tk) => team.get(tk) || { name: "?", team_key: tk };
   const rk = (r) => (r > 0 && r <= 25 ? r : null);

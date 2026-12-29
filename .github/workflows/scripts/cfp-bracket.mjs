@@ -6,6 +6,7 @@
 //   - Seven more at-large spots go to the next highest league (user) teams: no CPU at-large teams.
 //   - The 12th team is the best Group of Six conference leader (the only CPU team), always seeded No. 12.
 // "Leader" = best conference record, then overall record, then poll rank. Unranked teams order by win %, then fewer losses.
+import { activeMembers } from "./current-games.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { renderBracket } from "./graphics/bracket.mjs";
 import { siteTeamColors } from "./graphics/common.mjs";
@@ -27,7 +28,7 @@ async function api(path) {
 }
 
 const cfg = await readJson("discord.config.json", {});
-const [league, standings, members] = await Promise.all([api("/league"), api("/standings"), api("/members")]);
+const [league, standings, members] = await Promise.all([api("/league"), api("/standings"), api("/members").then(activeMembers)]);
 const cur = league.data.current_period;
 const P4 = new Set(Object.keys(cfg.conferences || { ACC: 1, "Big 12": 1, "Big Ten": 1, SEC: 1 }));
 const confOf = (t) => String(t.conference || "").replace(/\s*\((East|West|North|South)\)\s*$/i, ""); // Sun Belt (East) → Sun Belt
