@@ -674,6 +674,17 @@
     "2026 Wk 11: NO1Z's offense moves the ball but dies on third-down protection and timid fourth downs; keep hammering aggressiveness, and call out the 0-5 SEC skid.",
     "2026 Wk 11: NO1Z: offense moves the ball, but third-down protection and zero fourth-down tries are the tell. Recruits buy into his pitch; I'm still waiting for him to go for it."
    ]
+  },
+  "shotty_mac90@832438364": {
+   "gt": "Shotty_Mac90",
+   "team": 832438364,
+   "team_name": "Oregon",
+   "writer": "okafor",
+   "outlet": "Oregon Insider",
+   "since": "2026 Wk 11",
+   "notes": [
+    "2026 Wk 11: Introduced Mac at 3-5, 1-2 B1G, L2. Reserving judgment pending efficiency and turnover margins. Will extend benefit of doubt through season only."
+   ]
   }
  },
  "done": [
@@ -1155,7 +1166,8 @@
   "beat:g:831914167:832438408",
   "beat:g:831914167:832438339",
   "beat:exit:carson62070:832438357:4810",
-  "beat:exit:hookemfan44:832438364:4810"
+  "beat:exit:hookemfan44:832438364:4810",
+  "beat:hire:shotty_mac90:832438364:4810"
  ],
  "current": {
   "832438274": {
@@ -1291,6 +1303,13 @@
    "since": "2026 Wk 1",
    "coach": "BIGBRIAN"
   },
+  "832438364": {
+   "writer": "okafor",
+   "by": "Brynn Okafor",
+   "outlet": "Oregon Insider",
+   "since": "2026 Wk 11",
+   "coach": "Shotty_Mac90"
+  },
   "832438366": {
    "writer": "brandt",
    "by": "Ollie Brandt",
@@ -1365,7 +1384,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-29T21:21:42.331Z",
+ "updated": "2026-12-29T23:45:33.961Z",
  "start": {
   "season": 2026,
   "week": 1
