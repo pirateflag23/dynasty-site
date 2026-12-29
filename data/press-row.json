@@ -228,8 +228,8 @@
   "832438357": {
    "channel": "1578166199269724220",
    "channel_name": "sloane-whitaker-nd",
-   "coach_id": "1041025324483354684",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Notre Dame",
    "team_key": 832438357,
    "gt": "Carson62070",
@@ -303,8 +303,8 @@
   "832438364": {
    "channel": "1578166189736067162",
    "channel_name": "ward-tillotson-ore",
-   "coach_id": "872542873856380988",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Oregon",
    "team_key": 832438364,
    "gt": "Hookemfan44",
@@ -4731,12 +4731,48 @@
    "at": "2026-12-29T17:01:48.648Z",
    "msg": "1587515997798273256",
    "text": "Three picks in Ann Arbor and the swagger you had early just walked out the door. Was that 13-point second quarter the moment it turned, or were those picks coming all day? Genuinely asking, I'm on deadline."
+  },
+  {
+   "key": "preview:832438281:831914583",
+   "kind": "preview",
+   "team": 832438281,
+   "period": 4810,
+   "at": "2026-12-29T19:13:55.166Z",
+   "msg": "1587549243986411661",
+   "text": "Hope your week's going well, coach! Word around the league is Texas isn't losing sleep over Auburn. I'm hearing Jcrue's staff already has counters drawn up for your pressure, and he's basically shrugged and said 'we play Auburn.' How do you want to answer that before Saturday?"
+  },
+  {
+   "key": "preview:832438377:831914435",
+   "kind": "preview",
+   "team": 832438377,
+   "period": 4810,
+   "at": "2026-12-29T19:13:59.561Z",
+   "msg": "1587549262697332900",
+   "text": "Word around the diner is UNCHAINED's crowd thinks LSU walks out of Columbia with the SEC lead and your No. 1 gets a sweat. Folks are already calling it a showdown for first place like it's a Saturday night fight. What do you say to that, coach?"
+  },
+  {
+   "key": "preview:832438384:831914583",
+   "kind": "preview",
+   "team": 832438384,
+   "period": 4810,
+   "at": "2026-12-29T19:14:04.237Z",
+   "msg": "1587549282033074413",
+   "text": "Jcrue, the wind out of the Plains is carrying something ugly. I'm hearing LINGUS thinks Auburn can expose your back end, and folks keep whispering that nobody has a straight answer on where Sloan stands. Is he the chapter this Saturday turns on?"
+  },
+  {
+   "key": "preview:832438408:831914168",
+   "kind": "preview",
+   "team": 832438408,
+   "period": 4810,
+   "at": "2026-12-29T19:14:08.729Z",
+   "msg": "1587549301293457490",
+   "text": "Word is a few folks around the league think Demond Williams is way underrated, and somebody out there says your D got shut down last week. What's your answer heading into the UCLA game, does this team bounce back or is it more of the same?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-29T17:01:48.648Z",
+ "updated": "2026-12-29T19:14:08.729Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -4907,7 +4943,7 @@
   "1578166199269724220": {
    "team_key": 832438357,
    "team": "Notre Dame",
-   "coach_id": "1041025324483354684",
+   "coach_id": null,
    "coach": "XLS",
    "writer": "Sloane Whitaker",
    "writer_id": "whitaker",
@@ -4962,7 +4998,7 @@
   "1578166189736067162": {
    "team_key": 832438364,
    "team": "Oregon",
-   "coach_id": "872542873856380988",
+   "coach_id": null,
    "coach": "TEXASFAN44",
    "writer": "Ward Tillotson",
    "writer_id": "tillotson",

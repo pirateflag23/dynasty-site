@@ -244,7 +244,8 @@
     "2026 Wk 9: Prestige recruiting works but the scheme keeps leaking on third downs, turnovers and late coasting; keep demanding polish, steak jabs don't count.",
     "2026 Wk 10: Prestige recruiting works but fit and scheme keep leaking; Bettis is a zone corner for a man-leaky defense. Demand the plan. Steak jabs don't count.",
     "2026 Wk 11: Oregon under TEXASFAN44: prestige recruiting works, but third downs, man coverage and late coasting keep exposing an unpolished scheme. Keep demanding the plan."
-   ]
+   ],
+   "ended": "2026 Wk 11"
   },
   "jcrue44@832438384": {
    "gt": "Jcrue44",
@@ -598,7 +599,8 @@
     "2026 Wk 10: XLS closes big and gets credit first, but press DL depth and the bluebloods comparison; the class is 9th now, grudgingly credited.",
     "2026 Wk 11: XLS keeps winning the clean ones and getting credit first; keep pressing DL depth, the bluebloods comparison, and the 9th-ranked class grudgingly.",
     "2026 Wk 11: XLS closes big recruits and wins clean games; keep pressing DL depth and the bluebloods comparison, credit the 9th class grudgingly."
-   ]
+   ],
+   "ended": "2026 Wk 11"
   },
   "antdawgthegamer@832438332": {
    "gt": "AntDawgtheGamer",
@@ -1259,13 +1261,6 @@
    "since": "2026 Wk 1",
    "coach": "MAZEWORLD"
   },
-  "832438357": {
-   "writer": "whitaker",
-   "by": "Sloane Whitaker",
-   "outlet": "The Notre Dame Post",
-   "since": "2026 Wk 5",
-   "coach": "XLS"
-  },
   "832438359": {
    "writer": "ortega",
    "by": "Felix Ortega",
@@ -1293,13 +1288,6 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "coach": "BIGBRIAN"
-  },
-  "832438364": {
-   "writer": "tillotson",
-   "by": "Ward Tillotson",
-   "outlet": "The Oregon Register",
-   "since": "2026 Wk 1",
-   "coach": "TEXASFAN44"
   },
   "832438366": {
    "writer": "brandt",
@@ -1375,7 +1363,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-29T17:00:35.446Z",
+ "updated": "2026-12-29T19:13:31.905Z",
  "start": {
   "season": 2026,
   "week": 1
