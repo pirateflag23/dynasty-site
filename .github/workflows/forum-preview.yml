@@ -1,0 +1,10 @@
+name: Forum preview (one-off)
+on: { push: { branches: [forum-preview] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ secrets.DISCORD_BOT_TOKEN }}" }
+        run: |
+          curl -sS -H "Authorization: Bot $T" "https://discord.com/api/v10/guilds/1569397791313232013/members/search?query=shottymac&limit=10" | jq -c '.[] | {OUT:1,u:.user.username,nick,g:.user.global_name,roles:(.roles|length)}'
