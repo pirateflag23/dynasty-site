@@ -238,12 +238,12 @@
    "outlet": "The Oregon Register",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: TEXASFAN44's Oregon: prestige recruiting works, but he still sells names, not fit. Keep asking if the scheme holds up; steak jabs don't count.",
     "2026 Wk 7: TEXASFAN44's Oregon: prestige recruiting works, but third downs, penalties and late coasting keep exposing unpolished scheme; steak jabs still don't count.",
     "2026 Wk 8: Prestige recruiting works, but coasting, third-down failure and man-coverage holes still expose an unpolished scheme. Steak jabs still don't count.",
     "2026 Wk 9: Prestige recruiting works but the scheme keeps leaking on third downs, turnovers and late coasting; keep demanding polish, steak jabs don't count.",
     "2026 Wk 10: Prestige recruiting works but fit and scheme keep leaking; Bettis is a zone corner for a man-leaky defense. Demand the plan. Steak jabs don't count.",
-    "2026 Wk 11: Oregon under TEXASFAN44: prestige recruiting works, but third downs, man coverage and late coasting keep exposing an unpolished scheme. Keep demanding the plan."
+    "2026 Wk 11: Oregon under TEXASFAN44: prestige recruiting works, but third downs, man coverage and late coasting keep exposing an unpolished scheme. Keep demanding the plan.",
+    "2026 Wk 11: Covered TEXASFAN44's Oregon from 2026 Wk 1; prestige recruiting worked, scheme never polished. Sent off with a shrug, not a eulogy."
    ],
    "ended": "2026 Wk 11"
   },
@@ -593,12 +593,12 @@
    "outlet": "The Notre Dame Post",
    "since": "2026 Wk 5",
    "notes": [
-    "2026 Wk 9: XLS wins big closes and gets credit first; keep pressing DL depth, 31st-ranked class, and bluebloods comparison. Needs a ranked win.",
     "2026 Wk 9: XLS closes big recruits and gets credit first; keep pressing DL depth and bluebloods comparison. Needs a ranked win; the class is now 9th, grudgingly.",
     "2026 Wk 9: XLS finally got a ranked win; still press DL depth and the bluebloods comparison, and credit the 9th-ranked class grudgingly.",
     "2026 Wk 10: XLS closes big and gets credit first, but press DL depth and the bluebloods comparison; the class is 9th now, grudgingly credited.",
     "2026 Wk 11: XLS keeps winning the clean ones and getting credit first; keep pressing DL depth, the bluebloods comparison, and the 9th-ranked class grudgingly.",
-    "2026 Wk 11: XLS closes big recruits and wins clean games; keep pressing DL depth and the bluebloods comparison, credit the 9th class grudgingly."
+    "2026 Wk 11: XLS closes big recruits and wins clean games; keep pressing DL depth and the bluebloods comparison, credit the 9th class grudgingly.",
+    "2026 Wk 11: Final column on XLS: credited his closing and clean wins grudgingly, hammered DL depth and bluebloods comparison to the end. Left him with a backhanded send-off."
    ],
    "ended": "2026 Wk 11"
   },
@@ -1153,7 +1153,9 @@
   "beat:g:831914431:832438377",
   "beat:g:831914431:832438281",
   "beat:g:831914167:832438408",
-  "beat:g:831914167:832438339"
+  "beat:g:831914167:832438339",
+  "beat:exit:carson62070:832438357:4810",
+  "beat:exit:hookemfan44:832438364:4810"
  ],
  "current": {
   "832438274": {
@@ -1363,7 +1365,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-29T19:13:31.905Z",
+ "updated": "2026-12-29T21:21:42.331Z",
  "start": {
   "season": 2026,
   "week": 1
