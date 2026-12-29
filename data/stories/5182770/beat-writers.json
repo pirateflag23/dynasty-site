@@ -160,12 +160,12 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 7: PENGUIN's fire is earning my praise when the football is clean; I'm sold on Daniels but still want run defense and third-down answers.",
     "2026 Wk 8: PENGUIN: fire plus home-state love; class at 49 nationally, 5th in ACC. Keep pressing on depth and star power.",
     "2026 Wk 9: PENGUIN's clean win earns warmth, but keep pressing on MLB depth, fourth-quarter run defense, and penalties; Daniels has earned the QB debate.",
     "2026 Wk 9: PENGUIN's fire is real but ball security keeps betraying him; MLB depth is still the hole. Give credit for clean discipline, press turnovers and third downs next week.",
     "2026 Wk 10: PENGUIN treats me well, so I gave him credit for the Garcia get, but his MLB depth and run-defense holes keep showing. Keep pressing on scheme fit and depth.",
-    "2026 Wk 10: PENGUIN is warm to me, so I'm giving benefit of doubt, but MLB depth, third downs and run defense are still the hole. Keep pressing those every week."
+    "2026 Wk 10: PENGUIN is warm to me, so I'm giving benefit of doubt, but MLB depth, third downs and run defense are still the hole. Keep pressing those every week.",
+    "2026 Wk 11: PENGUIN is warm to me, so I'm generous, but turnovers, MLB depth and run defense remain the hole. Keep pressing all three weekly."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -511,12 +511,12 @@
    "outlet": "Duke Daily Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and late-game defense are his bar. Warm terms; keep asking for the receipts.",
     "2026 Wk 8: Eddie's zero-turnover identity is real, but third downs and third-quarter defense are his bar. Warm terms, still asking for receipts.",
     "2026 Wk 9: Eddie recruits linemen on conference prestige and a title pitch; still holding the No. 6 class to the one four-star until these kids arrive.",
     "2026 Wk 9: Eddie's zero-turnover identity broke at Notre Dame; third downs (0-5) and screen defense are his real bar. Warm but keep demanding receipts.",
     "2026 Wk 10: Eddie's class is climbing (No. 7, 3 four-stars) but still zero five-stars; keep holding the ranking loosely and tie recruiting claims to complete games.",
-    "2026 Wk 10: Eddie's zero-turnover identity is real but the screen defense keeps leaking; he won't name a priority. Still warm, still demanding complete games and receipts."
+    "2026 Wk 10: Eddie's zero-turnover identity is real but the screen defense keeps leaking; he won't name a priority. Still warm, still demanding complete games and receipts.",
+    "2026 Wk 11: Eddie's zero-turnover identity is real, but screen and back-seven defense still collapse late. Warm, but I want complete games and third-down receipts."
    ]
   },
   "jhubbard83@832438320": {
@@ -1140,7 +1140,9 @@
   "beat:rec:832438339:4810",
   "beat:rec:832438387:4810",
   "beat:g:831914446:832438312",
-  "beat:g:831914446:832438363"
+  "beat:g:831914446:832438363",
+  "beat:g:831914046:832438310",
+  "beat:g:831914046:832438299"
  ],
  "current": {
   "832438274": {
@@ -1364,7 +1366,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-28T21:12:03.846Z",
+ "updated": "2026-12-29T01:37:46.404Z",
  "start": {
   "season": 2026,
   "week": 1
