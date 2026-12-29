@@ -4,9 +4,10 @@
 // from the last few minutes (the message id carries its own timestamp), and locking twice does nothing.
 // Needs DISCORD_BOT_TOKEN.
 
+import { weekChats, isDone, doneName } from "./posts.js";
+import { GG, bookLock } from "./gametimes.js";
+
 const DC = "https://discord.com/api/v10";
-const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main";
-const GUILD = "1569397791313232013";
 const WINDOW = 5 * 60e3; // a little more than the 2-minute cron, so nothing slips between runs
 
 // "about to play" talk. Deliberately loose: a false alarm only closes betting early, it never grades anything.
@@ -32,33 +33,41 @@ export const isReady = (txt) => READY.test(txt || "") && !NOT_NOW.test(txt || ""
 
 const tsOf = (id) => Number((BigInt(id) >> 22n) + 1420070400000n);
 
-async function dc(env, path) {
-  const r = await fetch(DC + path, { headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, "User-Agent": "DiscordBot (https://thedynastycfb.com, 1.0) TD" } });
+async function dc(env, path, method = "GET", body) {
+  const r = await fetch(DC + path, { method, body: body ? JSON.stringify(body) : undefined,
+    headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, "Content-Type": "application/json", "User-Agent": "DiscordBot (https://thedynastycfb.com, 1.0) TD" } });
   if (!r.ok) throw new Error(`${path} -> ${r.status}`);
   return r.json();
 }
 
 export async function runReady(env, now = Date.now()) {
   if (!env.DISCORD_BOT_TOKEN) return { ok: false };
-  const state = await fetch(`${RAW}/data/discord-state.json`, { cf: { cacheTtl: 120 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const chats = Object.entries(state?.chats || {}).filter(([, c]) => !c.gone);
-  if (!chats.length) return { ok: true, chats: 0 };
-  const wk = Math.max(...chats.map(([, c]) => c.week || 0));
-  const live = new Map((await dc(env, `/guilds/${GUILD}/channels`)).map((c) => [c.id, c]));
-  // this week's chats with a message in the last few minutes, not already done ("✅" = gg)
-  const hot = chats.filter(([, c]) => c.week === wk).map(([game, c]) => ({ game, c, ch: live.get(c.id) }))
-    .filter((x) => x.ch?.last_message_id && now - tsOf(x.ch.last_message_id) < WINDOW && !/^(✅|completed)/u.test(x.ch.name)).slice(0, 12);
+  const { chats } = await weekChats((path) => dc(env, path), 120);
+  // this week's chats with a message in the last few minutes, not already marked ✅
+  const hot = chats.filter((x) => x.ch.last_message_id && now - tsOf(x.ch.last_message_id) < WINDOW && !isDone(x.ch.name)).slice(0, 12);
   const locked = [];
-  if (!hot.length) return { ok: true, locked };
-  const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-  for (const { game, c, ch } of hot) {
-    const msgs = await dc(env, `/channels/${c.id}/messages?limit=15`).catch(() => []);
-    const coaches = new Set(c.coaches || []);
-    const hit = msgs.find((m) => !m.author?.bot && now - tsOf(m.id) < WINDOW && (!coaches.size || coaches.has(m.author.id)) && isReady(m.content));
+  for (const { game, id, coaches: ids, thread, ch } of hot) {
+    const msgs = await dc(env, `/channels/${id}/messages?limit=15`).catch(() => []);
+    const coaches = new Set(ids || []);
+    const said = msgs.filter((m) => !m.author?.bot && now - tsOf(m.id) < WINDOW && (!coaches.size || coaches.has(m.author.id)));
+    // "gg": mark it ✅ now instead of waiting for the 2-hour game time check
+    const gg = said.find((m) => GG.test(m.content || ""));
+    if (gg) {
+      await bookLock(env, game, { gg: true });
+      await dc(env, `/channels/${id}`, "PATCH", { name: doneName(ch.name, thread) }).catch((e) => console.error("ready ✅", String(e)));
+      locked.push(`${ch.name}: gg`); continue;
+    }
+    const hit = said.find((m) => isReady(m.content));
     if (!hit) continue;
-    await fetch("https://thedynastycfb.com/api/book/lock", { method: "POST", headers: { "x-book-key": key, "content-type": "application/json" },
-      body: JSON.stringify({ game: String(game), ready: true }) }).catch(() => {});
+    await bookLock(env, game, { ready: true });
     locked.push(`${ch.name}: "${String(hit.content).slice(0, 60)}"`);
   }
   return { ok: true, locked };
+}
+
+// A coach went live for this game: mark its chat ✅ so everyone can see it has kicked off.
+export async function markStarted(env, game) {
+  if (!game) return;
+  const c = (await weekChats((path) => dc(env, path), 60)).chats.find((x) => x.game === String(game));
+  if (c && !isDone(c.ch.name)) await dc(env, `/channels/${c.id}`, "PATCH", { name: doneName(c.ch.name, c.thread) });
 }

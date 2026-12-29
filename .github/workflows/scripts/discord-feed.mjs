@@ -8,7 +8,7 @@
 //   #transfer-portal  portal entries and commitments
 //   #players-of-the-week + conference channels (role ping)
 //   #commish-board    one live message: RTA, unplayed games, autopilot
-//   Matchups category one chat per user-vs-user game each week, with a preview
+//   #game-scheduling  forum with one post per user game each week (coach tags, blurb, preview); titles get the game time / ✅
 //
 // Env: DYNASTY_API_KEY, DISCORD_BOT_TOKEN (required)
 //      DRY_RUN=1  print instead of posting   REPLAY=final,top25,...  re-post latest
@@ -21,6 +21,7 @@ import { gameOfTheWeek, pickem, powerRankings, seriesFor, carouselCards, signing
 // Graphics (PNG) need the packages in ./graphics — loaded lazily so text posts still work without them.
 const graphics = () => import("./graphics/top25.mjs");
 const finalGraphics = () => import("./graphics/final.mjs");
+const tileGraphics = () => import("./graphics/tile.mjs");
 const matchupGraphics = () => import("./graphics/matchup.mjs");
 const recruitingGraphics = () => import("./graphics/recruiting.mjs");
 const scoresGraphics = () => import("./graphics/scores.mjs");
@@ -730,7 +731,7 @@ async function main() {
       const G = list.map((g) => { const a = side(g.away), h = side(g.home); a.logo = logoFor(a.name, map); h.logo = logoFor(h.name, map);
         return { away: a, home: h, uvu: g.kind === "user_vs_user", tag: rivals.get(`${g.away.team}|${g.home.team}`) || (g.kind === "user_vs_user" ? "Coach vs coach" : "") }; });
       const png = await renderOnDeck({ label, sub: `${round ? `${round} · ` : ""}${list.length} league game${list.length === 1 ? "" : "s"} · ${cur.season} season`, games: G, siteLogo: gfxSiteLogo(), colors: await gfxColors(),
-        ...(isSched ? { heading: ["This", "Week"], foot: "Set your game time in your matchup chat · red outline = coach vs coach" } : {}) });
+        ...(isSched ? { heading: ["This", "Week"], foot: "Set your game time in your matchup post · red outline = coach vs coach" } : {}) });
       return { embeds: [{ title: text.embeds[0].title, url: text.embeds[0].url, color: RED, image: { url: `attachment://${kind}.png` } }], files: [{ name: `${kind}.png`, data: png }] };
     } catch (err) { log(`${kind} graphic failed, posting text instead: ${err.message}`); return text; }
   }
@@ -1002,6 +1003,13 @@ async function main() {
     };
   }
 
+  // coach tags + blurb at the top of a game's chat or forum post
+  function matchupBlurb(g) {
+    return g.kind === "user_vs_user"
+          ? `${coachTag(g.away.team_key)} vs ${coachTag(g.home.team_key)} — your ${weekLabel(g)} matchup. Work out a time here.`
+          : `${userTeams.has(g.away.team_key) ? coachTag(g.away.team_key) : `**${g.away.team}** (CPU)`} vs ${userTeams.has(g.home.team_key) ? coachTag(g.home.team_key) : `**${g.home.team}** (CPU)`} — ${weekLabel(g)}. CPU opponent: No need to play it, you'll be awarded a force win unless we're filling this spot with a coach.`;
+  }
+
   async function matchupChats() {
     // category name(s): first one that exists (renaming the category in Discord only needs a matching name here)
     const catNames = [cfg.channels.matchups_category].flat().filter(Boolean);
@@ -1011,6 +1019,13 @@ async function main() {
     if (!open.length) return;
     const wk = Math.min(...open.map((g) => g.week));
     const uvu = games.filter((g) => g.week === wk && isUserGame(g)); // user-vs-user AND user-vs-CPU
+    // #game-scheduling forum: one post per game. A week that already has old-style channels finishes in them;
+    // the first advance after that moves everything into the forum and removes the old channels.
+    if (cfg.channels.matchups_forum) {
+      const oldStyle = Object.values(state.chats).some((c) => c.week === wk && !c.thread && !c.gone && (DRY || allChans.some((x) => x.id === c.id)))
+        || allChans.some((c) => c.parent_id === cat && c.type === 0 && uvu.some((g) => String(c.topic || "").startsWith(`${weekLabel(g)}: ${g.away.team} at ${g.home.team}.`)));
+      if (!oldStyle || process.env.FORUM_NOW) return forumPosts(cat, wk, uvu).catch((e) => log(`forum posts failed, retrying next sync: ${e.message}`));
+    }
     const VIEW = 1 << 10, SEND = 1 << 11, EMBED = 1 << 14, ATTACH = 1 << 15, HIST = 1 << 16, REACT = 1 << 6;
     const liveIds = new Set(allChans.map((c) => c.id));
     for (const g of uvu) {
@@ -1056,9 +1071,7 @@ async function main() {
       allChans.push(ch); // and treated it as missing, so the next run built a duplicate and re-tagged both coaches
       const pv = await previewPost(g);
       await dc("POST", `/channels/${ch.id}/messages`, {
-        content: g.kind === "user_vs_user"
-          ? `${coachTag(g.away.team_key)} vs ${coachTag(g.home.team_key)} — your ${weekLabel(g)} matchup. Work out a time here.`
-          : `${userTeams.has(g.away.team_key) ? coachTag(g.away.team_key) : `**${g.away.team}** (CPU)`} vs ${userTeams.has(g.home.team_key) ? coachTag(g.home.team_key) : `**${g.home.team}** (CPU)`} — ${weekLabel(g)}. CPU opponent: No need to play it, you'll be awarded a force win unless we're filling this spot with a coach.`,
+        content: matchupBlurb(g),
         embeds: pv.embeds, allowed_mentions: { users: coaches },
       }, 6, pv.files);
       log(`created chat ${name}`);
@@ -1085,6 +1098,84 @@ async function main() {
         }
       }
     }
+  }
+
+  // One post per game in the #game-scheduling forum. Card thumbnail = branded tile; inside the post: the coach tags and
+  // blurb, then the same preview graphic the old chats had. Titles: "LSU vs South Carolina"; TD adds the game time or ✅.
+  async function forumPosts(cat, wk, week) {
+    const B = (...n) => String(n.reduce((a, i) => a | (1n << BigInt(i)), 0n));
+    const gone = (e) => /10003|→ 404/.test(e.message);
+    const name = cfg.channels.matchups_forum;
+    // last week's posts go first, so a rematch can't be mistaken for its old post
+    for (const [gk, c] of Object.entries(state.chats)) {
+      if (!c.thread || c.week === wk) continue;
+      try { await dc("DELETE", `/channels/${c.id}`); log(`removed old post ${gk}`); } catch (e) { if (!gone(e)) { log("delete post failed", e.message); continue; } }
+      delete state.chats[gk];
+    }
+    let forum = allChans.find((c) => c.type === 15 && c.name === name);
+    if (!forum) {
+      forum = await dc("POST", `/guilds/${guild}/channels`, { name, type: 15, parent_id: cat, topic: "One post per game, every week. Set your game time in your post and TD puts it in the title. ✅ = the game has started or is final.",
+        default_forum_layout: 1, default_auto_archive_duration: 10080,
+        permission_overwrites: [
+          { id: guild, type: 0, allow: B(6, 10, 14, 15, 16, 38), deny: B(11, 35, 36) }, // everyone can read and reply inside posts; only TD starts posts
+          ...(botId ? [{ id: botId, type: 1, allow: B(10, 11, 14, 15, 16, 34, 38), deny: "0" }] : []),
+          ...(roleId(cfg.commish_role) && !DRY ? [{ id: roleId(cfg.commish_role), type: 0, allow: B(10, 16, 34, 38), deny: "0" }] : []), // Badmins can rename posts (FW, ✅)
+        ] });
+      allChans.push(forum); log(`created forum #${name}`);
+    }
+    const act = DRY ? [] : ((await dc("GET", `/guilds/${guild}/threads/active`)).threads || []).filter((t) => t.parent_id === forum.id);
+    const live = new Map(act.map((t) => [t.id, t]));
+    const plain = (n) => n.replace(/^✅\s*/u, "").replace(/^\d{1,2}\/\d{1,2} \d{1,2}(:\d{2})?(am|pm) · /, "");
+    const title = (g) => `${g.away.team} vs ${g.home.team}`.slice(0, 80);
+    // Discord lists the newest post first: CPU games go in first and the best-ranked matchups last, so those end up on top.
+    const best = (g) => Math.min(...[g.away, g.home].map((s) => teams.get(s.team_key)?.rank || 999));
+    const order = [...week].sort((a, b) => (a.kind === "user_vs_user") - (b.kind === "user_vs_user") || best(b) - best(a));
+    let failed = 0;
+    for (const g of order) {
+      try {
+        const coaches = [coachId(g.away.team_key), coachId(g.home.team_key)].filter(Boolean);
+        let c = state.chats[g.key];
+        if (c?.gone) continue; // deleted by hand; leave it
+        if (c?.thread && !live.has(c.id) && !DRY) {
+          // not in the active list: closed (still fine) or really gone
+          try { live.set(c.id, await dc("GET", `/channels/${c.id}`)); } catch (e) { if (!gone(e)) throw e; log(`post for ${g.key} is missing, recreating`); delete state.chats[g.key]; c = null; }
+        }
+        if (!c?.thread) { // post exists but isn't tracked (state lost, overlapping run): adopt it instead of re-tagging both coaches
+          const t = act.find((x) => plain(x.name) === title(g) && !Object.values(state.chats).some((y) => y.id === x.id));
+          if (t) { c = state.chats[g.key] = { id: t.id, week: wk, coaches, thread: true }; log(`adopted existing post "${t.name}"`); }
+        }
+        if (c?.thread) {
+          for (const id of coaches.filter((x) => !(c.coaches || []).includes(x))) { // a coach who joined after the post was made
+            await dc("PUT", `/channels/${c.id}/thread-members/${id}`).then(() => (c.coaches ??= []).push(id)).catch((e) => log("add coach to post failed", e.message));
+          }
+          const t = live.get(c.id);
+          if (g.played && t && !/^✅/u.test(t.name)) await dc("PATCH", `/channels/${c.id}`, { name: `✅ ${plain(t.name)}` }).catch((e) => log("✅ failed", e.message));
+          continue;
+        }
+        const tile = await tilePost(g);
+        const t = await dc("POST", `/channels/${forum.id}/threads`, { name: `${g.played ? "✅ " : ""}${title(g)}`, auto_archive_duration: 10080,
+          message: { content: matchupBlurb(g), allowed_mentions: { users: coaches }, ...(tile ? { attachments: [{ id: 0, filename: tile.name }] } : {}) } }, 6, tile ? [tile] : null);
+        state.chats[g.key] = { id: t.id, week: wk, coaches, thread: true };
+        log(`created post "${title(g)}"`);
+        const pv = await previewPost(g);
+        await dc("POST", `/channels/${t.id}/messages`, { embeds: pv.embeds, allowed_mentions: { parse: [] } }, 6, pv.files);
+      } catch (e) { failed++; log(`post for ${g.key} failed: ${e.message}`); }
+    }
+    if (failed) { log(`${failed} post(s) failed; keeping older chats until the next sync`); return; }
+    // Every game has its post: remove last week's old-style channels, whatever they were renamed to (the topic never changes).
+    for (const c of allChans.filter((x) => x.type === 0 && x.parent_id === cat && /^[^:]+: .+ at .+\. Set your game time here\.$/.test(x.topic || ""))) {
+      await dc("DELETE", `/channels/${c.id}`).then(() => log(`removed old chat #${c.name}`)).catch((e) => gone(e) || log("delete failed", e.message));
+    }
+    for (const [gk, c] of Object.entries(state.chats)) if (!c.thread && c.week !== wk) delete state.chats[gk];
+  }
+
+  async function tilePost(g) {
+    if (cfg.graphics?.matchups === false) return null;
+    try {
+      const { renderTile } = await tileGraphics(), { siteTeamColors } = await import("./graphics/common.mjs");
+      const map = await logoMap(), side = (s) => ({ name: g[s].team, logo: logoFor(g[s].team, map) });
+      return { name: `matchup-${g.key}.png`, data: await renderTile({ away: side("away"), home: side("home"), siteLogo: gfxSiteLogo(), colors: await siteTeamColors("site/public/index.html") }) };
+    } catch (err) { log(`Tile failed for ${g.key}: ${err.message}`); return null; }
   }
 
   async function syncRoles() {

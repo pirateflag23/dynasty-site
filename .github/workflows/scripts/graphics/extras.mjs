@@ -40,7 +40,7 @@ ${BASE}
   ${round ? `<div class="rnd">${esc(round)}</div>` : ""}
   <div class="yr">${esc([year, season].filter(Boolean).join(" · "))}</div></div>
 <div class="notes">${lines.map(([icon, t]) => `<div class="note"><i>${icon}</i><span>${esc(t)}</span></div>`).join("")}</div>
-<footer><span>Matchup chats are open under Matchups</span><b>thedynastycfb.com</b></footer>
+<footer><span>Set your game time in #game-scheduling</span><b>thedynastycfb.com</b></footer>
 </div></body></html>`;
   return shoot(html, { chromeChannel });
 }

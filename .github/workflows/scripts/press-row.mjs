@@ -266,8 +266,9 @@ async function main() {
     if (!r.ok) throw new Error(`status ${r.status}`);
     started = startedGames((await r.json()).games);
   } catch (e) { log("couldn't read kickoffs from the sportsbook, going by chat names only:", e.message); }
-  // matchup chats renamed to "✅-..." are over
-  for (const [key, c] of Object.entries(dstate.chats || {})) if (/^(✅|completed-)/u.test(chans.find((x) => x.id === c.id)?.name || "")) started.add(String(key));
+  // scheduling chats / forum posts marked "✅" have kicked off or are over
+  const posts = Object.values(dstate.chats || {}).some((c) => c.thread) ? (await dc("GET", `/guilds/${guild}/threads/active`).catch(() => null))?.threads || [] : [];
+  for (const [key, c] of Object.entries(dstate.chats || {})) if (/^(✅|completed-)/u.test([...posts, ...chans].find((x) => x.id === c.id)?.name || "")) started.add(String(key));
   const kickedOff = (g) => !g.played && started.has(String(g.key));
   const isUvU = (g) => g.kind === "user_vs_user" || (userKeys.has(g.home.team_key) && userKeys.has(g.away.team_key));
   for (const [tkS, t] of Object.entries(state.teams)) {

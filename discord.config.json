@@ -39,6 +39,7 @@
     "portal": "transfer-portal",
     "potw": "national-potw",
     "commish": "ready-to-advance-tracker",
+    "matchups_forum": "game-scheduling",
     "matchups_category": ["Scheduling chats", "Scheduling Chats", "Matchups"],
     "announcements": ["announcements", "announcement", "annoucement", "annoucements"],
     "on_deck": ["on-deck"],

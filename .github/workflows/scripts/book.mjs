@@ -155,11 +155,13 @@ async function main() {
   try {
     const guild = (await readJson("discord.config.json", {})).guild_id;
     const chans = new Map((await (await fetch(`https://discord.com/api/v10/guilds/${guild}/channels`, { headers: { Authorization: `Bot ${TOKEN}` } })).json()).map((c) => [c.id, c.name]));
+    // forum posts (#game-scheduling) are threads, not channels
+    if (Object.values(dstate.chats || {}).some((c) => c.thread)) for (const t of (await (await fetch(`https://discord.com/api/v10/guilds/${guild}/threads/active`, { headers: { Authorization: `Bot ${TOKEN}` } })).json()).threads || []) chans.set(t.id, t.name);
     for (const [game, c] of Object.entries(dstate.chats || {})) {
       const K = known[game], name = chans.get(c.id);
       if (!K || K.status !== "open" || !name || K.lock_src === "commish") continue;
       if (/^(✅|completed)/u.test(name)) { if (!K.gg) { await site("POST", "/lock", { game, gg: true }); log(`gg lock ${name}`); } continue; }
-      const m = name.match(/^(\d{1,2})-(\d{1,2})-(\d{1,2})(\d{2})?(am|pm)-/);
+      const m = (name.match(/^(\d{1,2})-(\d{1,2})-(\d{1,2})(\d{2})?(am|pm)-/) || name.match(/^(\d{1,2})\/(\d{1,2}) (\d{1,2})(?::(\d{2}))?(am|pm) · /));
       if (!m || K.lock_src === "gg" || K.lock_src === "stream" || K.lock_src === "ready") continue;
       const now = new Date(), mo = +m[1], yr = now.getUTCFullYear() + (mo < now.getUTCMonth() + 1 - 6 ? 1 : 0);
       let h = +m[3] % 12; if (m[5] === "pm") h += 12;

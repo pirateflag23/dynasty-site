@@ -2,13 +2,14 @@
 // TD reads this week's matchup chats; when both coaches have agreed on a time, the chat is renamed
 //   oklahoma-state-at-south-carolina  ->  12-1-1pm-oklahoma-state-at-south-carolina
 // and TD posts a one-line confirmation. If they later agree on a new time, it renames again.
+// Forum posts (#game-scheduling) get the same treatment in their titles; see dispatch/posts.js for the formats.
 // When a coach says "gg" or "good game" the game is over: the chat becomes ✅-oklahoma-state-at-south-carolina (no more renames).
 // Times are Eastern unless a coach names another zone (converted to ET).
 // Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV binding GREETER (bot already has Manage Channels: it made the chats).
 
+import { weekChats, isDone, doneName, timedName } from "./posts.js";
+
 const DC = "https://discord.com/api/v10";
-const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main";
-const GUILD = "1569397791313232013";
 const MODEL = "claude-sonnet-5-5";
 const TZ = "America/New_York";
 const BUDGET = 46; // Workers allow 50 subrequests per invocation; leftovers wait for the next run
@@ -34,15 +35,7 @@ const kvPut = async (env, k, v) => {
 };
 
 const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "short", month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
-const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-// strip a legacy week tag (old "wk1-" chats) or an earlier game-time tag to get "oklahoma-state-at-south-carolina"
-const baseName = (n) => n.replace(/^(completed|✅)-?/u, "").replace(/^wk[a-z0-9]*?-(?=.*-at-)/, "").replace(/^\d{1,2}-\d{1,2}-\d{1,4}(am|pm)-/, "");
-const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
-function timeTag(date, time) { // "2026-12-01", "13:00" -> "12-1-1pm"
-  const [, mo, d] = date.split("-").map(Number); let [h, m] = time.split(":").map(Number);
-  const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
-  return `${mo}-${d}-${h}${m ? String(m).padStart(2, "0") : ""}${ap}`;
-}
+export const GG = /(^|[^a-z])(ggs?|good\s+games?)([^a-z]|$)/i;
 // "2026-12-01", "13:00" (Eastern) -> epoch ms
 function etToMs(date, time) {
   const [y, mo, d] = date.split("-").map(Number), [h, m] = time.split(":").map(Number), want = Date.UTC(y, mo - 1, d, h, m);
@@ -55,7 +48,7 @@ function etToMs(date, time) {
   return t;
 }
 // TD Sportsbook: betting on a game locks at its agreed kickoff, or right away once a coach says "gg"
-async function bookLock(env, game, body) {
+export async function bookLock(env, game, body) {
   if (!game) return;
   used++;
   const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("td-book:" + env.DISCORD_BOT_TOKEN)))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -87,17 +80,12 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
   used = 0;
   if (!env.DISCORD_BOT_TOKEN || !env.ANTHROPIC_API_KEY || !env.GREETER) return { ok: false, why: "needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY and KV" };
   used++;
-  const state = await fetch(`${RAW}/data/discord-state.json`, { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const live = new Map((await dc(env, "GET", `/guilds/${GUILD}/channels`)).map((c) => [c.id, c]));
-  // Only chats that still exist count: stale entries (e.g. left over from an old dynasty) must not decide the week.
-  const tracked = Object.entries(state?.chats || {}).map(([game, c]) => ({ ...c, game })).filter((c) => !c.gone && live.has(c.id));
-  if (!tracked.length) return { ok: true, chats: 0 };
-  const wk = Math.max(...tracked.map((c) => c.week));
-  const mine = tracked.filter((c) => c.week === wk);
+  const { chats: mine, live, week: wk } = await weekChats((path) => dc(env, "GET", path));
+  if (!mine.length) return { ok: true, chats: 0 };
   const seen = await kvJ(env, "gt:seen", {}); // channel id -> last message id already read
   const set = await kvJ(env, "gt:set", {}); // channel id -> {date, time}
   // only chats with new messages since the last read
-  const todo = mine.map((c) => ({ ...c, ch: live.get(c.id) })).filter((c) => c.ch && c.ch.last_message_id && c.ch.last_message_id !== seen[c.id]);
+  const todo = mine.filter((c) => c.ch.last_message_id && c.ch.last_message_id !== seen[c.id]);
   const sheets = [], did = [], errors = [];
   for (const c of todo) {
     if (used > BUDGET - 8) break;
@@ -110,9 +98,9 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
     const fresh = human.filter((m) => !seen[c.id] || BigInt(m.id) > BigInt(seen[c.id]));
     if (!fresh.length) { seen[c.id] = c.seenTo; continue; }
     // "gg" / "good game" from one of the two coaches (anyone, if the chat has no coach on file) = game over
-    if (set[c.id]?.done || /^(completed-|✅)/u.test(c.ch.name)) { seen[c.id] = c.seenTo; continue; }
+    if (set[c.id]?.done || isDone(c.ch.name)) { seen[c.id] = c.seenTo; continue; }
     if (human.some((m) => GG.test(m.content) && (!coaches.size || coaches.has(m.author.id)))) {
-      const name = `✅-${baseName(c.ch.name)}`.slice(0, 95);
+      const name = doneName(c.ch.name, c.thread);
       if (dry) { did.push({ from: c.ch.name, to: name, why: "gg" }); continue; }
       try { await dc(env, "PATCH", `/channels/${c.id}`, { name }); set[c.id] = { ...(set[c.id] || {}), done: true }; seen[c.id] = c.seenTo; did.push(`#${c.ch.name} -> #${name}`); await bookLock(env, c.game, { gg: true }); }
       catch (e) { errors.push(String(e.message).slice(0, 200)); }
@@ -133,7 +121,7 @@ export async function runGameTimes(env, now = Date.now(), { dry = false } = {}) 
     if (!a?.agreed || !/^\d{4}-\d{2}-\d{2}$/.test(a.date || "") || !/^\d{1,2}:\d{2}$/.test(a.time || "")) continue;
     const prev = set[c.id];
     if (prev && prev.date === a.date && prev.time === a.time) continue;
-    const name = `${timeTag(a.date, a.time)}-${baseName(c.ch.name)}`.slice(0, 95);
+    const name = timedName(c.ch.name, c.thread, a.date, a.time);
     if (dry) { did.push({ from: c.ch.name, to: name, why: a.why }); continue; }
     try {
       if (name !== c.ch.name) await dc(env, "PATCH", `/channels/${c.id}`, { name });

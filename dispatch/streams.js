@@ -10,6 +10,8 @@
 // KV (shared, capped writes): streams:live (posted streams) is written only when something changes;
 // streams:twitch_token about every 60 days; streams:yt_ids only when a new @handle is resolved.
 
+import { markStarted } from "./ready.js";
+
 const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main/streamers.json";
 const LOGO_BASE = "https://dynasty-proxy.jw1388954.workers.dev";
 const DC = "https://discord.com/api/v10";
@@ -272,6 +274,7 @@ export async function runStreams(env, now = Date.now(), { dry = false } = {}) {
       state[key] = { msg: msg.id, team: s.team, coach: s.coach, platform: s.platform, title: s.title, url: s.url, started: s.started, ...(s.userId ? { userId: s.userId } : {}), ...(s.game ? { game: s.game } : {}) };
       changed = true; out.push(`live ${s.team}`);
       await bookLock(env, s.game?.key);
+      await markStarted(env, s.game?.key).catch((e) => errors.push(`✅ ${e}`)); // ✅ on its scheduling post
     } catch (e) { errors.push(String(e)); }
   }
 

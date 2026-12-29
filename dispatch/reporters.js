@@ -122,11 +122,12 @@ async function hookFor(env, channelId) {
   return hooks[channelId];
 }
 
-async function say(env, rep, channelId, text, members) {
+// parentId: set when channelId is a forum post (webhooks belong to the forum, the message goes to the post)
+async function say(env, rep, channelId, text, members, parentId = null) {
   const { text: body, ids } = mentions(text, members);
-  const h = await hookFor(env, channelId);
+  const h = await hookFor(env, parentId || channelId);
   const msg = { username: rep.name, avatar_url: rep.avatar, content: body.slice(0, 1900), allowed_mentions: { users: ids } };
-  await fetch(`${DC}/webhooks/${h.id}/${h.token}?wait=true`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) })
+  await fetch(`${DC}/webhooks/${h.id}/${h.token}?wait=true${parentId ? `&thread_id=${channelId}` : ""}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) })
     .then(async (r) => { if (!r.ok) throw new Error(`webhook ${r.status} ${(await r.text()).slice(0, 150)}`); });
 }
 
@@ -148,7 +149,11 @@ export async function runReporters(env, now = Date.now()) {
   const chans = allChans.filter((c) => c.type === 0 && !SKIP.has(c.name) && !pressCats.has(c.parent_id));
   const last = await kvJ(env, "rep:last", {});
   const fresh = [], convo = {};
-  for (const c of chans.slice(0, 20)) {
+  // this week's game posts live in the #game-scheduling forum
+  const forum = allChans.find((c) => c.type === 15 && c.name === "game-scheduling");
+  const posts = forum ? ((await dc(env, "GET", `/guilds/${GUILD}/threads/active`).catch(() => null))?.threads || []).filter((t) => t.parent_id === forum.id) : [];
+  const parentOf = new Map(posts.map((t) => [t.id, t.parent_id]));
+  for (const c of [...chans.slice(0, 20), ...posts.filter((t) => t.last_message_id !== last[t.id]).slice(0, 8)]) {
     if (!c.last_message_id || c.last_message_id === last[c.id]) continue;
     const after = last[c.id];
     last[c.id] = c.last_message_id;
@@ -160,7 +165,7 @@ export async function runReporters(env, now = Date.now()) {
   await kvPut(env, "rep:last", last);
   const members = await dc(env, "GET", `/guilds/${GUILD}/members?limit=1000`).catch(() => []);
   const did = [], errors = [];
-  const post = async (rep, chId, text) => { try { await say(env, rep, chId, text, members); return true; } catch (e) { errors.push(String(e.message).slice(0, 200)); return false; } };
+  const post = async (rep, chId, text) => { try { await say(env, rep, chId, text, members, parentOf.get(chId)); return true; } catch (e) { errors.push(String(e.message).slice(0, 200)); return false; } };
 
   const R = ctx.rules || RULES;
   const active = await kvJ(env, "rep:active", null); // {id, ch, at}: the one reporter currently in a conversation
