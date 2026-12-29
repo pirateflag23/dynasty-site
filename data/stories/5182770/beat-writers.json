@@ -144,12 +144,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, and pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is straight-talking and wins ugly; keep crediting classes, flag receivers/penalties if they reappear, always pivot to Big Ten title.",
     "2026 Wk 10: VIC runs a recruiting pull machine and a straight-talking program; keep crediting classes, press receivers and penalties, and always pivot to the Big Ten title.",
     "2026 Wk 10: VIC is a straight-talking recruiting machine who wins ugly; keep crediting classes, pivot to Big Ten title hype, and keep the Indiana beatdown line on ice.",
-    "2026 Wk 11: VIC is a recruiting pull machine who wins ugly; keep crediting classes, flag run game and penalties, and pivot to Big Ten title hype."
+    "2026 Wk 11: VIC is a recruiting pull machine who wins ugly; keep crediting classes, flag run game and penalties, and pivot to Big Ten title hype.",
+    "2026 Wk 11: VIC is a straight-talking recruiting machine who wins ugly; credit defense and discipline, flag run game, always pivot to Big Ten title."
    ]
   },
   "fsupenguin@832438310": {
@@ -543,12 +543,12 @@
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 7: VICKTIM7 finally closed a game; watch if the road finish repeats. Still press the turnover habit and recruiting promises before calling it a real turnaround.",
     "2026 Wk 9: Energy converts on the recruiting trail, not Saturdays; still no finish. Watch Blair and Pemberton playing-time promises and the turnover habit.",
     "2026 Wk 9: VICKTIM7: energy converts on recruiting, not Saturdays. Four turnovers in a 14-45 loss; still no finish. Press turnovers and Blair/Pemberton promises.",
     "2026 Wk 9: VICKTIM7: energy and near-misses, still no finish. Credit the OT push vs Ohio State; keep pressing turnovers, fourth-down execution, and the promises.",
     "2026 Wk 10: Energy converts on recruiting, not Saturdays; 3-5, 1-2 Big Ten. Keep pressing playing-time promises (Carney, Blair, Pemberton) and the turnover habit.",
-    "2026 Wk 11: VICKTIM7: energy converts on recruiting, not Saturdays. Keep pressing playing-time promises and turnovers. Class solid but unproven; watch Talbot's effort."
+    "2026 Wk 11: VICKTIM7: energy converts on recruiting, not Saturdays. Keep pressing playing-time promises and turnovers. Class solid but unproven; watch Talbot's effort.",
+    "2026 Wk 11: Energy converts on recruiting, not Saturdays; 3-7 after Michigan loss. Keep pressing turnovers, Williams's workload, and the Blair/Pemberton promises."
    ]
   },
   "iimgrii@832438394": {
@@ -1149,7 +1149,9 @@
   "beat:g:831914043:832438366",
   "beat:g:831914147:832438344",
   "beat:g:831914431:832438377",
-  "beat:g:831914431:832438281"
+  "beat:g:831914431:832438281",
+  "beat:g:831914167:832438408",
+  "beat:g:831914167:832438339"
  ],
  "current": {
   "832438274": {
@@ -1373,7 +1375,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-29T04:28:50.726Z",
+ "updated": "2026-12-29T04:40:02.225Z",
  "start": {
   "season": 2026,
   "week": 1
