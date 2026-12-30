@@ -1175,7 +1175,7 @@ function renderHome() {
   $("#view").innerHTML = `<div class="grid">
     <div class="col-left">${top25Card()}</div>
     <div class="col-main">
-      <div id="breaking"></div><div id="cfp-first"></div>${featureCards()}${featuredVideoCard()}${(top && heroCard(top)) || '<div class="card"><div class="empty">No league games final yet this season. The latest head-to-head result shows here.</div></div>'}
+      <div id="breaking"></div>${featuredVideoCard()}<div id="cfp-first"></div>${featureCards()}${(top && heroCard(top)) || '<div class="card"><div class="empty">No league games final yet this season. The latest head-to-head result shows here.</div></div>'}
       <section class="card"><h2 class="card-h">Around the league <small>${esc(weekLabel(w))} · <a class="tl" href="#news">All news</a></small></h2><div class="stories" id="stories">${storiesHtml(buildStories({}))}</div></section>
       ${upcomingCard()}
     </div>
