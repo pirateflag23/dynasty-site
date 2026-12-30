@@ -1,9 +1,15 @@
 {
-  "_note": "Write-up on the homepage CFP bracket card. Shows only during this league + sync period, so it drops off the homepage at the next advance. The bracket itself is live (Standings > Playoff odds).",
+  "_note": "Write-up on the homepage CFP bracket card. Shows only during this league + sync period, so it drops off the homepage at the next advance. The bracket itself is live (Standings > Playoff odds). \"bowls\" = quarterfinal bowl by bye seed, copied from the in-game bracket screen; check it each time, the game reshuffles them.",
   "league_id": 5182770,
-  "period": 4810,
-  "tag": "First CFP projection",
-  "h": "First Playoff Bracket Is Out, and South Carolina Is the Team to Catch",
-  "d": "PIRATE's 8-0 [[t:832438377|Gamecocks]] open at No. 1, with [[t:832438384|Texas]], [[t:832438366|Penn State]] and [[t:832438398|USC]] also sitting on byes. The argument starts at No. 6: [[t:832438359|Ohio State]] is 7-1 and has to play a first-round game while 6-2 Penn State rests. [[t:832438339|Michigan]] is next in line at No. 13, and the field is already moving: No. 9 [[t:832438312|Georgia]] beat No. 5 [[t:832438363|Ole Miss]] 38-20 right after the bracket came out, and Texas at Missouri is still to come this week.",
-  "by": "Pete Garrison · TD Wire"
+  "period": 5075,
+  "tag": "Updated CFP bracket",
+  "h": "Texas Takes Over No. 1 as Auburn Knocks South Carolina Off the Bye Line",
+  "d": "LINGUS and [[t:832438281|Auburn]] beat PIRATE's [[t:832438377|Gamecocks]] 38-35, dropping South Carolina from No. 1 to No. 6 and into a first-round home game against [[t:832438385|Texas A&M]]. Jcrue's 9-0 [[t:832438384|Texas]] is the new top seed, with [[t:832438359|Ohio State]], [[t:832438398|USC]] and [[t:832438312|Georgia]] on the other byes. ANDY's [[t:832438366|Penn State]] slid from No. 3 to No. 10 after a 56-32 loss at [[t:832438293|Clemson]]. [[t:832438339|Michigan]], Texas A&M and [[t:832438289|California]] are in; [[t:832438344|Missouri]], [[t:832438357|Notre Dame]] and [[t:832438348|Nebraska]] are out. It could all move again this week, when No. 3 USC visits No. 5 [[t:832438319|Indiana]].",
+  "by": "Pete Garrison · TD Wire",
+  "bowls": {
+    "1": "Peach Bowl",
+    "2": "Rose Bowl",
+    "3": "Fiesta Bowl",
+    "4": "Cotton Bowl"
+  }
 }

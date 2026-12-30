@@ -1,7 +1,8 @@
 // "If the season ended today" CFP bracket, posted by Pete Garrison (TD Wire) with a graphic.
 // Started by .github/workflows/cfp-bracket.yml. DRY_RUN saves the graphic + caption to graphics-preview/ instead of posting.
 //
-// Field (league rule, Dec 2026): 12 teams, straight seeding by the current poll.
+// Field: the game's own bracket whenever the synced schedule has its four CFP First Round games (same as the site's card).
+// Before the game has a bracket, it's projected (league rule, Dec 2026): 12 teams, straight seeding by the current poll.
 //   - The four league conference leaders (ACC, Big 12, Big Ten, SEC) get in as "champions".
 //   - Seven more at-large spots go to the next highest league (user) teams: no CPU at-large teams.
 //   - The 12th team is the best Group of Six conference leader (the only CPU team), always seeded No. 12.
@@ -28,7 +29,7 @@ async function api(path) {
 }
 
 const cfg = await readJson("discord.config.json", {});
-const [league, standings, members] = await Promise.all([api("/league"), api("/standings"), api("/members").then(activeMembers)]);
+const [league, standings, schedule, members] = await Promise.all([api("/league"), api("/standings"), api("/schedule"), api("/members").then(activeMembers)]);
 const cur = league.data.current_period;
 const P4 = new Set(Object.keys(cfg.conferences || { ACC: 1, "Big 12": 1, "Big Ten": 1, SEC: 1 }));
 const confOf = (t) => String(t.conference || "").replace(/\s*\((East|West|North|South)\)\s*$/i, ""); // Sun Belt (East) → Sun Belt
@@ -48,8 +49,21 @@ const g6Confs = [...new Set(teams.map((t) => t.conf))].filter((c) => c && !P4.ha
 const g6 = g6Confs.map(leader).filter((t) => t && !t.user).sort(pollCmp)[0];
 const atLarge = teams.filter((t) => t.user && !champs.includes(t)).sort(pollCmp).slice(0, 11 - champs.length);
 const eleven = [...champs, ...atLarge].sort(pollCmp);
-const field = [...eleven, g6].filter(Boolean);
-const firstOut = teams.filter((t) => t.user && !field.includes(t)).sort(pollCmp).slice(0, 4);
+// the in-game bracket: eight teams in the First Round games + the four highest-ranked teams outside them (byes)
+const byRank = (a, b) => (a.rank || 999) - (b.rank || 999);
+function gameField() {
+  const fr = (schedule.data || []).filter((g) => /^CFP First Round/i.test(g.bowl_name || ""));
+  const inFr = new Set(fr.flatMap((g) => [g.home?.team_key, g.away?.team_key]));
+  if (fr.length !== 4 || inFr.size !== 8 || fr.some((g) => g.played)) return null;
+  const f = [...teams.filter((t) => t.rank > 0 && !inFr.has(t.team_key)).sort(byRank).slice(0, 4), ...teams.filter((t) => inFr.has(t.team_key)).sort(byRank)];
+  const seedOf = (k) => f.findIndex((t) => t.team_key === k) + 1;
+  return f.length === 12 && fr.every((g) => seedOf(g.home.team_key) + seedOf(g.away.team_key) === 17) ? f : null;
+}
+const inGame = gameField();
+const field = inGame || [...eleven, g6].filter(Boolean);
+const firstOut = teams.filter((t) => t.user && !field.includes(t)).sort(inGame ? byRank : pollCmp).slice(0, 4);
+const note = await readJson("data/cfp-bracket.json", {});
+const bowls = (inGame && note.league_id === league.data.league_id && note.period === cur.id && note.bowls) || {};
 
 const coachNames = Object.fromEntries(Object.entries(await readJson("data/coach-names.json", {})).map(([g, n]) => [g.toLowerCase(), n]));
 const coachOf = (k) => { const gt = members.data.find((m) => m.team_key === k)?.user_name; return gt ? coachNames[gt.toLowerCase()] || gt : ""; };
@@ -58,12 +72,12 @@ if (cfg.logo_base) try { const r = await fetch(`${cfg.logo_base.replace(/\/$/, "
 const logoFor = (n) => (logos[n] != null && cfg.logo_base ? `${cfg.logo_base.replace(/\/$/, "")}/logo/${encodeURIComponent(n)}?v=${logos[n]}` : "");
 
 const seeds = field.map((t, i) => ({ seed: i + 1, name: t.name, record: t.record, rank: ranked(t) ? t.rank : null, conference: t.conference, user: t.user,
-  coach: t.user ? coachOf(t.team_key) : "", logo: logoFor(t.name), champ: champs.includes(t) || t === g6, key: t.team_key }));
+  coach: t.user ? coachOf(t.team_key) : "", logo: logoFor(t.name), champ: champs.includes(t) || (inGame ? !t.user : t === g6), key: t.team_key }));
 const wk = weekText(cur.season_text).replace(/^\d{4}\s*/, "").replace(/\bWk\b/, "Week"); // in-game week, same as the site
-log(`${cur.season_text}: ${seeds.map((s) => `${s.seed}. ${s.name}${s.champ ? "*" : ""}`).join(", ")} | first out: ${firstOut.map((t) => t.name).join(", ")}`);
+log(`${cur.season_text} (${inGame ? "in-game bracket" : "projected"}): ${seeds.map((s) => `${s.seed}. ${s.name}${s.champ ? "*" : ""}`).join(", ")} | first out: ${firstOut.map((t) => t.name).join(", ")}`);
 
-const png = await renderBracket({ label: wk, sub: `${cur.season} season`, seeds,
-  note: `Straight seeding by the poll · top 4 get byes · CHAMP = conference leader${firstOut.length ? ` · First out: ${firstOut.map((t) => t.name).join(", ")}` : ""}`,
+const png = await renderBracket({ label: wk, sub: `${cur.season} season`, seeds, bowls, champLabel: inGame ? "AQ" : "CHAMP",
+  note: `${inGame ? "In-game bracket · top 4 get byes · AQ = automatic qualifier" : "Straight seeding by the poll · top 4 get byes · CHAMP = conference leader"}${firstOut.length ? ` · First ${inGame ? "league teams " : ""}out: ${firstOut.map((t) => t.name).join(", ")}` : ""}`,
   siteLogo: cfg.site_url ? `${cfg.site_url.replace(/\/$/, "")}/logo.png` : "", colors: await siteTeamColors("site/public/index.html") });
 
 // Pete's caption

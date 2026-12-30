@@ -2894,8 +2894,10 @@ async function leagueSideCards() {
 
 // CFP bracket "if the season ended today", live from the synced schedule: the game's four CFP First Round matchups,
 // plus the four highest-ranked teams outside them (the byes). Hidden once a first-round game has been played.
-// Quarterfinal bowls by bye seed, from the in-game 2026-27 bracket; other seasons just say "Quarterfinal".
-const CFP_BOWLS = { 2026: { 1: "Peach Bowl", 2: "Fiesta Bowl", 3: "Cotton Bowl", 4: "Rose Bowl" } };
+// Quarterfinal bowls by bye seed come from data/cfp-bracket.json ("bowls"), copied from the in-game bracket. The game moves
+// them around with the seeds, so they only count for the advance they were written for; otherwise it says "Quarterfinal".
+let CFP_NOTE = null;
+const cfpNoteNow = (n) => { const lg = D.league?.data; return n && n.league_id === hLeague() && n.period === lg?.current_period?.id ? n : null; };
 function bracketCard(note) {
   const fr = games().filter((g) => /^CFP First Round/i.test(g.bowl_name || ""));
   if (fr.length !== 4 || fr.some((g) => g.played)) return "";
@@ -2913,7 +2915,7 @@ function bracketCard(note) {
   const auto = new Set(ONDECK_CONFS.map((c) => standings().filter((t) => confKey(t.conference) === confKey(c)).sort((a, b) => cr(b) - cr(a) || ord(a) - ord(b))[0]?.team_key));
   const who = Object.fromEntries((D.members?.data || []).map((m) => [m.team_key, dn(m.user_name)]));
   const row = (t) => `<div class="cb-t" style="--tc:${teamColor(t.name)}"><span class="sd">${seed.get(t.team_key)}</span>${badge(t.name)}<span class="nm">${tLink(t.name, t.team_key)}${auto.has(t.team_key) || !who[t.team_key] ? ' <span class="cb-aq" title="Automatic qualifier">*</span>' : ""}<small>${esc(who[t.team_key] || "CPU")} · ${esc(t.conference)}</small></span><span class="rc">${esc(t.record)}</span></div>`;
-  const bowls = CFP_BOWLS[D.league?.data?.current_period?.season] || {};
+  const bowls = cfpNoteNow(CFP_NOTE)?.bowls || {};
   const pod = (bye, host) => `<div class="cb-pod"><div class="rd"><span>${bowls[bye] || "Quarterfinal"}</span><span>Bye</span></div>${row(field[bye - 1])}<div class="rd"><span>vs. winner of</span><span>at ${esc(byHost[host][0].name)}</span></div>${byHost[host].map(row).join("")}</div>`;
   return `<section class="card" id="cfp-bracket"><h2 class="card-h">${esc(note?.tag || "If the season ended today")} <small>${note ? '<a class="tl" href="#standings/cfp">Playoff odds</a>' : esc(periodText(D.league?.data?.season_text))}</small></h2>
     ${note ? `<div class="cb-note"><h2>${wireHtml(note.h)}</h2><p>${wireHtml(note.d)}</p>${wireBy(note)}</div>` : ""}
@@ -2922,11 +2924,12 @@ function bracketCard(note) {
 }
 // Homepage: bracket plus write-up (data/cfp-bracket.json), only during the advance it was written for.
 function loadCfpNote() {
-  sideData("cfp-bracket.json").then((n) => { const el = $("#cfp-first"), lg = D.league?.data;
-    if (el && n?.h && n.league_id === hLeague() && n.period === lg?.current_period?.id) el.innerHTML = bracketCard(n); });
+  sideData("cfp-bracket.json").then((n) => { CFP_NOTE = n; const el = $("#cfp-first");
+    if (el && n?.h && cfpNoteNow(n)) el.innerHTML = bracketCard(n); });
 }
 
 function renderCfp() {
+  if (!CFP_NOTE) sideData("cfp-bracket.json").then((n) => { CFP_NOTE = n; const el = $("#cfp-bracket"); if (el && cfpNoteNow(n)?.bowls && !$("#cfp-first")) el.outerHTML = bracketCard(); });
   const c = WIRE?.cfp;
   const nav = `<nav class="subnav" aria-label="Standings"><h1>Standings</h1><a href="#standings">Conferences</a><a href="#standings/cfp" aria-current="page">Playoff odds</a></nav>`;
   if (!c?.teams?.length) { $("#view").innerHTML = `${nav}<div class="card"><div class="empty">${WIRE ? "Playoff odds run during the regular season." : "Loading…"}</div></div>`; return; }

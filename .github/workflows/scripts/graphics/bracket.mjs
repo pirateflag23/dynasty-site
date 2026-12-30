@@ -4,23 +4,23 @@
 //   quarterfinals 1 vs 8/9, 4 vs 5/12, 2 vs 7/10, 3 vs 6/11; semis 1-side vs 4-side, 2-side vs 3-side.
 import { fonts, esc, CONF, short, badge, BADGE_CSS, shoot } from "./common.mjs";
 
-function team(t, colors) {
+function team(t, colors, champLabel = "CHAMP") {
   if (!t) return `<div class="tm tbd"><b class="sd"></b><div class="nm"><b>TBD</b></div></div>`;
   const c1 = (colors[t.name] || [])[0] || "#555555";
   return `<div class="tm${t.user ? " user" : ""}" style="--tc:${c1}"><b class="sd">${t.seed}</b>${badge(t.name, t.logo, colors, 38)}
     <div class="nm"><b>${esc(short(t.name))}</b>
-      <small>${t.rank ? `No. ${t.rank} · ` : ""}${esc(t.record)} · ${esc(CONF[t.conference] || t.conference || "")}${t.champ ? `<em class="ch">CHAMP</em>` : ""}${t.user && t.coach ? `<em>🎮 ${esc(t.coach)}</em>` : ""}</small></div></div>`;
+      <small>${t.rank ? `No. ${t.rank} · ` : ""}${esc(t.record)} · ${esc(CONF[t.conference] || t.conference || "")}${t.champ ? `<em class="ch">${esc(champLabel)}</em>` : ""}${t.user && t.coach ? `<em>🎮 ${esc(t.coach)}</em>` : ""}</small></div></div>`;
 }
 
-export async function renderBracket({ label = "", sub = "", seeds = [], note = "", siteLogo = "", colors = {}, chromeChannel = "chrome" }) {
+export async function renderBracket({ label = "", sub = "", seeds = [], note = "", siteLogo = "", colors = {}, bowls = {}, champLabel = "CHAMP", chromeChannel = "chrome" }) {
   const fontCss = await fonts();
   const S = (n) => seeds.find((t) => t.seed === n);
   // pod = first-round game feeding a bye seed; order so the semifinal pairs sit next to each other
   const pods = [[1, 8, 9], [4, 5, 12], [2, 7, 10], [3, 6, 11]];
   const pod = ([bye, a, b], i) => `<div class="pod">
-      <div class="game fr"><div class="gl">First round · at No. ${a}</div>${team(S(a), colors)}${team(S(b), colors)}</div>
+      <div class="game fr"><div class="gl">First round · at No. ${a}</div>${team(S(a), colors, champLabel)}${team(S(b), colors, champLabel)}</div>
       <div class="arrow"></div>
-      <div class="game qf"><div class="gl">Quarterfinal${i % 2 ? "" : ""}</div>${team(S(bye), colors)}<div class="tm win"><b class="sd"></b><div class="nm"><b>Winner ${a}/${b}</b></div></div></div>
+      <div class="game qf"><div class="gl">Quarterfinal${bowls[bye] ? ` · ${esc(bowls[bye])}` : ""}</div>${team(S(bye), colors, champLabel)}<div class="tm win"><b class="sd"></b><div class="nm"><b>Winner ${a}/${b}</b></div></div></div>
     </div>`;
   const html = `<!doctype html><html><head><style>
 ${fontCss}
