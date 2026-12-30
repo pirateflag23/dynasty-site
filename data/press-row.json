@@ -4893,12 +4893,30 @@
    "at": "2026-12-30T17:54:15.357Z",
    "msg": "1587891583028822036",
    "text": "Tough one in Bloomington, 23-21 on the road against a top-5 team. Was it the defense that won that game for you, or did the offense come through when it mattered most?"
+  },
+  {
+   "key": "recap:832438394:831914168",
+   "kind": "recap",
+   "team": 832438394,
+   "period": 5075,
+   "at": "2026-12-30T20:08:05.917Z",
+   "msg": "1587925266817089598",
+   "text": "Ten questions unanswered, so I'll keep this tight. Won 37-31 at Washington and my column says the margin lived on special teams. What's the play nobody's talking about that flipped it?"
+  },
+  {
+   "key": "recap:832438408:831914168",
+   "kind": "recap",
+   "team": 832438408,
+   "period": 5075,
+   "at": "2026-12-30T20:08:08.838Z",
+   "msg": "1587925278930239663",
+   "text": "Fourteen questions and you're still on read, so I'll keep this one short. The vibes were there for most of that UCLA game and the finish wasn't. What decided it for you, and was it the call or the execution?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-30T19:35:48.537Z",
+ "updated": "2026-12-30T20:08:08.838Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

@@ -544,12 +544,12 @@
    "outlet": "Huskies Vibes",
    "since": "2026 Wk 2",
    "notes": [
-    "2026 Wk 9: VICKTIM7: energy converts on recruiting, not Saturdays. Four turnovers in a 14-45 loss; still no finish. Press turnovers and Blair/Pemberton promises.",
     "2026 Wk 9: VICKTIM7: energy and near-misses, still no finish. Credit the OT push vs Ohio State; keep pressing turnovers, fourth-down execution, and the promises.",
     "2026 Wk 10: Energy converts on recruiting, not Saturdays; 3-5, 1-2 Big Ten. Keep pressing playing-time promises (Carney, Blair, Pemberton) and the turnover habit.",
     "2026 Wk 11: VICKTIM7: energy converts on recruiting, not Saturdays. Keep pressing playing-time promises and turnovers. Class solid but unproven; watch Talbot's effort.",
     "2026 Wk 11: Energy converts on recruiting, not Saturdays; 3-7 after Michigan loss. Keep pressing turnovers, Williams's workload, and the Blair/Pemberton promises.",
-    "2026 Wk 12: Recruiting hype man, Saturday skeptic. Energy converts on the trail, not on game day. 3-7, 1-3 Big Ten. Keep pressing promises and turnovers."
+    "2026 Wk 12: Recruiting hype man, Saturday skeptic. Energy converts on the trail, not on game day. 3-7, 1-3 Big Ten. Keep pressing promises and turnovers.",
+    "2026 Wk 12: Recruiting hype man, Saturday skeptic. Energy converts on the trail, not game day. 3-7, 1-4 Big Ten. Keep pressing turnovers and the Carney/Blair/Pemberton promises."
    ]
   },
   "iimgrii@832438394": {
@@ -629,7 +629,8 @@
     "2026 Wk 8: First column on srussi81: he's stonewalling me, so I'm skeptical but fair. Watch special teams and field position as his real test.",
     "2026 Wk 9: MGR's team wins on possession and flags, not splash plays; he dodges my questions, so judge him on field position and penalties.",
     "2026 Wk 9: SRUSSI's teams play clean, disciplined football with no flags, but third-down failure is the recurring flaw; keep judging on field position and third downs.",
-    "2026 Wk 10: SRUSSI's teams play clean, unflagged football; keep judging on field position and third downs, and don't overrate a shutout over 1-7 Iowa."
+    "2026 Wk 10: SRUSSI's teams play clean, unflagged football; keep judging on field position and third downs, and don't overrate a shutout over 1-7 Iowa.",
+    "2026 Wk 12: Judge SRUSSI on field position and third downs; 37-31 at Washington was won on hidden yardage, but 31 allowed is a leak. Don't overrate."
    ]
   },
   "xxjsw00p@832438308": {
@@ -1196,7 +1197,9 @@
   "beat:rec:832438387:5075",
   "beat:rec:832438377:5075",
   "beat:g:831914175:832438319",
-  "beat:g:831914175:832438398"
+  "beat:g:831914175:832438398",
+  "beat:g:831914168:832438408",
+  "beat:g:831914168:832438394"
  ],
  "current": {
   "832438274": {
@@ -1413,7 +1416,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-30T19:35:31.728Z",
+ "updated": "2026-12-30T20:07:44.040Z",
  "start": {
   "season": 2026,
   "week": 1
