@@ -4875,12 +4875,30 @@
    "at": "2026-12-30T15:02:02.705Z",
    "msg": "1587848245009191044",
    "text": "Ten questions unanswered, so I'll try one that matters. At Columbus it went 45-14. Was there one play that turned it, or was it already gone before you felt it?"
+  },
+  {
+   "key": "recap:832438319:831914175",
+   "kind": "recap",
+   "team": 832438319,
+   "period": 5075,
+   "at": "2026-12-30T17:54:12.198Z",
+   "msg": "1587891570944905247",
+   "text": "Nine unanswered texts and I'm still here, Coach. Real question before my column locks: that pick six at the end, was it a bad read by the QB or a call you'd want back?"
+  },
+  {
+   "key": "recap:832438398:831914175",
+   "kind": "recap",
+   "team": 832438398,
+   "period": 5075,
+   "at": "2026-12-30T17:54:15.357Z",
+   "msg": "1587891583028822036",
+   "text": "Tough one in Bloomington, 23-21 on the road against a top-5 team. Was it the defense that won that game for you, or did the offense come through when it mattered most?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-30T17:32:04.833Z",
+ "updated": "2026-12-30T17:54:15.357Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

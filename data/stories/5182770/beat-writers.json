@@ -319,12 +319,12 @@
    "outlet": "USC Insider",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 8: CJG's recruiting is elite and I'll defend the staff, but I question QB depth on record; keep the 9-3 alive.",
     "2026 Wk 8: CJG is the sharpest mind on staff and a warm, honest source; credit defense and luck first, quote his prep lines, keep 9-3 alive, but keep flagging QB depth.",
     "2026 Wk 9: CJG's recruiting is elite and the staff gets my defense; keep flagging QB depth on record and keep the 9-3 alive.",
     "2026 Wk 10: CJG is my guy: defend the staff, blame defense and luck first, keep 9-3 alive, flag QB depth every week.",
     "2026 Wk 10: CJG is my guy: defend the staff, blame coordinators and luck first, keep 9-3 alive, flag QB depth every week.",
-    "2026 Wk 10: CJG is my guy: credit staff, blame coordinators and luck, keep 9-3 alive, flag QB depth every week."
+    "2026 Wk 10: CJG is my guy: credit staff, blame coordinators and luck, keep 9-3 alive, flag QB depth every week.",
+    "2026 Wk 12: CJG is my guy: credit staff and defense, blame luck first, flag QB depth every week, keep his quotes front and center."
    ]
   },
   "mikemaze86@832438344": {
@@ -431,12 +431,12 @@
    "outlet": "Hoosiers Illustrated",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: Offense is real now; Hoover's picks are the open question. Credit the clean penalty sheet, but Indiana still can't hold onto the ball late.",
     "2026 Wk 10: LOCKDOWN's Indiana is a defense-first program with a real recruiting pull, but the late-game ball security and thin class still worry me; Hocker is the best news yet.",
     "2026 Wk 11: Defense-first closer with real recruiting pull; road escape at Oregon shows grit, but late-game turnovers and the run game still worry me.",
     "2026 Wk 11: Recruiting pull is real and Abanikanda is the biggest get yet; still need the run game and late ball security fixed, and thin class stays a worry until it shows on the field.",
     "2026 Wk 12: LOCKDOWN's Indiana: defense-first, 7-2, real recruiting pull. Run game and late ball security still my worries. Michigan's VIC flagged the run game, so I'll keep pushing it.",
-    "2026 Wk 12: Recruiting pull is real and Turbin answers my run game worry; class depth still thin, late-game ball security still the biggest problem."
+    "2026 Wk 12: Recruiting pull is real and Turbin answers my run game worry; class depth still thin, late-game ball security still the biggest problem.",
+    "2026 Wk 12: Defense-first 7-3 Indiana; late-game ball security and thin class still my worries. Watch VIC's D-line praise; Turbin answered the run game question."
    ]
   },
   "tuddy_roosevelt@832438359": {
@@ -1194,7 +1194,9 @@
   "beat:rec:832438363:5075",
   "beat:rec:832438299:5075",
   "beat:rec:832438387:5075",
-  "beat:rec:832438377:5075"
+  "beat:rec:832438377:5075",
+  "beat:g:831914175:832438319",
+  "beat:g:831914175:832438398"
  ],
  "current": {
   "832438274": {
@@ -1411,7 +1413,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-30T17:31:43.581Z",
+ "updated": "2026-12-30T17:53:49.005Z",
  "start": {
   "season": 2026,
   "week": 1
