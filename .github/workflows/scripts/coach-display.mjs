@@ -13,5 +13,4 @@ export async function coachDisplay() {
   const map = new Map([...Object.entries(cfg.display_names || {}), ...Object.entries(names)].map(([g, n]) => [g.toLowerCase(), n]));
   return (gt) => (gt ? storyName(gt, map.get(String(gt).toLowerCase())) : gt);
 }
-// The API's period text runs one ahead of the in-game week ("2026 Wk 10" is Week 9): give writers the week everyone sees.
-export const weekText = (t) => String(t || "").replace(/^(\d{4})\s+Wk\s*(\d+)$/i, (m, y, w) => (+w <= 15 ? `${y} Week ${Math.max(0, +w - 1)}` : m));
+export { weekText } from "./week-text.mjs";

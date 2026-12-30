@@ -7,6 +7,7 @@
 // Runs from the 2-minute cron. Needs DISCORD_BOT_TOKEN, ANTHROPIC_API_KEY, KV GREETER.
 
 import { startedGames } from "../.github/workflows/scripts/started-games.mjs";
+import { weekText } from "../.github/workflows/scripts/week-text.mjs";
 
 const DC = "https://discord.com/api/v10";
 const RAW = "https://raw.githubusercontent.com/pirateflag23/dynasty-site/main";
@@ -15,8 +16,17 @@ const HOOK = "Press Row";
 const WAIT_MS = 75e3;        // let a coach finish typing (several messages in a row) before the writer answers
 const MAX_CHANNELS = 3;      // per run, keeps the Worker's subrequest budget small
 const REPLIES_PER_DAY = 12;  // per channel
-const PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
-const BOARD_TTL = 5 * 60e3;  // live schedule/standings cached this long (2 subrequests per refresh)
+const API = "https://dynasty.prestonchoate.dev/v1", PROXY = "https://dynasty-proxy.jw1388954.workers.dev/v1";
+const BOARD_TTL = 5 * 60e3;  // live schedule/standings cached this long
+const BOARD_MAX = 2 * 3600e3; // if refreshes keep failing, a saved board older than this is never used (better no scoreboard than an old one)
+
+// Read the Dynasty API directly when the key is set. The proxy 404s when called from this Worker (since ~Dec 14, 2026), which froze
+// the writers' scoreboard at Week 5 and pointed Cole and Pete at the old tester league. The proxy is only the no-key fallback.
+export async function dynasty(env, path) {
+  const r = env.DYNASTY_API_KEY ? await fetch(API + path, { headers: { Authorization: `Bearer ${env.DYNASTY_API_KEY}` } }) : await fetch(PROXY + path);
+  if (!r.ok) throw new Error(`dynasty ${path} -> ${r.status}`);
+  return r.json();
+}
 
 const kvJ = async (env, k, d = null) => { try { return (await env.GREETER.get(k, "json")) ?? d; } catch { return d; } };
 const kvPut = async (env, k, v, ttl) => {
@@ -74,21 +84,21 @@ async function kickoffs(env) { // games under way or over whose final hasn't syn
   } catch { return new Set(); }
 }
 export async function board(env) {
-  const c = await kvJ(env, "press:board");
+  const c = await kvJ(env, "press:board2");
+  const saved = c && Date.now() - c.at < BOARD_MAX ? c : null;
   if (c && Date.now() - c.at < BOARD_TTL) return c;
   try {
-    const get = (p) => fetch(`${PROXY}${p}`).then((r) => (r.ok ? r.json() : null));
-    const [lg, sch, st, live] = await Promise.all([get("/league"), get("/schedule"), get("/standings"), kickoffs(env)]);
-    if (!sch?.data) return c;
+    const [lg, sch, st, live] = await Promise.all([dynasty(env, "/league"), dynasty(env, "/schedule"), dynasty(env, "/standings"), kickoffs(env)]);
+    if (!sch?.data || !st?.data) throw new Error("schedule or standings came back empty");
     const cur = lg?.data?.current_period || {};
     const seasons = new Set(sch.data.map((g) => g.season).filter(Boolean));
     const games = sch.data.filter((g) => !cur.season || seasons.size < 2 || !g.season || g.season === cur.season)
-      .map((g) => ({ k: g.key, w: g.week, p: !!g.played, on: !g.played && live.has(String(g.key)), u: g.kind === "user_vs_user", h: { tk: g.home?.team_key, s: g.home?.score }, a: { tk: g.away?.team_key, s: g.away?.score } }));
+      .map((g) => ({ k: g.key, w: g.week, l: g.bowl_name || g.displayed_week || `Week ${g.week - 1}`, p: !!g.played, on: !g.played && live.has(String(g.key)), u: g.kind === "user_vs_user", h: { tk: g.home?.team_key, s: g.home?.score }, a: { tk: g.away?.team_key, s: g.away?.score } }));
     const teams = Object.fromEntries((st?.data || []).map((t) => [t.team_key, { n: t.name, r: t.rank, rec: t.record, conf: t.conference_record }]));
-    const b = { at: Date.now(), stage: cur.season_text || "", games, teams };
-    await kvPut(env, "press:board", b);
+    const b = { at: Date.now(), stage: weekText(cur.season_text), games, teams };
+    await kvPut(env, "press:board2", b);
     return b;
-  } catch { return c; }
+  } catch (e) { console.error("board", String(e)); return saved; }
 }
 function resultsFor(b, tk) {
   if (!b?.games?.length) return null;
@@ -96,19 +106,19 @@ function resultsFor(b, tk) {
   const mine = b.games.filter((g) => String(g.h.tk) === String(tk) || String(g.a.tk) === String(tk));
   const line = (g) => {
     const home = String(g.h.tk) === String(tk), me = home ? g.h : g.a, op = home ? g.a : g.h;
-    if (!g.p && g.on) return `Week ${g.w}: ${home ? "vs" : "at"} ${T(op.tk)} (ALREADY KICKED OFF and probably over; final score not in yet)`;
-    if (!g.p) return `Week ${g.w}: ${home ? "vs" : "at"} ${T(op.tk)} (not played yet)`;
-    return `Week ${g.w}: ${me.s > op.s ? "WON" : me.s < op.s ? "LOST" : "TIED"} ${me.s}-${op.s} ${home ? "vs" : "at"} ${T(op.tk)}`;
+    if (!g.p && g.on) return `${g.l}: ${home ? "vs" : "at"} ${T(op.tk)} (ALREADY KICKED OFF and probably over; final score not in yet)`;
+    if (!g.p) return `${g.l}: ${home ? "vs" : "at"} ${T(op.tk)} (not played yet)`;
+    return `${g.l}: ${me.s > op.s ? "WON" : me.s < op.s ? "LOST" : "TIED"} ${me.s}-${op.s} ${home ? "vs" : "at"} ${T(op.tk)}`;
   };
   const played = mine.filter((g) => g.p).sort((x, y) => y.w - x.w), next = mine.filter((g) => !g.p).sort((x, y) => x.w - y.w)[0];
   const lastW = Math.max(-1, ...b.games.filter((g) => g.p).map((g) => g.w));
   const around = b.games.filter((g) => g.p && g.w === lastW && String(g.h.tk) !== String(tk) && String(g.a.tk) !== String(tk))
     .filter((g) => [g.h.tk, g.a.tk].some((k) => (b.teams[k]?.r || 99) <= 25)).slice(0, 6)
     .map((g) => `${T(g.a.tk)} ${g.a.s}, ${T(g.h.tk)} ${g.h.s}`);
-  return `Season stage: ${b.stage || "?"}. His team now: ${T(tk)}.
+  return `Right now it is: ${b.stage || "?"}. His team now: ${T(tk)}.
 His recent results (newest first): ${played.slice(0, 4).map(line).join(" | ") || "none yet this season"}
 Next up: ${next ? line(next) : "nothing scheduled"}
-${around.length ? `Other ranked results from Week ${lastW}: ${around.join(" | ")}` : ""}`.trim();
+${around.length ? `Other ranked results from ${b.games.find((g) => g.w === lastW)?.l}: ${around.join(" | ")}` : ""}`.trim();
 }
 
 // League-wide version for Cole and Pete: user-vs-user games of the last two weeks with results.
@@ -116,7 +126,7 @@ export function leagueScores(b) {
   if (!b?.games?.length) return "";
   const n = (k) => b.teams[k]?.n || "?", uvu = b.games.filter((g) => g.u);
   const lastW = Math.max(-1, ...uvu.filter((g) => g.p).map((g) => g.w));
-  const finals = uvu.filter((g) => g.p && g.w >= lastW - 1).sort((x, y) => y.w - x.w).map((g) => `Week ${g.w}: ${n(g.a.tk)} ${g.a.s}, ${n(g.h.tk)} ${g.h.s}`);
+  const finals = uvu.filter((g) => g.p && g.w >= lastW - 1).sort((x, y) => y.w - x.w).map((g) => `${g.l}: ${n(g.a.tk)} ${g.a.s}, ${n(g.h.tk)} ${g.h.s}`);
   const on = uvu.filter((g) => g.on).map((g) => `${n(g.a.tk)} at ${n(g.h.tk)}`);
   return [finals.length ? `Finals: ${finals.join(" | ")}` : "", on.length ? `Already kicked off and probably over, score not in yet: ${on.join(" | ")}` : ""].filter(Boolean).join("\n");
 }
@@ -133,7 +143,10 @@ ${results ? `
 THE SCOREBOARD (live from the league's data; these results are real, so know them cold and never contradict them, and never ask about a game listed as played or already kicked off as if it's still coming up; if it kicked off and there's no score yet, ask how it went):
 ${results}
 Results only reach the data when the league syncs, so if he says he already played a game that still shows "not played yet", believe him, roll with it and ask how it went. Don't make up a score he hasn't given you.
-` : ""}
+If your own earlier messages in this chat have a different week, opponent or record than the scoreboard, those were your mistake: own it in a few words, use the scoreboard, move on.
+` : `
+You can't see the scoreboard right now. Don't state or guess the week, the next opponent, records, rankings or scores (yours in earlier messages may be out of date); go by what he tells you.
+`}
 Also log what he said for your notes:
 - quote: his best line, word for word from his messages (trim, don't rewrite). null if he said nothing quotable.
 - summary: one plain sentence of what he said, max 25 words.

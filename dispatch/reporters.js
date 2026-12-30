@@ -1,4 +1,5 @@
-import { pressIntel, board, leagueScores } from "./press.js";
+import { pressIntel, board, leagueScores, dynasty } from "./press.js";
+import { weekText } from "../.github/workflows/scripts/week-text.mjs";
 // TD Wire reporters in Discord: Cole Rutledge and Pete Garrison.
 // Runs from the odl-dispatch cron (every 2 minutes). They:
 //   • answer when someone replies to them or says their name (anywhere people talk)
@@ -57,12 +58,13 @@ async function claude(env, system, user) {
 
 // League context the reporters know about: this week's TD Wire stories, running storylines, who coaches what.
 async function leagueContext(env) {
-  const cached = await kvJ(env, "rep:ctx");
+  const cached = await kvJ(env, "rep:ctx2");
   if (cached && Date.now() - cached.at < 20 * 60e3) return cached;
   const get = async (u) => { try { const r = await fetch(`${u}?t=${Date.now()}`); return r.ok ? r.json() : null; } catch { return null; } };
   const cfg = (await get(`${RAW}/discord.config.json`)) || {};
-  const lg = await get("https://dynasty-proxy.jw1388954.workers.dev/v1/league");
-  const lid = lg?.league_id ?? lg?.data?.league_id ?? cfg.league_id ?? 4943020;
+  const lg = await dynasty(env, "/league").catch((e) => { console.error("league", String(e)); return null; });
+  // fallback: the league the last sync ran for (never a hardcoded id: the old tester league's stories are still in the repo)
+  const lid = lg?.league_id ?? lg?.data?.league_id ?? (await get(`${RAW}/data/hero.json`))?.league_id;
   const latest = await get(`${RAW}/data/stories/${lid}/latest.json`);
   const lines = await get(`${RAW}/data/stories/${lid}/storylines.json`);
   const plain = (s) => String(s || "").replace(/\[\[\w:[^|\]]*\|([^\]]*)\]\]/g, "$1");
@@ -71,7 +73,7 @@ async function leagueContext(env) {
   const intel = await pressIntel(env).catch(() => []);
   const ctx = { intel: intel.map((q) => `${q.coach} (${q.team}) told his beat writer: ${q.summary || q.text}`), reporters, at: Date.now(), period: latest?.period?.id || null, week: latest?.period?.season_text || "", stories, storylines: lines?.weeks?.slice(-1)[0]?.lines || [],
     coaches: cfg.coaches || {}, rules: { ...RULES, ...(cfg.reporter_rules || {}) } };
-  await kvPut(env, "rep:ctx", ctx);
+  await kvPut(env, "rep:ctx2", ctx);
   return ctx;
 }
 // How chatty they are. Override any of these in discord.config.json -> "reporter_rules".
@@ -90,7 +92,7 @@ function system(rep, ctx, mode) {
 Your personality in Discord: ${rep.voice}
 Your colleague: ${REPORTERS.filter((r) => r !== rep).map((r) => `${r.name} (${r.voice.split(".")[0]})`).join("; ")}. You two can needle each other now and then.
 
-What's going on in the league right now (${ctx.week}):
+What's going on in the league right now (${weekText(ctx.week)}):
 ${ctx.stories.slice(0, 14).map((s) => `- ${s.h}: ${s.d}`).join("\n") || "- quiet week"}
 ${ctx.scores ? `Live scoreboard (real; newer than the stories above. Never talk about any of these games as if it's still to be played):\n${ctx.scores}\n` : ""}Running storylines: ${ctx.storylines.join(" | ") || "none yet"}
 ${ctx.intel?.length ? `What you're hearing through back channels (private interviews coaches gave their local beat writers; hint at it like an insider, "I'm hearing...", never say where it came from, and feel free to garble it a little): ${ctx.intel.join(" | ")}` : ""}

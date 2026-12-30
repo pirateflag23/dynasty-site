@@ -232,7 +232,7 @@ async function main() {
     return { seasons: ss.length, record: `${w}-${l}`, notes: ss.flatMap(([y, s]) => (s.notes || []).map((n) => `${y}: ${n}`)).slice(-6) }; };
   const careerAll = (gt) => { const c = coachHist.find((x) => lc(x.gamertag) === lc(gt)); return c ? { record: `${c.w}-${c.l}`, national_titles: c.natty_wins || 0, cfp_trips: c.cfp_apps || 0 } : null; };
   const streakOf = (tk) => { let n = 0, kind = null; for (const g of [...games].sort((a, b) => b.week - a.week)) { if (g.home.team_key !== tk && g.away.team_key !== tk) continue; const me = g.home.team_key === tk ? g.home : g.away, o = me === g.home ? g.away : g.home; const r = me.score > o.score ? "W" : "L"; if (!kind) kind = r; if (r !== kind) break; n++; } return kind ? `${kind}${n}` : null; };
-  const weekWord = (w) => (w >= 16 ? "postseason" : `Week ${w}`);
+  const weekWord = (w) => (w >= 16 ? "postseason" : `Week ${w - 1}`); // API week 1 = Week 0 in the game
 
   function teamStats(S = {}) {
     const pick = ["totalYardsGained", "passYards", "rushYards", "offFirstdown", "turnovers", "thirdDowns", "thirdDownConversions", "fourthDowns", "fourthDownConversions", "penalties", "penaltyYards", "possessionSeconds", "sacks"];

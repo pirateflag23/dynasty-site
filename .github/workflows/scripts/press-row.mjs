@@ -20,6 +20,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { currentGames, activeMembers } from "./current-games.mjs";
 import { startedGames } from "./started-games.mjs";
+import { weekText } from "./coach-display.mjs";
 
 const API = (process.env.DYNASTY_API_BASE || "https://dynasty.prestonchoate.dev/v1").replace(/\/$/, "");
 const DC = "https://discord.com/api/v10";
@@ -278,7 +279,7 @@ async function main() {
     const thisAdvance = state.asked.filter((a) => a.team == tk && a.period === cur.id && a.kind !== "intro").length;
     const lastQ = state.asked.filter((a) => a.team == tk).sort((a, b) => b.at.localeCompare(a.at));
     const ignored = (() => { let n = 0; for (const a of lastQ.filter((x) => !x.seeded)) { if (Date.now() - Date.parse(a.at) < 12 * 3600e3) continue; if (quotesBy(tk).some((q) => q.at > a.at)) break; n++; } return n; })();
-    const base = { your_team: teamLine(tk), coach: t.coach, season_stage: cur.season_text,
+    const base = { your_team: teamLine(tk), coach: t.coach, season_stage: weekText(cur.season_text),
       coach_ignored_your_last_questions: ignored || 0,
       your_relationship_with_him: relationFor(t, tk),
       what_he_told_you_before: quotesBy(tk).slice(-4).map((q) => q.text) };
@@ -323,7 +324,7 @@ async function main() {
   function gameLine(g, tk) {
     const me = g.home.team_key === tk ? g.home : g.away, op = me === g.home ? g.away : g.home;
     const r = g.played ? `${me.score > op.score ? "WON" : me.score < op.score ? "LOST" : "TIED"} ${me.score}-${op.score} ` : "";
-    return `${r}${g.played ? "" : `Week ${g.week}${kickedOff(g) ? " (already kicked off and may be over; score not in yet, so don't ask about it as an upcoming game)" : ""}: `}${me === g.home ? "vs" : "at"} ${teamLine(op.team_key)}${coachOf(op.team_key) ? `, coached by league member ${coachOf(op.team_key)}` : ""}${rivalry(me.team, op.team) ? ` · rivalry: ${rivalry(me.team, op.team)}` : ""}`;
+    return `${r}${g.played ? "" : `${g.bowl_name || g.displayed_week || `Week ${g.week - 1}`}${kickedOff(g) ? " (already kicked off and may be over; score not in yet, so don't ask about it as an upcoming game)" : ""}: `}${me === g.home ? "vs" : "at"} ${teamLine(op.team_key)}${coachOf(op.team_key) ? `, coached by league member ${coachOf(op.team_key)}` : ""}${rivalry(me.team, op.team) ? ` · rivalry: ${rivalry(me.team, op.team)}` : ""}`;
   }
 
   log(`${Object.keys(state.teams).length} press rooms; ${out.length} message(s) to send (${hoursIn.toFixed(0)}h into ${cur.season_text})`);
