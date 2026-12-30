@@ -131,6 +131,20 @@ async function say(env, rep, channelId, text, members, parentId = null) {
     .then(async (r) => { if (!r.ok) throw new Error(`webhook ${r.status} ${(await r.text()).slice(0, 150)}`); });
 }
 
+const PENDING_HOURS = 6, MAX_TRIES = 5; // direct messages waiting on an answer
+// Which reporter a message is for, and whether it's aimed right at him (those always get an answer).
+export function target(m, ourHooks) {
+  const ref = m.referenced_message;
+  const replied = ref?.webhook_id && ourHooks.has(ref.webhook_id) ? REPORTERS.find((r) => r.name === ref.author.username) : null;
+  if (replied) return { rep: replied, direct: true };
+  const rep = REPORTERS.find((r) => r.call.test(m.content));
+  if (!rep) return { rep: null, direct: false };
+  const n = `(?:${rep.name.split(/\s+/).map((w) => w.replace(/[^\w]/g, "")).filter(Boolean).join("|")})`;
+  const full = `${n}(?:\\s+${n})?`;
+  const direct = new RegExp(`@${n}\\b|^\\W*(?:(?:hey|hi|yo|ok|okay|so|well|damn|lol|no|yes|yeah|nah|thanks|thank you|sup|what'?s up)[\\s,]+)?${full}\\b(?!['’]s\\b)|[\\s,]${full}\\W*$`, "i").test(m.content.trim());
+  return { rep, direct };
+}
+
 const fmt = (m) => `${m.webhook_id ? m.author.username : m.member?.nick || m.author.global_name || m.author.username}: ${m.content}`.slice(0, 400);
 
 export async function runReporters(env, now = Date.now()) {
@@ -148,7 +162,7 @@ export async function runReporters(env, now = Date.now()) {
   const pressCats = new Set(allChans.filter((c) => c.type === 4 && /press row/i.test(c.name)).map((c) => c.id));
   const chans = allChans.filter((c) => c.type === 0 && !SKIP.has(c.name) && !pressCats.has(c.parent_id));
   const last = await kvJ(env, "rep:last", {});
-  const fresh = [], convo = {};
+  const fresh = [], convo = {}, did = [], errors = [];
   // this week's game posts live in the #game-scheduling forum
   const forum = allChans.find((c) => c.type === 15 && c.name === "game-scheduling");
   const posts = forum ? ((await dc(env, "GET", `/guilds/${GUILD}/threads/active`).catch(() => null))?.threads || []).filter((t) => t.parent_id === forum.id) : [];
@@ -156,47 +170,88 @@ export async function runReporters(env, now = Date.now()) {
   for (const c of [...chans.slice(0, 20), ...posts.filter((t) => t.last_message_id !== last[t.id]).slice(0, 8)]) {
     if (!c.last_message_id || c.last_message_id === last[c.id]) continue;
     const after = last[c.id];
+    if (!after) { last[c.id] = c.last_message_id; continue; } // first time we see this channel: start from now
+    let msgs;
+    try { msgs = (await dc(env, "GET", `/channels/${c.id}/messages?limit=25`)).reverse(); }
+    catch (e) { errors.push(`read #${c.name}: ${String(e.message).slice(0, 120)}`); continue; } // not marked read: next run looks again
     last[c.id] = c.last_message_id;
-    if (!after) continue; // first time we see this channel: start from now
-    const msgs = (await dc(env, "GET", `/channels/${c.id}/messages?limit=25`).catch(() => [])).reverse();
     convo[c.id] = msgs.slice(-15);
     for (const m of msgs) if (BigInt(m.id) > BigInt(after) && !m.author.bot && !m.webhook_id && m.content && now - Date.parse(m.timestamp) < 20 * 60e3) fresh.push({ ...m, _ch: c });
   }
   await kvPut(env, "rep:last", last);
   const members = await dc(env, "GET", `/guilds/${GUILD}/members?limit=1000`).catch(() => []);
-  const did = [], errors = [];
-  const post = async (rep, chId, text) => { try { await say(env, rep, chId, text, members, parentOf.get(chId)); return true; } catch (e) { errors.push(String(e.message).slice(0, 200)); return false; } };
+  const post = async (rep, chId, text, parent = parentOf.get(chId)) => { try { await say(env, rep, chId, text, members, parent); return true; } catch (e) { errors.push(String(e.message).slice(0, 200)); return false; } };
 
   const R = ctx.rules || RULES;
   const active = await kvJ(env, "rep:active", null); // {id, ch, at}: the one reporter currently in a conversation
   const inThread = (chId) => active && active.ch === chId && now - active.at < R.thread_hours * 3600e3;
 
   // 1) Replies: someone replied to a reporter, called one by name, or kept talking in the thread a reporter is in.
-  //    One reply per run so they never pile on.
-  for (const m of [...fresh].reverse()) {
-    if (counts.replies >= R.replies_per_day || did.length) break;
-    const ref = m.referenced_message;
-    let rep = ref?.webhook_id && ourHooks.has(ref.webhook_id) ? REPORTERS.find((r) => r.name === ref.author.username) : null;
-    if (!rep) rep = REPORTERS.find((r) => r.call.test(m.content));
-    if (!rep && inThread(m._ch.id)) {
+  //    Direct ones (a Discord reply to the reporter, "@Cole ...", "Hey Cole ...", "... Cole?") ALWAYS get an answer: they wait in
+  //    rep:pending until one is posted, so a failed AI call or a busy run can't lose them.
+  //    For anything else (name dropped mid-sentence, thread chatter) the reporter may decide it wasn't meant for him.
+  const pending = (await kvJ(env, "rep:pending", [])).filter((p) => now - p.at < PENDING_HOURS * 3600e3);
+  const maybe = [];
+  for (const m of fresh) {
+    const { rep, direct } = target(m, ourHooks);
+    let who = rep;
+    if (!who && inThread(m._ch.id)) {
       // still talking with the active reporter? only answer if the message plausibly is to them (recent back-and-forth)
       const lastRep = (convo[m._ch.id] || []).filter((x) => x.webhook_id && ourHooks.has(x.webhook_id)).pop();
-      if (lastRep && (convo[m._ch.id] || []).filter((x) => BigInt(x.id) > BigInt(lastRep.id) && !x.webhook_id).length <= 2) rep = REPORTERS.find((r) => r.id === active.id);
+      if (lastRep && (convo[m._ch.id] || []).filter((x) => BigInt(x.id) > BigInt(lastRep.id) && !x.webhook_id).length <= 2) who = REPORTERS.find((r) => r.id === active.id);
     }
-    if (!rep) continue;
-    const who = m.member?.nick || m.author.global_name || m.author.username;
-    const isCoach = Object.values(ctx.coaches).some((c) => String(c).toLowerCase() === m.author.username.toLowerCase());
+    if (!who) continue;
+    const item = { id: m.id, rep: who.id, ch: m._ch.id, chName: m._ch.name, parent: parentOf.get(m._ch.id) || null, at: Date.parse(m.timestamp), tries: 0,
+      who: m.member?.nick || m.author.global_name || m.author.username, user: m.author.username, uid: m.author.id, text: m.content.slice(0, 1000),
+      ref: m.referenced_message ? String(m.referenced_message.content).slice(0, 200) : null, convo: (convo[m._ch.id] || []).map(fmt).join("\n") };
+    if (direct) { if (!pending.some((p) => p.id === m.id)) pending.push(item); } else maybe.push(item);
     // A coach answering a reporter = an on-the-record quote for next week's stories.
-    if (isCoach && m.content.length > 12) {
+    if (Object.values(ctx.coaches).some((c) => String(c).toLowerCase() === m.author.username.toLowerCase()) && m.content.length > 12) {
       const q = await kvJ(env, "rep:quotes", []);
-      q.push({ coach: who, handle: m.author.username, text: m.content.slice(0, 240), to: rep.name, at: new Date(now).toISOString() });
+      q.push({ coach: item.who, handle: item.user, text: m.content.slice(0, 240), to: who.name, at: new Date(now).toISOString() });
       await kvPut(env, "rep:quotes", q.slice(-60));
     }
-    ctx.scores ??= leagueScores(await board(env).catch(() => null));
-    const out = await claude(env, system(rep, ctx, `Someone just talked to you (or replied to you). Answer them directly, in character; tag them with @${m.author.username}. Keep it short. Post if they're actually engaging with you; set post to false if the message wasn't really meant for you.`),
-      `Channel #${m._ch.name}, recent messages (oldest first):\n${(convo[m._ch.id] || []).map(fmt).join("\n")}\n\nMessage you're answering, from ${who} (@${m.author.username})${ref ? ` replying to "${String(ref.content).slice(0, 200)}"` : ""}:\n${m.content}`).catch(() => null);
-    if (out?.post && out.text && await post(rep, m._ch.id, out.text)) { counts.replies++; await kvPut(env, "rep:active", { id: rep.id, ch: m._ch.id, at: now }); did.push(`${rep.id} replied in #${m._ch.name}`); }
   }
+  // Saved before answering, so a run that dies partway still gets to them next time.
+  if (pending.length) await kvPut(env, "rep:pending", pending, 86400);
+
+  const answer = async (it, direct) => {
+    const rep = REPORTERS.find((r) => r.id === it.rep); if (!rep) return true;
+    // Already answered (e.g. it posted but KV couldn't save that)? Never post twice.
+    if (direct) {
+      let ms = convo[it.ch];
+      if (!ms) { try { ms = await dc(env, "GET", `/channels/${it.ch}/messages?limit=50`); } catch (e) { errors.push(`check #${it.chName}: ${String(e.message).slice(0, 120)}`); return false; } }
+      if (ms.some((x) => x.webhook_id && x.author.username === rep.name && BigInt(x.id) > BigInt(it.id) && (x.content.includes(`<@${it.uid}>`) || x.content.toLowerCase().includes(`@${it.user.toLowerCase()}`)))) return true;
+    }
+    ctx.scores ??= leagueScores(await board(env).catch(() => null));
+    const mode = `Someone just talked to you (or replied to you). Answer them directly, in character; tag them with @${it.user}. Keep it short. ` + (direct
+      ? "They addressed you directly, so you always answer: post must be true. If it's a joke, a jab, off-topic or makes no sense, play along or brush it off in character."
+      : "Post if they're actually engaging with you; set post to false if the message wasn't really meant for you.");
+    const user = `Channel #${it.chName}, recent messages (oldest first):\n${it.convo}\n\nMessage you're answering, from ${it.who} (@${it.user})${it.ref ? ` replying to "${it.ref}"` : ""}:\n${it.text}`;
+    let out = null;
+    try { out = await claude(env, system(rep, ctx, mode), user); } catch (e) { errors.push(`${rep.id} AI: ${String(e.message).slice(0, 160)}`); return false; }
+    if (!direct && !out?.post) return true;
+    if (!out?.text) { errors.push(`${rep.id} AI: no usable answer to ${it.who}`); return false; }
+    const tagged = out.text.toLowerCase().includes(`@${it.user.toLowerCase()}`) || out.text.includes(`<@${it.uid}>`);
+    if (!await post(rep, it.ch, tagged ? out.text : `@${it.user} ${out.text}`, it.parent)) return false;
+    counts.replies++; did.push(`${rep.id} replied in #${it.chName}`);
+    await kvPut(env, "rep:active", { id: rep.id, ch: it.ch, at: now });
+    return true;
+  };
+  // Oldest first, two a run; the rest wait for the next run (4 min).
+  const before = pending.length;
+  let changed = false;
+  for (const it of pending.slice(0, 2)) {
+    if (counts.replies >= R.replies_per_day) break;
+    changed = true;
+    if (await answer(it, true)) { pending.splice(pending.indexOf(it), 1); continue; }
+    pending.splice(pending.indexOf(it), 1);
+    if (++it.tries < MAX_TRIES) pending.push(it); // back of the line, so one bad message can't block the others
+    else errors.push(`gave up on ${it.who} after ${MAX_TRIES} tries`);
+  }
+  if (before && changed) await kvPut(env, "rep:pending", pending, 86400);
+  // Not clearly meant for him: at most one, and only when nobody asked directly
+  if (!before && maybe.length && counts.replies < R.replies_per_day) await answer(maybe[maybe.length - 1], false);
 
   // 2) Rarely, one reporter drops into a busy #general conversation (an argument, a pile-on, a big debate).
   //    No more press rounds in the matchup chats after advances.
@@ -228,5 +283,5 @@ export async function quotes(env) { return env.GREETER ? (await kvJ(env, "rep:qu
 
 export async function reporterStatus(env) {
   return { anthropic_key: !!env.ANTHROPIC_API_KEY, kv: !!env.GREETER, off: (await kvJ(env, "rep:off")) === true, last_event: await kvJ(env, "rep:lastrun"),
-    today: await kvJ(env, `rep:day:${new Date().toISOString().slice(0, 10)}`), quotes: (await kvJ(env, "rep:quotes", [])).length, channels_with_hooks: Object.keys(await kvJ(env, "rep:hooks", {})).length };
+    today: await kvJ(env, `rep:day:${new Date().toISOString().slice(0, 10)}`), waiting: (await kvJ(env, "rep:pending", [])).map((p) => ({ to: p.rep, from: p.who, tries: p.tries })), quotes: (await kvJ(env, "rep:quotes", [])).length, channels_with_hooks: Object.keys(await kvJ(env, "rep:hooks", {})).length };
 }
