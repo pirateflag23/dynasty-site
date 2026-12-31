@@ -5,6 +5,9 @@ Claude builds 1080x1350 graphics and queues them. Matt has given standing OK to 
 
 **Schedule (from Dec 31, 2026):** spread the day's graphics a few hours apart, roughly 10am-10pm ET. Matchup graphics go before kickoff.
 
+**Picks:** Matt wants less-covered players and teams (defenders, linemen, losing records too). Go easy on teams with recent graphics and skip anyone
+featured heavily on TD Tonight. Use a different layout for each graphic in a day.
+
 ## Build
 1. Data: `data/player-stats-all.json` (season stats, all FBS) and `data/history/5182770/seasons/2026.json` (records, ranks, results). `git pull` first.
 2. Check every claim against the data, ties included. If a team has more games than its players' `gamesPlayed`, a box score is missing: use the final score only.
