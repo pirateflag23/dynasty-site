@@ -5064,12 +5064,21 @@
    "at": "2026-12-31T19:16:01.366Z",
    "msg": "1588274548661297319",
    "text": "Mornin' from the diner, Coach. Fifty-one points is a fine Saturday, but the old-timers are still chewin' on the 37 we gave up. Was it the middle getting pushed around again, or did LSU find somethin' new?"
+  },
+  {
+   "key": "preview:832438377:831914433",
+   "kind": "preview",
+   "team": 832438377,
+   "period": 5075,
+   "at": "2026-12-31T19:21:40.914Z",
+   "msg": "1588275972745207910",
+   "text": "Word is DCANADY's been telling folks this Georgia game is a Top 10 showdown for first place in the SEC, like two bulls in one pasture. Is he right about that, or is that just talk for the Monday crowd at the diner?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-31T19:16:01.366Z",
+ "updated": "2026-12-31T19:21:40.914Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
