@@ -144,12 +144,12 @@
    "outlet": "Wolverines Hot Read",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: VIC is a straight-talking recruiting pull machine; keep crediting classes, press receivers and penalties, pivot to Big Ten title hype.",
     "2026 Wk 9: VIC is straight-talking and wins ugly; keep crediting classes, flag receivers/penalties if they reappear, always pivot to Big Ten title.",
     "2026 Wk 10: VIC runs a recruiting pull machine and a straight-talking program; keep crediting classes, press receivers and penalties, and always pivot to the Big Ten title.",
     "2026 Wk 10: VIC is a straight-talking recruiting machine who wins ugly; keep crediting classes, pivot to Big Ten title hype, and keep the Indiana beatdown line on ice.",
     "2026 Wk 11: VIC is a recruiting pull machine who wins ugly; keep crediting classes, flag run game and penalties, and pivot to Big Ten title hype.",
-    "2026 Wk 11: VIC is a straight-talking recruiting machine who wins ugly; credit defense and discipline, flag run game, always pivot to Big Ten title."
+    "2026 Wk 11: VIC is a straight-talking recruiting machine who wins ugly; credit defense and discipline, flag run game, always pivot to Big Ten title.",
+    "2026 Wk 12: VIC wins ugly with takeaways and discipline; flag the run game again, but always pivot to Big Ten title hype."
    ]
   },
   "fsupenguin@832438310": {
@@ -685,7 +685,8 @@
    "since": "2026 Wk 11",
    "notes": [
     "2026 Wk 11: Introduced Mac at 3-5, 1-2 B1G, L2. Reserving judgment pending efficiency and turnover margins. Will extend benefit of doubt through season only.",
-    "2026 Wk 12: Benefit of doubt expired after Ohio State loss; Oregon 3-6, L3, 1-3 B1G. Judge Shotty on remaining 2026 process and turnovers; I have no real efficiency data yet."
+    "2026 Wk 12: Benefit of doubt expired after Ohio State loss; Oregon 3-6, L3, 1-3 B1G. Judge Shotty on remaining 2026 process and turnovers; I have no real efficiency data yet.",
+    "2026 Wk 12: Shotty's offense is credible; defense and close-game process remain unproven. Boosters restless. Judge on stops, third downs and turnover margin."
    ]
   }
  },
@@ -1199,7 +1200,9 @@
   "beat:g:831914175:832438319",
   "beat:g:831914175:832438398",
   "beat:g:831914168:832438408",
-  "beat:g:831914168:832438394"
+  "beat:g:831914168:832438394",
+  "beat:g:831914182:832438339",
+  "beat:g:831914182:832438364"
  ],
  "current": {
   "832438274": {
@@ -1416,7 +1419,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-31T02:51:35.425Z",
+ "updated": "2026-12-31T03:13:46.316Z",
  "start": {
   "season": 2026,
   "week": 1
