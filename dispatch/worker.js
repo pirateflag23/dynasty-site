@@ -13,6 +13,7 @@ import { runStreams } from "./streams.js";
 import { runGameTimes } from "./gametimes.js";
 import { runReady } from "./ready.js";
 import { runArcade } from "./arcade.js";
+import { runGraphics } from "./graphics.js";
 import { runPress, pressQuotes, pressStatus } from "./press.js";
 import { runOffice } from "./office.js";
 
@@ -132,6 +133,8 @@ export default {
       ctx.waitUntil(runNSD(env, event.scheduledTime).then((x) => x.posted?.length && console.log("nsd", JSON.stringify(x))).catch((e) => console.error("nsd", String(e))));
       // new #1 on Breakaway / BKU -> NEW LEAGUE RECORD graphic in #general (via arcade-record.yml)
       ctx.waitUntil(runArcade(env).then((x) => x.posted?.length && console.log("arcade", JSON.stringify(x))).catch((e) => console.error("arcade", String(e))));
+      // timed graphics for #graphics (graphics-queue/queue.json, via graphics-queue.yml)
+      ctx.waitUntil(runGraphics(env, event.scheduledTime).then((x) => x.due && console.log("graphics", JSON.stringify(x))).catch((e) => console.error("graphics", String(e))));
     }
     // Press Row: beat writers answering coaches in their private channels (stays every 2 min: it's a live conversation)
     ctx.waitUntil(runPress(env, event.scheduledTime).then((x) => (x.did?.length || x.errors?.length) && console.log("press", JSON.stringify(x))).catch((e) => console.error("press", String(e))));

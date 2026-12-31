@@ -45,7 +45,8 @@
     "on_deck": ["on-deck"],
     "schedule": "schedule",
     "heisman": "heisman",
-    "headlines": "headlines"
+    "headlines": "headlines",
+    "graphics": "graphics"
   },
 
   "conferences": {

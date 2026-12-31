@@ -1,0 +1,47 @@
+name: Graphics queue (#graphics)
+
+# Posts due items from graphics-queue/queue.json to #graphics as TD.
+# Fired by a push to graphics-queue/ and by odl-dispatch (dispatch/graphics.js) when a timed item comes due.
+on:
+  push:
+    branches: [main]
+    paths: ["graphics-queue/**"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print what would post, without posting"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphics-queue
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Post due graphics
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node .github/workflows/scripts/graphics-queue.mjs
+      - name: Save queue
+        run: |
+          if [ -z "$(git status --porcelain -- graphics-queue/)" ]; then echo "No changes"; exit 0; fi
+          git config user.name "td-graphics"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A graphics-queue/
+          git commit -m "Graphics queue: posted"
+          for n in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
