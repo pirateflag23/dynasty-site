@@ -5046,12 +5046,30 @@
    "at": "2026-12-31T14:15:46.443Z",
    "msg": "1588198989398806589",
    "text": "Word is SRUSSI's camp thinks Whit Weeks is going to terrorize Russell this Saturday, and that Michigan beats itself with too many mistakes. Bold take from the other side of the field. How do you answer that?"
+  },
+  {
+   "key": "recap:832438333:831914435",
+   "kind": "recap",
+   "team": 832438333,
+   "period": 5075,
+   "at": "2026-12-31T19:15:58.175Z",
+   "msg": "1588274536011403489",
+   "text": "Fell 37-51 at South Carolina and you still stood up and took the blame. Honest of you. I mean that as a compliment, mostly. What was the moment that actually broke it open?"
+  },
+  {
+   "key": "recap:832438377:831914435",
+   "kind": "recap",
+   "team": 832438377,
+   "period": 5075,
+   "at": "2026-12-31T19:16:01.366Z",
+   "msg": "1588274548661297319",
+   "text": "Mornin' from the diner, Coach. Fifty-one points is a fine Saturday, but the old-timers are still chewin' on the 37 we gave up. Was it the middle getting pushed around again, or did LSU find somethin' new?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-31T17:11:45.171Z",
+ "updated": "2026-12-31T19:16:01.366Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,

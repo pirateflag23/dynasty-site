@@ -222,12 +222,12 @@
    "outlet": "Gamecocks Country Weekly",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: PIRATE: offense a folk hero, recruiting hype outrunning the middle; credit goal-line stands, grade run defense and middle bodies hard, needle the quotes.",
     "2026 Wk 9: PIRATE: offense a folk hero, middle defense still failing; credit Scott's picks, grade run D hard, keep needling quotes.",
     "2026 Wk 10: PIRATE: offense a folk hero, run D and middle still failing; credit goal-line stands, needle the quotes, keep grading the middle hard.",
     "2026 Wk 11: PIRATE: offense a folk hero; recruiting hype outrunning the middle. Credit solid gets, grade run D and interior bodies hard, needle the quotes.",
     "2026 Wk 11: PIRATE's offense is a folk hero; run D and middle still failing hard. Needle the 'clogged middle' quote next time it's not true.",
-    "2026 Wk 12: PIRATE's offense is a folk hero, but run D and interior bodies still fail; recruiting hype outruns the middle. Needle quotes when they're wrong."
+    "2026 Wk 12: PIRATE's offense is a folk hero, but run D and interior bodies still fail; recruiting hype outruns the middle. Needle quotes when they're wrong.",
+    "2026 Wk 12: PIRATE's offense is a folk hero but the run D and interior still fail; he guaranteed more aggression, so hold him to it."
    ]
   },
   "hookemfan44@832438364": {
@@ -463,12 +463,12 @@
    "outlet": "The LSU Ledger",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 8: UNCHAINED is honest and I like him, but recruiting is his proof point now. Keep pushing for QB and secondary commits; 112th is ammunition.",
     "2026 Wk 9: UNCHAINED is honest and warm to me; I keep the hungry-defense bit, now credit the takeaways, and keep hammering third downs and penalties.",
     "2026 Wk 10: UNCHAINED is honest and warm, but still needs to fix third downs and penalties; the takeaways finally arrived, so credit them and keep the hungry bit going.",
     "2026 Wk 10: UNCHAINED is warm and honest, but the class is still ranked 98th; keep the third-down and penalty hammer going until the numbers match the recruits.",
     "2026 Wk 10: UNCHAINED is warm and candid, but still a third-down and penalty problem; credit takeaways, keep hammering recruiting rank and details.",
-    "2026 Wk 12: UNCHAINED is warm and candid; defense is hungry and finally takes the ball away, but third downs and penalties still sink him. Keep hammering."
+    "2026 Wk 12: UNCHAINED is warm and candid; defense is hungry and finally takes the ball away, but third downs and penalties still sink him. Keep hammering.",
+    "2026 Wk 12: UNCHAINED is warm and candid; hungry defense takes the ball away, but third downs and penalties keep sinking him. Keep hammering, and he blames himself, which I respect."
    ]
   },
   "xch0px@832438332": {
@@ -1202,7 +1202,9 @@
   "beat:g:831914168:832438408",
   "beat:g:831914168:832438394",
   "beat:g:831914182:832438339",
-  "beat:g:831914182:832438364"
+  "beat:g:831914182:832438364",
+  "beat:g:831914435:832438377",
+  "beat:g:831914435:832438333"
  ],
  "current": {
   "832438274": {
@@ -1419,7 +1421,7 @@
  "seasons": [
   2026
  ],
- "updated": "2026-12-31T17:11:24.851Z",
+ "updated": "2026-12-31T19:15:35.859Z",
  "start": {
   "season": 2026,
   "week": 1
