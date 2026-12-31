@@ -227,18 +227,19 @@
   },
   "832438357": {
    "channel": "1578166199269724220",
-   "channel_name": "sloane-whitaker-nd",
+   "channel_name": "tessa-lindqvist-nd",
    "coach_id": null,
-   "vacant": true,
+   "vacant": false,
    "team": "Notre Dame",
    "team_key": 832438357,
-   "gt": "Carson62070",
-   "coach": "XLS",
-   "writer": "Sloane Whitaker",
-   "writer_id": "whitaker",
-   "outlet": "The Notre Dame Post",
+   "gt": "StrapG350",
+   "coach": "StrapG350",
+   "writer": "Tessa Lindqvist",
+   "writer_id": "lindqvist",
+   "outlet": "Notre Dame Daily Ledger",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Notre%20Dame",
-   "seeded": true
+   "seeded": true,
+   "took_over_from": "Sloane Whitaker"
   },
   "832438359": {
    "channel": "1578166218056147026",
@@ -5073,12 +5074,39 @@
    "at": "2026-12-31T19:21:40.914Z",
    "msg": "1588275972745207910",
    "text": "Word is DCANADY's been telling folks this Georgia game is a Top 10 showdown for first place in the SEC, like two bulls in one pasture. Is he right about that, or is that just talk for the Monday crowd at the diner?"
+  },
+  {
+   "key": "recap:832438320:831914545",
+   "kind": "recap",
+   "team": 832438320,
+   "period": 5075,
+   "at": "2026-12-31T23:55:46.107Z",
+   "msg": "1588344949622177894",
+   "text": "Seven questions unanswered, and I'm still asking. Iowa lost 7-28 at No. 11 Texas A&M, and the defense looked like it was guessing all afternoon. When did you first realize the game was slipping away?"
+  },
+  {
+   "key": "recap:832438337:831914034",
+   "kind": "recap",
+   "team": 832438337,
+   "period": 5075,
+   "at": "2026-12-31T23:55:49.826Z",
+   "msg": "1588344964923007140",
+   "text": "That 38-13 in South Bend had the offense looking like the teams I grew up on, and that's high praise from me. You've ignored me ten times now, so I'll ask once more: what moment decided that game for you?"
+  },
+  {
+   "key": "recap:832438385:831914545",
+   "kind": "recap",
+   "team": 832438385,
+   "period": 5075,
+   "at": "2026-12-31T23:55:53.526Z",
+   "msg": "1588344980571820146",
+   "text": "28-7 over Iowa is a clean win on paper, but you know I'm going to ask who's earning their keep. Which player gave you the best return this week?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2026-12-31T22:57:51.175Z",
+ "updated": "2026-12-31T23:55:53.527Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -5250,12 +5278,12 @@
    "team_key": 832438357,
    "team": "Notre Dame",
    "coach_id": null,
-   "coach": "XLS",
-   "writer": "Sloane Whitaker",
-   "writer_id": "whitaker",
-   "outlet": "The Notre Dame Post",
+   "coach": "StrapG350",
+   "writer": "Tessa Lindqvist",
+   "writer_id": "lindqvist",
+   "outlet": "Notre Dame Daily Ledger",
    "avatar": "https://dynasty-proxy.jw1388954.workers.dev/logo/Notre%20Dame",
-   "style": "Ambitious national-wannabe who thinks this beat is beneath her. Condescending about the program's ceiling, compares it to bluebloods, backhanded about success."
+   "style": "Feature writer. Finds the human story: the sideline moment, the senior's last home game, the coach's quiet walk to the tunnel. Warm, vivid, emotional, but honest about results."
   },
   "1578166218056147026": {
    "team_key": 832438359,
