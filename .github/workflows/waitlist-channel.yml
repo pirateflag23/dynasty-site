@@ -1,0 +1,14 @@
+name: Waitlist channel (one-off)
+on:
+  push:
+    branches: [claude/waitlist-channel]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/workflows/scripts/waitlist-channel.mjs
+        env: { DISCORD_BOT_TOKEN: "${{ secrets.DISCORD_BOT_TOKEN }}" }
