@@ -1,25 +1,24 @@
-// One-off: private #waitlist-games (Waitlist + Badmin) and make the Waitlist role taggable. Posts nothing. Safe to re-run.
+// Read-only: effective permissions of every Waitlist member in #waitlist-games. Prints no names (public log).
 import { readFile } from "node:fs/promises";
 const cfg = JSON.parse(await readFile("discord.config.json", "utf8"));
 const T = process.env.DISCORD_BOT_TOKEN, G = cfg.guild_id;
-const dc = async (m, p, b) => { const r = await fetch(`https://discord.com/api/v10${p}`, { method: m, headers: { Authorization: `Bot ${T}`, "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined }); const t = await r.text(); if (!r.ok) throw new Error(`${m} ${p} ${r.status} ${t.slice(0, 300)}`); return t ? JSON.parse(t) : null; };
-const [roles, chans, me] = await Promise.all([dc("GET", `/guilds/${G}/roles`), dc("GET", `/guilds/${G}/channels`), dc("GET", `/users/@me`)]);
-const wl = roles.find((r) => r.name === "Waitlist"), bad = roles.find((r) => r.name === "Badmin"), cat = chans.find((c) => c.type === 4 && c.name === "Open Jobs");
-if (!wl || !bad || !cat) throw new Error("missing role or category");
-const b = (...n) => String(n.reduce((a, x) => a | (1n << BigInt(x)), 0n));
-const talk = [10, 11, 14, 15, 16, 6]; // view, send, embed links, attach, history, react
-const overwrites = [
-  { id: G, type: 0, allow: "0", deny: b(10) },
-  { id: wl.id, type: 0, allow: b(...talk), deny: b(17) }, // no @everyone/@here
-  { id: bad.id, type: 0, allow: b(...talk), deny: "0" },
-  { id: me.id, type: 1, allow: b(10, 11, 14, 15, 16), deny: "0" },
-];
-let c = chans.find((x) => x.type === 0 && x.name === "waitlist-games");
-if (c) console.log("RESULT channel already exists"); else {
-  c = await dc("POST", `/guilds/${G}/channels`, { name: "waitlist-games", type: 0, parent_id: cat.id, permission_overwrites: overwrites,
-    topic: "Tag @Waitlist to find a game. League rules, play to halftime. Both coaches post stream links BEFORE kickoff. Twitch: VODs must be on. At least 1 game before Sunday night's advance." });
-  console.log("RESULT created");
+const dc = async (p) => { const r = await fetch(`https://discord.com/api/v10${p}`, { headers: { Authorization: `Bot ${T}` } }); if (!r.ok) throw new Error(`${p} ${r.status}`); return r.json(); };
+const [roles, chans, guild] = await Promise.all([dc(`/guilds/${G}/roles`), dc(`/guilds/${G}/channels`), dc(`/guilds/${G}`)]);
+const wl = roles.find((r) => r.name === "Waitlist"), c = chans.find((x) => x.name === "waitlist-games"), O = c.permission_overwrites;
+let mem = [], after = "0"; for (;;) { const pg = await dc(`/guilds/${G}/members?limit=1000&after=${after}`); mem.push(...pg); if (pg.length < 1000) break; after = pg.at(-1).user.id; }
+const P = { view: 10, send: 11, links_preview: 14, files: 15, history: 16, react: 6, everyone_here: 17 };
+const A = (1n << 60n) - 1n;
+let i = 0;
+for (const m of mem.filter((m) => m.roles.includes(wl.id))) {
+  const mine = roles.filter((r) => r.id === G || m.roles.includes(r.id));
+  let p = mine.reduce((a, r) => a | BigInt(r.permissions), 0n);
+  const admin = m.user.id === guild.owner_id || !!(p & 8n);
+  if (admin) p = A; else {
+    const e = O.find((o) => o.id === G); if (e) p = (p & ~BigInt(e.deny)) | BigInt(e.allow);
+    let al = 0n, de = 0n; for (const o of O) if (o.type === 0 && o.id !== G && m.roles.includes(o.id)) { al |= BigInt(o.allow); de |= BigInt(o.deny); } p = (p & ~de) | al;
+    const u = O.find((o) => o.type === 1 && o.id === m.user.id); if (u) p = (p & ~BigInt(u.deny)) | BigInt(u.allow);
+  }
+  console.log("RESULT member", ++i, Object.entries(P).map(([k, b]) => `${k}=${(p >> BigInt(b)) & 1n ? "yes" : "NO"}`).join(" "), "pending", !!m.pending, "timeout", !!(m.communication_disabled_until && Date.parse(m.communication_disabled_until) > Date.now()), "roles", mine.filter((r) => r.id !== G).map((r) => r.name).join("+"));
 }
-try { await dc("PATCH", `/guilds/${G}/roles/${wl.id}`, { mentionable: true }); } catch (e) { console.log("RESULT role error", e.message); }
-const c2 = await dc("GET", `/channels/${c.id}`), r2 = (await dc("GET", `/guilds/${G}/roles`)).find((r) => r.id === wl.id);
-console.log("RESULT", c2.name, c2.id, "category", cat.name, "mentionable", r2.mentionable, JSON.stringify(c2.permission_overwrites.map((o) => [[...roles].find((r) => r.id === o.id)?.name || "TD bot", o.allow, o.deny])));
+console.log("RESULT waitlist taggable", wl.mentionable, "slowmode", c.rate_limit_per_user || 0);
+try { const am = await dc(`/guilds/${G}/auto-moderation/rules`); for (const r of am) console.log("RESULT automod", r.name, "enabled", r.enabled, "trigger", r.trigger_type, "filters", JSON.stringify(r.trigger_metadata?.keyword_filter?.length || 0), "blocks links", /https?|twitch|youtu|\.com/i.test(JSON.stringify(r.trigger_metadata || {})), "exempt here", r.exempt_channels?.includes(c.id)); if (!am.length) console.log("RESULT automod none"); } catch (e) { console.log("RESULT automod unreadable", e.message); }
