@@ -23,3 +23,6 @@ Save the JPEG in `graphics-queue/` with a unique name and add an item to `graphi
 
 No `post_at` = posts right away. Timed items post within about 10 minutes of their time (`dispatch/graphics.js` checks every 10 min).
 After posting, TD writes `posted_at` into the queue and deletes the image. If something breaks, `last_error` shows why.
+
+Other channels: add `"channel": "recruiting"` (any key in discord.config.json `channels`). `src` can be a Canva export link instead of a saved file.
+Weekly commit graphics for #recruiting: see `COMMITS.md`.

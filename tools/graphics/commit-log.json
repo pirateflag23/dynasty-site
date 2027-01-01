@@ -1,0 +1,44 @@
+{
+ "featured": [
+  {
+   "key": 561120860,
+   "name": "Allen Koenig",
+   "team": "Texas",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561119712,
+   "name": "Randy Baskerville",
+   "team": "Georgia",
+   "stars": 4,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561121070,
+   "name": "J.D. Murphey",
+   "team": "Iowa",
+   "stars": 4,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561122245,
+   "name": "Doug Dodge",
+   "team": "Washington",
+   "stars": 4,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561121610,
+   "name": "Tyrique Turbin",
+   "team": "Indiana",
+   "stars": 4,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  }
+ ]
+}
