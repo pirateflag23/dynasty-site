@@ -183,8 +183,8 @@
   "832438337": {
    "channel": "1578166179669741720",
    "channel_name": "walt-kimbrough-mia",
-   "coach_id": "1194354984356163627",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Miami",
    "team_key": 832438337,
    "gt": "Dcane29",
@@ -364,8 +364,8 @@
   "832438383": {
    "channel": "1578166221587615849",
    "channel_name": "marcus-treadwell-tenn",
-   "coach_id": "668389426996445204",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Tennessee",
    "team_key": 832438383,
    "gt": "xcomebackid",
@@ -409,8 +409,8 @@
   "832438387": {
    "channel": "1578166184698712144",
    "channel_name": "clint-sauer-ttu",
-   "coach_id": "454714853509038090",
-   "vacant": false,
+   "coach_id": null,
+   "vacant": true,
    "team": "Texas Tech",
    "team_key": 832438387,
    "gt": "FWP_Texacotea",
@@ -5133,7 +5133,7 @@
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2027-01-01T18:43:09.324Z",
+ "updated": "2027-01-01T20:26:17.871Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
@@ -5271,7 +5271,7 @@
   "1578166179669741720": {
    "team_key": 832438337,
    "team": "Miami",
-   "coach_id": "1194354984356163627",
+   "coach_id": null,
    "coach": "DCANE",
    "writer": "Walt Kimbrough",
    "writer_id": "kimbrough",
@@ -5403,7 +5403,7 @@
   "1578166221587615849": {
    "team_key": 832438383,
    "team": "Tennessee",
-   "coach_id": "668389426996445204",
+   "coach_id": null,
    "coach": "xcomebackid",
    "writer": "Marcus Treadwell",
    "writer_id": "treadwell",
@@ -5436,7 +5436,7 @@
   "1578166184698712144": {
    "team_key": 832438387,
    "team": "Texas Tech",
-   "coach_id": "454714853509038090",
+   "coach_id": null,
    "coach": "TEXACOTEA",
    "writer": "Clint Sauer",
    "writer_id": "sauer",
