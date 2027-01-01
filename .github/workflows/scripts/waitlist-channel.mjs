@@ -1,14 +1,25 @@
-// Read-only look: waitlist role, Badmin role, bot rights, existing waitlist channels.
+// One-off: private #waitlist-games (Waitlist + Badmin) and make the Waitlist role taggable. Posts nothing. Safe to re-run.
 import { readFile } from "node:fs/promises";
 const cfg = JSON.parse(await readFile("discord.config.json", "utf8"));
 const T = process.env.DISCORD_BOT_TOKEN, G = cfg.guild_id;
-const dc = async (p) => { const r = await fetch(`https://discord.com/api/v10${p}`, { headers: { Authorization: `Bot ${T}` } }); if (!r.ok) throw new Error(`${p} ${r.status}`); return r.json(); };
-const [roles, chans, me] = await Promise.all([dc(`/guilds/${G}/roles`), dc(`/guilds/${G}/channels`), dc(`/users/@me`)]);
-const m = await dc(`/guilds/${G}/members/${me.id}`);
-const mine = roles.filter((r) => r.id === G || m.roles.includes(r.id));
-const p = mine.reduce((a, r) => a | BigInt(r.permissions), 0n);
-console.log("bot admin", !!(p & 8n), "manage channels", !!(p & 16n), "manage roles", !!(p & (1n << 28n)), "top", Math.max(...mine.map((r) => r.position)));
-let mem = [], after = "0"; for (;;) { const pg = await dc(`/guilds/${G}/members?limit=1000&after=${after}`); mem.push(...pg); if (pg.length < 1000) break; after = pg.at(-1).user.id; }
-for (const r of roles.sort((a, b) => b.position - a.position)) console.log("role", r.position, r.name, r.id, "mentionable", r.mentionable, "admin", !!(BigInt(r.permissions) & 8n), "members", mem.filter((x) => x.roles.includes(r.id)).length);
-const cat = new Map(chans.filter((c) => c.type === 4).map((c) => [c.id, c.name]));
-for (const c of chans.sort((a, b) => a.position - b.position)) { const wl = /wait/i.test(c.name); console.log(c.type === 4 ? "CAT" : "chan", c.name, "|", cat.get(c.parent_id) || "-", wl ? JSON.stringify(c.permission_overwrites) : ""); }
+const dc = async (m, p, b) => { const r = await fetch(`https://discord.com/api/v10${p}`, { method: m, headers: { Authorization: `Bot ${T}`, "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined }); const t = await r.text(); if (!r.ok) throw new Error(`${m} ${p} ${r.status} ${t.slice(0, 300)}`); return t ? JSON.parse(t) : null; };
+const [roles, chans, me] = await Promise.all([dc("GET", `/guilds/${G}/roles`), dc("GET", `/guilds/${G}/channels`), dc("GET", `/users/@me`)]);
+const wl = roles.find((r) => r.name === "Waitlist"), bad = roles.find((r) => r.name === "Badmin"), cat = chans.find((c) => c.type === 4 && c.name === "Open Jobs");
+if (!wl || !bad || !cat) throw new Error("missing role or category");
+const b = (...n) => String(n.reduce((a, x) => a | (1n << BigInt(x)), 0n));
+const talk = [10, 11, 14, 15, 16, 6]; // view, send, embed links, attach, history, react
+const overwrites = [
+  { id: G, type: 0, allow: "0", deny: b(10) },
+  { id: wl.id, type: 0, allow: b(...talk), deny: b(17) }, // no @everyone/@here
+  { id: bad.id, type: 0, allow: b(...talk), deny: "0" },
+  { id: me.id, type: 1, allow: b(10, 11, 14, 15, 16), deny: "0" },
+];
+let c = chans.find((x) => x.type === 0 && x.name === "waitlist-games");
+if (c) console.log("RESULT channel already exists"); else {
+  c = await dc("POST", `/guilds/${G}/channels`, { name: "waitlist-games", type: 0, parent_id: cat.id, permission_overwrites: overwrites,
+    topic: "Tag @Waitlist to find a game. League rules, play to halftime. Both coaches post stream links BEFORE kickoff. Twitch: VODs must be on. At least 1 game before Sunday night's advance." });
+  console.log("RESULT created");
+}
+try { await dc("PATCH", `/guilds/${G}/roles/${wl.id}`, { mentionable: true }); } catch (e) { console.log("RESULT role error", e.message); }
+const c2 = await dc("GET", `/channels/${c.id}`), r2 = (await dc("GET", `/guilds/${G}/roles`)).find((r) => r.id === wl.id);
+console.log("RESULT", c2.name, c2.id, "category", cat.name, "mentionable", r2.mentionable, JSON.stringify(c2.permission_overwrites.map((o) => [[...roles].find((r) => r.id === o.id)?.name || "TD bot", o.allow, o.deny])));
