@@ -128,6 +128,41 @@
    "channel": "recruiting",
    "posted_at": "2027-01-01T16:07:24.661Z",
    "message_id": "1588589470633169087"
+  },
+  {
+   "id": "commit-kevin-vega-usc",
+   "file": "commit-kevin-vega-usc.jpg",
+   "caption": "The top 5 recruits in the country, starting with No. 5. **Kevin Vega**, a 5-star back from North Las Vegas, is committed to USC.",
+   "channel": "recruiting",
+   "src": "https://export-download.canva.com/ENYu8/DAHfaMENYu8/-1/0/0005-4bed442e6b544004a6f837ed06c8de29.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHUDZHV36Y%2F20270101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20270101T111706Z&X-Amz-Expires=22033&X-Amz-Signature=9795da25628813d18ed0fd6c4f9b8e2cb323fc4eb97b84ab4ef2991c3f81a501&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2001%20Jan%202027%2017%3A24%3A19%20GMT"
+  },
+  {
+   "id": "commit-scotty-shelley-usc",
+   "file": "commit-scotty-shelley-usc.jpg",
+   "caption": "No. 4: **Scotty Shelley**. The top back in the class is staying in California with USC, who held off BYU to get him.",
+   "channel": "recruiting",
+   "src": "https://export-download.canva.com/ENYu8/DAHfaMENYu8/-1/0/0004-4bed442e6b544004a6f837ed06c8de29.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHUDZHV36Y%2F20261231%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261231T214724Z&X-Amz-Expires=70452&X-Amz-Signature=64a10995c41c364f08a6c929f71d5671248a5a669aa1af54dce8927e17d467dd&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2001%20Jan%202027%2017%3A21%3A36%20GMT"
+  },
+  {
+   "id": "commit-evan-kaeding-ohio-state",
+   "file": "commit-evan-kaeding-ohio-state.jpg",
+   "caption": "No. 3: **Evan Kaeding**. The 5-star receiver from Blairstown, NJ picked Ohio State over Indiana.",
+   "channel": "recruiting",
+   "src": "https://export-download.canva.com/ENYu8/DAHfaMENYu8/-1/0/0003-4bed442e6b544004a6f837ed06c8de29.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHUDZHV36Y%2F20270101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20270101T084657Z&X-Amz-Expires=31770&X-Amz-Signature=973ce75e0f123514e27db0e7bcad4ff842f1983a6371752dffd6934fc58bda24&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2001%20Jan%202027%2017%3A36%3A27%20GMT"
+  },
+  {
+   "id": "commit-dell-fries-ohio-state",
+   "file": "commit-dell-fries-ohio-state.jpg",
+   "caption": "No. 2: **Dell Fries**. The top receiver in the country leaves Texas for Ohio State, who now has the top two in the class.",
+   "channel": "recruiting",
+   "src": "https://export-download.canva.com/ENYu8/DAHfaMENYu8/-1/0/0002-4bed442e6b544004a6f837ed06c8de29.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHUDZHV36Y%2F20261231%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261231T175419Z&X-Amz-Expires=85084&X-Amz-Signature=a39d0e41b18620f7111524fa30433b512f57817cd997bdbb430950ae55ba9051&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2001%20Jan%202027%2017%3A32%3A23%20GMT"
+  },
+  {
+   "id": "commit-blair-vanover-alabama",
+   "file": "commit-blair-vanover-alabama.jpg",
+   "caption": "No. 1 in the country: **Blair Vanover**. The 5-star linebacker from Chesterfield, VA chose Alabama over Oregon and Ohio State.",
+   "channel": "recruiting",
+   "src": "https://export-download.canva.com/ENYu8/DAHfaMENYu8/-1/0/0001-4bed442e6b544004a6f837ed06c8de29.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHUDZHV36Y%2F20270101%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20270101T111235Z&X-Amz-Expires=21877&X-Amz-Signature=9050700c0d18c8b576eae35c9f588b7575b72dbd30a09f0bfc773822e3fe6f57&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2001%20Jan%202027%2017%3A17%3A12%20GMT"
   }
  ]
 }

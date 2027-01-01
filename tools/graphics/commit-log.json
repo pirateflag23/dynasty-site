@@ -39,6 +39,46 @@
    "stars": 4,
    "period": 5075,
    "week": "2026 Wk 12"
+  },
+  {
+   "key": 561121173,
+   "name": "Kevin Vega",
+   "team": "USC",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561121991,
+   "name": "Scotty Shelley",
+   "team": "USC",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561119443,
+   "name": "Evan Kaeding",
+   "team": "Ohio State",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561121711,
+   "name": "Dell Fries",
+   "team": "Ohio State",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
+  },
+  {
+   "key": 561120453,
+   "name": "Blair Vanover",
+   "team": "Alabama",
+   "stars": 5,
+   "period": 5075,
+   "week": "2026 Wk 12"
   }
  ]
 }
