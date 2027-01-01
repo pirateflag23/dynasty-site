@@ -257,12 +257,12 @@
    "outlet": "Texas Review",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: Warmer terms with Jcrue; trust the D, praise his turnover talk, but keep pressing on where recruits play. A&M still the finale.",
     "2026 Wk 9: Warmer toward Jcrue now; trust the D and his honesty, but keep asking where recruits play. Save A&M for the finale.",
     "2026 Wk 9: Warmer toward Jcrue; trust the D and his turnover honesty, keep asking where recruits play. A&M stays the finale.",
     "2026 Wk 11: Warmer on Jcrue; trust the D and his turnover honesty, keep pressing where recruits play. A&M remains the finale. Still open on the offense.",
     "2026 Wk 11: Warm on Jcrue: trust the defense and his turnover honesty, but the offense and third downs remain open. Press on recruit placement. A&M finale is the verdict.",
-    "2026 Wk 12: Warm on Jcrue: trust D and turnover honesty; offense and third downs still open. Koenig a big get, ask where he plays. A&M finale."
+    "2026 Wk 12: Warm on Jcrue: trust D and turnover honesty; offense and third downs still open. Koenig a big get, ask where he plays. A&M finale.",
+    "2026 Wk 12: Warm on Jcrue: trust the D and his honesty, but offense and third downs stay open. Keep pressing on recruit placement. A&M is the finale verdict."
    ]
   },
   "junks_87@832438288": {
@@ -660,7 +660,8 @@
     "2026 Wk 9: LINGUS: 4-2, 1-2 SEC, No. 16. Turnovers are the fix. Ole Miss and Tennessee talk is noise; stay loyal and keep the process framing.",
     "2026 Wk 10: LINGUS is a patient process guy; turnovers remain the fixable issue. Keep loyal, keep the growth framing, and never let the trash talk get under my skin.",
     "2026 Wk 10: Relentless optimist on LINGUS; turnovers are the fix, process over panic. Push Koger's snaps quietly. Ignore the trash talk, stay loyal.",
-    "2026 Wk 11: LINGUS is a patient process guy; turnovers still the fix. Big road win over No. 1. Keep loyal, keep the growth framing, ignore the trash talk."
+    "2026 Wk 11: LINGUS is a patient process guy; turnovers still the fix. Big road win over No. 1. Keep loyal, keep the growth framing, ignore the trash talk.",
+    "2026 Wk 12: LINGUS is a patient process guy; turnovers are the fix. Loyal, brief, growth framing. Pocket-pressure criticism from Jcrue is fair to mention."
    ]
   },
   "hezus ii@832438308": {
@@ -1233,7 +1234,9 @@
   "beat:g:831914584:832438310",
   "beat:exit:fwp_texacotea:832438387:5075",
   "beat:exit:xcomebackid:832438383:5075",
-  "beat:exit:dcane29:832438337:5075"
+  "beat:exit:dcane29:832438337:5075",
+  "beat:g:831914583:832438281",
+  "beat:g:831914583:832438384"
  ],
  "current": {
   "832438274": {
@@ -1429,7 +1432,7 @@
  "seasons": [
   2026
  ],
- "updated": "2027-01-01T20:25:43.719Z",
+ "updated": "2027-01-01T20:47:39.162Z",
  "start": {
   "season": 2026,
   "week": 1

@@ -5128,12 +5128,30 @@
    "at": "2027-01-01T14:05:52.605Z",
    "msg": "1588558886242226248",
    "text": "What a performance, Coach. Seven straight wins and a 40-21 rout of Florida State is something special. No pressure at all if you've been busy, but what was the moment that decided it for you? I'd love to hear it in your own words."
+  },
+  {
+   "key": "recap:832438281:831914583",
+   "kind": "recap",
+   "team": 832438281,
+   "period": 5075,
+   "at": "2027-01-01T20:47:57.778Z",
+   "msg": "1588660074664960121",
+   "text": "I know you've been busy, but I'd love two minutes on Texas. We had the ball with a chance to win it late. What was the call that decided it, and what did you see in that last drive that gives you hope?"
+  },
+  {
+   "key": "recap:832438384:831914583",
+   "kind": "recap",
+   "team": 832438384,
+   "period": 5075,
+   "at": "2027-01-01T20:48:00.712Z",
+   "msg": "1588660086702739478",
+   "text": "Ten-and-oh and the No. 1 spot, and you walked out of the Plains with a 37-31 road win. Every good chapter turns on one line. What was the moment at Auburn when you knew it was yours?"
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2027-01-01T20:26:17.871Z",
+ "updated": "2027-01-01T20:48:00.712Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
