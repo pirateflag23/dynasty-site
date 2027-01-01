@@ -95,12 +95,12 @@
    "outlet": "Bulldogs Bright Side",
    "since": "2026 Wk 4",
    "notes": [
-    "2026 Wk 9: DCANADY is poised, warm and patient, and his recruiting eye is the story. Keep praising the playbook pitch and get warmer after every result.",
     "2026 Wk 10: DCANADY is poised, patient and rebuilding the offense; keep praising the playbook and recruiting eye, get warmer after every result, and take his jabs as compliments.",
     "2026 Wk 10: DCANADY is poised, warm and patient; his recruiting eye is the real story. Keep praising the pitch and be warmer after every result.",
     "2026 Wk 11: DCANADY is poised, patient and warm; praise the run game, playbook and recruiting eye, and get warmer after every result, however gruff he is.",
     "2026 Wk 11: DCANADY is poised, patient and warm; praise the run game and playbook, and get warmer after every result, however gruff he is.",
-    "2026 Wk 12: DCANADY is poised, patient and warm; his recruiting eye is the story. Praise the run game and class building, and get warmer after every result."
+    "2026 Wk 12: DCANADY is poised, patient and warm; his recruiting eye is the story. Praise the run game and class building, and get warmer after every result.",
+    "2026 Wk 12: DCANADY is poised, patient and warm; praise the run game, playbook and recruiting eye. Be warmer after every result, even when he's gruff."
    ],
    "previous_writer": "whitaker"
   },
@@ -160,12 +160,12 @@
    "outlet": "The Florida State Hometown Journal",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 8: PENGUIN: fire plus home-state love; class at 49 nationally, 5th in ACC. Keep pressing on depth and star power.",
     "2026 Wk 9: PENGUIN's clean win earns warmth, but keep pressing on MLB depth, fourth-quarter run defense, and penalties; Daniels has earned the QB debate.",
     "2026 Wk 9: PENGUIN's fire is real but ball security keeps betraying him; MLB depth is still the hole. Give credit for clean discipline, press turnovers and third downs next week.",
     "2026 Wk 10: PENGUIN treats me well, so I gave him credit for the Garcia get, but his MLB depth and run-defense holes keep showing. Keep pressing on scheme fit and depth.",
     "2026 Wk 10: PENGUIN is warm to me, so I'm giving benefit of doubt, but MLB depth, third downs and run defense are still the hole. Keep pressing those every week.",
-    "2026 Wk 11: PENGUIN is warm to me, so I'm generous, but turnovers, MLB depth and run defense remain the hole. Keep pressing all three weekly."
+    "2026 Wk 11: PENGUIN is warm to me, so I'm generous, but turnovers, MLB depth and run defense remain the hole. Keep pressing all three weekly.",
+    "2026 Wk 12: PENGUIN is honest, so I'm not letting him off. Keep pressing turnovers, MLB depth, run defense; the QB question is fair but he's hiding behind it."
    ]
   },
   "fwp_texacotea@832438387": {
@@ -1225,7 +1225,9 @@
   "beat:g:831914034:832438357",
   "beat:hire:strapg350:832438357:5075",
   "beat:rec:832438357:5075",
-  "beat:exit:strapg350:832438357:5075"
+  "beat:exit:strapg350:832438357:5075",
+  "beat:g:831914584:832438312",
+  "beat:g:831914584:832438310"
  ],
  "current": {
   "832438274": {
@@ -1442,7 +1444,7 @@
  "seasons": [
   2026
  ],
- "updated": "2027-01-01T03:57:25.099Z",
+ "updated": "2027-01-01T04:09:48.464Z",
  "start": {
   "season": 2026,
   "week": 1
