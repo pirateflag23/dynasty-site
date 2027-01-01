@@ -40,7 +40,7 @@ def show(title, l):
         riv = [f"{s['name']} {s['influence']}" for s in r["top_schools"] if s["name"] != r["school"]["name"] and s["influence"] > 0][:2]
         print(r["prospect_key"], f"{r['first_name']} {r['last_name']}", f"{r['stars']}* {r['position']}", r["school"]["name"], f"nat {r['national_rank']} pos {r['position_rank']} state {r['state_rank']}",
               f"{r['height']//12}'{r['height']%12}\" {r['weight']}", f"{r['hometown']}, {r['state']}", r["class"], r["stage"], "SIGNED" if r["signed"] else "",
-              "FLIP from " + before[r["prospect_key"]] if before.get(r["prospect_key"]) else "", "| beat:", ", ".join(riv) or "nobody close", "| team last featured:", last.get(r["school"]["name"], "never"))
+              "FLIP from " + before[r["prospect_key"]] if before.get(r["prospect_key"]) not in (None, r["school"]["name"]) else "", "| beat:", ", ".join(riv) or "nobody close", "| team last featured:", last.get(r["school"]["name"], "never"))
 new = [r for r in c if before.get(r["prospect_key"]) != r["school"]["name"]]
 show("NEW SINCE LAST ADVANCE", new)
 show("BACKLOG (older commits never featured, only if fewer than 5 new)", [r for r in c if r not in new])
