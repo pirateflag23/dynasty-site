@@ -699,8 +699,10 @@
    "notes": [
     "2026 Wk 12: First column on StrapG350: sharp on penalties and third-down execution, patient with him. Watch whether the Irish discipline problem repeats.",
     "2026 Wk 12: First look: welcoming but skeptical. Bar is finishing games. Rival coaches' toast jabs will follow him; watch for Georgia.",
-    "2026 Wk 12: Recruiting is ahead of the on-field product; I want to see complete games before I believe the Irish are back."
-   ]
+    "2026 Wk 12: Recruiting is ahead of the on-field product; I want to see complete games before I believe the Irish are back.",
+    "2026 Wk 12: Irish discipline and third-down problems repeated all run; recruiting outran results. Farewell column, honest about the unfinished games, no bitterness."
+   ],
+   "ended": "2026 Wk 12"
   }
  },
  "done": [
@@ -1222,7 +1224,8 @@
   "beat:g:831914545:832438385",
   "beat:g:831914034:832438357",
   "beat:hire:strapg350:832438357:5075",
-  "beat:rec:832438357:5075"
+  "beat:rec:832438357:5075",
+  "beat:exit:strapg350:832438357:5075"
  ],
  "current": {
   "832438274": {
@@ -1329,13 +1332,6 @@
    "outlet": "Missouri Daily Ledger",
    "since": "2026 Wk 1",
    "coach": "MAZEWORLD"
-  },
-  "832438357": {
-   "writer": "lindqvist",
-   "by": "Tessa Lindqvist",
-   "outlet": "Notre Dame Daily Ledger",
-   "since": "2026 Wk 12",
-   "coach": "StrapG350"
   },
   "832438359": {
    "writer": "ortega",
@@ -1446,7 +1442,7 @@
  "seasons": [
   2026
  ],
- "updated": "2027-01-01T01:13:25.200Z",
+ "updated": "2027-01-01T01:23:37.292Z",
  "start": {
   "season": 2026,
   "week": 1
