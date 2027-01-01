@@ -5110,12 +5110,30 @@
    "at": "2027-01-01T00:01:24.319Z",
    "msg": "1588346368215355544",
    "text": "Word around the league is the two picks and the busted coverages are what's really sinking A&M, not the scheme. I'm also hearing TEXANOLE thinks Oklahoma's the better-paid roster on paper. Is that fair, or do you have an answer for the Sooners next week?"
+  },
+  {
+   "key": "recap:832438310:831914584",
+   "kind": "recap",
+   "team": 832438310,
+   "period": 5075,
+   "at": "2027-01-01T14:05:49.758Z",
+   "msg": "1588558874095648890",
+   "text": "Coach, Georgia ran right over us and I've been saying the front seven would crack for weeks. Was it the run defense that broke first, or did our offense stall out and hand them short fields?"
+  },
+  {
+   "key": "recap:832438312:831914584",
+   "kind": "recap",
+   "team": 832438312,
+   "period": 5075,
+   "at": "2027-01-01T14:05:52.605Z",
+   "msg": "1588558886242226248",
+   "text": "What a performance, Coach. Seven straight wins and a 40-21 rout of Florida State is something special. No pressure at all if you've been busy, but what was the moment that decided it for you? I'd love to hear it in your own words."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2027-01-01T12:05:49.237Z",
+ "updated": "2027-01-01T14:05:52.605Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
