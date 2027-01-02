@@ -5146,12 +5146,30 @@
    "at": "2027-01-01T20:48:00.712Z",
    "msg": "1588660086702739478",
    "text": "Ten-and-oh and the No. 1 spot, and you walked out of the Plains with a 37-31 road win. Every good chapter turns on one line. What was the moment at Auburn when you knew it was yours?"
+  },
+  {
+   "key": "recap:832438274:831914428",
+   "kind": "recap",
+   "team": 832438274,
+   "period": 5075,
+   "at": "2027-01-02T14:03:11.104Z",
+   "msg": "1588920596824068248",
+   "text": "Six questions and I'm still waiting, coach. Be straight with me: that fourth-down decision in the 41-38 loss to Ole Miss, would you make it again? Just one answer and I'll get out of your hair."
+  },
+  {
+   "key": "recap:832438363:831914428",
+   "kind": "recap",
+   "team": 832438363,
+   "period": 5075,
+   "at": "2027-01-02T14:03:13.943Z",
+   "msg": "1588920608409002111",
+   "text": "Forty-one to thirty-eight in Tuscaloosa, and it took overtime. Who made the play that sealed it? I'm still smelling the fried food from that parking lot on my jacket."
   }
  ],
  "guild": "1569397791313232013",
  "category_id": "1578166171339984926",
  "league_id": 5182770,
- "updated": "2027-01-02T13:01:39.122Z",
+ "updated": "2027-01-02T14:03:13.943Z",
  "channels": {
   "1578166197881413786": {
    "team_key": 832438274,
