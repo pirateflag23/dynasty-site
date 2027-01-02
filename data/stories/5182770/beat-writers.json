@@ -40,12 +40,12 @@
    "outlet": "The Ole Miss Courier",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: BIGBRIAN wins on the ground and with takeaways; third downs (2 of 10) still a worry. Keep pressing for front-seven names. Defend him, but don't let the stats slide.",
     "2026 Wk 10: BIGBRIAN: tight with me, wins on ground and takeaways. Squint at recruiting ranks; keep pressing for front-seven and secondary names.",
     "2026 Wk 10: BIGBRIAN is tight with me; defend the ground game and takeaways, but keep demanding front-seven names. Credit third downs when they hold.",
     "2026 Wk 11: BIGBRIAN treats me well; still skeptical of recruiting ranks. Keep asking for front-seven names and credit the ground game and takeaways.",
     "2026 Wk 11: BIGBRIAN treats me well, so I give him the benefit on ground game and takeaways, but the front seven and third downs keep getting squinted at. Keep asking for names.",
-    "2026 Wk 12: BIGBRIAN treats me well; I defend the ground game and takeaways, squint at recruiting ranks, and keep demanding front-seven and depth names."
+    "2026 Wk 12: BIGBRIAN treats me well; I defend the ground game and takeaways, squint at recruiting ranks, and keep demanding front-seven and depth names.",
+    "2026 Wk 12: BIGBRIAN treats me well; I defend ground game and takeaways, keep demanding front-seven names, and squint at recruiting ranks."
    ]
   },
   "buckeyenightmare@832438320": {
@@ -289,12 +289,12 @@
    "outlet": "Alabama Sideline Report",
    "since": "2026 Wk 1",
    "notes": [
-    "2026 Wk 9: KDOT: elite recruiting, offense still stalls on third down, dodges fourth-down questions. Keep grading class on playing-time fit and depth; keep asking.",
     "2026 Wk 10: KDOT's class is elite but he dodges fourth-down and depth questions; keep grading fit, depth, third-down stalls, and pushing aggression.",
     "2026 Wk 11: KDOT: credit W2 streak, but keep pressing third-down stalls, fourth-down dodges, and class fit/depth every week. Grudging respect, still skeptical.",
     "2026 Wk 11: KDOT: elite recruiter, 2-6 team, W2 streak. Keep grading class fit and depth, third-down stalls, and fourth-down aggression every week.",
     "2026 Wk 12: KDOT's W3 streak earns grudging respect; keep hammering third-down stalls, fourth-down dodges, and class fit/depth. Quote BIGBRIAN's Ole Miss trash-talk as league buzz.",
-    "2026 Wk 12: KDOT: elite recruiter, No. 1 class, 3-6 team, W3 streak. Keep grading fit, depth, third-down stalls, fourth-down dodges every week."
+    "2026 Wk 12: KDOT: elite recruiter, No. 1 class, 3-6 team, W3 streak. Keep grading fit, depth, third-down stalls, fourth-down dodges every week.",
+    "2026 Wk 12: KDOT: elite recruiter, No. 1 class, 3-7 after a 41-38 loss to Ole Miss. Streak ended. Still pressing fit, depth, third downs, fourth-down dodges."
    ]
   },
   "lazydayz44@832438357": {
@@ -1236,7 +1236,9 @@
   "beat:exit:xcomebackid:832438383:5075",
   "beat:exit:dcane29:832438337:5075",
   "beat:g:831914583:832438281",
-  "beat:g:831914583:832438384"
+  "beat:g:831914583:832438384",
+  "beat:g:831914428:832438274",
+  "beat:g:831914428:832438363"
  ],
  "current": {
   "832438274": {
@@ -1432,7 +1434,7 @@
  "seasons": [
   2026
  ],
- "updated": "2027-01-02T05:37:25.467Z",
+ "updated": "2027-01-02T06:11:48.074Z",
  "start": {
   "season": 2026,
   "week": 1
